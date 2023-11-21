@@ -1,0 +1,44 @@
+name: 'Local 44'
+type: theme
+'base theme': stable9
+starterkit: true
+version: VERSION
+logo: Logo.png
+libraries:
+  - local44/bootstrap-5
+  - local44/global-styling
+#  - local44/base
+#  - local44/messages
+#  - core/normalize
+#libraries-extend:
+#  user/drupal.user:
+#    - local44/user
+#  core/drupal.dropbutton:
+#    - local44/dropbutton
+#  core/drupal.dialog:
+#    - local44/dialog
+#  file/drupal.file:
+#    - local44/file
+#  core/drupal.progress:
+#    - local44/progress
+core_version_requirement: ^10
+generator: 'starterkit_theme:10.1.6'
+regions:
+  header: Header
+  branding: Branding
+  primary_menu: Primary Menu
+  header_right: Header Right
+  search_bar: Search Bar
+  secondary_menu: Secondary Menu
+  hero: Hero (full width)
+  highlighted: Highlighted
+  breadcrumb: Breadcrumb
+  social: Social Bar
+  content_above: Content Above
+  content: Content
+  sidebar: Sidebar
+  sidebar_first: Sidebar First
+  sidebar_second: Sidebar Second
+  content_below: Content Below
+  footer_top: Footer Top
+  footer_bottom: Footer Bottom
