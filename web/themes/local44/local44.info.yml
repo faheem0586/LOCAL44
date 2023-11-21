@@ -41,4 +41,5 @@ regions:
   sidebar_second: Sidebar Second
   content_below: Content Below
   footer_top: Footer Top
+  footer: Footer
   footer_bottom: Footer Bottom
