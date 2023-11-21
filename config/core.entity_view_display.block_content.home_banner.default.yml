@@ -1,0 +1,22 @@
+uuid: ee3650d0-9a5c-4103-8505-aaaefea9c6bb
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.home_banner
+    - field.field.block_content.home_banner.body
+  module:
+    - text
+id: block_content.home_banner.default
+targetEntityType: block_content
+bundle: home_banner
+mode: default
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }

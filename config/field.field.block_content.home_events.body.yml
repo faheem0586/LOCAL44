@@ -1,0 +1,24 @@
+uuid: 827bbf0d-1745-4a19-bab7-d0e7c01e7e63
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.home_events
+    - field.storage.block_content.body
+  module:
+    - text
+id: block_content.home_events.body
+field_name: body
+entity_type: block_content
+bundle: home_events
+label: Body
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: false
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

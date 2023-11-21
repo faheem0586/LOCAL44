@@ -1,0 +1,22 @@
+uuid: d1e644b3-c7a0-48c6-abf9-dbbb56761619
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.home_awards
+    - field.field.block_content.home_awards.body
+  module:
+    - text
+id: block_content.home_awards.default
+targetEntityType: block_content
+bundle: home_awards
+mode: default
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }

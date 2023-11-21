@@ -1,0 +1,30 @@
+uuid: b7b44bc7-9f92-4a0b-bbe9-fd3c5d8489b0
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:home_banner:221b2b4a-0232-4d29-89d0-3a447421efb6'
+  module:
+    - block_content
+    - system
+  theme:
+    - local44
+id: local44_homebanner
+theme: local44
+region: content
+weight: -12
+provider: null
+plugin: 'block_content:221b2b4a-0232-4d29-89d0-3a447421efb6'
+settings:
+  id: 'block_content:221b2b4a-0232-4d29-89d0-3a447421efb6'
+  label: 'Home Banner'
+  label_display: '0'
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '<front>'

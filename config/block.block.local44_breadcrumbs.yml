@@ -1,0 +1,22 @@
+uuid: 59ca46f6-4a0a-4be7-94c7-4c0a1a27eaaf
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - local44
+_core:
+  default_config_hash: VhBzWb7lMRtIOg9G7VSw_0uopi-7zXeHq4vXqqV1HFE
+id: local44_breadcrumbs
+theme: local44
+region: breadcrumb
+weight: 0
+provider: null
+plugin: system_breadcrumb_block
+settings:
+  id: system_breadcrumb_block
+  label: Breadcrumbs
+  label_display: '0'
+  provider: system
+visibility: {  }

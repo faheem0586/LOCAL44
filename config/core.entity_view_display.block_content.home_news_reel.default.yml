@@ -1,0 +1,22 @@
+uuid: 88db3039-f3d7-40ee-8158-e734b4568fa1
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.home_news_reel
+    - field.field.block_content.home_news_reel.body
+  module:
+    - text
+id: block_content.home_news_reel.default
+targetEntityType: block_content
+bundle: home_news_reel
+mode: default
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }

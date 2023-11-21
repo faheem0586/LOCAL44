@@ -1,0 +1,30 @@
+uuid: e17e1531-9279-4b2f-821b-c00b30455122
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:home_news_reel:4e499818-db03-40aa-8b5d-a983f73c39c8'
+  module:
+    - block_content
+    - system
+  theme:
+    - local44
+id: local44_homenewsreel
+theme: local44
+region: content
+weight: -8
+provider: null
+plugin: 'block_content:4e499818-db03-40aa-8b5d-a983f73c39c8'
+settings:
+  id: 'block_content:4e499818-db03-40aa-8b5d-a983f73c39c8'
+  label: 'Home News Reel'
+  label_display: '0'
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '<front>'

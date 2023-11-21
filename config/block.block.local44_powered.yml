@@ -1,0 +1,22 @@
+uuid: 034761a6-eca3-4903-b378-659af2ea27ac
+langcode: en
+status: false
+dependencies:
+  module:
+    - system
+  theme:
+    - local44
+_core:
+  default_config_hash: eYL19CLDyinGTWYQfBD1DswWzglEotE_kHnHx3AxTXM
+id: local44_powered
+theme: local44
+region: header
+weight: -6
+provider: null
+plugin: system_powered_by_block
+settings:
+  id: system_powered_by_block
+  label: 'Powered by Drupal'
+  label_display: '0'
+  provider: system
+visibility: {  }

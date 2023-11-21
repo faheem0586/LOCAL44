@@ -1,0 +1,23 @@
+uuid: 5c2f0ef7-4aa5-4a46-998f-d8033284371c
+langcode: en
+status: true
+dependencies:
+  module:
+    - search
+  theme:
+    - local44
+_core:
+  default_config_hash: yEBET0cqDbk8dkWzaJw-8CKft0961VBflsISoSR6Lj8
+id: local44_search_form_narrow
+theme: local44
+region: highlighted
+weight: -4
+provider: null
+plugin: search_form_block
+settings:
+  id: search_form_block
+  label: 'Search form (narrow)'
+  label_display: '0'
+  provider: search
+  page_id: ''
+visibility: {  }

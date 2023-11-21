@@ -1,0 +1,8 @@
+uuid: 9fdfcdb3-2f82-4e54-aef3-bdbb48b9e3fd
+langcode: en
+status: true
+dependencies: {  }
+id: home_news_reel
+label: 'Home News Reel'
+revision: 0
+description: ''

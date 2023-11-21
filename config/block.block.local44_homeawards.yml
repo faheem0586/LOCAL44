@@ -1,0 +1,30 @@
+uuid: da10b4de-026d-4346-9eef-842bd511e1a9
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:home_awards:d1b7ae62-c20c-485c-8145-cf8ae743782d'
+  module:
+    - block_content
+    - system
+  theme:
+    - local44
+id: local44_homeawards
+theme: local44
+region: content
+weight: -5
+provider: null
+plugin: 'block_content:d1b7ae62-c20c-485c-8145-cf8ae743782d'
+settings:
+  id: 'block_content:d1b7ae62-c20c-485c-8145-cf8ae743782d'
+  label: 'Home Awards'
+  label_display: '0'
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '<front>'

@@ -1,0 +1,8 @@
+uuid: d51e4d00-4b88-459f-a077-6119644e157b
+langcode: en
+status: true
+dependencies: {  }
+id: home_events
+label: 'Home Events'
+revision: 0
+description: ''

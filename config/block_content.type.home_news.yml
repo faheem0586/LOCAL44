@@ -1,0 +1,8 @@
+uuid: 6b57178a-e587-4645-90e2-6b86a148ccd8
+langcode: en
+status: true
+dependencies: {  }
+id: home_news
+label: 'Home News'
+revision: 0
+description: ''

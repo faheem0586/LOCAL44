@@ -1,0 +1,30 @@
+uuid: b0965f4a-6feb-4c70-9387-289bd0c6177e
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:home_crafts:a30b533d-b542-406e-a2e0-2db3c71f3e5b'
+  module:
+    - block_content
+    - system
+  theme:
+    - local44
+id: local44_homecrafts
+theme: local44
+region: content
+weight: -10
+provider: null
+plugin: 'block_content:a30b533d-b542-406e-a2e0-2db3c71f3e5b'
+settings:
+  id: 'block_content:a30b533d-b542-406e-a2e0-2db3c71f3e5b'
+  label: 'Home Crafts'
+  label_display: '0'
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '<front>'

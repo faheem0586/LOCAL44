@@ -1,0 +1,8 @@
+uuid: f2663633-a3e0-4291-a7c9-113550612175
+langcode: en
+status: true
+dependencies: {  }
+id: home_banner
+label: 'Home Banner'
+revision: 0
+description: 'This block will show on home page at the top below the navigation'

@@ -1,0 +1,33 @@
+uuid: b998b388-88c4-4a6f-84a4-7100ea98ec2d
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.home_crafts
+    - field.field.block_content.home_crafts.body
+  module:
+    - text
+id: block_content.home_crafts.default
+targetEntityType: block_content
+bundle: home_crafts
+mode: default
+content:
+  body:
+    type: text_textarea_with_summary
+    weight: 26
+    region: content
+    settings:
+      rows: 9
+      summary_rows: 3
+      placeholder: ''
+      show_summary: false
+    third_party_settings: {  }
+  info:
+    type: string_textfield
+    weight: -5
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden: {  }

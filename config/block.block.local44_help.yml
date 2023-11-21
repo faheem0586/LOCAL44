@@ -1,0 +1,22 @@
+uuid: 6fa2d9d1-4f61-4c3b-ac80-13f103d54827
+langcode: en
+status: false
+dependencies:
+  module:
+    - help
+  theme:
+    - local44
+_core:
+  default_config_hash: VfPFqqxfkomud5CO8DUijw85QIl9GIxh_nIxLOYESxg
+id: local44_help
+theme: local44
+region: header
+weight: -7
+provider: null
+plugin: help_block
+settings:
+  id: help_block
+  label: Help
+  label_display: '0'
+  provider: help
+visibility: {  }

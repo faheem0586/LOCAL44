@@ -1,0 +1,25 @@
+uuid: 64cc96fe-ec40-4a3f-937f-32bf6fa64e64
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - local44
+_core:
+  default_config_hash: n_nlgjggHVfQt2H__zvLOKB2YtjPDbQ5tHijF9LE1aM
+id: local44_site_branding
+theme: local44
+region: branding
+weight: -7
+provider: null
+plugin: system_branding_block
+settings:
+  id: system_branding_block
+  label: 'Site branding'
+  label_display: '0'
+  provider: system
+  use_site_logo: true
+  use_site_name: false
+  use_site_slogan: false
+visibility: {  }

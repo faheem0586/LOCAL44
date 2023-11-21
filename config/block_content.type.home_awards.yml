@@ -1,0 +1,8 @@
+uuid: bc649192-bca2-44d7-9cd2-0129087770c5
+langcode: en
+status: true
+dependencies: {  }
+id: home_awards
+label: 'Home Awards'
+revision: 0
+description: ''

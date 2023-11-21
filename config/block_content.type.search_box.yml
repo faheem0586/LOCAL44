@@ -1,0 +1,8 @@
+uuid: ef78a1b3-6715-455b-8712-b825759fb96a
+langcode: en
+status: true
+dependencies: {  }
+id: search_box
+label: 'Search Box'
+revision: 0
+description: 'Shows search box on in the header'

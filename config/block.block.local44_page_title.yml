@@ -1,0 +1,20 @@
+uuid: c0c1752a-3487-4393-8a3c-f5529d1d5fb6
+langcode: en
+status: false
+dependencies:
+  theme:
+    - local44
+_core:
+  default_config_hash: 6aOgWsNTXjqrDm98TXSAjP6qd2nCijD1xw45MrnbK-Y
+id: local44_page_title
+theme: local44
+region: header
+weight: -8
+provider: null
+plugin: page_title_block
+settings:
+  id: page_title_block
+  label: 'Page title'
+  label_display: '0'
+  provider: core
+visibility: {  }

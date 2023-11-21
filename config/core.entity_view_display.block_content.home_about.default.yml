@@ -1,0 +1,22 @@
+uuid: c7216744-c3d7-4659-8ffb-a8ba937ae7c4
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.home_about
+    - field.field.block_content.home_about.body
+  module:
+    - text
+id: block_content.home_about.default
+targetEntityType: block_content
+bundle: home_about
+mode: default
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }

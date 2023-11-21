@@ -1,0 +1,23 @@
+uuid: e2d8d759-f3ae-44b9-9fe1-39256c7101f9
+langcode: en
+status: false
+dependencies:
+  module:
+    - node
+  theme:
+    - local44
+_core:
+  default_config_hash: 0gq3VPg-_UM69FCCWurLFIrrnIjC2HLKhwo9iQNtcUo
+id: local44_syndicate
+theme: local44
+region: header
+weight: -5
+provider: null
+plugin: node_syndicate_block
+settings:
+  id: node_syndicate_block
+  label: 'RSS feed'
+  label_display: '0'
+  provider: node
+  block_count: 10
+visibility: {  }

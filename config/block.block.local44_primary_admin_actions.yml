@@ -1,0 +1,20 @@
+uuid: 06f3e546-70e0-44cc-bfd4-919b81a93acc
+langcode: en
+status: true
+dependencies:
+  theme:
+    - local44
+_core:
+  default_config_hash: Q9_2whdOj1YIomfvsIfopROW4FT_X5pY0DjdOiOaQ5U
+id: local44_primary_admin_actions
+theme: local44
+region: highlighted
+weight: -8
+provider: null
+plugin: local_actions_block
+settings:
+  id: local_actions_block
+  label: 'Primary admin actions'
+  label_display: '0'
+  provider: core
+visibility: {  }

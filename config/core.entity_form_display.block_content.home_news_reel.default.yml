@@ -1,0 +1,33 @@
+uuid: c90c0d68-779b-4406-a1a7-5dc5e10f2d0b
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.home_news_reel
+    - field.field.block_content.home_news_reel.body
+  module:
+    - text
+id: block_content.home_news_reel.default
+targetEntityType: block_content
+bundle: home_news_reel
+mode: default
+content:
+  body:
+    type: text_textarea_with_summary
+    weight: 26
+    region: content
+    settings:
+      rows: 9
+      summary_rows: 3
+      placeholder: ''
+      show_summary: false
+    third_party_settings: {  }
+  info:
+    type: string_textfield
+    weight: -5
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden: {  }

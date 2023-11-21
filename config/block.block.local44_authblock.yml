@@ -1,0 +1,25 @@
+uuid: ae6b6632-7745-4af6-9fae-ead9488dd78d
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:fedf1a35-cbe5-4a86-93c7-7e706cbab81c'
+  module:
+    - block_content
+  theme:
+    - local44
+id: local44_authblock
+theme: local44
+region: header_right
+weight: -7
+provider: null
+plugin: 'block_content:fedf1a35-cbe5-4a86-93c7-7e706cbab81c'
+settings:
+  id: 'block_content:fedf1a35-cbe5-4a86-93c7-7e706cbab81c'
+  label: 'Auth Block'
+  label_display: '0'
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

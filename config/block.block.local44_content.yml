@@ -1,0 +1,22 @@
+uuid: d7da7e4a-2f3f-486d-b700-eb33393e6b52
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - local44
+_core:
+  default_config_hash: erQSEZF2XUjNmgTl0uNRBzmg18ZGXwUcw2FhApoeuHk
+id: local44_content
+theme: local44
+region: highlighted
+weight: -1
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: 'Main page content'
+  label_display: '0'
+  provider: system
+visibility: {  }
