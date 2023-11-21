@@ -11,7 +11,7 @@ _core:
 id: local44_messages
 theme: local44
 region: highlighted
-weight: -7
+weight: -12
 provider: null
 plugin: system_messages_block
 settings:

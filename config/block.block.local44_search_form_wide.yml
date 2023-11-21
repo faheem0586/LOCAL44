@@ -11,7 +11,7 @@ _core:
 id: local44_search_form_wide
 theme: local44
 region: highlighted
-weight: -3
+weight: -8
 provider: null
 plugin: search_form_block
 settings:

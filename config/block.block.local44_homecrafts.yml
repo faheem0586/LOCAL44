@@ -12,7 +12,7 @@ dependencies:
 id: local44_homecrafts
 theme: local44
 region: content
-weight: -10
+weight: -9
 provider: null
 plugin: 'block_content:a30b533d-b542-406e-a2e0-2db3c71f3e5b'
 settings:

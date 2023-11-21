@@ -10,8 +10,8 @@ _core:
   default_config_hash: erQSEZF2XUjNmgTl0uNRBzmg18ZGXwUcw2FhApoeuHk
 id: local44_content
 theme: local44
-region: highlighted
-weight: -1
+region: content
+weight: -10
 provider: null
 plugin: system_main_block
 settings:
