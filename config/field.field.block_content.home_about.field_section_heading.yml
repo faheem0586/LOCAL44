@@ -1,0 +1,24 @@
+uuid: 08809bc3-f83d-4ece-a373-e780f22726ad
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.home_about
+    - field.storage.block_content.field_section_heading
+    - filter.format.basic_html
+  module:
+    - text
+id: block_content.home_about.field_section_heading
+field_name: field_section_heading
+entity_type: block_content
+bundle: home_about
+label: 'Section Heading'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - basic_html
+field_type: text

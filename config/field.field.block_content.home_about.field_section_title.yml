@@ -1,0 +1,19 @@
+uuid: cd31a97e-f84a-4d63-9596-3e2d37a004d2
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.home_about
+    - field.storage.block_content.field_section_title
+id: block_content.home_about.field_section_title
+field_name: field_section_title
+entity_type: block_content
+bundle: home_about
+label: 'Section Title'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

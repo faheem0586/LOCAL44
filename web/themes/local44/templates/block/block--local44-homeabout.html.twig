@@ -1,7 +1,7 @@
 
 <section class="section about">
   <h1 class="section-heading">
-    about
+    {{ content.field_section_title }}
     <svg
       xmlns="http://www.w3.org/2000/svg"
       width="200"
@@ -52,21 +52,10 @@
       <div class="col-lg-6">
         <div class="text">
           <h2>
-            Welcome to <br />
-            Local 44
+            {{ content.field_section_heading }}
           </h2>
-          <p>
-            Affiliated Property Crafts persons Local 44 is a
-            professional association of craft persons having specialized
-            skills and talents within the entertainment industry.
-          </p>
-          <p>
-            Local 44 is affiliated with the International Alliance of
-            Theatrical Stage Employees, Moving Picture Technicians,
-            Artists and Allied Crafts of the United States, its
-            Territories and Canada (I.A.T.S.E.).
-          </p>
-          <a href="#" class="button">View More</a>
+          {{ content.body }}
+          <a href="{{ content.field_link.url }}" class="button">View More</a>
         </div>
       </div>
     </div>

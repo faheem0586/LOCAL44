@@ -1232,6 +1232,10 @@ img {
   display: block;
 }
 
+.dialog-off-canvas-main-canvas {
+  overflow: hidden;
+}
+
 /*abc*/
 .container {max-width: 1920px;}
 
