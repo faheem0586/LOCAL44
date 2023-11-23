@@ -47,7 +47,8 @@
       %}
       {%
         set link_classes = [
-          'nav-link',
+          menu_level == 0 ? 'nav-link',
+          menu_level > 0 ? 'dropdown-item',
           item.below ? 'dropdown-toggle'
         ]
       %}

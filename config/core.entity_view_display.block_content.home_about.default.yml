@@ -5,6 +5,7 @@ dependencies:
   config:
     - block_content.type.home_about
     - field.field.block_content.home_about.body
+    - field.field.block_content.home_about.field_image
     - field.field.block_content.home_about.field_link
     - field.field.block_content.home_about.field_section_heading
     - field.field.block_content.home_about.field_section_title
@@ -22,6 +23,15 @@ content:
     settings: {  }
     third_party_settings: {  }
     weight: 2
+    region: content
+  field_image:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: false
+    third_party_settings: {  }
+    weight: 4
     region: content
   field_link:
     type: link

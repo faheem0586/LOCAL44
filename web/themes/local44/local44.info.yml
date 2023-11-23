@@ -4,6 +4,7 @@ type: theme
 starterkit: true
 version: VERSION
 logo: Logo.png
+favicon: favicon.ico
 libraries:
   - local44/bootstrap-5
   - local44/global-styling

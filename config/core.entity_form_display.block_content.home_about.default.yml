@@ -5,11 +5,13 @@ dependencies:
   config:
     - block_content.type.home_about
     - field.field.block_content.home_about.body
+    - field.field.block_content.home_about.field_image
     - field.field.block_content.home_about.field_link
     - field.field.block_content.home_about.field_section_heading
     - field.field.block_content.home_about.field_section_title
   module:
     - link
+    - media_library
     - text
 id: block_content.home_about.default
 targetEntityType: block_content
@@ -25,6 +27,13 @@ content:
       summary_rows: 3
       placeholder: ''
       show_summary: false
+    third_party_settings: {  }
+  field_image:
+    type: media_library_widget
+    weight: 26
+    region: content
+    settings:
+      media_types: {  }
     third_party_settings: {  }
   field_link:
     type: link_default
