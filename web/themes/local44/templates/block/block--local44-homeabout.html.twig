@@ -1,5 +1,6 @@
 
 <section class="section about">
+
   <h1 class="section-heading">
     {{ content.field_section_title }}
     <svg
@@ -44,7 +45,8 @@
         <div class="img-area">
           <div class="img-holder">
             <div class="img">
-              <img src="{{ active_theme_path() }}/images/img2.jpg" alt="" />
+              {{ content.field_image }}
+{#              <img src="{{ file_url(content.field_image.entity.uri.value) }}" alt="" />#}
             </div>
           </div>
         </div>
