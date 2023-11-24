@@ -1,0 +1,29 @@
+uuid: 8d11c446-97a5-45e4-8db2-d83fced38435
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.home_crafts
+    - field.storage.block_content.field_crafts
+    - node.type.craft
+id: block_content.home_crafts.field_crafts
+field_name: field_crafts
+entity_type: block_content
+bundle: home_crafts
+label: Crafts
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      craft: craft
+    sort:
+      field: title
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

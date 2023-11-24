@@ -1,0 +1,19 @@
+uuid: 055eb654-9e22-4f1e-bf5d-91c6a9344df2
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.home_crafts
+    - field.storage.block_content.field_section_title
+id: block_content.home_crafts.field_section_title
+field_name: field_section_title
+entity_type: block_content
+bundle: home_crafts
+label: 'Section Title'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

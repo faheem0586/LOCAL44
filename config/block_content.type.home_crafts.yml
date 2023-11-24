@@ -1,8 +1,8 @@
-uuid: 1e8d64ed-4d40-448d-9d12-42bc6189763e
+uuid: be469445-b43a-48e4-af44-0a3020ad4c98
 langcode: en
 status: true
 dependencies: {  }
 id: home_crafts
 label: 'Home Crafts'
 revision: 0
-description: ''
+description: 'This block is used to display crafts on the home page'

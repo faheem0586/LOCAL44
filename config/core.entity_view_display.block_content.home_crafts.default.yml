@@ -1,10 +1,13 @@
-uuid: 6caea299-98ca-4543-8318-a94b83f48d68
+uuid: 2cb9dd29-f07b-4934-bc5c-b42eebaeaac0
 langcode: en
 status: true
 dependencies:
   config:
     - block_content.type.home_crafts
     - field.field.block_content.home_crafts.body
+    - field.field.block_content.home_crafts.field_crafts
+    - field.field.block_content.home_crafts.field_section_heading
+    - field.field.block_content.home_crafts.field_section_title
   module:
     - text
 id: block_content.home_crafts.default
@@ -16,6 +19,29 @@ content:
     type: text_default
     label: hidden
     settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_crafts:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_section_heading:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_section_title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
     third_party_settings: {  }
     weight: 0
     region: content

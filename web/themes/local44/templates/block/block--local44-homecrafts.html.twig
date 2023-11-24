@@ -1,7 +1,7 @@
 
 <section class="section we-represent">
   <h1 class="section-heading">
-    we represent
+    {{ content.field_section_title }}
     <svg
       xmlns="http://www.w3.org/2000/svg"
       width="200"
@@ -19,9 +19,11 @@
   <div class="container text-center">
     <div class="holder">
       <h2>
-        a diverse group of crafts that are the best in their field of
-        the entertainment industry
+        {{  content.field_section_heading }}
       </h2>
+      {{
+        content.field_crafts
+      }}
       <ul class="list">
         <li class="img1">
           <div class="img-holder">

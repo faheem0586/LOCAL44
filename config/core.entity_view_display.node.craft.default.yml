@@ -1,0 +1,38 @@
+uuid: 7fe1d030-b14b-439f-b9a8-9fc541e5841c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.craft.body
+    - field.field.node.craft.field_craft_image
+    - node.type.craft
+  module:
+    - text
+    - user
+id: node.craft.default
+targetEntityType: node
+bundle: craft
+mode: default
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_craft_image:
+    type: entity_reference_entity_view
+    label: above
+    settings:
+      view_mode: default
+      link: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
+    region: content
+hidden: {  }

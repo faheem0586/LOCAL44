@@ -1,0 +1,24 @@
+uuid: 4bc3af03-a208-4c00-ba76-2b271d1d3254
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.home_crafts
+    - field.storage.block_content.field_section_heading
+    - filter.format.basic_html
+  module:
+    - text
+id: block_content.home_crafts.field_section_heading
+field_name: field_section_heading
+entity_type: block_content
+bundle: home_crafts
+label: 'Section Heading'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - basic_html
+field_type: text

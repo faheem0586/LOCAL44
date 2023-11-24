@@ -1,0 +1,32 @@
+uuid: d6886c48-eb41-4c63-8ad1-067eea665a3f
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.craft.body
+    - field.field.node.craft.field_craft_image
+    - node.type.craft
+  module:
+    - text
+    - user
+id: node.craft.teaser
+targetEntityType: node
+bundle: craft
+mode: teaser
+content:
+  body:
+    type: text_summary_or_trimmed
+    label: hidden
+    settings:
+      trim_length: 600
+    third_party_settings: {  }
+    weight: 101
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_craft_image: true

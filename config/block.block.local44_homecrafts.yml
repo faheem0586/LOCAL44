@@ -1,9 +1,9 @@
-uuid: b0965f4a-6feb-4c70-9387-289bd0c6177e
+uuid: 02a6e3ec-96b1-4cdb-a1c2-a71c70a41ebf
 langcode: en
 status: true
 dependencies:
   content:
-    - 'block_content:home_crafts:a30b533d-b542-406e-a2e0-2db3c71f3e5b'
+    - 'block_content:home_crafts:c33f5597-f631-4640-836c-ecafad61e135'
   module:
     - block_content
     - system
@@ -14,11 +14,11 @@ theme: local44
 region: content
 weight: -9
 provider: null
-plugin: 'block_content:a30b533d-b542-406e-a2e0-2db3c71f3e5b'
+plugin: 'block_content:c33f5597-f631-4640-836c-ecafad61e135'
 settings:
-  id: 'block_content:a30b533d-b542-406e-a2e0-2db3c71f3e5b'
+  id: 'block_content:c33f5597-f631-4640-836c-ecafad61e135'
   label: 'Home Crafts'
-  label_display: '0'
+  label_display: visible
   provider: block_content
   status: true
   info: ''

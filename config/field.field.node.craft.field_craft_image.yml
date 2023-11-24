@@ -1,0 +1,29 @@
+uuid: 5907bd5e-208d-462e-bfac-ad5bbb205b1c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_craft_image
+    - media.type.image
+    - node.type.craft
+id: node.craft.field_craft_image
+field_name: field_craft_image
+entity_type: node
+bundle: craft
+label: Image
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

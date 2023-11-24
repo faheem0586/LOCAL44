@@ -1,0 +1,22 @@
+uuid: 783b8475-f1d9-43da-b80b-b128063df20b
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.craft
+id: node.craft.promote
+field_name: promote
+entity_type: node
+bundle: craft
+label: 'Promoted to front page'
+description: ''
+required: false
+translatable: true
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean
