@@ -12,7 +12,7 @@ dependencies:
 id: local44_homebanner
 theme: local44
 region: content
-weight: -12
+weight: -13
 provider: null
 plugin: 'block_content:221b2b4a-0232-4d29-89d0-3a447421efb6'
 settings:

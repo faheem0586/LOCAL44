@@ -1,0 +1,71 @@
+{#
+/**
+ * @file
+ * Theme override to display all the fields in a row.
+ *
+ * Available variables:
+ * - view: The view in use.
+ * - fields: A list of fields, each one contains:
+ *   - content: The output of the field.
+ *   - raw: The raw data for the field, if it exists. This is NOT output safe.
+ *   - class: The safe class ID to use.
+ *   - handler: The Views field handler controlling this field.
+ *   - inline: Whether or not the field should be inline.
+ *   - wrapper_element: An HTML element for a wrapper.
+ *   - wrapper_attributes: List of attributes for wrapper element.
+ *   - separator: An optional separator that may appear before a field.
+ *   - label: The field's label text.
+ *   - label_element: An HTML element for a label wrapper.
+ *   - label_attributes: List of attributes for label wrapper.
+ *   - label_suffix: Colon after the label.
+ *   - element_type: An HTML element for the field content.
+ *   - element_attributes: List of attributes for HTML element for field content.
+ *   - has_label_colon: A boolean indicating whether to display a colon after
+ *     the label.
+ *   - element_type: An HTML element for the field content.
+ *   - element_attributes: List of attributes for HTML element for field content.
+ * - row: The raw result from the query, with all data it fetched.
+ *
+ * @see template_preprocess_views_view_fields()
+ */
+#}
+{#{% for field in fields -%}#}
+{#  {{ field.separator }}#}
+{#  {%- if field.wrapper_element -%}#}
+{#    <{{ field.wrapper_element }}{{ field.wrapper_attributes }}>#}
+{#  {%- endif %}#}
+{#  {%- if field.label -%}#}
+{#    {%- if field.label_element -%}#}
+{#      <{{ field.label_element }}{{ field.label_attributes }}>{{ field.label }}{{ field.label_suffix }}</{{ field.label_element }}>#}
+{#    {%- else -%}#}
+{#      {{ field.label }}{{ field.label_suffix }}#}
+{#    {%- endif %}#}
+{#  {%- endif %}#}
+{#  {%- if field.element_type -%}#}
+{#    <{{ field.element_type }}{{ field.element_attributes }}>{{ field.content }}</{{ field.element_type }}>#}
+{#  {%- else -%}#}
+{#    {{ field.content }}#}
+{#  {%- endif %}#}
+{#  {%- if field.wrapper_element -%}#}
+{#    </{{ field.wrapper_element }}>#}
+{#  {%- endif %}#}
+{#{%- endfor %}#}
+
+<h2><a href="#">{{ fields.title.content }}</a></h2>
+<time datetime="2023-08-07">{{ fields.field_date.content }}</time>
+<a href="#" class="arrow">
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="62"
+    height="60"
+    viewBox="0 0 62 60"
+    fill="none"
+  >
+    <path
+      d="M26.1736 4.01878L29.2237 0.968628C30.5152 -0.322876 32.6036 -0.322876 33.8814 0.968628L60.5908 27.6643C61.8823 28.9558 61.8823 31.0442 60.5908 32.322L33.8814 59.0314C32.5899 60.3229 30.5015 60.3229 29.2237 59.0314L26.1736 55.9812C24.8683 54.676 24.8958 52.5464 26.2285 51.2686L42.7845 35.4958H3.29746C1.47012 35.4958 0 34.0257 0 32.1983V27.8017C0 25.9744 1.47012 24.5042 3.29746 24.5042H42.7845L26.2285 8.73139C24.8821 7.45363 24.8546 5.32402 26.1736 4.01878Z"
+      fill="#E8AD0B"
+    />
+  </svg>
+{#  {{ row.content }}#}
+</a>
+

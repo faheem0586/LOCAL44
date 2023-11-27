@@ -1,0 +1,10 @@
+uuid: b3628171-e4bd-4c21-a78b-844ce642d255
+langcode: en
+status: true
+dependencies:
+  module:
+    - media
+id: media.token
+label: Token
+targetEntityType: media
+cache: true

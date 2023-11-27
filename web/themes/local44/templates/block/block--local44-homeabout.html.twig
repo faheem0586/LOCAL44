@@ -57,7 +57,7 @@
             {{ content.field_section_heading }}
           </h2>
           {{ content.body }}
-          <a href="{{ content.field_link.url }}" class="button">View More</a>
+          <a href="{{ content.field_link.0['#url'].toString() }}" class="button">View More</a>
         </div>
       </div>
     </div>
