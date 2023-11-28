@@ -1,6 +1,6 @@
 uuid: cc752db7-3171-47cc-a051-aa7a8adce4ba
 langcode: en
-status: true
+status: false
 dependencies:
   content:
     - 'block_content:home_events:e2bfc630-bbb5-40bd-85b0-b5ff4b06b045'
@@ -12,7 +12,7 @@ dependencies:
 id: local44_homeevents
 theme: local44
 region: content
-weight: -5
+weight: -6
 provider: null
 plugin: 'block_content:e2bfc630-bbb5-40bd-85b0-b5ff4b06b045'
 settings:

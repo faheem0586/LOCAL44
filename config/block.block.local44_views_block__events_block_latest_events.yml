@@ -1,0 +1,29 @@
+uuid: ee8d5f2a-758e-48b1-83dc-4d587010d799
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.events
+  module:
+    - system
+    - views
+  theme:
+    - local44
+id: local44_views_block__events_block_latest_events
+theme: local44
+region: content
+weight: -5
+provider: null
+plugin: 'views_block:events-block_latest_events'
+settings:
+  id: 'views_block:events-block_latest_events'
+  label: ''
+  label_display: '0'
+  provider: views
+  views_label: ''
+  items_per_page: none
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '<front>'

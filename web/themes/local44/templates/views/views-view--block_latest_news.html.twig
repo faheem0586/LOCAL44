@@ -42,9 +42,9 @@
 
 <section class="section news" >
   <h1 class="section-heading">
-{#    {% if title %}#}
-{#      {{ title }}#}
-{#    {% endif %}#}
+    {% if title %}
+      {{ title }}
+    {% endif %}
     News
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -73,7 +73,7 @@
       {% endif %}
 
       <div class="text-end">
-        <a href="#" class="button">View More</a>
+        <a href="/news" class="button">View More</a>
       </div>
     </div>
   </div>

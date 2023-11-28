@@ -1,0 +1,33 @@
+uuid: 442950ff-c7c1-4402-b1dd-6f6e41dd9c34
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_category
+    - node.type.news
+    - taxonomy.vocabulary.news_categories
+  content:
+    - 'taxonomy_term:news_categories:3c99eb55-e2ee-44f9-8b29-be82c175be9f'
+id: node.news.field_category
+field_name: field_category
+entity_type: node
+bundle: news
+label: Category
+description: ''
+required: true
+translatable: false
+default_value:
+  -
+    target_uuid: 3c99eb55-e2ee-44f9-8b29-be82c175be9f
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      news_categories: news_categories
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference
