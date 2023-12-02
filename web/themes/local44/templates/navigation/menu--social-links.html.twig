@@ -1,0 +1,8 @@
+
+<ul class="social-icons">
+  {% for item in items %}
+    <li{{ item.attributes }}>
+      <a href="{{ item.url }}" class="{{ item.attributes.getClasses }}">{{ item.title }}</a>
+    </li>
+  {% endfor %}
+</ul>

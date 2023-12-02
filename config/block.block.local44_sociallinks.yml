@@ -1,0 +1,25 @@
+uuid: 109e4e3e-ec24-4af4-84e5-109d646898af
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.social-links
+  module:
+    - system
+  theme:
+    - local44
+id: local44_sociallinks
+theme: local44
+region: footer_social_links
+weight: 0
+provider: null
+plugin: 'system_menu_block:social-links'
+settings:
+  id: 'system_menu_block:social-links'
+  label: 'Social Links'
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 0
+  expand_all_items: false
+visibility: {  }

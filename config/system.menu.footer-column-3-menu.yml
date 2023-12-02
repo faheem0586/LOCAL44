@@ -1,0 +1,8 @@
+uuid: 01a93ec3-7aff-40d4-a4e5-81b8822fff4d
+langcode: en
+status: true
+dependencies: {  }
+id: footer-column-3-menu
+label: 'Footer Column 3 Menu'
+description: ''
+locked: false

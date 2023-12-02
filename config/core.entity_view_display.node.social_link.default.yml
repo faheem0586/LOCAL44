@@ -1,0 +1,28 @@
+uuid: 54217526-17f3-444e-92bb-3ffd2169c94f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.social_link.body
+    - node.type.social_link
+  module:
+    - text
+    - user
+id: node.social_link.default
+targetEntityType: node
+bundle: social_link
+mode: default
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 101
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden: {  }

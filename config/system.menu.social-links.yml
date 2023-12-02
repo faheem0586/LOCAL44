@@ -1,0 +1,8 @@
+uuid: f1ceb334-af83-4c59-af58-c5700dce0490
+langcode: en
+status: true
+dependencies: {  }
+id: social-links
+label: 'Social Links'
+description: ''
+locked: false

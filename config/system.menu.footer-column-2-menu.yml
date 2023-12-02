@@ -1,0 +1,8 @@
+uuid: d1f4e270-7459-4e91-b9a2-433c0c78093e
+langcode: en
+status: true
+dependencies: {  }
+id: footer-column-2-menu
+label: 'Footer Column 2 Menu'
+description: ''
+locked: false

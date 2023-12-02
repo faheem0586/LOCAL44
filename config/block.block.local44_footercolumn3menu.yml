@@ -1,0 +1,25 @@
+uuid: 935e4390-a105-408f-b277-669c0b96e60b
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.footer-column-3-menu
+  module:
+    - system
+  theme:
+    - local44
+id: local44_footercolumn3menu
+theme: local44
+region: footer_column_3
+weight: 0
+provider: null
+plugin: 'system_menu_block:footer-column-3-menu'
+settings:
+  id: 'system_menu_block:footer-column-3-menu'
+  label: 'Footer Column 3 Menu'
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 0
+  expand_all_items: false
+visibility: {  }

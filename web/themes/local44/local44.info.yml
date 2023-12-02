@@ -43,4 +43,10 @@ regions:
   content_below: Content Below
   footer_top: Footer Top
   footer: Footer
+  footer_column_1: Footer Column 1
+  footer_column_2: Footer Column 2
+  footer_column_3: Footer Column 3
+  footer_column_4: Footer Column 4
+  footer_social_links: Footer Social Links
+  footer_copyright: Footer Copyright
   footer_bottom: Footer Bottom

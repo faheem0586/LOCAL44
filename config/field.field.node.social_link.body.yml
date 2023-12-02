@@ -1,0 +1,24 @@
+uuid: 80f08811-b671-4f90-8698-6bcdfe68c734
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - node.type.social_link
+  module:
+    - text
+id: node.social_link.body
+field_name: body
+entity_type: node
+bundle: social_link
+label: Body
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: true
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

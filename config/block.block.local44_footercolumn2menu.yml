@@ -1,0 +1,25 @@
+uuid: 9591ab2e-e9bf-4676-8cdb-0de64219db27
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.footer-column-2-menu
+  module:
+    - system
+  theme:
+    - local44
+id: local44_footercolumn2menu
+theme: local44
+region: footer_column_2
+weight: 0
+provider: null
+plugin: 'system_menu_block:footer-column-2-menu'
+settings:
+  id: 'system_menu_block:footer-column-2-menu'
+  label: 'Footer Column 2 Menu'
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 0
+  expand_all_items: false
+visibility: {  }
