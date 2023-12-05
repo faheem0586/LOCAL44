@@ -6,6 +6,7 @@ version: VERSION
 logo: Logo.png
 favicon: favicon.ico
 libraries:
+  - local44/jquery-3
   - local44/bootstrap-5
   - local44/global-styling
 #  - local44/base
