@@ -1,0 +1,36 @@
+uuid: 73d6d87f-5324-4357-b094-9112a0246aa7
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.reel.body
+    - field.field.node.reel.field_issue_date
+    - field.field.node.reel.field_reel_image
+    - field.field.node.reel.field_reel_link
+    - node.type.reel
+  module:
+    - text
+    - user
+id: node.reel.teaser
+targetEntityType: node
+bundle: reel
+mode: teaser
+content:
+  body:
+    type: text_summary_or_trimmed
+    label: hidden
+    settings:
+      trim_length: 600
+    third_party_settings: {  }
+    weight: 101
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_issue_date: true
+  field_reel_image: true
+  field_reel_link: true

@@ -1,0 +1,17 @@
+uuid: 805cc691-fc86-4128-afb7-d4f0b842ca0a
+langcode: en
+status: true
+dependencies:
+  module:
+    - menu_ui
+third_party_settings:
+  menu_ui:
+    available_menus: {  }
+    parent: ''
+name: Reel
+type: reel
+description: ''
+help: ''
+new_revision: false
+preview_mode: 1
+display_submitted: false
