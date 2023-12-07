@@ -1,6 +1,6 @@
 uuid: e17e1531-9279-4b2f-821b-c00b30455122
 langcode: en
-status: true
+status: false
 dependencies:
   content:
     - 'block_content:home_news_reel:4e499818-db03-40aa-8b5d-a983f73c39c8'

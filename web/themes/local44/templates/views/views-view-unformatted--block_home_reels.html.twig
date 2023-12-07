@@ -1,8 +1,9 @@
 
+{% set title = (title) ? title : 'Newsreels' %}
 <section class="section newsreel">
   <h1 class="section-heading">
     {% if title %}
-      <h3>{{ title }}</h3>
+      {{ title }}
     {% endif %}
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -30,9 +31,7 @@
           ]
           %}
 
-          <div class="col-lg-4 col-md-6">
-            {{- row.content -}}
-          </div>
+          {{- row.content -}}
 
         {% endfor %}
 
