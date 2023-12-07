@@ -1,0 +1,17 @@
+<div class="login-form">
+  <fieldset>
+    <div class="input-holder">
+      {{ form.name }}
+    </div>
+    <div class="input-holder">
+      {{ form.pass }}
+    </div>
+  </fieldset>
+  <div class="forgot-password">
+    <a href="{{ base_path }}/user/password" "{{target}}=_blank">{{ "Forgot password?"|t }}</a>
+  </div>
+  {{ form.actions.submit }}
+</div>
+
+{{ form|without('name', 'pass', 'actions')}}
+
