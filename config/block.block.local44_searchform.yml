@@ -1,0 +1,21 @@
+uuid: 1eaefdc6-b800-4a8a-a227-271c3ce45148
+langcode: en
+status: true
+dependencies:
+  module:
+    - search
+  theme:
+    - local44
+id: local44_searchform
+theme: local44
+region: header_right
+weight: 0
+provider: null
+plugin: search_form_block
+settings:
+  id: search_form_block
+  label: 'Search form'
+  label_display: '0'
+  provider: search
+  page_id: ''
+visibility: {  }
