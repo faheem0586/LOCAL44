@@ -28,7 +28,8 @@ function local44_theme($existing, $type, $theme, $path) {
   return [
     'local44_user_login_form' => [
       'render element' => 'form',
-      'template' => 'local44-user-login-form'
+      'template' => 'local44-user-login-form',
+      'path' => $path . '/templates/form'
     ],
   ];
 }
