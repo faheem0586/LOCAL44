@@ -1,0 +1,29 @@
+uuid: 7c851e0d-41a8-4c32-92c5-cdbf23dc0385
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.reels
+  module:
+    - system
+    - views
+  theme:
+    - local44
+id: local44_views_block__reels_block_home_reels
+theme: local44
+region: content
+weight: -7
+provider: null
+plugin: 'views_block:reels-block_home_reels'
+settings:
+  id: 'views_block:reels-block_home_reels'
+  label: ''
+  label_display: '0'
+  provider: views
+  views_label: ''
+  items_per_page: none
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '<front>'

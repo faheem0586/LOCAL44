@@ -31,6 +31,10 @@ function local44_theme($existing, $type, $theme, $path) {
       'template' => 'local44-user-login-form',
       'path' => $path . '/templates/form'
     ],
+    'local44_search_form' => [
+      'render element' => 'form',
+      'template' => 'local44-search-form'
+    ],
   ];
 }
 
@@ -38,11 +42,17 @@ function local44_theme($existing, $type, $theme, $path) {
  * Implements hook_form_alter().
  */
 function local44_form_alter(&$form, FormStateInterface $form_state, $form_id) {
-  if ($form_id == 'user_login_form') {
-    $form['#theme'] = 'local44_user_login_form';
-    $form['actions']['submit']['#value'] = t('LOGIN');
-    $form['name']['#type'] = 'email';
-    unset($form['name']['#description']);
-    unset($form['pass']['#description']);
+  switch($form_id) {
+    case 'user_login_form':
+      $form['#theme'] = 'local44_user_login_form';
+      $form['actions']['submit']['#value'] = t('LOGIN');
+      $form['name']['#type'] = 'email';
+      unset($form['name']['#description']);
+      unset($form['pass']['#description']);
+     break;
+    case 'search_block_form':
+      $form['#theme'] = 'local44_search_form';
+      $form['keys']['#attributes']['placeholder'] = t('Search');
+      break;
   }
 }

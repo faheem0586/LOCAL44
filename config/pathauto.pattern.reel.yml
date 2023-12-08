@@ -1,0 +1,22 @@
+uuid: c8c926b8-6d29-412c-b1dd-cb829d331b2b
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: reel
+label: Reel
+type: 'canonical_entities:node'
+pattern: '/reel/[node:title]'
+selection_criteria:
+  753b2393-1072-4b41-b677-a091ce703aee:
+    id: 'entity_bundle:node'
+    negate: false
+    uuid: 753b2393-1072-4b41-b677-a091ce703aee
+    context_mapping:
+      node: node
+    bundles:
+      reel: reel
+selection_logic: and
+weight: -5
+relationships: {  }

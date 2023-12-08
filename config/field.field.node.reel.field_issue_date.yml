@@ -1,0 +1,21 @@
+uuid: 2c8426a5-aeee-476b-a13c-7b8bc31022cd
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_issue_date
+    - node.type.reel
+  module:
+    - datetime
+id: node.reel.field_issue_date
+field_name: field_issue_date
+entity_type: node
+bundle: reel
+label: 'Issue Date'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime
