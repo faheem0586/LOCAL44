@@ -42,60 +42,60 @@
 {% set heading_id = attributes.id ~ '-menu'|clean_id %}
 <nav class="navbar navbar-expand-lg sign-in dropdown" role="navigation" aria-labelledby="{{ heading_id }}" {{ attributes.addClass(classes)|without('role', 'aria-labelledby') }}>
 
-	<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-		<span class="navbar-toggler-icon"></span>
-	</button>
-	<div
-		class="collapse navbar-collapse" id="navbarSupportedContent"> #}
-		{# Label. If not displayed, we still provide it for screen readers. #}
-		{# {% if not configuration.label_display %}
-			{% set title_attributes = title_attributes.addClass('visually-hidden') %}
-		{% endif %}
-		{{ title_prefix }}
-		<h2{{title_attributes.setAttribute('id',heading_id)}}>{{ configuration.label }}</h2>
-		{{ title_suffix }} #}
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  <div
+    class="collapse navbar-collapse" id="navbarSupportedContent"> #}
+    {# Label. If not displayed, we still provide it for screen readers. #}
+    {# {% if not configuration.label_display %}
+      {% set title_attributes = title_attributes.addClass('visually-hidden') %}
+    {% endif %}
+    {{ title_prefix }}
+    <h2{{title_attributes.setAttribute('id',heading_id)}}>{{ configuration.label }}</h2>
+    {{ title_suffix }} #}
 
-		{# Menu. #}
-		{# {% block content %}
-			{{ content }}
-		{% endblock %}
-	</div>
+    {# Menu. #}
+    {# {% block content %}
+      {{ content }}
+    {% endblock %}
+  </div>
 </nav> #}
 
 
 <div class="sign-in dropdown">
-	<button type="button" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside">
-		<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewbox="0 0 32 32" fill="none">
-			<path d="M14.6667 4C12.2393 4.00002 9.86891 4.73622 7.86858 6.11139C5.86825 7.48656 4.332 9.43604 3.46266 11.7025C2.59331 13.9689 2.43175 16.4457 2.99929 18.8058C3.56684 21.166 4.83681 23.2985 6.64154 24.9219V24.9217C7.39446 23.4405 8.54278 22.1966 9.95925 21.3279C11.3757 20.4592 13.005 19.9996 14.6667 20C13.6778 20 12.7111 19.7068 11.8888 19.1573C11.0666 18.6079 10.4257 17.827 10.0473 16.9134C9.66885 15.9998 9.56984 14.9945 9.76276 14.0245C9.95569 13.0546 10.4319 12.1637 11.1312 11.4645C11.8304 10.7652 12.7213 10.289 13.6912 10.0961C14.6611 9.90315 15.6665 10.0022 16.5801 10.3806C17.4937 10.759 18.2746 11.3999 18.824 12.2221C19.3734 13.0444 19.6667 14.0111 19.6667 15C19.6667 16.3261 19.1399 17.5978 18.2022 18.5355C17.2645 19.4732 15.9928 20 14.6667 20C16.3283 19.9996 17.9577 20.4592 19.3741 21.3279C20.7906 22.1966 21.9389 23.4405 22.6918 24.9217C24.4966 23.2984 25.7665 21.1658 26.3341 18.8057C26.9016 16.4456 26.7401 13.9688 25.8707 11.7024C25.0014 9.43597 23.4651 7.4865 21.4648 6.11134C19.4645 4.73618 17.0941 4.00001 14.6667 4Z" fill="#E8AD0B"></path>
-			<path fill-rule="evenodd" clip-rule="evenodd" d="M14.6667 5C8.59155 5 3.66669 9.92487 3.66669 16C3.66669 22.0751 8.59155 27 14.6667 27C20.7418 27 25.6667 22.0751 25.6667 16C25.6667 9.92487 20.7418 5 14.6667 5ZM1.66669 16C1.66669 8.8203 7.48699 3 14.6667 3C21.8464 3 27.6667 8.8203 27.6667 16C27.6667 23.1797 21.8464 29 14.6667 29C7.48699 29 1.66669 23.1797 1.66669 16Z" fill="#E8AD0B"></path>
-			<path fill-rule="evenodd" clip-rule="evenodd" d="M14.6667 11C12.4575 11 10.6667 12.7909 10.6667 15C10.6667 17.2091 12.4575 19 14.6667 19C16.8758 19 18.6667 17.2091 18.6667 15C18.6667 12.7909 16.8758 11 14.6667 11ZM8.66669 15C8.66669 11.6863 11.353 9 14.6667 9C17.9804 9 20.6667 11.6863 20.6667 15C20.6667 18.3137 17.9804 21 14.6667 21C11.353 21 8.66669 18.3137 8.66669 15Z" fill="#E8AD0B"></path>
-			<path fill-rule="evenodd" clip-rule="evenodd" d="M14.6666 21C13.1896 21 11.7414 21.4087 10.4824 22.1809C9.22328 22.9531 8.20244 24.0586 7.53284 25.3751C7.28246 25.8674 6.68043 26.0635 6.18816 25.8131C5.69589 25.5627 5.4998 24.9607 5.75018 24.4684C6.5871 22.8229 7.86304 21.4411 9.43674 20.476C11.0104 19.5109 12.8205 19 14.6666 19C16.5127 19 18.3228 19.5108 19.8965 20.476C21.4702 21.4411 22.7461 22.8229 23.5831 24.4684C23.8334 24.9606 23.6374 25.5627 23.1451 25.8131C22.6528 26.0634 22.0508 25.8673 21.8004 25.3751C21.1308 24.0586 20.11 22.9531 18.8509 22.1809C17.5918 21.4087 16.1436 21 14.6666 21Z" fill="#E8AD0B"></path>
-		</svg>
+  <button type="button" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside">
+    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewbox="0 0 32 32" fill="none">
+      <path d="M14.6667 4C12.2393 4.00002 9.86891 4.73622 7.86858 6.11139C5.86825 7.48656 4.332 9.43604 3.46266 11.7025C2.59331 13.9689 2.43175 16.4457 2.99929 18.8058C3.56684 21.166 4.83681 23.2985 6.64154 24.9219V24.9217C7.39446 23.4405 8.54278 22.1966 9.95925 21.3279C11.3757 20.4592 13.005 19.9996 14.6667 20C13.6778 20 12.7111 19.7068 11.8888 19.1573C11.0666 18.6079 10.4257 17.827 10.0473 16.9134C9.66885 15.9998 9.56984 14.9945 9.76276 14.0245C9.95569 13.0546 10.4319 12.1637 11.1312 11.4645C11.8304 10.7652 12.7213 10.289 13.6912 10.0961C14.6611 9.90315 15.6665 10.0022 16.5801 10.3806C17.4937 10.759 18.2746 11.3999 18.824 12.2221C19.3734 13.0444 19.6667 14.0111 19.6667 15C19.6667 16.3261 19.1399 17.5978 18.2022 18.5355C17.2645 19.4732 15.9928 20 14.6667 20C16.3283 19.9996 17.9577 20.4592 19.3741 21.3279C20.7906 22.1966 21.9389 23.4405 22.6918 24.9217C24.4966 23.2984 25.7665 21.1658 26.3341 18.8057C26.9016 16.4456 26.7401 13.9688 25.8707 11.7024C25.0014 9.43597 23.4651 7.4865 21.4648 6.11134C19.4645 4.73618 17.0941 4.00001 14.6667 4Z" fill="#E8AD0B"></path>
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M14.6667 5C8.59155 5 3.66669 9.92487 3.66669 16C3.66669 22.0751 8.59155 27 14.6667 27C20.7418 27 25.6667 22.0751 25.6667 16C25.6667 9.92487 20.7418 5 14.6667 5ZM1.66669 16C1.66669 8.8203 7.48699 3 14.6667 3C21.8464 3 27.6667 8.8203 27.6667 16C27.6667 23.1797 21.8464 29 14.6667 29C7.48699 29 1.66669 23.1797 1.66669 16Z" fill="#E8AD0B"></path>
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M14.6667 11C12.4575 11 10.6667 12.7909 10.6667 15C10.6667 17.2091 12.4575 19 14.6667 19C16.8758 19 18.6667 17.2091 18.6667 15C18.6667 12.7909 16.8758 11 14.6667 11ZM8.66669 15C8.66669 11.6863 11.353 9 14.6667 9C17.9804 9 20.6667 11.6863 20.6667 15C20.6667 18.3137 17.9804 21 14.6667 21C11.353 21 8.66669 18.3137 8.66669 15Z" fill="#E8AD0B"></path>
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M14.6666 21C13.1896 21 11.7414 21.4087 10.4824 22.1809C9.22328 22.9531 8.20244 24.0586 7.53284 25.3751C7.28246 25.8674 6.68043 26.0635 6.18816 25.8131C5.69589 25.5627 5.4998 24.9607 5.75018 24.4684C6.5871 22.8229 7.86304 21.4411 9.43674 20.476C11.0104 19.5109 12.8205 19 14.6666 19C16.5127 19 18.3228 19.5108 19.8965 20.476C21.4702 21.4411 22.7461 22.8229 23.5831 24.4684C23.8334 24.9606 23.6374 25.5627 23.1451 25.8131C22.6528 26.0634 22.0508 25.8673 21.8004 25.3751C21.1308 24.0586 20.11 22.9531 18.8509 22.1809C17.5918 21.4087 16.1436 21 14.6666 21Z" fill="#E8AD0B"></path>
+    </svg>
 <span class="text">{{ user.isAnonymous() ?'Sign In'|t: 'My Profile'  }}</span>
 
 
-	</button>
-	{# <form action="#" class="dropdown-menu signin-form" style="">
-		<svg class="arrow" xmlns="http://www.w3.org/2000/svg" width="23" height="24" viewbox="0 0 23 24" fill="none">
-			<rect y="12" width="16" height="16" transform="rotate(-45 0 12)" fill="white"></rect>
-		</svg>
-		<fieldset>
-			<div class="input-holder">
-				<input type="text" placeholder="User name">
-			</div>
-			<div class="input-holder">
-				<input type="password" placeholder="Password">
-			</div>
-		</fieldset>
-		<div class="text-end">
-			<button type="submit" class="button">Login</button>
-		</div>
-	</form> #}
+  </button>
+  {# <form action="#" class="dropdown-menu signin-form" style="">
+    <svg class="arrow" xmlns="http://www.w3.org/2000/svg" width="23" height="24" viewbox="0 0 23 24" fill="none">
+      <rect y="12" width="16" height="16" transform="rotate(-45 0 12)" fill="white"></rect>
+    </svg>
+    <fieldset>
+      <div class="input-holder">
+        <input type="text" placeholder="User name">
+      </div>
+      <div class="input-holder">
+        <input type="password" placeholder="Password">
+      </div>
+    </fieldset>
+    <div class="text-end">
+      <button type="submit" class="button">Login</button>
+    </div>
+  </form> #}
 
 
 {% if user.isAnonymous() %}
 <div class="dropdown-menu {{ user.isAnonymous() ? 'signin-form' : '' }}">
-	{{ drupal_form('Drupal\\user\\Form\\UserLoginForm') }}</div>
+  {{ drupal_form('Drupal\\local44_misc\\Form\\UserLoginForm') }}</div>
 
 
 

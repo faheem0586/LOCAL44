@@ -1,0 +1,17 @@
+
+  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" width="23" height="24" viewbox="0 0 23 24" fill="none">
+    <rect y="12" width="16" height="16" transform="rotate(-45 0 12)" fill="white"></rect>
+  </svg>
+  <fieldset>
+    <div class="input-holder">
+      {{ form.name|merge({'#attributes': {'type': 'text', 'placeholder': 'User name'}}) }}
+    </div>
+    <div class="input-holder">
+      {{ form.pass|merge({'#attributes': {'type': 'password', 'placeholder': 'Password'}}) }}
+    </div>
+  </fieldset>
+  <div class="text-end">
+    {{ form.actions.submit }}
+  </div>
+
+{{ form|without('name', 'pass', 'actions')}}
