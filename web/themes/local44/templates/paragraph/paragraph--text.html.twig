@@ -44,18 +44,18 @@
   ]
 %}
 {% block paragraph %}
-  <section{{attributes.addClass(classes)}}>
-    {% block content %}
-      <div class="left-icon">
-        <img src="{{ drupal_url(active_theme_path() ~ '/images/img10.png', {absolute: true}) }}" alt="About-us"></a>
-    </div>
-    <div class="container">
-      <div class="holder">
-        <h2>{{content.field_title}}</h2>
-        <p>
-          {{content.field_content}}
-        </p>
-      </div>
-    </div>
-  {% endblock %}
+ <section{{attributes.addClass(classes)}}>
+  {% block content %}
+   <div class="left-icon">
+    <img src="{{ drupal_url(active_theme_path() ~ '/images/img10.png', {absolute: true}) }}" alt="About-us"></a>
+  </div>
+  <div class="container">
+   <div class="holder">
+    <h2>{{content.field_title}}</h2>
+    <p>
+     {{content.field_content}}
+    </p>
+   </div>
+  </div>
+ {% endblock %}
 </section>{% endblock paragraph %}
