@@ -38,24 +38,34 @@
  * @ingroup themeable
  */
 #}
-{%
-  set classes = [
-    'our-mission'
-  ]
-%}
 {% block paragraph %}
- <section{{attributes.addClass(classes)}}>
   {% block content %}
-   <div class="left-icon">
-    <img src="{{ drupal_url(active_theme_path() ~ '/images/img10.png', {absolute: true}) }}" alt="About-us"></a>
-  </div>
-  <div class="container">
-   <div class="holder">
-    <h2>{{content.field_title}}</h2>
-    <p>
-     {{content.field_content}}
-    </p>
-   </div>
-  </div>
- {% endblock %}
-</section>{% endblock paragraph %}
+    {% if content.field_variation.0['#markup'] == "Variation 1" %}
+      <section{{attributes.addClass('our-mission')}}>
+        <div class="left-icon">
+          <img src="{{ drupal_url(active_theme_path() ~ '/images/img10.png', {absolute: true}) }}" alt="About-us"></div>
+        <div class="container">
+          <div class="holder">
+            <h2>{{content.field_title}}</h2>
+            <p>
+              {{content.field_content}}
+            </p>
+          </div>
+        </div>
+      </section>
+    {% elseif content.field_variation.0['#markup'] == "Variation 2" %}
+      <section{{attributes.addClass('who-we-are')}}>
+        <div class="img-right">
+          <img src="{{ drupal_url(active_theme_path() ~ '/images/img34.png', {absolute: true}) }}" alt="Image Description"></div>
+        <div class="container">
+          <div class="holder">
+            <h2>{{content.field_title}}</h2>
+            <p>
+              {{content.field_content}}
+            </p>
+          </div>
+        </div>
+      </section>
+    {% endif %}
+  {% endblock %}
+{% endblock paragraph %}

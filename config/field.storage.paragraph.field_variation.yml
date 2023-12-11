@@ -1,0 +1,27 @@
+uuid: af801f01-76b7-450f-83f4-cd2221506ff2
+langcode: en
+status: true
+dependencies:
+  module:
+    - options
+    - paragraphs
+id: paragraph.field_variation
+field_name: field_variation
+entity_type: paragraph
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: 'Variation 1'
+      label: 'Variation 1'
+    -
+      value: 'Variation 2'
+      label: 'Variation 2'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false
