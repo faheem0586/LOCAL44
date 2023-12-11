@@ -1,0 +1,19 @@
+uuid: 6b0ced5d-30e4-4a95-8639-fbf51056f01c
+langcode: en
+status: true
+dependencies:
+  module:
+    - link
+    - paragraphs
+id: paragraph.field_view_more
+field_name: field_view_more
+entity_type: paragraph
+type: link
+settings: {  }
+module: link
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -6,8 +6,10 @@ dependencies:
     - field.field.paragraph.image_with_content.field_content
     - field.field.paragraph.image_with_content.field_image
     - field.field.paragraph.image_with_content.field_title
+    - field.field.paragraph.image_with_content.field_view_more
     - paragraphs.paragraphs_type.image_with_content
   module:
+    - link
     - text
 id: paragraph.image_with_content.default
 targetEntityType: paragraph
@@ -37,5 +39,17 @@ content:
       link_to_entity: false
     third_party_settings: {  }
     weight: 1
+    region: content
+  field_view_more:
+    type: link
+    label: above
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 3
     region: content
 hidden: {  }

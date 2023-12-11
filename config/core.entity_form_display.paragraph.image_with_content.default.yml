@@ -6,8 +6,10 @@ dependencies:
     - field.field.paragraph.image_with_content.field_content
     - field.field.paragraph.image_with_content.field_image
     - field.field.paragraph.image_with_content.field_title
+    - field.field.paragraph.image_with_content.field_view_more
     - paragraphs.paragraphs_type.image_with_content
   module:
+    - link
     - media_library
     - text
 id: paragraph.image_with_content.default
@@ -37,6 +39,14 @@ content:
     settings:
       size: 60
       placeholder: ''
+    third_party_settings: {  }
+  field_view_more:
+    type: link_default
+    weight: 3
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
     third_party_settings: {  }
 hidden:
   created: true
