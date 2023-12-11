@@ -5,8 +5,10 @@ dependencies:
   config:
     - field.field.paragraph.text.field_content
     - field.field.paragraph.text.field_title
+    - field.field.paragraph.text.field_variation
     - paragraphs.paragraphs_type.text
   module:
+    - options
     - text
 id: paragraph.text.default
 targetEntityType: paragraph
@@ -27,5 +29,12 @@ content:
       link_to_entity: false
     third_party_settings: {  }
     weight: 1
+    region: content
+  field_variation:
+    type: list_key
+    label: visually_hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
     region: content
 hidden: {  }
