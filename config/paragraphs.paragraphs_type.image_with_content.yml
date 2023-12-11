@@ -1,0 +1,10 @@
+uuid: dadc433c-f25d-4df5-af83-03c1ba1e7ae1
+langcode: en
+status: true
+dependencies: {  }
+id: image_with_content
+label: 'Image with Content'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }
