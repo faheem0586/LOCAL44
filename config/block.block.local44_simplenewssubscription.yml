@@ -1,0 +1,33 @@
+uuid: 591faf94-e915-4c64-aaec-c02201610a08
+langcode: en
+status: false
+dependencies:
+  module:
+    - node
+    - simplenews
+  theme:
+    - local44
+id: local44_simplenewssubscription
+theme: local44
+region: content
+weight: 0
+provider: null
+plugin: simplenews_subscription_block
+settings:
+  id: simplenews_subscription_block
+  label: 'SUBSCRIBE NEWSLETTER'
+  label_display: visible
+  provider: simplenews
+  newsletters: {  }
+  default_newsletters: {  }
+  message: 'Stay informed - subscribe to our newsletter.'
+  show_manage: false
+  unique_id: news1
+visibility:
+  'entity_bundle:node':
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: '@node.node_route_context:node'
+    bundles:
+      news: news

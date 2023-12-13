@@ -1,0 +1,20 @@
+uuid: c3422e7d-78fd-47c9-92b4-7d942bab63f0
+langcode: en
+status: false
+dependencies:
+  theme:
+    - local44
+id: local44_tabs
+theme: local44
+region: content
+weight: -18
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: Tabs
+  label_display: '0'
+  provider: core
+  primary: true
+  secondary: true
+visibility: {  }
