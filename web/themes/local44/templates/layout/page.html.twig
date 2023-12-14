@@ -92,6 +92,7 @@
         </div>
         <div class="row">
           <div class="col-lg-3">
+            {{ site_slogan | raw }}
             {% if page.footer_column_1 %}
               {{ page.footer_column_1 }}
             {% endif %}
@@ -109,6 +110,9 @@
                 {% endif %}
               </div>
               <div class="col-6 col-lg-3">
+                <p>{{ company_address | raw }}</p>
+                <p>{{ company_phone | raw }}</p>
+                <p>{{ company_email | raw }}</p>
                 {% if page.footer_column_4 %}
                   {{ page.footer_column_4 }}
                 {% endif %}
@@ -117,8 +121,9 @@
                 {% if page.footer_social_links %}
                   {{ page.footer_social_links }}
                 {% endif %}
-                {% if page.footer_copyright %}
-                  {{ page.footer_copyright }}
+                <p>{{ site_copyright | raw }}</p>
+                {% if page.footer_column_5 %}
+                  {{ page.footer_column_5 }}
                 {% endif %}
               </div>
             </div>
