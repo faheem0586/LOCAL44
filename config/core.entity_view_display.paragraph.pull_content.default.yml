@@ -1,0 +1,22 @@
+uuid: 6a28b0cc-741d-4086-a0e6-27b75438e058
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.pull_content.field_block
+    - paragraphs.paragraphs_type.pull_content
+  module:
+    - block_field
+id: paragraph.pull_content.default
+targetEntityType: paragraph
+bundle: pull_content
+mode: default
+content:
+  field_block:
+    type: block_field
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }

@@ -12,7 +12,7 @@ dependencies:
 id: local44_views_block__reels_block_home_reels
 theme: local44
 region: content
-weight: -7
+weight: -13
 provider: null
 plugin: 'views_block:reels-block_home_reels'
 settings:

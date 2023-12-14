@@ -12,7 +12,7 @@ dependencies:
 id: local44_views_block__events_block_latest_events
 theme: local44
 region: content
-weight: -5
+weight: -11
 provider: null
 plugin: 'views_block:events-block_latest_events'
 settings:

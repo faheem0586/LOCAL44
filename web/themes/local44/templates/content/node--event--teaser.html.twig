@@ -1,0 +1,31 @@
+<div class="date-holder">
+	<span class="date">{{ node.field_event_start_date.date.getTimestamp|date('d')}}</span>
+
+
+	<span class="month">{{ node.field_event_start_date.date.getTimestamp|date('M')}}</span>
+
+
+</div>
+<div class="text-holder">
+	<h2>
+		<a href="{{ url }}">{{ label}}
+
+			<svg xmlns="http://www.w3.org/2000/svg" width="62" height="60" viewbox="0 0 62 60" fill="none">
+				<path d="M26.1736 4.01878L29.2237 0.968628C30.5152 -0.322876 32.6036 -0.322876 33.8814 0.968628L60.5908 27.6643C61.8823 28.9558 61.8823 31.0442 60.5908 32.322L33.8814 59.0314C32.5899 60.3229 30.5015 60.3229 29.2237 59.0314L26.1736 55.9812C24.8683 54.676 24.8958 52.5464 26.2285 51.2686L42.7845 35.4958H3.29746C1.47012 35.4958 0 34.0257 0 32.1983V27.8017C0 25.9744 1.47012 24.5042 3.29746 24.5042H42.7845L26.2285 8.73139C24.8821 7.45363 24.8546 5.32402 26.1736 4.01878Z" fill="#E8AD0B"></path>
+			</svg>
+		</a>
+	</h2>
+	<span class="when-where">{{ node.field_event_start_date.date.getTimestamp|date('h:i a') }}
+
+
+		to
+		{{ node.field_event_end_date.date.getTimestamp|date('h:i a') }}
+
+		-
+
+		{{ content.field_event_location|render|striptags }}</span>
+
+	<p>
+		{{ content.body }}
+	</p>
+</div>

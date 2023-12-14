@@ -24,6 +24,7 @@
         "drupal/core-project-message": "^10.1",
         "drupal/core-recommended": "^10.1",
         "drupal/devel": "^5.1",
+        "drupal/entity_clone": "^2.0@beta",
         "drupal/field_group": "^3.4",
         "drupal/fontawesome": "^2.26",
         "drupal/fullcalendar_view": "^5.1",
@@ -34,6 +35,7 @@
         "drupal/pathauto": "^1.12",
         "drupal/simplenews": "^4.0@beta",
         "drupal/twig_tweak": "^3.2",
+        "drupal/views_infinite_scroll": "^2.0",
         "drush/drush": "^12.4"
     },
     "conflict": {

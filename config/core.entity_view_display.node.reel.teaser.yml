@@ -10,27 +10,35 @@ dependencies:
     - field.field.node.reel.field_reel_link
     - node.type.reel
   module:
-    - text
+    - datetime
+    - media
     - user
 id: node.reel.teaser
 targetEntityType: node
 bundle: reel
 mode: teaser
 content:
-  body:
-    type: text_summary_or_trimmed
+  field_issue_date:
+    type: datetime_default
+    label: above
+    settings:
+      timezone_override: ''
+      format_type: medium
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_reel_image:
+    type: media_thumbnail
     label: hidden
     settings:
-      trim_length: 600
+      image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
     third_party_settings: {  }
-    weight: 101
-    region: content
-  links:
-    settings: {  }
-    third_party_settings: {  }
-    weight: 100
+    weight: 0
     region: content
 hidden:
-  field_issue_date: true
-  field_reel_image: true
+  body: true
   field_reel_link: true
+  links: true

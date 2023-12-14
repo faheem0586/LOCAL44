@@ -7,6 +7,7 @@ dependencies:
     - node.type.landing_page
     - paragraphs.paragraphs_type.hero
     - paragraphs.paragraphs_type.image_with_content
+    - paragraphs.paragraphs_type.pull_content
     - paragraphs.paragraphs_type.text
   module:
     - entity_reference_revisions
@@ -27,6 +28,7 @@ settings:
       hero: hero
       image_with_content: image_with_content
       text: text
+      pull_content: pull_content
     negate: 0
     target_bundles_drag_drop:
       hero:
@@ -34,6 +36,9 @@ settings:
         enabled: true
       image_with_content:
         weight: 5
+        enabled: true
+      pull_content:
+        weight: 7
         enabled: true
       text:
         weight: 6

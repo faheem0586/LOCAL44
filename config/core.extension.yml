@@ -25,6 +25,8 @@ module:
   devel_generate: 0
   dynamic_page_cache: 0
   editor: 0
+  entity_clone: 0
+  entity_clone_extras: 0
   entity_reference_revisions: 0
   field: 0
   field_group: 0
@@ -64,6 +66,7 @@ module:
   twig_tweak: 0
   update: 0
   user: 0
+  views_infinite_scroll: 0
   views_ui: 0
   pathauto: 1
   views: 10
