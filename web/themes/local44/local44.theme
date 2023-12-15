@@ -6,6 +6,19 @@
  */
 
 use Drupal\Core\Form\FormStateInterface;
+
+/**
+ * Implements hook_preprocessor_page().
+ */
+function local44_preprocess_page(array &$variables) {
+  $variables['site_slogan'] = theme_get_setting('local44_site_slogan');
+  $variables['company_address'] = theme_get_setting('local44_company_address');
+  $variables['company_phone'] = theme_get_setting('local44_company_phone');
+  $variables['company_email'] = theme_get_setting('local44_company_email');
+  $variables['site_copyright'] = theme_get_setting('local44_site_copyright');
+}
+
+
 /**
  * Implements hook_preprocess_image_widget().
  */
