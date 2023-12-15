@@ -12,7 +12,7 @@ dependencies:
 id: local44_homenews
 theme: local44
 region: content
-weight: -3
+weight: -6
 provider: null
 plugin: 'block_content:990e2ab1-a105-493c-ad83-3c0b390e08ab'
 settings:

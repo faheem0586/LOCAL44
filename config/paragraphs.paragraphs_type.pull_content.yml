@@ -1,0 +1,10 @@
+uuid: 91d17a10-2125-4f1d-9aa3-592e5531abc8
+langcode: en
+status: true
+dependencies: {  }
+id: pull_content
+label: 'Pull Content'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

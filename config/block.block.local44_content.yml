@@ -11,7 +11,7 @@ _core:
 id: local44_content
 theme: local44
 region: content
-weight: -11
+weight: -16
 provider: null
 plugin: system_main_block
 settings:

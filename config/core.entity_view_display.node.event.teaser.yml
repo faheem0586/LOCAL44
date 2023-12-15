@@ -8,6 +8,7 @@ dependencies:
     - field.field.node.event.field_event_end_date
     - field.field.node.event.field_event_location
     - field.field.node.event.field_event_start_date
+    - field.field.node.event.field_media_image
     - node.type.event
   module:
     - datetime
@@ -45,4 +46,5 @@ content:
     region: content
 hidden:
   field_event_end_date: true
+  field_media_image: true
   links: true

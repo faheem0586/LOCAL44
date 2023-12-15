@@ -1,0 +1,8 @@
+uuid: c4826df1-3ba6-49b6-9afa-94adf1fc65ef
+langcode: en
+status: true
+dependencies: {  }
+id: event_time
+label: 'Event time'
+locked: false
+pattern: 'h:i A'

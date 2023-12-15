@@ -1,0 +1,26 @@
+uuid: 3e4bdce0-ea2a-4bec-bb88-24551da3d8f5
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_block
+    - paragraphs.paragraphs_type.pull_content
+  module:
+    - block_field
+id: paragraph.pull_content.field_block
+field_name: field_block
+entity_type: paragraph
+bundle: pull_content
+label: Block
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  selection: blocks
+  selection_settings:
+    plugin_ids:
+      'views_block:reels-block_home_reels': 'views_block:reels-block_home_reels'
+      'views_block:events-block_1': 'views_block:events-block_1'
+field_type: block_field
