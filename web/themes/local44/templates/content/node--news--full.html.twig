@@ -17,7 +17,7 @@
       <div class="info">
         <div class="time-tag">
           <time datetime="{{content.field_date.0['#text']}}">{{content.field_date.0['#text']}}</time>
-          <span class="tag press-release">{{"Press Release"|t}}</span>
+          <span class="tag press-release">{{content.field_category[0]['#title']}}</span>
         </div>
         <h2 class="heading">
           {{ label }}
@@ -44,10 +44,23 @@
       </div>
       <div class="container">
         <div class="holder">
-          {{ content.body }}
+          <div class="text">{{ content.body }}</div>
+          <div class="tags">
+            <div class="tags">
+              <h3>{{ content.field_tags['#title'] }}</h3>
+              <ul class="tag-list">
+                {% for item in content.field_tags %}
+                  {% if item['#title'] is not empty %}
+                    <li>
+                      <a href="#">{{ item['#title'] }}</a>
+                    </li>
+                  {% endif %}
+                {% endfor %}
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
     </div>
     {{ drupal_block('simplenews_subscription_block', {'unique_id': 'news', 'id': 'news'}) }}
   </div>
-
