@@ -1,0 +1,19 @@
+uuid: c6391c6b-039e-40b7-aefd-44dfb37a4149
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_payroll_company
+    - paragraphs.paragraphs_type.work_experience
+id: paragraph.work_experience.field_payroll_company
+field_name: field_payroll_company
+entity_type: paragraph
+bundle: work_experience
+label: 'Payroll Company'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

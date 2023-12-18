@@ -1,0 +1,8 @@
+uuid: e3c111f9-4bb1-4f5a-9382-9ee04df94b3f
+langcode: en
+status: true
+dependencies: {  }
+name: 'Project Type'
+vid: project_type
+description: ''
+weight: 0

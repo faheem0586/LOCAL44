@@ -1,0 +1,21 @@
+uuid: a07219fd-ee29-44a5-a0d4-cd2d1148ca27
+langcode: en
+status: true
+dependencies:
+  module:
+    - user
+id: user.field_website
+field_name: field_website
+entity_type: user
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 3
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,21 @@
+uuid: 7cb1e81a-2078-4af3-8907-bf2a5a5a4394
+langcode: en
+status: true
+dependencies:
+  module:
+    - paragraphs
+id: paragraph.field_payroll_company
+field_name: field_payroll_company
+entity_type: paragraph
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

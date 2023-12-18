@@ -1,0 +1,20 @@
+uuid: e7925d16-7ed8-4cac-856f-649e3bafe0e6
+langcode: en
+status: true
+dependencies:
+  module:
+    - taxonomy
+    - user
+id: user.field_crafts_skills
+field_name: field_crafts_skills
+entity_type: user
+type: entity_reference
+settings:
+  target_type: taxonomy_term
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

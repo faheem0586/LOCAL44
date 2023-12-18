@@ -1,0 +1,8 @@
+uuid: 62746afb-ae51-4406-9b4a-e5b18a695c11
+langcode: en
+status: true
+dependencies: {  }
+name: 'CRAFTS & SKILLS'
+vid: crafts_skills
+description: ''
+weight: 0

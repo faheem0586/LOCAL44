@@ -1,0 +1,62 @@
+uuid: 7d1ac3ad-e783-43b6-b9cb-64f85d499a1d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.work_experience.field_company_name
+    - field.field.paragraph.work_experience.field_description
+    - field.field.paragraph.work_experience.field_duration
+    - field.field.paragraph.work_experience.field_payroll_company
+    - field.field.paragraph.work_experience.field_project_type
+    - paragraphs.paragraphs_type.work_experience
+  module:
+    - datetime_range
+    - text
+id: paragraph.work_experience.default
+targetEntityType: paragraph
+bundle: work_experience
+mode: default
+content:
+  field_company_name:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_description:
+    type: text_textarea
+    weight: 4
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_duration:
+    type: daterange_default
+    weight: 3
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_payroll_company:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_project_type:
+    type: entity_reference_autocomplete
+    weight: 2
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

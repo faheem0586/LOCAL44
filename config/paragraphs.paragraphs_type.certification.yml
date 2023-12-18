@@ -1,0 +1,10 @@
+uuid: 5da7bedf-6e19-4cd9-96b5-ab2fa78bfbe7
+langcode: en
+status: true
+dependencies: {  }
+id: certification
+label: Certification
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

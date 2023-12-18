@@ -1,0 +1,24 @@
+uuid: 4bd4e34c-9f01-43c5-a59e-9fa90f14c08d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_about
+  module:
+    - text
+    - user
+id: user.user.field_about
+field_name: field_about
+entity_type: user
+bundle: user
+label: About
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: false
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

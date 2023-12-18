@@ -1,0 +1,19 @@
+uuid: 8bcfc99d-681a-4418-8235-f57475b46b38
+langcode: en
+status: true
+dependencies:
+  module:
+    - link
+    - user
+id: user.field_imdb_profile
+field_name: field_imdb_profile
+entity_type: user
+type: link
+settings: {  }
+module: link
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

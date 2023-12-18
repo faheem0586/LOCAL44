@@ -1,0 +1,46 @@
+uuid: 31d7ad00-c2bb-4765-93de-3f28b3a0546e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_certification
+    - paragraphs.paragraphs_type.certification
+  module:
+    - entity_reference_revisions
+    - user
+id: user.user.field_certification
+field_name: field_certification
+entity_type: user
+bundle: user
+label: Certification
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      certification: certification
+    negate: 0
+    target_bundles_drag_drop:
+      certification:
+        weight: 7
+        enabled: true
+      hero:
+        weight: 5
+        enabled: false
+      image_with_content:
+        weight: 6
+        enabled: false
+      pull_content:
+        weight: 7
+        enabled: false
+      text:
+        weight: 8
+        enabled: false
+      work_experience:
+        weight: 12
+        enabled: false
+field_type: entity_reference_revisions

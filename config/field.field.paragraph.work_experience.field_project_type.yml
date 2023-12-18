@@ -1,0 +1,29 @@
+uuid: 61612e49-9c85-4828-a851-92564256a6f9
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_project_type
+    - paragraphs.paragraphs_type.work_experience
+    - taxonomy.vocabulary.project_type
+id: paragraph.work_experience.field_project_type
+field_name: field_project_type
+entity_type: paragraph
+bundle: work_experience
+label: 'Project Type'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      project_type: project_type
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: project_type
+field_type: entity_reference
