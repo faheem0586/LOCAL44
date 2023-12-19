@@ -14,6 +14,7 @@ dependencies:
     - field.field.user.user.field_imdb_profile
     - field.field.user.user.field_location
     - field.field.user.user.field_phone
+    - field.field.user.user.field_recognition
     - field.field.user.user.field_selected_portfolio
     - field.field.user.user.field_tag_line
     - field.field.user.user.field_thread
@@ -124,6 +125,15 @@ content:
       link_to_entity: false
     third_party_settings: {  }
     weight: 3
+    region: content
+  field_recognition:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 19
     region: content
   field_selected_portfolio:
     type: entity_reference_entity_view

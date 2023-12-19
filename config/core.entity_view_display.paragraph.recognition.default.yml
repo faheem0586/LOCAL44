@@ -1,0 +1,51 @@
+uuid: 50194f77-8653-4454-8f5f-c36da60f7d54
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.recognition.field_date
+    - field.field.paragraph.recognition.field_issuer
+    - field.field.paragraph.recognition.field_project
+    - field.field.paragraph.recognition.field_title
+    - paragraphs.paragraphs_type.recognition
+  module:
+    - datetime
+id: paragraph.recognition.default
+targetEntityType: paragraph
+bundle: recognition
+mode: default
+content:
+  field_date:
+    type: datetime_custom
+    label: hidden
+    settings:
+      timezone_override: ''
+      date_format: 'M Y'
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_issuer:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_project:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }

@@ -13,6 +13,7 @@ dependencies:
     - field.field.user.user.field_imdb_profile
     - field.field.user.user.field_location
     - field.field.user.user.field_phone
+    - field.field.user.user.field_recognition
     - field.field.user.user.field_selected_portfolio
     - field.field.user.user.field_tag_line
     - field.field.user.user.field_thread
@@ -62,6 +63,7 @@ third_party_settings:
         - field_tag_line
         - field_selected_portfolio
         - field_work_experience
+        - field_recognition
         - field_certification
         - field_upload_resume
       label: Profile
@@ -130,7 +132,7 @@ content:
     settings: {  }
     third_party_settings: {  }
   contact:
-    weight: 29
+    weight: 30
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -146,7 +148,7 @@ content:
     third_party_settings: {  }
   field_certification:
     type: paragraphs
-    weight: 41
+    weight: 42
     region: content
     settings:
       title: Paragraph
@@ -185,7 +187,7 @@ content:
     third_party_settings: {  }
   field_facebook:
     type: link_default
-    weight: 26
+    weight: 45
     region: content
     settings:
       placeholder_url: ''
@@ -201,7 +203,7 @@ content:
     third_party_settings: {  }
   field_imdb_profile:
     type: link_default
-    weight: 25
+    weight: 44
     region: content
     settings:
       placeholder_url: ''
@@ -209,7 +211,7 @@ content:
     third_party_settings: {  }
   field_location:
     type: string_textfield
-    weight: 28
+    weight: 29
     region: content
     settings:
       size: 60
@@ -222,6 +224,24 @@ content:
     settings:
       size: 60
       placeholder: ''
+    third_party_settings: {  }
+  field_recognition:
+    type: paragraphs
+    weight: 41
+    region: content
+    settings:
+      title: Paragraph
+      title_plural: Paragraphs
+      edit_mode: open
+      closed_mode: summary
+      autocollapse: none
+      closed_mode_threshold: 0
+      add_mode: dropdown
+      form_display_mode: default
+      default_paragraph_type: ''
+      features:
+        collapse_edit_all: collapse_edit_all
+        duplicate: duplicate
     third_party_settings: {  }
   field_selected_portfolio:
     type: media_library_widget
@@ -242,7 +262,7 @@ content:
     third_party_settings: {  }
   field_thread:
     type: link_default
-    weight: 27
+    weight: 46
     region: content
     settings:
       placeholder_url: ''
@@ -250,7 +270,7 @@ content:
     third_party_settings: {  }
   field_twitter:
     type: link_default
-    weight: 29
+    weight: 47
     region: content
     settings:
       placeholder_url: ''
@@ -258,14 +278,14 @@ content:
     third_party_settings: {  }
   field_upload_resume:
     type: file_generic
-    weight: 42
+    weight: 43
     region: content
     settings:
       progress_indicator: throbber
     third_party_settings: {  }
   field_website:
     type: string_textfield
-    weight: 30
+    weight: 48
     region: content
     settings:
       size: 60
@@ -296,12 +316,12 @@ content:
     third_party_settings: {  }
   path:
     type: path
-    weight: 30
+    weight: 31
     region: content
     settings: {  }
     third_party_settings: {  }
   simplenews:
-    weight: 27
+    weight: 28
     region: content
     settings: {  }
     third_party_settings: {  }

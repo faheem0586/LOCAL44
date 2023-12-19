@@ -1,0 +1,18 @@
+.btn-holder .button {
+  cursor: pointer;
+}
+
+ul.tabs.primary {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+ul.tabs.primary li {
+  display: inline-block;
+  margin-right: 12px;
+}
+
+ul.tabs.primary li:last-child {
+  margin-right: 0;
+}

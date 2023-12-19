@@ -14,6 +14,7 @@ dependencies:
     - field.field.user.user.field_imdb_profile
     - field.field.user.user.field_location
     - field.field.user.user.field_phone
+    - field.field.user.user.field_recognition
     - field.field.user.user.field_selected_portfolio
     - field.field.user.user.field_tag_line
     - field.field.user.user.field_thread
@@ -55,6 +56,7 @@ hidden:
   field_imdb_profile: true
   field_location: true
   field_phone: true
+  field_recognition: true
   field_selected_portfolio: true
   field_tag_line: true
   field_thread: true

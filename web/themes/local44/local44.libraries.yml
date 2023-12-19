@@ -107,8 +107,9 @@ global-styling:
   version: VERSION
   css:
     theme:
-      css/main.css: {}
       //fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Poppins:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap: { type: external }
+      css/main.css: {}
+      css/custom.css: {}
   js:
     js/main.js: {}
   dependencies:

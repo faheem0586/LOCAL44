@@ -1,0 +1,19 @@
+uuid: b69ac2f7-48bf-4cc5-9606-1af5167d4c95
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_issuer
+    - paragraphs.paragraphs_type.recognition
+id: paragraph.recognition.field_issuer
+field_name: field_issuer
+entity_type: paragraph
+bundle: recognition
+label: Issuer
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string
