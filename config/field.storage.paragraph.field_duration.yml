@@ -1,4 +1,4 @@
-uuid: 5c6fa3bb-a019-4a21-a5d2-f7034fc98595
+uuid: 6de16e16-2451-4b16-9099-08225f103dd0
 langcode: en
 status: true
 dependencies:
@@ -10,7 +10,7 @@ field_name: field_duration
 entity_type: paragraph
 type: daterange
 settings:
-  datetime_type: datetime
+  datetime_type: date
 module: datetime_range
 locked: false
 cardinality: 1

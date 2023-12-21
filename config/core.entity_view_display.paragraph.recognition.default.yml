@@ -16,11 +16,11 @@ bundle: recognition
 mode: default
 content:
   field_date:
-    type: datetime_custom
-    label: hidden
+    type: datetime_default
+    label: above
     settings:
       timezone_override: ''
-      date_format: 'M Y'
+      format_type: medium
     third_party_settings: {  }
     weight: 3
     region: content

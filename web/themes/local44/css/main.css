@@ -2889,7 +2889,7 @@ img {
 
 .profile-page .banner {
   overflow: hidden;
-  background: url(../images/bg-profile-banner.jpg) no-repeat var(--blue-primary);
+  /* background: url(../images/bg-profile-banner.jpg) no-repeat var(--blue-primary); */
   background-size: cover;
   background-position: center bottom;
   padding: 50px 0 0;

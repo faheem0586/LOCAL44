@@ -136,7 +136,7 @@ content:
     region: content
   field_selected_portfolio:
     type: entity_reference_entity_view
-    label: above
+    label: hidden
     settings:
       view_mode: default
       link: false
