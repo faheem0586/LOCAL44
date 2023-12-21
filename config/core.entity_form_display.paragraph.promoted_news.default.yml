@@ -1,0 +1,25 @@
+uuid: 68d39347-38bc-46aa-a252-39639a7b293e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.promoted_news.field_promoted_news
+    - paragraphs.paragraphs_type.promoted_news
+id: paragraph.promoted_news.default
+targetEntityType: paragraph
+bundle: promoted_news
+mode: default
+content:
+  field_promoted_news:
+    type: entity_reference_autocomplete
+    weight: 0
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

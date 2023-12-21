@@ -1,0 +1,10 @@
+uuid: 2e464226-7b3f-4d5d-b090-b5abdacca99b
+langcode: en
+status: true
+dependencies: {  }
+id: promoted_news
+label: 'Promoted News'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

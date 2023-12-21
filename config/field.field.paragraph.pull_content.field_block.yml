@@ -23,4 +23,5 @@ settings:
     plugin_ids:
       'views_block:reels-block_home_reels': 'views_block:reels-block_home_reels'
       'views_block:events-block_1': 'views_block:events-block_1'
+      'views_block:news-block_1': 'views_block:news-block_1'
 field_type: block_field

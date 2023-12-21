@@ -1,0 +1,29 @@
+uuid: b80efb47-4a7a-49c2-abf2-6c57668f11cf
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_promoted_news
+    - node.type.news
+    - paragraphs.paragraphs_type.promoted_news
+id: paragraph.promoted_news.field_promoted_news
+field_name: field_promoted_news
+entity_type: paragraph
+bundle: promoted_news
+label: 'Promoted News'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      news: news
+    sort:
+      field: promote
+      direction: DESC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

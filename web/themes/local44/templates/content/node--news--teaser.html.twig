@@ -1,0 +1,8 @@
+<div class="img">
+  {{ content.field_media_image }}
+</div>
+<span class="tag press-release">{{ content.field_category[0]['#title'] }}</span>
+<div class="caption">
+	<time datetime="{{content.field_date.0['#text']}}">{{content.field_date.0['#text']|date('d M Y')}}</time>
+	<a href="{{url}}" class="heading">{{label}}</a>
+</div>

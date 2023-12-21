@@ -351,6 +351,7 @@ display:
     display_plugin: block
     position: 2
     display_options:
+      enabled: true
       title: ''
       fields:
         field_event_start_date:

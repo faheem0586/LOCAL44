@@ -1,0 +1,43 @@
+{#
+/**
+ * @file
+ * Theme override to display a view of unformatted rows.
+ *
+ * Available variables:
+ * - title: The title of this group of rows. May be empty.
+ * - rows: A list of the view's row items.
+ *   - attributes: The row's HTML attributes.
+ *   - content: The row's content.
+ * - view: The view object.
+ * - default_row_class: A flag indicating whether default classes should be
+ *   used on rows.
+ *
+ * @see template_preprocess_views_view_unformatted()
+ */
+#}
+{% if title %}
+  <h3>{{ title }}</h3>
+{% endif %}
+
+  {%
+    set row_classes = [
+      default_row_class ? 'news-categories-list',
+    ]
+  %}
+  <{{ list.type }}{{ row.attributes.addClass(row_classes) }}>
+  {% for row in rows %}
+    {% if loop.first %}
+      {% for inner_row in row.content['#view'].result %}
+        <li{{ row.attributes }}>
+          <a href="#" class="category">{{- inner_row.taxonomy_term_field_data_name -}}</a>
+          <span class="amount">{{- inner_row.field_category_taxonomy_term_field_data__node__field_categor -}}</span> 
+        </li>
+      {% endfor %}
+    {% endif %}
+{% endfor %}
+
+  </{{ list.type }}>
+  <div class="text-end">
+        <a href="#" class="view-more">{{"View More"|t}}</a>
+  </div>
+
