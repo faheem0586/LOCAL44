@@ -41,3 +41,7 @@ cloneable_entities:
   - entity_form_display
   - entity_view_mode
   - entity_view_display
+  - backup_migrate_destination
+  - backup_migrate_schedule
+  - backup_migrate_settings
+  - backup_migrate_source

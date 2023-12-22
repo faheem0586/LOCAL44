@@ -17,6 +17,7 @@
     "require": {
         "composer/installers": "^2.0",
         "drupal/admin_toolbar": "^3.4",
+        "drupal/backup_migrate": "^5.0",
         "drupal/block_field": "^1.0@RC",
         "drupal/chosen": "^4.0",
         "drupal/config_split": "^2.0",
