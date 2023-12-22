@@ -5,7 +5,6 @@ dependencies:
   config:
     - core.entity_view_mode.node.rss
     - core.entity_view_mode.node.short_teaser
-    - field.storage.node.field_category
     - node.type.news
   module:
     - node
@@ -224,10 +223,9 @@ display:
     position: 2
     display_options:
       pager:
-        type: some
+        type: none
         options:
           offset: 1
-          items_per_page: 8
       style:
         type: html_list
         options:
