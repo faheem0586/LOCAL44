@@ -1,0 +1,15 @@
+uuid: 8d366467-0f56-492e-a379-64c735a78c72
+langcode: en
+status: true
+dependencies: {  }
+name: news_short_teaser
+label: 'news short teaser'
+effects:
+  c1229a22-21f8-4922-97d8-e45cc724bf70:
+    uuid: c1229a22-21f8-4922-97d8-e45cc724bf70
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 120
+      height: 120
+      anchor: center-center

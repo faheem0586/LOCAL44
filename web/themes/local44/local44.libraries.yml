@@ -112,6 +112,7 @@ global-styling:
       css/custom.css: {}
   js:
     js/main.js: {}
+    js/custom.js: {}
   dependencies:
     - core/drupal
 bootstrap-5:

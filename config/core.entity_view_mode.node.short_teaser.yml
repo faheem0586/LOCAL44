@@ -1,0 +1,10 @@
+uuid: 56ec2804-687d-47f0-a9c9-5e88b1c28af4
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.short_teaser
+label: 'Short Teaser'
+targetEntityType: node
+cache: true

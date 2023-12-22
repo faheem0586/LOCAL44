@@ -16,3 +16,11 @@ ul.tabs.primary li {
 ul.tabs.primary li:last-child {
   margin-right: 0;
 }
+
+.news-page .news-info .img {
+  margin-bottom: 0px !important;
+}
+
+.news-categories-list .views-element-container .view-news-taxonomy {
+  display: none;
+}

@@ -7,6 +7,7 @@ dependencies:
     - node.type.landing_page
     - paragraphs.paragraphs_type.hero
     - paragraphs.paragraphs_type.image_with_content
+    - paragraphs.paragraphs_type.promoted_news
     - paragraphs.paragraphs_type.pull_content
     - paragraphs.paragraphs_type.text
   module:
@@ -29,18 +30,31 @@ settings:
       image_with_content: image_with_content
       text: text
       pull_content: pull_content
+      promoted_news: promoted_news
     negate: 0
     target_bundles_drag_drop:
+      certification:
+        weight: 9
+        enabled: false
       hero:
         weight: 4
         enabled: true
       image_with_content:
         weight: 5
         enabled: true
+      promoted_news:
+        weight: 12
+        enabled: true
       pull_content:
         weight: 7
         enabled: true
+      recognition:
+        weight: 14
+        enabled: false
       text:
         weight: 6
         enabled: true
+      work_experience:
+        weight: 16
+        enabled: false
 field_type: entity_reference_revisions

@@ -1,0 +1,22 @@
+uuid: 1b63f345-143e-4ce3-a3ca-bd561f0a9681
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.promoted_news.field_promoted_news
+    - paragraphs.paragraphs_type.promoted_news
+id: paragraph.promoted_news.default
+targetEntityType: paragraph
+bundle: promoted_news
+mode: default
+content:
+  field_promoted_news:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: teaser
+      link: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }
