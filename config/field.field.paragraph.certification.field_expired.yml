@@ -1,0 +1,21 @@
+uuid: fcf346a9-d2f1-4a70-ba0b-8cfce3e60f98
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_expired
+    - paragraphs.paragraphs_type.certification
+  module:
+    - datetime
+id: paragraph.certification.field_expired
+field_name: field_expired
+entity_type: paragraph
+bundle: certification
+label: Expired
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

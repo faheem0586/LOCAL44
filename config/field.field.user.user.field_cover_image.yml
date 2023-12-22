@@ -1,0 +1,30 @@
+uuid: 15863d1d-3ca7-4223-998f-2c910f0de17c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_cover_image
+    - media.type.image
+  module:
+    - user
+id: user.user.field_cover_image
+field_name: field_cover_image
+entity_type: user
+bundle: user
+label: 'Cover Image'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

@@ -1,0 +1,21 @@
+uuid: 8ef299a4-265d-458d-8a87-d9c59b5e199f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_issued
+    - paragraphs.paragraphs_type.certification
+  module:
+    - datetime
+id: paragraph.certification.field_issued
+field_name: field_issued
+entity_type: paragraph
+bundle: certification
+label: Issued
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

@@ -1,0 +1,49 @@
+uuid: 6492ad75-a267-4123-ad4d-cfb12d28b594
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_recognition
+    - paragraphs.paragraphs_type.recognition
+  module:
+    - entity_reference_revisions
+    - user
+id: user.user.field_recognition
+field_name: field_recognition
+entity_type: user
+bundle: user
+label: Recognition
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      recognition: recognition
+    negate: 0
+    target_bundles_drag_drop:
+      certification:
+        weight: 7
+        enabled: false
+      hero:
+        weight: 8
+        enabled: false
+      image_with_content:
+        weight: 9
+        enabled: false
+      pull_content:
+        weight: 10
+        enabled: false
+      recognition:
+        weight: 12
+        enabled: true
+      text:
+        weight: 11
+        enabled: false
+      work_experience:
+        weight: 12
+        enabled: false
+field_type: entity_reference_revisions

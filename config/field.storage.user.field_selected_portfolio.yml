@@ -1,0 +1,20 @@
+uuid: 9b9621b8-1859-439b-946e-9dc0c4165f3a
+langcode: en
+status: true
+dependencies:
+  module:
+    - media
+    - user
+id: user.field_selected_portfolio
+field_name: field_selected_portfolio
+entity_type: user
+type: entity_reference
+settings:
+  target_type: media
+module: core
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

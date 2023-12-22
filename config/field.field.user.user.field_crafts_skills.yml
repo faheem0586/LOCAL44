@@ -1,0 +1,30 @@
+uuid: c0ae714f-63b8-4091-b428-8ec43fad377b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_crafts_skills
+    - taxonomy.vocabulary.crafts_skills
+  module:
+    - user
+id: user.user.field_crafts_skills
+field_name: field_crafts_skills
+entity_type: user
+bundle: user
+label: 'CRAFTS & SKILLS'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      crafts_skills: crafts_skills
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: crafts_skills
+field_type: entity_reference

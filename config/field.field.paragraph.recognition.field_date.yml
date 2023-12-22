@@ -1,0 +1,21 @@
+uuid: 5b419d14-273c-45b2-b0ba-34e8c6be9636
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_date
+    - paragraphs.paragraphs_type.recognition
+  module:
+    - datetime
+id: paragraph.recognition.field_date
+field_name: field_date
+entity_type: paragraph
+bundle: recognition
+label: Date
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

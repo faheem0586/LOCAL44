@@ -1,0 +1,10 @@
+uuid: 356ca8ce-ea1e-4fd8-a224-b996c6c2ba4d
+langcode: en
+status: true
+dependencies: {  }
+id: work_experience
+label: 'Work Experience'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

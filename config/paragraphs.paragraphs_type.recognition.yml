@@ -1,0 +1,10 @@
+uuid: b1317674-943a-49c3-a02d-c8bfb1941335
+langcode: en
+status: true
+dependencies: {  }
+id: recognition
+label: Recognition
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

@@ -1,0 +1,23 @@
+uuid: 2d8cf145-5c90-469d-ac9d-1c0c8348dcb4
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_thread
+  module:
+    - link
+    - user
+id: user.user.field_thread
+field_name: field_thread
+entity_type: user
+bundle: user
+label: Thread
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 0
+  link_type: 17
+field_type: link

@@ -4,6 +4,24 @@ status: true
 dependencies:
   config:
     - core.entity_view_mode.user.compact
+    - field.field.user.user.field_about
+    - field.field.user.user.field_certification
+    - field.field.user.user.field_cover_image
+    - field.field.user.user.field_crafts_skills
+    - field.field.user.user.field_email
+    - field.field.user.user.field_facebook
+    - field.field.user.user.field_full_name
+    - field.field.user.user.field_imdb_profile
+    - field.field.user.user.field_location
+    - field.field.user.user.field_phone
+    - field.field.user.user.field_recognition
+    - field.field.user.user.field_selected_portfolio
+    - field.field.user.user.field_tag_line
+    - field.field.user.user.field_thread
+    - field.field.user.user.field_twitter
+    - field.field.user.user.field_upload_resume
+    - field.field.user.user.field_website
+    - field.field.user.user.field_work_experience
     - field.field.user.user.user_picture
     - image.style.thumbnail
   module:
@@ -20,12 +38,31 @@ content:
     type: image
     label: hidden
     settings:
-      image_style: thumbnail
       image_link: content
+      image_style: thumbnail
       image_loading:
         attribute: lazy
     third_party_settings: {  }
     weight: 0
     region: content
 hidden:
+  field_about: true
+  field_certification: true
+  field_cover_image: true
+  field_crafts_skills: true
+  field_email: true
+  field_facebook: true
+  field_full_name: true
+  field_imdb_profile: true
+  field_location: true
+  field_phone: true
+  field_recognition: true
+  field_selected_portfolio: true
+  field_tag_line: true
+  field_thread: true
+  field_twitter: true
+  field_upload_resume: true
+  field_website: true
+  field_work_experience: true
   member_for: true
+  simplenews: true

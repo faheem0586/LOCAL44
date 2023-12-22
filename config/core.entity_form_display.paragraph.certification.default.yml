@@ -1,0 +1,48 @@
+uuid: e24ecc74-40be-4927-a65a-48f14b0a2b6e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.certification.field_credential_id
+    - field.field.paragraph.certification.field_expired
+    - field.field.paragraph.certification.field_issued
+    - field.field.paragraph.certification.field_title
+    - paragraphs.paragraphs_type.certification
+  module:
+    - datetime
+id: paragraph.certification.default
+targetEntityType: paragraph
+bundle: certification
+mode: default
+content:
+  field_credential_id:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_expired:
+    type: datetime_default
+    weight: 3
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_issued:
+    type: datetime_default
+    weight: 2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_title:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

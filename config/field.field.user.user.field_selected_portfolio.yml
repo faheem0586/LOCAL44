@@ -1,0 +1,30 @@
+uuid: 5370b0f2-45d8-444a-bfec-8b119db4ad0d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_selected_portfolio
+    - media.type.image
+  module:
+    - user
+id: user.user.field_selected_portfolio
+field_name: field_selected_portfolio
+entity_type: user
+bundle: user
+label: 'Selected Portfolio'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

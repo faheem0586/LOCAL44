@@ -1,0 +1,15 @@
+uuid: 89f58e38-e2a0-49e2-84b5-3e3aabeedacb
+langcode: en
+status: true
+dependencies: {  }
+name: user_banner
+label: 'User banner'
+effects:
+  af256068-b7dd-4825-9620-18de18cb75b0:
+    uuid: af256068-b7dd-4825-9620-18de18cb75b0
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 2116
+      height: 1410
+      anchor: center-center

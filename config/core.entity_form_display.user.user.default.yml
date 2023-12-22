@@ -3,11 +3,122 @@ langcode: en
 status: true
 dependencies:
   config:
+    - field.field.user.user.field_about
+    - field.field.user.user.field_certification
+    - field.field.user.user.field_cover_image
+    - field.field.user.user.field_crafts_skills
+    - field.field.user.user.field_email
+    - field.field.user.user.field_facebook
+    - field.field.user.user.field_full_name
+    - field.field.user.user.field_imdb_profile
+    - field.field.user.user.field_location
+    - field.field.user.user.field_phone
+    - field.field.user.user.field_recognition
+    - field.field.user.user.field_selected_portfolio
+    - field.field.user.user.field_tag_line
+    - field.field.user.user.field_thread
+    - field.field.user.user.field_twitter
+    - field.field.user.user.field_upload_resume
+    - field.field.user.user.field_website
+    - field.field.user.user.field_work_experience
     - field.field.user.user.user_picture
     - image.style.thumbnail
   module:
+    - field_group
+    - file
     - image
+    - link
+    - media_library
+    - paragraphs
+    - path
+    - text
     - user
+third_party_settings:
+  field_group:
+    group_tabs:
+      children:
+        - group_profile
+        - group_settings
+        - group_social_links
+      label: Tabs
+      region: content
+      parent_name: ''
+      weight: 23
+      format_type: tabs
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        direction: horizontal
+        width_breakpoint: 640
+    group_profile:
+      children:
+        - field_cover_image
+        - user_picture
+        - field_full_name
+        - field_phone
+        - field_email
+        - field_about
+        - field_crafts_skills
+        - field_tag_line
+        - field_selected_portfolio
+        - field_work_experience
+        - field_recognition
+        - field_certification
+        - field_upload_resume
+      label: Profile
+      region: content
+      parent_name: group_tabs
+      weight: 28
+      format_type: tab
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        formatter: open
+        description: ''
+        required_fields: true
+    group_settings:
+      children:
+        - account
+        - timezone
+        - simplenews
+        - field_location
+        - contact
+        - path
+        - language
+      label: Settings
+      region: content
+      parent_name: group_tabs
+      weight: 29
+      format_type: tab
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        formatter: closed
+        description: ''
+        required_fields: true
+    group_social_links:
+      children:
+        - field_imdb_profile
+        - field_facebook
+        - field_thread
+        - field_twitter
+        - field_website
+      label: 'Social Links'
+      region: content
+      parent_name: group_tabs
+      weight: 30
+      format_type: tab
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        formatter: closed
+        description: ''
+        required_fields: true
+        effect: none
 _core:
   default_config_hash: FaQ9Ptcpxpg30AtiqRDtl_8zbJArHP1LPfug_s59TOA
 id: user.user.default
@@ -16,20 +127,212 @@ bundle: user
 mode: default
 content:
   account:
-    weight: -10
+    weight: 25
     region: content
+    settings: {  }
+    third_party_settings: {  }
   contact:
-    weight: 5
+    weight: 30
     region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_about:
+    type: text_textarea_with_summary
+    weight: 36
+    region: content
+    settings:
+      rows: 9
+      summary_rows: 3
+      placeholder: ''
+      show_summary: false
+    third_party_settings: {  }
+  field_certification:
+    type: paragraphs
+    weight: 42
+    region: content
+    settings:
+      title: Paragraph
+      title_plural: Paragraphs
+      edit_mode: open
+      closed_mode: summary
+      autocollapse: none
+      closed_mode_threshold: 0
+      add_mode: dropdown
+      form_display_mode: default
+      default_paragraph_type: ''
+      features:
+        collapse_edit_all: collapse_edit_all
+        duplicate: duplicate
+    third_party_settings: {  }
+  field_cover_image:
+    type: media_library_widget
+    weight: 31
+    region: content
+    settings:
+      media_types: {  }
+    third_party_settings: {  }
+  field_crafts_skills:
+    type: options_buttons
+    weight: 37
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_email:
+    type: email_default
+    weight: 35
+    region: content
+    settings:
+      placeholder: ''
+      size: 60
+    third_party_settings: {  }
+  field_facebook:
+    type: link_default
+    weight: 45
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_full_name:
+    type: string_textfield
+    weight: 33
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_imdb_profile:
+    type: link_default
+    weight: 44
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_location:
+    type: string_textfield
+    weight: 29
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_phone:
+    type: string_textfield
+    weight: 34
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_recognition:
+    type: paragraphs
+    weight: 41
+    region: content
+    settings:
+      title: Paragraph
+      title_plural: Paragraphs
+      edit_mode: open
+      closed_mode: summary
+      autocollapse: none
+      closed_mode_threshold: 0
+      add_mode: dropdown
+      form_display_mode: default
+      default_paragraph_type: ''
+      features:
+        collapse_edit_all: collapse_edit_all
+        duplicate: duplicate
+    third_party_settings: {  }
+  field_selected_portfolio:
+    type: media_library_widget
+    weight: 39
+    region: content
+    settings:
+      media_types: {  }
+    third_party_settings: {  }
+  field_tag_line:
+    type: entity_reference_autocomplete
+    weight: 38
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_thread:
+    type: link_default
+    weight: 46
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_twitter:
+    type: link_default
+    weight: 47
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_upload_resume:
+    type: file_generic
+    weight: 43
+    region: content
+    settings:
+      progress_indicator: throbber
+    third_party_settings: {  }
+  field_website:
+    type: string_textfield
+    weight: 48
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_work_experience:
+    type: paragraphs
+    weight: 40
+    region: content
+    settings:
+      title: Paragraph
+      title_plural: Paragraphs
+      edit_mode: open
+      closed_mode: summary
+      autocollapse: none
+      closed_mode_threshold: 0
+      add_mode: dropdown
+      form_display_mode: default
+      default_paragraph_type: ''
+      features:
+        collapse_edit_all: collapse_edit_all
+        duplicate: duplicate
+    third_party_settings: {  }
   language:
-    weight: 0
+    weight: 32
     region: content
+    settings: {  }
+    third_party_settings: {  }
+  path:
+    type: path
+    weight: 31
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  simplenews:
+    weight: 28
+    region: content
+    settings: {  }
+    third_party_settings: {  }
   timezone:
-    weight: 6
+    weight: 26
     region: content
+    settings: {  }
+    third_party_settings: {  }
   user_picture:
     type: image_image
-    weight: -1
+    weight: 32
     region: content
     settings:
       progress_indicator: throbber

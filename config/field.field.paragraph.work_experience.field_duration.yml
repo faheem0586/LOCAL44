@@ -1,0 +1,21 @@
+uuid: 77633de0-174a-4536-879e-f1ac1eb4c141
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_duration
+    - paragraphs.paragraphs_type.work_experience
+  module:
+    - datetime_range
+id: paragraph.work_experience.field_duration
+field_name: field_duration
+entity_type: paragraph
+bundle: work_experience
+label: Duration
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: daterange

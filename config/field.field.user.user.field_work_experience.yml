@@ -1,0 +1,46 @@
+uuid: 7dba290b-3017-4942-a876-a9124d6c7d49
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_work_experience
+    - paragraphs.paragraphs_type.work_experience
+  module:
+    - entity_reference_revisions
+    - user
+id: user.user.field_work_experience
+field_name: field_work_experience
+entity_type: user
+bundle: user
+label: 'Work Experience'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      work_experience: work_experience
+    negate: 0
+    target_bundles_drag_drop:
+      certification:
+        weight: 7
+        enabled: false
+      hero:
+        weight: 5
+        enabled: false
+      image_with_content:
+        weight: 6
+        enabled: false
+      pull_content:
+        weight: 7
+        enabled: false
+      text:
+        weight: 8
+        enabled: false
+      work_experience:
+        weight: 12
+        enabled: true
+field_type: entity_reference_revisions

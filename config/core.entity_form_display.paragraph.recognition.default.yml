@@ -1,0 +1,50 @@
+uuid: 996010e7-af43-47f1-92a4-efdbc3ddeb6e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.recognition.field_date
+    - field.field.paragraph.recognition.field_issuer
+    - field.field.paragraph.recognition.field_project
+    - field.field.paragraph.recognition.field_title
+    - paragraphs.paragraphs_type.recognition
+  module:
+    - datetime
+id: paragraph.recognition.default
+targetEntityType: paragraph
+bundle: recognition
+mode: default
+content:
+  field_date:
+    type: datetime_default
+    weight: 3
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_issuer:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_project:
+    type: string_textfield
+    weight: 2
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_title:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true
