@@ -261,6 +261,9 @@ display:
     display_plugin: block
     position: 1
     display_options:
+      title: ''
+      defaults:
+        title: false
       display_extenders: {  }
     cache_metadata:
       max-age: -1
