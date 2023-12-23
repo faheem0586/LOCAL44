@@ -27,6 +27,7 @@ permissions:
   - 'access fontawesome additional settings'
   - 'access shortcuts'
   - 'access site-wide contact form'
+  - 'administer themes'
   - 'delete own files'
   - 'post comments'
   - 'search content'
@@ -34,3 +35,4 @@ permissions:
   - 'subscribe to newsletters'
   - 'use text format basic_html'
   - 'view media'
+  - 'view the administration theme'
