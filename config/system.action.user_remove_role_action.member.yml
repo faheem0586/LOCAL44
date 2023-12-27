@@ -1,0 +1,14 @@
+uuid: 45b45380-8c70-42a7-8e82-9bc5eeb2f2c0
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.member
+  module:
+    - user
+id: user_remove_role_action.member
+label: 'Remove the Member role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: member

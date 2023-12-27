@@ -6,6 +6,7 @@ dependencies:
     - field.field.user.user.field_about
     - field.field.user.user.field_certification
     - field.field.user.user.field_cover_image
+    - field.field.user.user.field_craft
     - field.field.user.user.field_crafts_skills
     - field.field.user.user.field_email
     - field.field.user.user.field_facebook
@@ -61,6 +62,14 @@ content:
       link: false
     third_party_settings: {  }
     weight: 23
+    region: content
+  field_craft:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 26
     region: content
   field_crafts_skills:
     type: entity_reference_label

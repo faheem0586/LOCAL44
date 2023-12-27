@@ -1,0 +1,30 @@
+uuid: 31238695-97e6-4729-911f-a54f6a9ae594
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_craft
+    - node.type.craft
+  module:
+    - user
+id: user.user.field_craft
+field_name: field_craft
+entity_type: user
+bundle: user
+label: Craft
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      craft: craft
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

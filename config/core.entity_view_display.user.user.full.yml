@@ -7,6 +7,7 @@ dependencies:
     - field.field.user.user.field_about
     - field.field.user.user.field_certification
     - field.field.user.user.field_cover_image
+    - field.field.user.user.field_craft
     - field.field.user.user.field_crafts_skills
     - field.field.user.user.field_email
     - field.field.user.user.field_facebook
@@ -218,4 +219,5 @@ content:
     weight: 0
     region: content
 hidden:
+  field_craft: true
   simplenews: true
