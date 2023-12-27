@@ -16,7 +16,6 @@ dependencies:
     - field.field.user.user.field_phone
     - field.field.user.user.field_recognition
     - field.field.user.user.field_selected_portfolio
-    - field.field.user.user.field_tag_line
     - field.field.user.user.field_thread
     - field.field.user.user.field_twitter
     - field.field.user.user.field_upload_resume
@@ -64,9 +63,10 @@ content:
     weight: 23
     region: content
   field_craft:
-    type: entity_reference_label
-    label: above
+    type: entity_reference_entity_view
+    label: hidden
     settings:
+      view_mode: default
       link: true
     third_party_settings: {  }
     weight: 26
@@ -151,14 +151,6 @@ content:
       link: false
     third_party_settings: {  }
     weight: 21
-    region: content
-  field_tag_line:
-    type: entity_reference_label
-    label: hidden
-    settings:
-      link: true
-    third_party_settings: {  }
-    weight: 22
     region: content
   field_thread:
     type: link

@@ -27,6 +27,7 @@ permissions:
   - 'access fontawesome additional settings'
   - 'access shortcuts'
   - 'access site-wide contact form'
+  - 'access user profiles'
   - 'administer themes'
   - 'delete own files'
   - 'post comments'

@@ -17,7 +17,6 @@ dependencies:
     - field.field.user.user.field_phone
     - field.field.user.user.field_recognition
     - field.field.user.user.field_selected_portfolio
-    - field.field.user.user.field_tag_line
     - field.field.user.user.field_thread
     - field.field.user.user.field_twitter
     - field.field.user.user.field_upload_resume
@@ -63,6 +62,14 @@ content:
       link: false
     third_party_settings: {  }
     weight: 17
+    region: content
+  field_craft:
+    type: entity_reference_label
+    label: hidden
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 3
     region: content
   field_crafts_skills:
     type: entity_reference_label
@@ -145,14 +152,6 @@ content:
     third_party_settings: {  }
     weight: 15
     region: content
-  field_tag_line:
-    type: entity_reference_label
-    label: hidden
-    settings:
-      link: true
-    third_party_settings: {  }
-    weight: 16
-    region: content
   field_thread:
     type: link
     label: hidden
@@ -219,5 +218,4 @@ content:
     weight: 0
     region: content
 hidden:
-  field_craft: true
   simplenews: true
