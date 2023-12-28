@@ -88,7 +88,7 @@ third_party_settings:
         id: ''
         formatter: closed
         description: ''
-        required_fields: true
+        required_fields: false
     group_settings:
       children:
         - timezone
@@ -108,7 +108,7 @@ third_party_settings:
         id: ''
         formatter: closed
         description: ''
-        required_fields: true
+        required_fields: false
     group_social_links:
       children:
         - field_imdb_profile
@@ -127,8 +127,7 @@ third_party_settings:
         id: ''
         formatter: closed
         description: ''
-        required_fields: true
-        effect: none
+        required_fields: false
     group_account:
       children:
         - field_first_name
@@ -155,7 +154,7 @@ third_party_settings:
     group_work_experience:
       children:
         - field_work_experience
-      label: 'Work Experience'
+      label: 'Work Experiences'
       region: content
       parent_name: group_tabs
       weight: 24
@@ -166,7 +165,7 @@ third_party_settings:
         id: ''
         formatter: closed
         description: ''
-        required_fields: true
+        required_fields: false
     group_recognitions:
       children:
         - field_recognition
@@ -181,7 +180,7 @@ third_party_settings:
         id: ''
         formatter: closed
         description: ''
-        required_fields: true
+        required_fields: false
     group_certifications:
       children:
         - field_certification
@@ -196,7 +195,7 @@ third_party_settings:
         id: ''
         formatter: closed
         description: ''
-        required_fields: true
+        required_fields: false
     group_portfolio_gallery:
       children:
         - field_selected_portfolio
@@ -211,7 +210,7 @@ third_party_settings:
         id: ''
         formatter: closed
         description: ''
-        required_fields: true
+        required_fields: false
     group_contact_details:
       children:
         - group_address
@@ -230,7 +229,7 @@ third_party_settings:
         id: ''
         formatter: closed
         description: ''
-        required_fields: true
+        required_fields: false
     group_address:
       children:
         - field_street_address
@@ -298,8 +297,9 @@ content:
       closed_mode_threshold: 0
       add_mode: dropdown
       form_display_mode: default
-      default_paragraph_type: ''
+      default_paragraph_type: _none
       features:
+        add_above: '0'
         collapse_edit_all: collapse_edit_all
         duplicate: duplicate
     third_party_settings: {  }
@@ -423,8 +423,9 @@ content:
       closed_mode_threshold: 0
       add_mode: dropdown
       form_display_mode: default
-      default_paragraph_type: ''
+      default_paragraph_type: _none
       features:
+        add_above: '0'
         collapse_edit_all: collapse_edit_all
         duplicate: duplicate
     third_party_settings: {  }
@@ -503,14 +504,15 @@ content:
     settings:
       title: Paragraph
       title_plural: Paragraphs
-      edit_mode: open
+      edit_mode: closed
       closed_mode: summary
       autocollapse: none
       closed_mode_threshold: 0
       add_mode: dropdown
       form_display_mode: default
-      default_paragraph_type: ''
+      default_paragraph_type: _none
       features:
+        add_above: '0'
         collapse_edit_all: collapse_edit_all
         duplicate: duplicate
     third_party_settings: {  }

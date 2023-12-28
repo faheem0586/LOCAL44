@@ -2,7 +2,7 @@
 <ul class="social-icons">
   {% for item in items %}
     <li{{ item.attributes }}>
-      <a href="{{ item.url }}" class="{{ item.attributes.getClasses }}">{{ item.title }}</a>
+      <a href="{{ item.url }}" class="{{ item.attributes.getClasses }}"><i class="{{ item.url.options['attributes']['class'][0] }} fa-xl"></i></a>
     </li>
   {% endfor %}
 </ul>

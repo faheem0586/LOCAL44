@@ -5,6 +5,8 @@ dependencies:
   config:
     - field.storage.user.field_cover_image
     - media.type.image
+  content:
+    - 'media:image:1907bbfa-7464-4524-b5e5-c47443f79b15'
   module:
     - user
 id: user.user.field_cover_image
@@ -15,7 +17,10 @@ label: 'Cover Image'
 description: ''
 required: false
 translatable: false
-default_value: {  }
+default_value:
+  -
+    target_uuid: 1907bbfa-7464-4524-b5e5-c47443f79b15
+    weight: 0
 default_value_callback: ''
 settings:
   handler: 'default:media'

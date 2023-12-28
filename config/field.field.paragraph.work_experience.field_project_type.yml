@@ -12,7 +12,7 @@ entity_type: paragraph
 bundle: work_experience
 label: 'Project Type'
 description: ''
-required: false
+required: true
 translatable: false
 default_value: {  }
 default_value_callback: ''
