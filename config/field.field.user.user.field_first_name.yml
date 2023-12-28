@@ -1,16 +1,16 @@
-uuid: fb93962f-a949-477b-adb3-95298a9dde6f
+uuid: 257ffa12-d28b-42bd-bdb1-833cdce5a135
 langcode: en
 status: true
 dependencies:
   config:
-    - field.storage.user.field_full_name
+    - field.storage.user.field_first_name
   module:
     - user
-id: user.user.field_full_name
-field_name: field_full_name
+id: user.user.field_first_name
+field_name: field_first_name
 entity_type: user
 bundle: user
-label: 'Full Name'
+label: 'First Name'
 description: ''
 required: true
 translatable: false

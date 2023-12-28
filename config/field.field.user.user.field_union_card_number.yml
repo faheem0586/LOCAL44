@@ -1,0 +1,24 @@
+uuid: 5d22bda9-e8f5-437f-af52-88e2c591a760
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_union_card_number
+  module:
+    - user
+id: user.user.field_union_card_number
+field_name: field_union_card_number
+entity_type: user
+bundle: user
+label: 'Union Card Number'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 100
+  max: 10000
+  prefix: ''
+  suffix: ''
+field_type: integer

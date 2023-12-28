@@ -1,0 +1,24 @@
+uuid: 803ca592-62c4-4fc3-ab88-24c571052dc5
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_work_phone
+  module:
+    - phone_number
+    - user
+id: user.user.field_work_phone
+field_name: field_work_phone
+entity_type: user
+bundle: user
+label: 'Work Phone'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_countries: {  }
+  allowed_types: {  }
+  extension_field: false
+field_type: phone_number

@@ -1,0 +1,20 @@
+uuid: 52f63fb1-b56d-430b-920e-aa5e31bf9bc7
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_street_address
+  module:
+    - user
+id: user.user.field_street_address
+field_name: field_street_address
+entity_type: user
+bundle: user
+label: 'Street Address'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

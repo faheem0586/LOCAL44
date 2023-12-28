@@ -1,0 +1,21 @@
+uuid: 7e4f2caa-b1ba-4788-8066-d8196ed386f3
+langcode: en
+status: true
+dependencies:
+  module:
+    - user
+id: user.field_city
+field_name: field_city
+entity_type: user
+type: string
+settings:
+  max_length: 100
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

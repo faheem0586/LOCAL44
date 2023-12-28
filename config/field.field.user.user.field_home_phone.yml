@@ -1,0 +1,24 @@
+uuid: c47d26d9-9adc-437b-89f1-e399c56ffe5c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_home_phone
+  module:
+    - phone_number
+    - user
+id: user.user.field_home_phone
+field_name: field_home_phone
+entity_type: user
+bundle: user
+label: 'Home Phone'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_countries: {  }
+  allowed_types: {  }
+  extension_field: false
+field_type: phone_number

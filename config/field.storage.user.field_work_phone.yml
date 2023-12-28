@@ -1,0 +1,20 @@
+uuid: be6afe53-26a3-45d2-8235-4830d4b25c0a
+langcode: en
+status: true
+dependencies:
+  module:
+    - phone_number
+    - user
+id: user.field_work_phone
+field_name: field_work_phone
+entity_type: user
+type: phone_number
+settings:
+  unique: 0
+module: phone_number
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,16 +1,16 @@
-uuid: 1045c586-6aec-4fae-820d-71ba8b74a8cd
+uuid: eb011b4d-a28f-4d44-954f-dc0019a9421e
 langcode: en
 status: true
 dependencies:
   config:
-    - field.storage.user.field_phone
+    - field.storage.user.field_city
   module:
     - user
-id: user.user.field_phone
-field_name: field_phone
+id: user.user.field_city
+field_name: field_city
 entity_type: user
 bundle: user
-label: Phone
+label: City
 description: ''
 required: false
 translatable: false

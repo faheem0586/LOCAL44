@@ -1,0 +1,8 @@
+uuid: 07a7f467-8305-46b3-9493-1da50a4bfe02
+langcode: en
+status: true
+dependencies: {  }
+name: 'Membership Status'
+vid: membership_status
+description: ''
+weight: 0

@@ -1,0 +1,8 @@
+uuid: 97b80ed3-1bae-4f17-a359-12f2177d84a0
+langcode: en
+status: true
+dependencies: {  }
+name: 'Membership Standings'
+vid: membership_standings
+description: ''
+weight: 0

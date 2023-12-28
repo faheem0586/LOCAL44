@@ -1,0 +1,30 @@
+uuid: 925bb555-d29a-4220-82d7-a9d66f1da7f1
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_membership_standing
+    - taxonomy.vocabulary.membership_standings
+  module:
+    - user
+id: user.user.field_membership_standing
+field_name: field_membership_standing
+entity_type: user
+bundle: user
+label: 'Membership Standing'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      membership_standings: membership_standings
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

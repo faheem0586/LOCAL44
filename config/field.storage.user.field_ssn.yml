@@ -1,17 +1,16 @@
-uuid: 9ed82a13-043e-4775-8bb1-2527b3dd4b85
+uuid: cb999230-e739-40bd-bd10-45bbf054047e
 langcode: en
 status: true
 dependencies:
   module:
     - user
-id: user.field_phone
-field_name: field_phone
+id: user.field_ssn
+field_name: field_ssn
 entity_type: user
-type: string
+type: integer
 settings:
-  max_length: 255
-  case_sensitive: false
-  is_ascii: false
+  unsigned: false
+  size: normal
 module: core
 locked: false
 cardinality: 1

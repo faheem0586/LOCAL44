@@ -1,15 +1,15 @@
-uuid: fab9689f-7488-4264-8c1e-a716da86f6db
+uuid: fa8a8a22-c857-461f-9c9e-7badbeea46d8
 langcode: en
 status: true
 dependencies:
   module:
     - user
-id: user.field_full_name
-field_name: field_full_name
+id: user.field_first_name
+field_name: field_first_name
 entity_type: user
 type: string
 settings:
-  max_length: 255
+  max_length: 20
   case_sensitive: false
   is_ascii: false
 module: core

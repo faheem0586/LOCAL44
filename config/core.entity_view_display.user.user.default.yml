@@ -4,23 +4,35 @@ status: true
 dependencies:
   config:
     - field.field.user.user.field_about
+    - field.field.user.user.field_cell_phone
     - field.field.user.user.field_certification
+    - field.field.user.user.field_city
     - field.field.user.user.field_cover_image
     - field.field.user.user.field_craft
     - field.field.user.user.field_crafts_skills
     - field.field.user.user.field_email
+    - field.field.user.user.field_emergency_phone
     - field.field.user.user.field_facebook
-    - field.field.user.user.field_full_name
+    - field.field.user.user.field_first_name
+    - field.field.user.user.field_home_phone
     - field.field.user.user.field_imdb_profile
+    - field.field.user.user.field_last_name
     - field.field.user.user.field_location
-    - field.field.user.user.field_phone
+    - field.field.user.user.field_membership_standing
+    - field.field.user.user.field_membership_status
     - field.field.user.user.field_recognition
     - field.field.user.user.field_selected_portfolio
+    - field.field.user.user.field_ssn
+    - field.field.user.user.field_state
+    - field.field.user.user.field_street_address
     - field.field.user.user.field_thread
     - field.field.user.user.field_twitter
+    - field.field.user.user.field_union_card_number
     - field.field.user.user.field_upload_resume
     - field.field.user.user.field_website
     - field.field.user.user.field_work_experience
+    - field.field.user.user.field_work_phone
+    - field.field.user.user.field_zip
     - field.field.user.user.user_picture
     - image.style.thumbnail
   module:
@@ -28,6 +40,7 @@ dependencies:
     - file
     - image
     - link
+    - phone_number
     - text
     - user
 _core:
@@ -44,6 +57,14 @@ content:
     third_party_settings: {  }
     weight: 16
     region: content
+  field_cell_phone:
+    type: phone_number_international
+    label: above
+    settings:
+      as_link: false
+    third_party_settings: {  }
+    weight: 37
+    region: content
   field_certification:
     type: entity_reference_revisions_entity_view
     label: above
@@ -52,6 +73,14 @@ content:
       link: ''
     third_party_settings: {  }
     weight: 18
+    region: content
+  field_city:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 34
     region: content
   field_cover_image:
     type: entity_reference_entity_view
@@ -86,6 +115,14 @@ content:
     third_party_settings: {  }
     weight: 24
     region: content
+  field_emergency_phone:
+    type: phone_number_international
+    label: above
+    settings:
+      as_link: false
+    third_party_settings: {  }
+    weight: 40
+    region: content
   field_facebook:
     type: link
     label: above
@@ -98,13 +135,21 @@ content:
     third_party_settings: {  }
     weight: 11
     region: content
-  field_full_name:
+  field_first_name:
     type: string
     label: hidden
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 6
+    weight: 27
+    region: content
+  field_home_phone:
+    type: phone_number_international
+    label: above
+    settings:
+      as_link: false
+    third_party_settings: {  }
+    weight: 38
     region: content
   field_imdb_profile:
     type: link
@@ -118,6 +163,14 @@ content:
     third_party_settings: {  }
     weight: 15
     region: content
+  field_last_name:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 28
+    region: content
   field_location:
     type: string
     label: above
@@ -126,13 +179,21 @@ content:
     third_party_settings: {  }
     weight: 9
     region: content
-  field_phone:
-    type: string
-    label: hidden
+  field_membership_standing:
+    type: entity_reference_label
+    label: above
     settings:
-      link_to_entity: false
+      link: true
     third_party_settings: {  }
-    weight: 8
+    weight: 31
+    region: content
+  field_membership_status:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 32
     region: content
   field_recognition:
     type: entity_reference_revisions_entity_view
@@ -151,6 +212,31 @@ content:
       link: false
     third_party_settings: {  }
     weight: 21
+    region: content
+  field_ssn:
+    type: number_integer
+    label: above
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 30
+    region: content
+  field_state:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 35
+    region: content
+  field_street_address:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 33
     region: content
   field_thread:
     type: link
@@ -176,6 +262,15 @@ content:
     third_party_settings: {  }
     weight: 12
     region: content
+  field_union_card_number:
+    type: number_integer
+    label: above
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 29
+    region: content
   field_upload_resume:
     type: file_default
     label: above
@@ -200,6 +295,23 @@ content:
       link: ''
     third_party_settings: {  }
     weight: 17
+    region: content
+  field_work_phone:
+    type: phone_number_international
+    label: above
+    settings:
+      as_link: false
+    third_party_settings: {  }
+    weight: 39
+    region: content
+  field_zip:
+    type: number_integer
+    label: above
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 36
     region: content
   member_for:
     settings: {  }

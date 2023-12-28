@@ -1,0 +1,20 @@
+uuid: 698aa19e-d9c0-4c3f-82e2-830f30e6674a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_state
+  module:
+    - user
+id: user.user.field_state
+field_name: field_state
+entity_type: user
+bundle: user
+label: State
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

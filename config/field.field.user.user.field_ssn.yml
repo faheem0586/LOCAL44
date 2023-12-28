@@ -1,0 +1,24 @@
+uuid: 7dc8da15-f976-42b3-bbf6-5fe655c6cbfc
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_ssn
+  module:
+    - user
+id: user.user.field_ssn
+field_name: field_ssn
+entity_type: user
+bundle: user
+label: 'SSN Last Four Digits'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 999
+  max: 9999
+  prefix: ''
+  suffix: ''
+field_type: integer

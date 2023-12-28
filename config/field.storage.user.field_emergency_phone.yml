@@ -1,0 +1,20 @@
+uuid: 17f1e226-341d-4b15-9949-a19cdba716d8
+langcode: en
+status: true
+dependencies:
+  module:
+    - phone_number
+    - user
+id: user.field_emergency_phone
+field_name: field_emergency_phone
+entity_type: user
+type: phone_number
+settings:
+  unique: 0
+module: phone_number
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

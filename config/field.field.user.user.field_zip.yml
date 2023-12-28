@@ -1,0 +1,24 @@
+uuid: ebb77af9-7078-4847-b781-8ff710ca3a28
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_zip
+  module:
+    - user
+id: user.user.field_zip
+field_name: field_zip
+entity_type: user
+bundle: user
+label: Zip
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 9999
+  max: 99999999999
+  prefix: ''
+  suffix: ''
+field_type: integer

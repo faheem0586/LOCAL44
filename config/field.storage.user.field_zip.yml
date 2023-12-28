@@ -1,0 +1,20 @@
+uuid: 2bb78970-3df7-408d-befb-24e8d56cb0ed
+langcode: en
+status: true
+dependencies:
+  module:
+    - user
+id: user.field_zip
+field_name: field_zip
+entity_type: user
+type: integer
+settings:
+  unsigned: false
+  size: normal
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -4,23 +4,35 @@ status: true
 dependencies:
   config:
     - field.field.user.user.field_about
+    - field.field.user.user.field_cell_phone
     - field.field.user.user.field_certification
+    - field.field.user.user.field_city
     - field.field.user.user.field_cover_image
     - field.field.user.user.field_craft
     - field.field.user.user.field_crafts_skills
     - field.field.user.user.field_email
+    - field.field.user.user.field_emergency_phone
     - field.field.user.user.field_facebook
-    - field.field.user.user.field_full_name
+    - field.field.user.user.field_first_name
+    - field.field.user.user.field_home_phone
     - field.field.user.user.field_imdb_profile
+    - field.field.user.user.field_last_name
     - field.field.user.user.field_location
-    - field.field.user.user.field_phone
+    - field.field.user.user.field_membership_standing
+    - field.field.user.user.field_membership_status
     - field.field.user.user.field_recognition
     - field.field.user.user.field_selected_portfolio
+    - field.field.user.user.field_ssn
+    - field.field.user.user.field_state
+    - field.field.user.user.field_street_address
     - field.field.user.user.field_thread
     - field.field.user.user.field_twitter
+    - field.field.user.user.field_union_card_number
     - field.field.user.user.field_upload_resume
     - field.field.user.user.field_website
     - field.field.user.user.field_work_experience
+    - field.field.user.user.field_work_phone
+    - field.field.user.user.field_zip
     - field.field.user.user.user_picture
     - image.style.thumbnail
   module:
@@ -31,6 +43,7 @@ dependencies:
     - media_library
     - paragraphs
     - path
+    - phone_number
     - text
     - user
 third_party_settings:
@@ -38,11 +51,12 @@ third_party_settings:
     group_tabs:
       children:
         - group_account
+        - group_contact_details
         - group_profile
+        - group_social_links
         - group_work_experience
         - group_recognitions
         - group_certifications
-        - group_social_links
         - group_portfolio_gallery
         - group_settings
       label: Tabs
@@ -66,7 +80,7 @@ third_party_settings:
       label: Profile
       region: content
       parent_name: group_tabs
-      weight: 21
+      weight: 22
       format_type: tab
       format_settings:
         classes: ''
@@ -86,7 +100,7 @@ third_party_settings:
       label: Settings
       region: content
       parent_name: group_tabs
-      weight: 26
+      weight: 28
       format_type: tab
       format_settings:
         classes: ''
@@ -105,7 +119,7 @@ third_party_settings:
       label: 'Social Links'
       region: content
       parent_name: group_tabs
-      weight: 22
+      weight: 23
       format_type: tab
       format_settings:
         classes: ''
@@ -117,11 +131,15 @@ third_party_settings:
         effect: none
     group_account:
       children:
-        - field_full_name
+        - field_first_name
+        - field_last_name
         - field_email
         - account
         - field_craft
-        - field_phone
+        - field_union_card_number
+        - field_ssn
+        - field_membership_standing
+        - field_membership_status
       label: Account
       region: content
       parent_name: group_tabs
@@ -140,7 +158,7 @@ third_party_settings:
       label: 'Work Experience'
       region: content
       parent_name: group_tabs
-      weight: 22
+      weight: 24
       format_type: tab
       format_settings:
         classes: ''
@@ -155,7 +173,7 @@ third_party_settings:
       label: Recognitions
       region: content
       parent_name: group_tabs
-      weight: 23
+      weight: 25
       format_type: tab
       format_settings:
         classes: ''
@@ -170,7 +188,7 @@ third_party_settings:
       label: Certifications
       region: content
       parent_name: group_tabs
-      weight: 24
+      weight: 26
       format_type: tab
       format_settings:
         classes: ''
@@ -185,13 +203,49 @@ third_party_settings:
       label: 'Portfolio Gallery'
       region: content
       parent_name: group_tabs
-      weight: 25
+      weight: 27
       format_type: tab
       format_settings:
         classes: ''
         show_empty_fields: false
         id: ''
         formatter: closed
+        description: ''
+        required_fields: true
+    group_contact_details:
+      children:
+        - group_address
+        - field_cell_phone
+        - field_home_phone
+        - field_work_phone
+        - field_emergency_phone
+      label: 'Contact Details'
+      region: content
+      parent_name: group_tabs
+      weight: 21
+      format_type: tab
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        formatter: closed
+        description: ''
+        required_fields: true
+    group_address:
+      children:
+        - field_street_address
+        - field_city
+        - field_state
+        - field_zip
+      label: Address
+      region: content
+      parent_name: group_contact_details
+      weight: 20
+      format_type: fieldset
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
         description: ''
         required_fields: true
 _core:
@@ -202,7 +256,7 @@ bundle: user
 mode: default
 content:
   account:
-    weight: 23
+    weight: 24
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -220,6 +274,16 @@ content:
       summary_rows: 3
       placeholder: ''
       show_summary: false
+    third_party_settings: {  }
+  field_cell_phone:
+    type: phone_number_default
+    weight: 53
+    region: content
+    settings:
+      default_country: US
+      placeholder: 'Phone number'
+      phone_size: 60
+      extension_size: 5
     third_party_settings: {  }
   field_certification:
     type: paragraphs
@@ -239,6 +303,14 @@ content:
         collapse_edit_all: collapse_edit_all
         duplicate: duplicate
     third_party_settings: {  }
+  field_city:
+    type: string_textfield
+    weight: 50
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
   field_cover_image:
     type: media_library_widget
     weight: 31
@@ -248,7 +320,7 @@ content:
     third_party_settings: {  }
   field_craft:
     type: options_select
-    weight: 24
+    weight: 25
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -260,11 +332,21 @@ content:
     third_party_settings: {  }
   field_email:
     type: email_default
-    weight: 22
+    weight: 23
     region: content
     settings:
       placeholder: ''
       size: 60
+    third_party_settings: {  }
+  field_emergency_phone:
+    type: phone_number_default
+    weight: 56
+    region: content
+    settings:
+      default_country: US
+      placeholder: 'Phone number'
+      phone_size: 60
+      extension_size: 5
     third_party_settings: {  }
   field_facebook:
     type: link_default
@@ -274,13 +356,23 @@ content:
       placeholder_url: ''
       placeholder_title: ''
     third_party_settings: {  }
-  field_full_name:
+  field_first_name:
     type: string_textfield
     weight: 21
     region: content
     settings:
       size: 60
       placeholder: ''
+    third_party_settings: {  }
+  field_home_phone:
+    type: phone_number_default
+    weight: 54
+    region: content
+    settings:
+      default_country: US
+      placeholder: 'Phone number'
+      phone_size: 60
+      extension_size: 5
     third_party_settings: {  }
   field_imdb_profile:
     type: link_default
@@ -290,6 +382,14 @@ content:
       placeholder_url: ''
       placeholder_title: ''
     third_party_settings: {  }
+  field_last_name:
+    type: string_textfield
+    weight: 22
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
   field_location:
     type: string_textfield
     weight: 29
@@ -298,13 +398,17 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
-  field_phone:
-    type: string_textfield
-    weight: 25
+  field_membership_standing:
+    type: options_select
+    weight: 29
     region: content
-    settings:
-      size: 60
-      placeholder: ''
+    settings: {  }
+    third_party_settings: {  }
+  field_membership_status:
+    type: options_select
+    weight: 30
+    region: content
+    settings: {  }
     third_party_settings: {  }
   field_recognition:
     type: paragraphs
@@ -331,6 +435,29 @@ content:
     settings:
       media_types: {  }
     third_party_settings: {  }
+  field_ssn:
+    type: number
+    weight: 28
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_state:
+    type: string_textfield
+    weight: 51
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_street_address:
+    type: string_textfield
+    weight: 49
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
   field_thread:
     type: link_default
     weight: 46
@@ -346,6 +473,13 @@ content:
     settings:
       placeholder_url: ''
       placeholder_title: ''
+    third_party_settings: {  }
+  field_union_card_number:
+    type: number
+    weight: 27
+    region: content
+    settings:
+      placeholder: ''
     third_party_settings: {  }
   field_upload_resume:
     type: file_generic
@@ -379,6 +513,23 @@ content:
       features:
         collapse_edit_all: collapse_edit_all
         duplicate: duplicate
+    third_party_settings: {  }
+  field_work_phone:
+    type: phone_number_default
+    weight: 55
+    region: content
+    settings:
+      default_country: US
+      placeholder: 'Phone number'
+      phone_size: 60
+      extension_size: 5
+    third_party_settings: {  }
+  field_zip:
+    type: number
+    weight: 52
+    region: content
+    settings:
+      placeholder: ''
     third_party_settings: {  }
   language:
     weight: 32

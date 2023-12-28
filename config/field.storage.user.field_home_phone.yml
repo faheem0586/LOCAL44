@@ -1,0 +1,20 @@
+uuid: 7b92a2dc-f429-4802-8960-01bb6086935b
+langcode: en
+status: true
+dependencies:
+  module:
+    - phone_number
+    - user
+id: user.field_home_phone
+field_name: field_home_phone
+entity_type: user
+type: phone_number
+settings:
+  unique: 0
+module: phone_number
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false
