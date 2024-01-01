@@ -11,7 +11,6 @@ dependencies:
     - field.field.user.user.field_cover_image
     - field.field.user.user.field_craft
     - field.field.user.user.field_crafts_skills
-    - field.field.user.user.field_email
     - field.field.user.user.field_emergency_phone
     - field.field.user.user.field_facebook
     - field.field.user.user.field_first_name
@@ -107,13 +106,6 @@ content:
       link: true
     third_party_settings: {  }
     weight: 14
-    region: content
-  field_email:
-    type: basic_string
-    label: hidden
-    settings: {  }
-    third_party_settings: {  }
-    weight: 18
     region: content
   field_facebook:
     type: link

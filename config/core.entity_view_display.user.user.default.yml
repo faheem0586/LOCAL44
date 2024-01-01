@@ -10,7 +10,6 @@ dependencies:
     - field.field.user.user.field_cover_image
     - field.field.user.user.field_craft
     - field.field.user.user.field_crafts_skills
-    - field.field.user.user.field_email
     - field.field.user.user.field_emergency_phone
     - field.field.user.user.field_facebook
     - field.field.user.user.field_first_name
@@ -107,13 +106,6 @@ content:
       link: true
     third_party_settings: {  }
     weight: 20
-    region: content
-  field_email:
-    type: basic_string
-    label: above
-    settings: {  }
-    third_party_settings: {  }
-    weight: 24
     region: content
   field_emergency_phone:
     type: phone_number_international

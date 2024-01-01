@@ -10,7 +10,6 @@ dependencies:
     - field.field.user.user.field_cover_image
     - field.field.user.user.field_craft
     - field.field.user.user.field_crafts_skills
-    - field.field.user.user.field_email
     - field.field.user.user.field_emergency_phone
     - field.field.user.user.field_facebook
     - field.field.user.user.field_first_name
@@ -36,6 +35,7 @@ dependencies:
     - field.field.user.user.user_picture
     - image.style.thumbnail
   module:
+    - conditional_fields
     - field_group
     - file
     - image
@@ -323,21 +323,15 @@ content:
     weight: 25
     region: content
     settings: {  }
-    third_party_settings: {  }
+    third_party_settings:
+      conditional_fields: {  }
   field_crafts_skills:
     type: options_buttons
     weight: 37
     region: content
     settings: {  }
-    third_party_settings: {  }
-  field_email:
-    type: email_default
-    weight: 23
-    region: content
-    settings:
-      placeholder: ''
-      size: 60
-    third_party_settings: {  }
+    third_party_settings:
+      conditional_fields: {  }
   field_emergency_phone:
     type: phone_number_default
     weight: 56
@@ -403,13 +397,15 @@ content:
     weight: 29
     region: content
     settings: {  }
-    third_party_settings: {  }
+    third_party_settings:
+      conditional_fields: {  }
   field_membership_status:
     type: options_select
     weight: 30
     region: content
     settings: {  }
-    third_party_settings: {  }
+    third_party_settings:
+      conditional_fields: {  }
   field_recognition:
     type: paragraphs
     weight: 41
@@ -442,7 +438,8 @@ content:
     region: content
     settings:
       placeholder: ''
-    third_party_settings: {  }
+    third_party_settings:
+      conditional_fields: {  }
   field_state:
     type: string_textfield
     weight: 51
@@ -481,7 +478,8 @@ content:
     region: content
     settings:
       placeholder: ''
-    third_party_settings: {  }
+    third_party_settings:
+      conditional_fields: {  }
   field_upload_resume:
     type: file_generic
     weight: 43
