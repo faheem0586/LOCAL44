@@ -849,14 +849,14 @@ img {
 .we-represent .list {
   list-style: none;
   padding: 0;
-  margin: 0 -10px;
+  margin: 0 -20px 50px;
   display: flex;
   flex-wrap: wrap;
 }
 
 .we-represent .list li {
-  width: 25%;
-  padding: 10px;
+  width: 33.33%;
+  padding: 20px;
   position: relative;
 }
 
@@ -918,6 +918,10 @@ img {
   z-index: -1;
 }
 
+.we-represent .img13 .img-holder:before {
+  border: 1px solid var(--blue-primary);
+}
+
 .we-represent .img13 .img-holder:after,
 .we-represent .img4 .img-holder:after {
   content: "";
@@ -928,6 +932,10 @@ img {
   bottom: 20px;
   border: 1px solid var(--blue-primary);
   z-index: -1;
+}
+
+.we-represent .img13 .img-holder:after {
+  border: 1px solid var(--yello-secondary);
 }
 
 .we-represent .img13 .caption,
@@ -2889,7 +2897,7 @@ img {
 
 .profile-page .banner {
   overflow: hidden;
-  /* background: url(../images/bg-profile-banner.jpg) no-repeat var(--blue-primary); */
+  background: url(../images/bg-profile-banner.jpg) no-repeat var(--blue-primary);
   background-size: cover;
   background-position: center bottom;
   padding: 50px 0 0;
@@ -3189,6 +3197,392 @@ img {
   opacity: 0.5;
 }
 
+.awards-page .banner {
+  overflow: hidden;
+  background: url(../images/bg-awards-banner.jpg) no-repeat var(--blue-primary);
+  background-size: cover;
+  background-position: center bottom;
+  padding: 50px 0 0;
+  min-height: 800px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.awards-page .banner h1 {
+  position: relative;
+  z-index: 1;
+}
+
+.awards-page .banner h1:before {
+  content: "";
+  z-index: -1;
+  background-color: var(--black);
+  filter: blur(50px);
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+}
+
+.awards-page .members .img-area {
+  margin-top: 0;
+  margin-right: calc((100vw - 1314px) / -2);
+  padding: 0 0 40px 10px;
+}
+
+.awards-page .members .img-area:before {
+  background: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  border: 1px solid var(--blue-primary);
+  transform: rotate(5deg);
+  display: block;
+}
+
+.awards-page .members .img-area:after {
+  clip-path: polygon(5% 0, 100% 0, 100% 100%, 0 90%);
+  background: #fff;
+  bottom: 40px;
+  left: 10px;
+}
+
+.awards-page .members .img {
+  padding: 0 15% 10% 3%;
+}
+
+.awards-page .members .img:before {
+  left: auto;
+  right: 100%;
+  transform: rotate(5deg);
+  margin-right: -5px;
+}
+
+.awards-page .emmy h2 {
+  text-transform: uppercase;
+  color: var(--blue-primary);
+  font-family: var(--poppins-font);
+  font-size: 62px;
+  font-weight: 700;
+}
+
+.awards-page .emmy h2 span {
+  font-size: 24px;
+  display: block;
+}
+
+.awards-detail-page {
+  padding-bottom: 50px;
+}
+
+.awards-detail-page .banner {
+  overflow: hidden;
+  background: url(../images/bg-awards-detail-banner.jpg) no-repeat
+    var(--blue-primary);
+  background-size: cover;
+  background-position: center bottom;
+  padding: 50px 0 0;
+  min-height: 800px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.awards-detail-page .banner h1 {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 20px;
+}
+
+.awards-detail-page .banner h1:before {
+  content: "";
+  z-index: -1;
+  background-color: var(--black);
+  filter: blur(50px);
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+}
+
+.awards-detail-page .banner .section-heading {
+  font-size: 80px;
+}
+
+.awards-detail-page .banner .section-heading svg {
+  width: 80px;
+  height: 80px;
+}
+
+.awards-detail-page .banner h2 {
+  color: var(--white);
+  font-family: var(--poppins-font);
+  font-size: 60px;
+  font-weight: 700;
+  margin: 0 0 50px 20px;
+}
+
+.awards-detail-page .page-holder .holder {
+  max-width: 1272px;
+  margin: 0 auto;
+}
+
+.awards-detail-page .img-text {
+  position: relative;
+  padding: 50px 0;
+}
+
+.awards-detail-page .img-text h2 {
+  color: var(--blue-primary);
+  font-family: var(--poppins-font);
+  font-size: 60px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: 0 0 20px;
+}
+
+.awards-detail-page .img-text p {
+  margin-bottom: 20px;
+}
+
+.awards-detail-page .img-text img {
+  display: block;
+  width: 100%;
+}
+
+.awards-detail-page .img-text .img-holder {
+  position: relative;
+  padding: 40px;
+}
+
+.awards-detail-page .img-text .img-holder:before {
+  content: "";
+  border: 1px solid var(--yello-secondary);
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 80px;
+  bottom: 80px;
+  z-index: -1;
+}
+
+.awards-detail-page .img-text .img-holder:after {
+  content: "";
+  border: 1px solid var(--blue-primary);
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  left: 60px;
+  bottom: 60px;
+  z-index: -1;
+}
+
+.awards-detail-page .img-text .img:before {
+  content: "";
+  border: 1px solid var(--blue-primary);
+  position: absolute;
+  top: 60px;
+  right: 80px;
+  left: 0;
+  bottom: 20px;
+  z-index: -1;
+}
+
+.awards-detail-page .img-text .img:after {
+  content: "";
+  border: 1px solid var(--yello-secondary);
+  position: absolute;
+  top: 80px;
+  right: 60px;
+  left: 20px;
+  bottom: 0;
+  z-index: -1;
+}
+
+.awards-detail-page .img-text .right-icon {
+  position: absolute;
+  right: 0;
+  top: 0;
+  text-align: right;
+  z-index: -1;
+}
+
+.awards-detail-page .img-text .right-icon svg {
+  width: 70%;
+  height: auto;
+}
+
+.awards-detail-page .slideshow-area {
+  padding: 50px 0;
+}
+
+.awards-detail-page .slick-slider-fade {
+  margin-bottom: 10px;
+}
+
+.slick-slider-fade .slick-arrow {
+  position: absolute;
+  left: -80px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 100px;
+  text-shadow: -1px -1px 0 var(--blue-primary), 1px -1px 0 var(--blue-primary),
+    -1px 1px 0 var(--blue-primary), 1px 1px 0 var(--blue-primary);
+}
+
+@supports ((text-stroke: 2px black) or (-webkit-text-stroke: 2px black)) {
+  .slick-slider-fade .slick-arrow {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--blue-primary);
+    text-stroke: 1px var(--blue-primary);
+    text-shadow: none;
+  }
+}
+
+.slick-slider-fade .slick-arrow.right {
+  left: auto;
+  right: -80px;
+}
+
+.slick-slider-fade img {
+  width: 100%;
+}
+
+.awards-detail-page .slideshow-area .text {
+  color: var(--blue-primary);
+  font-family: var(--poppins-font);
+  font-weight: 500;
+}
+
+.awards-detail-page .info {
+  position: relative;
+  padding-bottom: 50px;
+}
+
+.awards-detail-page .info .submissions {
+  padding: 50px 0;
+}
+
+.awards-detail-page .info .icon-left {
+  position: absolute;
+  left: 0;
+  top: 50px;
+  z-index: -1;
+}
+
+.awards-detail-page .info .icon-left img {
+  width: 60%;
+}
+
+.awards-detail-page .info h2 {
+  color: var(--blue-primary);
+  font-family: var(--poppins-font);
+  font-size: 60px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: 0 0 20px;
+}
+
+.awards-detail-page .info .timeline {
+  padding: 50px 0;
+}
+
+.awards-detail-page .info .timeline-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 50px;
+}
+
+.awards-detail-page .info .timeline-list li {
+  position: relative;
+  margin-bottom: 2px;
+  padding-bottom: 10px;
+}
+
+.awards-detail-page .info .timeline-list li:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 18px;
+  bottom: 0;
+  width: 2px;
+  background-color: var(--blue-primary);
+}
+
+.awards-detail-page .info .timeline-list .text {
+  padding-left: 24px;
+}
+
+.awards-detail-page .info .timeline-list time {
+  display: block;
+  position: relative;
+  padding-left: 24px;
+  color: var(--yello-secondary);
+  font-family: var(--poppins-font);
+  font-weight: 700;
+  line-height: 1em;
+  margin-bottom: 10px;
+}
+
+.awards-detail-page .info .timeline-list time:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  border: 2px solid var(--blue-primary);
+  width: 16px;
+  height: 16px;
+  border-radius: 100%;
+  margin-left: -7px;
+}
+
+.awards-detail-page .info .timeline-list time:after {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: 4px;
+  background-color: var(--yello-secondary);
+  width: 8px;
+  height: 8px;
+  border-radius: 100%;
+}
+
+.awards-detail-page .info .timeline-list h3 {
+  color: var(--blue-primary);
+  font-family: var(--poppins-font);
+  font-size: 40px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.awards-detail-page .info .timeline-list .info-holder {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.awards-detail-page .info .timeline-list .button {
+  margin-left: 10px;
+}
+
+.awards-detail-page .info .timeline-list li:last-child {
+  padding-bottom: 0;
+}
+
+.awards-detail-page .info .timeline-list li:last-child p {
+  margin: 0;
+}
+
+.awards-detail-page .info .timeline .button.submit {
+  min-width: 300px;
+}
+
 @media (max-width: 1920px) {
   .login-page .img {
     margin-right: -6px;
@@ -3372,6 +3766,10 @@ img {
     margin-left: calc((100vw - 1134px) / -2);
   }
 
+  .awards-page .members .img-area {
+    margin-right: calc((100vw - 1134px) / -2);
+  }
+
   /*.members .img-area,
   .awards .img-area {
     margin-right: calc((100vw - 1134px) / -2);
@@ -3435,6 +3833,7 @@ img {
     margin-left: calc((100vw - 954px) / -2);
   }
 
+  .awards-page .members .img-area,
   .members .img-area,
   .awards .img-area {
     margin-right: calc((100vw - 954px) / -2);
@@ -3448,6 +3847,7 @@ img {
     font-size: 60px;
   }
 
+  .awards-page .emmy h2,
   .we-represent h2,
   .about h2 {
     font-size: 40px;
@@ -3508,6 +3908,14 @@ img {
   }
 
   .events-page .banner {
+    min-height: 600px;
+  }
+
+  .awards-detail-page .banner {
+    min-height: 600px;
+  }
+
+  .awards-page .banner {
     min-height: 600px;
   }
 
@@ -3617,6 +4025,11 @@ img {
     margin: 0 0 50px;
   }
 
+  .awards-page .members .img-area {
+    margin: 0 0 50px;
+    max-width: 100%;
+  }
+
   .about .text {
     padding: 0;
   }
@@ -3665,6 +4078,7 @@ img {
     padding-bottom: 100px;
   }
 
+  .awards-detail-page .info .icon-left img,
   .profile-page .page-holder .icon-left img,
   .newsreel-page .icon-left img,
   .general-page .page-holder .icon-top-left img,
@@ -3756,6 +4170,14 @@ img {
   }
 
   .events-page .banner {
+    min-height: 400px;
+  }
+
+  .awards-detail-page .banner {
+    min-height: 400px;
+  }
+
+  .awards-page .banner {
     min-height: 400px;
   }
 
@@ -3870,6 +4292,35 @@ img {
   .profile-page .profile-info-list h2 {
     font-size: 40px;
   }
+
+  .awards-page .members .img {
+    padding: 0 3% 10% 3%;
+  }
+
+  .awards-detail-page .banner h2 {
+    font-size: 40px;
+  }
+
+  .awards-detail-page .info h2,
+  .awards-detail-page .img-text h2 {
+    font-size: 40px;
+  }
+
+  .awards-detail-page .info .timeline-list h3 {
+    font-size: 30px;
+  }
+
+  .awards-detail-page .info .timeline-list .info-holder {
+    display: block;
+  }
+
+  .awards-detail-page .info .timeline-list .button {
+    margin-left: 24px;
+  }
+
+  .awards-detail-page .info .timeline-list li:last-child p {
+    margin-bottom: 16px;
+  }
 }
 
 @media (max-width: 767.98px) {
@@ -3923,6 +4374,7 @@ img {
     padding: 0;
   }
 
+  .awards-page .emmy h2,
   .we-represent h2,
   .news-list h2,
   .about h2 {
@@ -3937,6 +4389,7 @@ img {
     margin-bottom: -20px;
   }
 
+  .awards-detail-page .img-text .right-icon svg,
   .about .right-icon svg {
     width: 50%;
   }
@@ -3976,8 +4429,17 @@ img {
     padding: 10px;
   }
 
+  .we-represent .list {
+    margin: 0 -10px 30px;
+  }
+
   .we-represent .list li {
     width: 50%;
+    padding: 10px;
+  }
+
+  .we-represent .caption h3 {
+    font-size: 14px;
   }
 
   .section.we-are .section-heading {
@@ -4120,6 +4582,14 @@ img {
   }
 
   .events-page .banner {
+    min-height: 200px;
+  }
+
+  .awards-detail-page .banner {
+    min-height: 200px;
+  }
+
+  .awards-page .banner {
     min-height: 200px;
   }
 
@@ -4418,14 +4888,55 @@ img {
     padding-bottom: 20px;
   }
 
+  .slick-slider-fade .slick-arrow,
   .profile-page .gallery-slider .slick-arrow {
     font-size: 29px;
     left: -19px;
   }
 
+  .slick-slider-fade .slick-arrow.right,
   .profile-page .gallery-slider .slick-arrow.right {
     left: auto;
     right: -19px;
+  }
+
+  .awards-page .emmy h2 span {
+    font-size: 18px;
+  }
+
+  .awards-detail-page .banner h2 {
+    font-size: 30px;
+    margin: 0 0 20px 10px;
+  }
+
+  .awards-detail-page .img-text .img-holder {
+    margin-bottom: 30px;
+  }
+
+  .awards-detail-page .info h2,
+  .awards-detail-page .img-text h2 {
+    font-size: 26px;
+    margin-bottom: 10px;
+  }
+
+  .awards-detail-page .info .timeline,
+  .awards-detail-page .info .submissions,
+  .awards-detail-page .slideshow-area,
+  .awards-detail-page .img-text {
+    padding: 25px 0;
+  }
+
+  .awards-detail-page .info .timeline-list h3 {
+    font-size: 20px;
+  }
+
+  .awards-detail-page .info .timeline .button.submit {
+    min-width: 220px;
+  }
+
+  .awards-detail-page,
+  .awards-detail-page .info {
+    padding-bottom: 25px;
   }
 }
 
