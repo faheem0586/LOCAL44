@@ -14,7 +14,7 @@ class Local44User extends UserBase  implements Local44UserInterface {
    *{@inheritDoc}
    */
   public function isMember(): bool {
-   if ($this->hasRole(Local44UserInterface::ROLE_MEMBER) || $this->hasRole(Local44UserInterface::ROLE_ADMIN)) {
+   if ($this->hasRole(Local44UserInterface::ROLE_MEMBER)) {
     return TRUE;
    }
    return FALSE;
