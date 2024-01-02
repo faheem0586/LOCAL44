@@ -14,6 +14,7 @@ Interface Local44UserInterface {
 
   // Roles.
   const ROLE_MEMBER = 'member';
+  const ROLE_ADMIN = 'administrator';
 
   /**
    * Check user is member user or not.
