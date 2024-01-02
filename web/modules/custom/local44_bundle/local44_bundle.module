@@ -1,0 +1,51 @@
+<?php
+
+/**
+ * @file
+ * Primary module hooks for local44_bundle module.
+ */
+
+ use Drupal\Core\Form\FormStateInterface;
+
+/**
+ * Implements hook_form_alter().
+ */
+function local44_bundle_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  // Check if the form is the user edit form.
+  if ($form_id == 'user_form' || $form_id == 'user_register_form') {
+    $fields_to_check = [
+      'field_craft',
+      'field_ssn',
+      'field_union_card_number',
+      'field_membership_standing',
+      'field_membership_status',
+    ];
+
+    foreach ($fields_to_check as $field_name) {
+      $form[$field_name]['#states'] = [
+        'visible' => [
+          ':input[name="roles[member]"]' => ['checked' => TRUE],
+        ]
+      ];
+    }
+  }
+}
+
+/**
+ * Implements hook_entity_bundle_field_info_alter().
+ */
+function local44_bundle_entity_type_alter(array &$entity_types) {
+  // Add validation constraint to the node entity
+  $entity_types['user']->addConstraint('member_required_fields_constraint');
+  }
+
+
+/**
+ * Implements hook_entity_bundle_info_alter().
+ */
+function local44_bundle_entity_bundle_info_alter(array &$bundles): void {
+  if (isset($bundles['user']['user'])) {
+    // phpcs:ignore Drupal.Classes.FullyQualifiedNamespace.UseStatementMissing
+    $bundles['user']['user']['class'] = \Drupal\local44_bundle\Entity\User\Local44User::class;
+  }
+}

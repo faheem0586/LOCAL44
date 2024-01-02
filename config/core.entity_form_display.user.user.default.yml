@@ -35,7 +35,6 @@ dependencies:
     - field.field.user.user.user_picture
     - image.style.thumbnail
   module:
-    - conditional_fields
     - field_group
     - file
     - image
@@ -323,15 +322,13 @@ content:
     weight: 25
     region: content
     settings: {  }
-    third_party_settings:
-      conditional_fields: {  }
+    third_party_settings: {  }
   field_crafts_skills:
     type: options_buttons
     weight: 37
     region: content
     settings: {  }
-    third_party_settings:
-      conditional_fields: {  }
+    third_party_settings: {  }
   field_emergency_phone:
     type: phone_number_default
     weight: 56
@@ -397,15 +394,13 @@ content:
     weight: 29
     region: content
     settings: {  }
-    third_party_settings:
-      conditional_fields: {  }
+    third_party_settings: {  }
   field_membership_status:
     type: options_select
     weight: 30
     region: content
     settings: {  }
-    third_party_settings:
-      conditional_fields: {  }
+    third_party_settings: {  }
   field_recognition:
     type: paragraphs
     weight: 41
@@ -438,8 +433,7 @@ content:
     region: content
     settings:
       placeholder: ''
-    third_party_settings:
-      conditional_fields: {  }
+    third_party_settings: {  }
   field_state:
     type: string_textfield
     weight: 51
@@ -478,8 +472,7 @@ content:
     region: content
     settings:
       placeholder: ''
-    third_party_settings:
-      conditional_fields: {  }
+    third_party_settings: {  }
   field_upload_resume:
     type: file_generic
     weight: 43

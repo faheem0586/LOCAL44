@@ -64,7 +64,8 @@ function local44_form_alter(&$form, FormStateInterface $form_state, $form_id) {
     case 'user_login_form':
       $form['#theme'] = 'local44_user_login_form';
       $form['actions']['submit']['#value'] = t('LOGIN');
-      $form['name']['#type'] = 'email';
+      $form['name']['#title'] = t("Username");
+      // $form['name']['#type'] = 'email';
       unset($form['name']['#description']);
       unset($form['pass']['#description']);
       break;

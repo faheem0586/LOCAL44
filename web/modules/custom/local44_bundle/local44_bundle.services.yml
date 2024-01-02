@@ -1,0 +1,5 @@
+services:
+  local44_bundle.route_subscriber:
+    class: Drupal\local44_bundle\EventSubscriber\Local44BundleRouteSubscriber
+    tags:
+      - { name: event_subscriber }
