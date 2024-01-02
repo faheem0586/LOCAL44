@@ -17,7 +17,12 @@ class StandardAccessCheck {
    *   The access result.
    */
   public function access(AccountInterface $account) {
+    if ($account->hasRole('administrator')) {
+      return AccessResult::allowed();
+    }
+
     return AccessResult::allowedIf($this->isMemberUserProfile());
+
   }
 
   protected function isMemberUserProfile() {
