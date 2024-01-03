@@ -24,3 +24,11 @@ ul.tabs.primary li:last-child {
 .news-categories-list .views-element-container .view-news-taxonomy {
   display: none;
 }
+
+.page-node-type-landing-page .container-inline button, .page-node-type-landing-page .container-inline button {
+  display: none !important;
+}
+
+.js-form-item-field-category-target-id, .messages.messages--error {
+  display: none;
+}

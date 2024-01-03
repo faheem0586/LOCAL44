@@ -2,6 +2,7 @@
   Drupal.behaviors.local44LoadMore = {
     attach: function (context, settings) {
       this.showMore();
+      this.categoryFilter();
     },
 
     showMore: function () {
@@ -43,5 +44,17 @@
         showLessBtn.hide();
       });
     },
+
+    categoryFilter: function() {
+      // When a category link is clicked
+    $('.category').on('click', function(e) {
+      e.preventDefault(); // Prevent default action
+      
+      var tid = $(this).data('tag-tid'); // Get the data-tag-tid value
+      
+      $('.js-form-item-field-category-target-id .form-select').val(tid).trigger('change');
+      
+    });
+    }
   };
 })(jQuery, Drupal, drupalSettings);
