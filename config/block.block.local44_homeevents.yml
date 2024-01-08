@@ -12,7 +12,7 @@ dependencies:
 id: local44_homeevents
 theme: local44
 region: content
-weight: -7
+weight: -4
 provider: null
 plugin: 'block_content:e2bfc630-bbb5-40bd-85b0-b5ff4b06b045'
 settings:

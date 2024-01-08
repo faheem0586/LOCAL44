@@ -12,7 +12,7 @@ dependencies:
 id: local44_homeawards
 theme: local44
 region: content
-weight: -10
+weight: -8
 provider: null
 plugin: 'block_content:d1b7ae62-c20c-485c-8145-cf8ae743782d'
 settings:
