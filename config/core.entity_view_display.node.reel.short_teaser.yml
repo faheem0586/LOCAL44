@@ -1,0 +1,44 @@
+uuid: b1022a50-9602-430c-bdcb-a0888c1647c5
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.short_teaser
+    - field.field.node.reel.body
+    - field.field.node.reel.field_issue_date
+    - field.field.node.reel.field_reel_image
+    - field.field.node.reel.field_reel_link
+    - node.type.reel
+  module:
+    - datetime
+    - media
+    - user
+id: node.reel.short_teaser
+targetEntityType: node
+bundle: reel
+mode: short_teaser
+content:
+  field_issue_date:
+    type: datetime_default
+    label: hidden
+    settings:
+      timezone_override: ''
+      format_type: medium
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_reel_image:
+    type: media_thumbnail
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  body: true
+  field_reel_link: true
+  links: true

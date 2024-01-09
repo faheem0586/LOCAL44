@@ -45,3 +45,4 @@ cloneable_entities:
   - backup_migrate_schedule
   - backup_migrate_settings
   - backup_migrate_source
+  - fixed_block_content

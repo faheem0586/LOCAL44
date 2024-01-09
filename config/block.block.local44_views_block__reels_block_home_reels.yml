@@ -1,4 +1,4 @@
-uuid: 7c851e0d-41a8-4c32-92c5-cdbf23dc0385
+uuid: bf221a95-9e82-41b5-b99f-47d89ad909a5
 langcode: en
 status: true
 dependencies:
@@ -18,7 +18,7 @@ plugin: 'views_block:reels-block_home_reels'
 settings:
   id: 'views_block:reels-block_home_reels'
   label: ''
-  label_display: '0'
+  label_display: visible
   provider: views
   views_label: ''
   items_per_page: none

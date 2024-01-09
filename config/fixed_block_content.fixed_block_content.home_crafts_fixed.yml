@@ -1,0 +1,14 @@
+uuid: c4d96f3d-bd26-4f09-ac26-d4e3752c5898
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.home_crafts
+  content:
+    - 'block_content:home_crafts:c540d83e-420d-41a0-93fe-d9752f8066cb'
+id: home_crafts_fixed
+title: 'Home Crafts Fixed'
+block_content_bundle: home_crafts
+default_content: '{"_links":{"self":{"href":"https:\/\/local44-drupal.ddev.site\/admin\/content\/block\/21?_format=hal_json"},"type":{"href":"http:\/\/fixed_block_content.drupal.org\/rest\/type\/block_content\/home_crafts"},"http:\/\/fixed_block_content.drupal.org\/rest\/relation\/block_content\/home_crafts\/field_crafts":[{"href":"https:\/\/local44-drupal.ddev.site\/node\/2?_format=hal_json"},{"href":"https:\/\/local44-drupal.ddev.site\/node\/1?_format=hal_json"}]},"langcode":[{"value":"en","lang":"en"}],"type":[{"target_id":"home_crafts"}],"status":[{"value":true,"lang":"en"}],"info":[{"value":"Home Crafts Fixed","lang":"en"}],"reusable":[{"value":false}],"default_langcode":[{"value":true,"lang":"en"}],"revision_translation_affected":[{"value":true,"lang":"en"}],"_embedded":{"http:\/\/fixed_block_content.drupal.org\/rest\/relation\/block_content\/home_crafts\/field_crafts":[{"_links":{"self":{"href":"https:\/\/local44-drupal.ddev.site\/node\/2?_format=hal_json"},"type":{"href":"http:\/\/fixed_block_content.drupal.org\/rest\/type\/node\/craft"}},"uuid":[{"value":"d7875f32-88b3-4fbf-9f50-1ef8e28b7f7f"}]},{"_links":{"self":{"href":"https:\/\/local44-drupal.ddev.site\/node\/1?_format=hal_json"},"type":{"href":"http:\/\/fixed_block_content.drupal.org\/rest\/type\/node\/craft"}},"uuid":[{"value":"a10828b1-c830-4bd6-a89d-078154afc776"}]}]},"field_section_heading":[{"value":"A DIVERSE GROUP OF CRAFTS THAT ARE THE BEST IN THEIR FIELD OF THE ENTERTAINMENT INDUSTRY","format":"basic_html","processed":"A DIVERSE GROUP OF CRAFTS THAT ARE THE BEST IN THEIR FIELD OF THE ENTERTAINMENT INDUSTRY"}],"field_section_title":[{"value":"We Represent"}]}'
+auto_export: 2
+protected: true

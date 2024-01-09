@@ -16,7 +16,7 @@
  * @see template_preprocess_views_view_list()
  */
 #}
-<div class="newsreel-page">
+{# <div class="newsreel-page">
 
   <div class="page-holder">
     <div class="icon-right">
@@ -49,4 +49,16 @@
       </div>
     </div>
   </div>
+</div> #}
+
+
+<div class="row justify-content-evenly">
+  {% for row in rows %}
+
+    <div class="col-lg-4 col-md-6">
+      {{- row.content -}}
+    </div>
+  {% endfor %}
 </div>
+
+
