@@ -53,6 +53,11 @@ function local44_theme($existing, $type, $theme, $path) {
       'render element' => 'form',
       'template' => 'local44-search-form'
     ],
+    'local44_directory_filter_form' => [
+     'render element' => 'form',
+     'template' => 'local44-directory-filter-form',
+     'path' => $path . '/templates/form'
+   ],
   ];
 }
 
@@ -87,5 +92,14 @@ function local44_form_alter(&$form, FormStateInterface $form_state, $form_id) {
       unset($form['actions']['submit']);
       unset($form['mail']['widget'][0]['value']['#title']);
       break;
+     case 'views_exposed_form':
+      $storage = $form_state->getStorage();
+      if (isset($storage['view'])) {
+       $view = $storage['view'];
+       if ($view->id() == 'directory' && $view->current_display == 'directory_block' ) {
+        $form['#theme'] = 'local44_directory_filter_form';
+       }
+      }
+     break;
   }
 }

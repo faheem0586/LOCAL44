@@ -1,0 +1,10 @@
+uuid: b6af6920-e6c6-4f41-abd7-55758bb76c92
+langcode: en
+status: true
+dependencies:
+  module:
+    - user
+id: user.card
+label: Card
+targetEntityType: user
+cache: true

@@ -32,3 +32,23 @@ ul.tabs.primary li:last-child {
 .js-form-item-field-category-target-id, .messages.messages--error {
   display: none;
 }
+
+.directory-search-form input[type="text"] {
+ width: 100%;
+ height: 60px;
+ text-transform: uppercase;
+ color: var(--blue-primary);
+ opacity: 0.25;
+ font-size: 30px;
+ font-weight: 500;
+ line-height: 40px;
+ padding: 10px 10px 10px 80px;
+ border: none;
+ background: none;
+ outline: none;
+ box-shadow: none;
+}
+
+.toolbar-fixed .toolbar-oriented .toolbar-bar {
+ z-index: 100000;
+}
