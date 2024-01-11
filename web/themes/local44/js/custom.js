@@ -1,49 +1,53 @@
 (function ($, Drupal, drupalSettings) {
-  Drupal.behaviors.local44LoadMore = {
+  Drupal.behaviors.local44Custom = {
     attach: function (context, settings) {
-      this.showMore();
+      this.showMore(context);
       this.categoryFilter();
+      this.changeDirectoryView();
     },
 
-    showMore: function () {
-      const items = $('.list-wrapper');
-      const showMoreBtn = $('.show-more-list');
-      const showLessBtn = $('.show-less-list');
+  /*
+   Load More bttuon code for multiple pages
+   */
+  showMore: function (context) {
+   const showMoreBtn = $('.btn-load-more.show-more-list', context);
 
       // Hide buttons initially
-      showLessBtn.hide();
       showMoreBtn.hide();
 
-      let show_items = 8;
-      if (items.length > show_items) {
-        showMoreBtn.show();
-      }
+   /*
+    Load More bttuon code for for Landing page only
+    */
+   const listWrapperItems = $('.list-wrapper', context);
+   let showItemsListWrapper = 8;
+   if (listWrapperItems.length > showItemsListWrapper) {
+    showMoreBtn.show();
+   }
+   listWrapperItems.each(function (index) {
+    if (index >= showItemsListWrapper) {
+     $(this).hide();
+    }
+   });
 
-      // Initially hide items above 8
-      items.each(function (index) {
-        if (index >= show_items) { // Ensure proper indexing
-          $(this).hide();
-        }
-      });
-
-      // Show all items and hide "Show More" button
-      showMoreBtn.click(function () {
-        items.show();
-        showMoreBtn.hide();
-        showLessBtn.show();
-      });
-
-      // Hide extra items and show "Show More" button
-      showLessBtn.click(function () {
-        items.each(function (index) {
-          if (index >= show_items) {
-            $(this).hide();
-          }
-        });
-        showMoreBtn.show();
-        showLessBtn.hide();
-      });
-    },
+   /*
+    Load More bttuon code for for Directory Page only
+    */
+   const directoryListItems = $('.directory-list li', context);
+   let showItemsDirectoryList = 16;
+   if (directoryListItems.length > showItemsDirectoryList) {
+    showMoreBtn.show();
+   }
+   directoryListItems.each(function (index) {
+    if (index >= showItemsDirectoryList) {
+     $(this).hide();
+    }
+   });
+   // Show all items and hide "Show More" button
+   showMoreBtn.click(function () {
+    listWrapperItems.add(directoryListItems).show();
+    showMoreBtn.hide();
+   });
+  },
 
     categoryFilter: function() {
       // When a category link is clicked
@@ -54,7 +58,56 @@
       
       $('.js-form-item-field-category-target-id .form-select').val(tid).trigger('change');
       
+      });
+    },
+
+   /*
+    Change the Directory between list to grid view
+   */
+   changeDirectoryView: function () {
+  
+    const bodyTag = $('body'); 
+    const listIcon = $('.list-icon');  
+
+    listIcon.on('click', function (e) { 
+
+     e.preventDefault();
+
+      // Remove class from body tag if have
+      if (bodyTag.hasClass('directory-list-view')) {
+       bodyTag.removeClass('directory-list-view');
+
+       // Set SVG image for List view
+       const svg = $('svg', this);
+       svg.attr('width', '32');
+       svg.attr('height', '32');
+       svg.attr('viewBox', '0 0 32 32');
+       svg.html(`
+               <path d="M11.9993 8H26.666M11.9993 16H26.666M11.9993 24H26.666M6.66602 8V8.01333M6.66602 16V16.0133M6.66602 24V24.0133" stroke="#15234A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+           `);
+      } else {
+       // Add class to body tag
+       bodyTag.addClass('directory-list-view');
+
+       // Set SVG image for Grid view
+       const svg = $('svg', this);
+       svg.attr('width', '24');
+       svg.attr('height', '24');
+       svg.attr('viewBox', '0 0 24 24');
+       svg.html(`
+             <path d="M1.33398 2.66683C1.33398 3.02045 1.47446 3.35959 1.72451 3.60964C1.97456 3.85969 2.3137 4.00016 2.66732 4.00016C3.02094 4.00016 3.36008 3.85969 3.61013 3.60964C3.86018 3.35959 4.00065 3.02045 4.00065 2.66683C4.00065 2.31321 3.86018 1.97407 3.61013 1.72402C3.36008 1.47397 3.02094 1.3335 2.66732 1.3335C2.3137 1.3335 1.97456 1.47397 1.72451 1.72402C1.47446 1.97407 1.33398 2.31321 1.33398 2.66683Z" stroke="#15234A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+             <path d="M10.6673 2.66683C10.6673 3.02045 10.8078 3.35959 11.0578 3.60964C11.3079 3.85969 11.647 4.00016 12.0007 4.00016C12.3543 4.00016 12.6934 3.85969 12.9435 3.60964C13.1935 3.35959 13.334 3.02045 13.334 2.66683C13.334 2.31321 13.1935 1.97407 12.9435 1.72402C12.6934 1.47397 12.3543 1.3335 12.0007 1.3335C11.647 1.3335 11.3079 1.47397 11.0578 1.72402C10.8078 1.97407 10.6673 2.31321 10.6673 2.66683Z" stroke="#15234A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+             <path d="M20.0007 2.66683C20.0007 3.02045 20.1411 3.35959 20.3912 3.60964C20.6412 3.85969 20.9804 4.00016 21.334 4.00016C21.6876 4.00016 22.0267 3.85969 22.2768 3.60964C22.5268 3.35959 22.6673 3.02045 22.6673 2.66683C22.6673 2.31321 22.5268 1.97407 22.2768 1.72402C22.0267 1.47397 21.6876 1.3335 21.334 1.3335C20.9804 1.3335 20.6412 1.47397 20.3912 1.72402C20.1411 1.97407 20.0007 2.31321 20.0007 2.66683Z" stroke="#15234A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+             <path d="M1.33398 12.0002C1.33398 12.3538 1.47446 12.6929 1.72451 12.943C1.97456 13.193 2.3137 13.3335 2.66732 13.3335C3.02094 13.3335 3.36008 13.193 3.61013 12.943C3.86018 12.6929 4.00065 12.3538 4.00065 12.0002C4.00065 11.6465 3.86018 11.3074 3.61013 11.0574C3.36008 10.8073 3.02094 10.6668 2.66732 10.6668C2.3137 10.6668 1.97456 10.8073 1.72451 11.0574C1.47446 11.3074 1.33398 11.6465 1.33398 12.0002Z" stroke="#15234A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+             <path d="M10.6673 12.0002C10.6673 12.3538 10.8078 12.6929 11.0578 12.943C11.3079 13.193 11.647 13.3335 12.0007 13.3335C12.3543 13.3335 12.6934 13.193 12.9435 12.943C13.1935 12.6929 13.334 12.3538 13.334 12.0002C13.334 11.6465 13.1935 11.3074 12.9435 11.0574C12.6934 10.8073 12.3543 10.6668 12.0007 10.6668C11.647 10.6668 11.3079 10.8073 11.0578 11.0574C10.8078 11.3074 10.6673 11.6465 10.6673 12.0002Z" stroke="#15234A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+             <path d="M20.0007 12.0002C20.0007 12.3538 20.1411 12.6929 20.3912 12.943C20.6412 13.193 20.9804 13.3335 21.334 13.3335C21.6876 13.3335 22.0267 13.193 22.2768 12.943C22.5268 12.6929 22.6673 12.3538 22.6673 12.0002C22.6673 11.6465 22.5268 11.3074 22.2768 11.0574C22.0267 10.8073 21.6876 10.6668 21.334 10.6668C20.9804 10.6668 20.6412 10.8073 20.3912 11.0574C20.1411 11.3074 20.0007 11.6465 20.0007 12.0002Z" stroke="#15234A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+             <path d="M1.33398 21.3335C1.33398 21.6871 1.47446 22.0263 1.72451 22.2763C1.97456 22.5264 2.3137 22.6668 2.66732 22.6668C3.02094 22.6668 3.36008 22.5264 3.61013 22.2763C3.86018 22.0263 4.00065 21.6871 4.00065 21.3335C4.00065 20.9799 3.86018 20.6407 3.61013 20.3907C3.36008 20.1406 3.02094 20.0002 2.66732 20.0002C2.3137 20.0002 1.97456 20.1406 1.72451 20.3907C1.47446 20.6407 1.33398 20.9799 1.33398 21.3335Z" stroke="#15234A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+             <path d="M10.6673 21.3335C10.6673 21.6871 10.8078 22.0263 11.0578 22.2763C11.3079 22.5264 11.647 22.6668 12.0007 22.6668C12.3543 22.6668 12.6934 22.5264 12.9435 22.2763C13.1935 22.0263 13.334 21.6871 13.334 21.3335C13.334 20.9799 13.1935 20.6407 12.9435 20.3907C12.6934 20.1406 12.3543 20.0002 12.0007 20.0002C11.647 20.0002 11.3079 20.1406 11.0578 20.3907C10.8078 20.6407 10.6673 20.9799 10.6673 21.3335Z" stroke="#15234A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+             <path d="M20.0007 21.3335C20.0007 21.6871 20.1411 22.0263 20.3912 22.2763C20.6412 22.5264 20.9804 22.6668 21.334 22.6668C21.6876 22.6668 22.0267 22.5264 22.2768 22.2763C22.5268 22.0263 22.6673 21.6871 22.6673 21.3335C22.6673 20.9799 22.5268 20.6407 22.2768 20.3907C22.0267 20.1406 21.6876 20.0002 21.334 20.0002C20.9804 20.0002 20.6412 20.1406 20.3912 20.3907C20.1411 20.6407 20.0007 20.9799 20.0007 21.3335Z" stroke="#15234A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+           `);
+      }
     });
-    }
+   }
+
   };
 })(jQuery, Drupal, drupalSettings);

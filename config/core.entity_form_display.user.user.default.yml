@@ -19,6 +19,7 @@ dependencies:
     - field.field.user.user.field_location
     - field.field.user.user.field_membership_standing
     - field.field.user.user.field_membership_status
+    - field.field.user.user.field_nick_name
     - field.field.user.user.field_recognition
     - field.field.user.user.field_selected_portfolio
     - field.field.user.user.field_ssn
@@ -131,13 +132,13 @@ third_party_settings:
       children:
         - field_first_name
         - field_last_name
-        - field_email
         - account
         - field_craft
         - field_union_card_number
         - field_ssn
         - field_membership_standing
         - field_membership_status
+        - field_nick_name
       label: Account
       region: content
       parent_name: group_tabs
@@ -400,6 +401,14 @@ content:
     weight: 30
     region: content
     settings: {  }
+    third_party_settings: {  }
+  field_nick_name:
+    type: string_textfield
+    weight: 23
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
     third_party_settings: {  }
   field_recognition:
     type: paragraphs

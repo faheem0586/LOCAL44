@@ -1,0 +1,20 @@
+uuid: 39658ac3-3cde-4c34-937a-b30550c5baf2
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_nick_name
+  module:
+    - user
+id: user.user.field_nick_name
+field_name: field_nick_name
+entity_type: user
+bundle: user
+label: 'Nick Name'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string
