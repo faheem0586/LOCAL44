@@ -21,6 +21,8 @@ class MemberRequiredFieldsConstraint extends Constraint {
    * @var string
    */
 
-  public $message = 'The %field is required when the member checkbox is checked.';
+
+  public $single_field = 'The %field is required when the member checkbox is checked.';
+  public $multiple_fields = 'The %field are required when the member checkbox is checked.';
 
 }
