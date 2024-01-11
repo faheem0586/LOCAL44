@@ -48,3 +48,7 @@ ul.tabs.primary li:last-child {
  outline: none;
  box-shadow: none;
 }
+
+.toolbar-fixed .toolbar-oriented .toolbar-bar {
+ z-index: 100000;
+}
