@@ -545,7 +545,7 @@ display:
           element_wrapper_type: ''
           element_wrapper_class: ''
           element_default_classes: true
-          empty: ''
+          empty: '<img loading="lazy" src="/themes/local44/images/default-user-icon-5.jpg" width="400" height="400" alt="">'
           hide_empty: false
           empty_zero: false
           hide_alter_empty: true
