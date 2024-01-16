@@ -1,0 +1,78 @@
+.user-logged-in #main{
+	max-width: 1920px;
+	margin: 0 auto;
+	padding: 160px 50px;
+	background: #fff;
+}
+.user-logged-in #header{box-shadow: 0 0 10px 0 #ccc;}
+.horizontal-tabs ul.horizontal-tabs-list li a,
+.horizontal-tabs ul.horizontal-tabs-list li.selected a{
+	font-size: 16px;
+	color: #003ecc;
+}
+.horizontal-tabs-panes .horizontal-tabs-pane{padding: 1.5em 2.5em 1em;}
+.user-form label {
+	display: block;
+	font-size: 14px;
+	font-weight: bold;
+	color: #232429;
+}
+.user-form input[type="text"],
+.user-form input[type="email"],
+.user-form input[type="password"],
+.user-form input[type="number"],
+.user-form select{
+	width: 100%;
+	max-width: 505px;
+	color: #232429;
+	border: 1px solid #919297;
+	border-radius: 1px;
+	background-color: #fff;
+	font-size: 16px;
+	line-height: 24px;
+	padding: 11px 15px;
+	-webkit-appearance: none;
+    appearance: none;
+    outline: none;
+}
+.user-form input[type="number"]{max-width: 110px;}
+.user-form .form-item{margin: 0 0 24px;}
+.user-form .description{
+	font-size: 12px;
+	line-height: 16px;
+	margin: 6px 0;
+	color: #55565b;
+}
+.user-form .password-confirm-message,
+.user-form .password-strength__title{
+	font-size: 12px;
+	line-height: 16px;
+	color: #55565b;
+	margin: 8px 0;
+}
+.user-form .password-strength__text{font-weight: bold;}
+.user-form #edit-pass{max-inline-size: 25rem;}
+.user-form .password-suggestions{
+	border: 1px solid #d3d4d9;
+	padding: 1rem;
+	border-radius: 1px;
+	font-size: 12px;
+	line-height: 20px;
+}
+.user-form .password-suggestions ul{margin: 0;}
+.user-form .password-strength__meter{
+	border: 1px solid #919297;
+	border-radius: 30px;
+	overflow: hidden;
+	background-color: #d3d4d9;
+	height: 8px;
+}
+.user-form #edit-group-address{
+	box-shadow: 0 2px 0.25rem rgba(0, 0, 0, 0.1);
+	border: 1px solid #dedfe4;
+	padding: 24px;
+}
+
+@media (max-width: 767px){
+.user-logged-in #main{padding: 120px 0;}
+}

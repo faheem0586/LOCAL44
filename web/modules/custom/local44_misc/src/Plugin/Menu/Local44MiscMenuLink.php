@@ -39,7 +39,7 @@ final class Local44MiscMenuLink extends LoginLogoutMenuLink {
    */
   public function getTitle() {
     if ($this->currentUser->isAuthenticated()) {
-      return $this->t('Profile Edit');
+      return $this->t('Profile');
     }
   }
   /**

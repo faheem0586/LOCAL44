@@ -1,5 +1,5 @@
 local44_misc.user_edit_form:
-  title: 'Profile Edit'
+  title: 'Profile'
   weight: -10
   class: Drupal\local44_misc\Plugin\Menu\Local44MiscMenuLink
   menu_name: account
