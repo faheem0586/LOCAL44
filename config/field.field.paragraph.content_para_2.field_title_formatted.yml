@@ -1,0 +1,24 @@
+uuid: 266186f8-cdfd-4f27-8a37-0182b994742b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_title_formatted
+    - filter.format.basic_html
+    - paragraphs.paragraphs_type.content_para_2
+  module:
+    - text
+id: paragraph.content_para_2.field_title_formatted
+field_name: field_title_formatted
+entity_type: paragraph
+bundle: content_para_2
+label: Title
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - basic_html
+field_type: text

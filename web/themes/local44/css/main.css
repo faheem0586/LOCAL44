@@ -18,6 +18,8 @@
   --white: #fff;
   --black: #000;
   --black-1: #cfd3d4;
+  --black-5: #2b2f32;
+  --danger: #f57e77;
 }
 
 @font-face {
@@ -4219,6 +4221,155 @@ img {
   margin: 0 auto;
 }
 
+.bill-page .alert-warning {
+  background-color: #f5dc81;
+  color: #f07300;
+  font-size: 16px;
+  font-weight: 500;
+  border: none;
+  margin-bottom: 40px;
+  box-shadow: 0px 3.2px 7.2px 0px rgba(0, 0, 0, 0.13),
+    0px 0.6px 1.8px 0px rgba(0, 0, 0, 0.11);
+}
+
+.bill-page .paid-through {
+  color: #000;
+  font-size: 16px;
+  line-height: 20px;
+  padding-bottom: 30px;
+}
+
+.bill-page .alert-warning svg {
+  fill: #f07300;
+}
+
+.bill-page .alert-dismissible .btn-close {
+  background: none;
+  opacity: 1;
+  color: #ed6d00;
+}
+
+.bill-page .alert-dismissible .btn-close:hover {
+  color: var(--black);
+}
+
+.bill-page .billing-form h2 {
+  color: var(--blue-primary);
+  font-family: var(--poppins-font);
+  font-size: 36px;
+  line-height: 1.33em;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.billing-summary-table {
+  width: 100%;
+  margin-bottom: 2px;
+}
+
+.billing-summary-table td {
+  padding: 8px 0;
+  border-bottom: 1px dashed rgba(79, 79, 79, 0.5);
+  color: var(--gray-2);
+  vertical-align: top;
+}
+
+.billing-summary-table td:last-child {
+  text-align: right;
+}
+
+.billing-summary-table .medium {
+  font-weight: 500;
+}
+
+.billing-summary-table label {
+  color: var(--black-5);
+}
+
+.billing-summary-table input[type="radio"] {
+  margin-right: 10px;
+}
+
+.billing-summary .text {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: normal;
+  color: var(--gray-3);
+  border-top: 1px solid rgba(79, 79, 79, 0.5);
+  padding-top: 10px;
+}
+
+.billing-summary .text strong {
+  color: var(--gray-2);
+}
+
+.billing-form .form-area {
+  background-color: var(--white);
+  margin-left: 51px;
+  padding: 25px;
+}
+
+.billing-form .form-area h3 {
+  color: var(--blue-primary);
+  font-family: var(--poppins-font);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 32px;
+  margin-bottom: 20px;
+}
+
+.billing-form .form-area .row > * {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.billing-form .form-area .field {
+  position: relative;
+}
+
+.billing-form .form-area .field.error input {
+  border-color: var(--danger);
+}
+
+.billing-form .form-area .field.error .invalid {
+  display: block;
+}
+
+.billing-form .form-area .field .credit-card {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  pointer-events: none;
+}
+
+.billing-form .form-area input {
+  width: 100%;
+  height: 52px;
+  border-radius: 8px;
+  border: 1px solid #cfd3d4;
+  line-height: 26px;
+  padding: 10px;
+}
+
+.billing-form .form-area .invalid {
+  font-size: 12px;
+  color: var(--danger);
+  margin-top: 5px;
+  display: none;
+}
+
+.billing-form .form-area fieldset {
+  margin-bottom: 20px;
+}
+
+.billing-form .form-area .button {
+  background-color: var(--white);
+}
+
+.billing-form .form-area .button:hover {
+  background-color: var(--blue-primary);
+}
+
 @media (max-width: 1920px) {
   .login-page .img {
     margin-right: -6px;
@@ -4992,6 +5143,23 @@ img {
   .directory-page .directory-list li {
     width: 50%;
   }
+
+  .billing-form .form-area {
+    margin: 0;
+    padding: 25px 10px;
+  }
+
+  .billing-form .form-area input {
+    font-size: 16px;
+  }
+
+  .bill-page .billing-form h2 {
+    font-size: 30px;
+  }
+
+  .billing-form .form-area h3 {
+    font-size: 24px;
+  }
 }
 
 @media (max-width: 767.98px) {
@@ -5747,6 +5915,40 @@ img {
   .directory-page .directory-list .name .nickname {
     font-size: 16px;
   }
+
+  .bill-page .alert-warning {
+    margin-bottom: 20px;
+  }
+
+  .bill-page .paid-through {
+    padding-bottom: 15px;
+  }
+
+  .billing-summary {
+    padding-bottom: 20px;
+  }
+
+  .billing-form .form-area .row > * {
+    padding-top: 5px;
+    padding-bottom: 5px;
+  }
+
+  .billing-form .form-area h3 {
+    margin-bottom: 10px;
+  }
+}
+
+.content-para-2 h2 {
+  text-transform: uppercase;
+  color: var(--blue-primary);
+  font-family: var(--poppins-font);
+  font-size: 40px;
+  font-weight: 700;
+}
+
+.content-para-2 h2 span {
+  font-size: 18px;
+  display: block;
 }
 
 @media (max-width: 700px) {

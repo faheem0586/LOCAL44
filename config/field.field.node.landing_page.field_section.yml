@@ -5,6 +5,8 @@ dependencies:
   config:
     - field.storage.node.field_section
     - node.type.landing_page
+    - paragraphs.paragraphs_type.content_para_1
+    - paragraphs.paragraphs_type.content_para_2
     - paragraphs.paragraphs_type.hero
     - paragraphs.paragraphs_type.image_with_content
     - paragraphs.paragraphs_type.promoted_news
@@ -30,12 +32,20 @@ settings:
       image_with_content: image_with_content
       text: text
       pull_content: pull_content
+      content_para_1: content_para_1
       promoted_news: promoted_news
+      content_para_2: content_para_2
     negate: 0
     target_bundles_drag_drop:
       certification:
         weight: 9
         enabled: false
+      content_para_1:
+        weight: 11
+        enabled: true
+      content_para_2:
+        weight: 13
+        enabled: true
       hero:
         weight: 4
         enabled: true

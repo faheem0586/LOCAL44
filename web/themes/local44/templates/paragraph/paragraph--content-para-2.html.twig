@@ -1,0 +1,27 @@
+<section class="section members content-para-2">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-5 order-lg-2">
+        <div class="img-area">
+          <div class="img">
+            <img src="{{ file_url(paragraph.field_image.entity.field_media_image.entity.fileuri) }}" alt="{{ file_url(paragraph.field_image.entity.field_media_image.entity.alt) }}" />
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7 order-lg-1">
+        <div class="text">
+          <h2>
+            {{ paragraph.field_title_formatted.value | raw }}
+          </h2>
+
+          {{ content.field_content }}
+
+          {# Check if the link field exists before rendering it #}
+          {% if content.field_view_more.0['#url'] and content.field_view_more['#title']%}
+            <a href="{{ content.field_view_more.0['#url']}}" class="button">{{ content.field_view_more['#title'] }}</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

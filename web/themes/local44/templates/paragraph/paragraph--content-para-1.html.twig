@@ -1,0 +1,48 @@
+<section class="section about">
+  <div class="right-icon">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="215"
+      height="144"
+      viewBox="0 0 215 144"
+      fill="none"
+    >
+      <path
+        d="M22.5 34.7609L87 72L22.5 109.239L22.5 34.7609Z"
+        stroke="#E8AD0B"
+      />
+      <path
+        d="M73.25 22.5696L158 71.5L73.25 120.43L73.25 22.5696Z"
+        stroke="#15234A"
+      />
+      <path
+        d="M143.5 10.5122L250 72L143.5 133.488L143.5 10.5122Z"
+        stroke="#15234A"
+      />
+    </svg>
+  </div>
+  <div class="container">
+    <div class="row align-items-md-center">
+      <div class="col-lg-6">
+        <div class="img-area">
+          <div class="img-holder">
+            <div class="img">
+              <img src="{{ file_url(paragraph.field_image.entity.field_media_image.entity.fileuri) }}" alt="{{ file_url(paragraph.field_image.entity.field_media_image.entity.alt) }}" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="text">
+          <h2>{{ paragraph.field_title_formatted.value | raw }}</h2>
+          {{ content.field_content }}
+
+          {# Check if the link field exists before rendering it #}
+          {% if content.field_view_more.0['#url'] and content.field_view_more['#title']%}
+            <a href="{{ content.field_view_more.0['#url']}}" class="button">{{ content.field_view_more['#title'] }}</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

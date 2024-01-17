@@ -1,0 +1,24 @@
+uuid: 78b98a3b-a2a0-44d0-a261-e3557644c2c1
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_title_formatted
+    - filter.format.basic_html
+    - paragraphs.paragraphs_type.content_para_1
+  module:
+    - text
+id: paragraph.content_para_1.field_title_formatted
+field_name: field_title_formatted
+entity_type: paragraph
+bundle: content_para_1
+label: Title
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - basic_html
+field_type: text
