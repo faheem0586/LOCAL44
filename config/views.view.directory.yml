@@ -3,17 +3,17 @@ langcode: en
 status: true
 dependencies:
   config:
-    - field.storage.user.field_crafts_skills
+    - field.storage.user.field_craft
     - field.storage.user.field_first_name
     - field.storage.user.field_last_name
     - field.storage.user.field_nick_name
     - field.storage.user.user_picture
-    - taxonomy.vocabulary.crafts_skills
     - user.role.member
   module:
     - better_exposed_filters
+    - entity_reference_exposed_filters
     - image
-    - taxonomy
+    - node
     - user
 id: directory
 label: Directory
@@ -223,69 +223,11 @@ display:
           multi_type: separator
           separator: ', '
           field_api_classes: false
-        field_crafts_skills:
-          id: field_crafts_skills
-          table: user__field_crafts_skills
-          field: field_crafts_skills
-          relationship: none
-          group_type: group
-          admin_label: ''
+        field_craft:
+          id: field_craft
+          table: user__field_craft
+          field: field_craft
           plugin_id: field
-          label: ''
-          exclude: true
-          alter:
-            alter_text: false
-            text: ''
-            make_link: false
-            path: ''
-            absolute: false
-            external: false
-            replace_spaces: false
-            path_case: none
-            trim_whitespace: false
-            alt: ''
-            rel: ''
-            link_class: ''
-            prefix: ''
-            suffix: ''
-            target: ''
-            nl2br: false
-            max_length: 0
-            word_boundary: true
-            ellipsis: true
-            more_link: false
-            more_link_text: ''
-            more_link_path: ''
-            strip_tags: false
-            trim: false
-            preserve_tags: ''
-            html: false
-          element_type: ''
-          element_class: ''
-          element_label_type: ''
-          element_label_class: ''
-          element_label_colon: false
-          element_wrapper_type: ''
-          element_wrapper_class: ''
-          element_default_classes: true
-          empty: ''
-          hide_empty: false
-          empty_zero: false
-          hide_alter_empty: true
-          click_sort_column: target_id
-          type: entity_reference_label
-          settings:
-            link: true
-          group_column: target_id
-          group_columns: {  }
-          group_rows: true
-          delta_limit: 0
-          delta_offset: 0
-          delta_reversed: false
-          delta_first_last: false
-          multi_type: separator
-          separator: ', '
-          field_api_classes: false
       pager:
         type: none
         options:
@@ -346,7 +288,7 @@ display:
         - 'languages:language_interface'
         - user.permissions
       tags:
-        - 'config:field.storage.user.field_crafts_skills'
+        - 'config:field.storage.user.field_craft'
         - 'config:field.storage.user.field_first_name'
         - 'config:field.storage.user.field_last_name'
         - 'config:field.storage.user.user_picture'
@@ -489,7 +431,7 @@ display:
         - url
         - user.permissions
       tags:
-        - 'config:field.storage.user.field_crafts_skills'
+        - 'config:field.storage.user.field_craft'
         - 'config:field.storage.user.field_first_name'
         - 'config:field.storage.user.field_last_name'
         - 'config:field.storage.user.user_picture'
@@ -755,10 +697,10 @@ display:
           multi_type: separator
           separator: ', '
           field_api_classes: false
-        field_crafts_skills:
-          id: field_crafts_skills
-          table: user__field_crafts_skills
-          field: field_crafts_skills
+        field_craft:
+          id: field_craft
+          table: user__field_craft
+          field: field_craft
           relationship: none
           group_type: group
           admin_label: ''
@@ -790,7 +732,7 @@ display:
             more_link_path: ''
             strip_tags: false
             trim: false
-            preserve_tags: '<a></a>'
+            preserve_tags: ''
             html: false
           element_type: ''
           element_class: ''
@@ -830,7 +772,7 @@ display:
           exclude: false
           alter:
             alter_text: true
-            text: " <a href=\"#\" class=\"img\">\r\n {{ user_picture }}\r\n</a>\r\n\r\n <div class=\"info\">\r\n\r\n <h2 class=\"name\"><a href=\"#\">\r\n{{ field_first_name }} {{ field_last_name }}\r\n<span class=\"nickname\">{{ field_nick_name }} </span></a>\r\n</h2>\r\n\r\n<span class=\"designation\">{{ field_crafts_skills }}</span>\r\n</div>"
+            text: " <a href=\"#\" class=\"img\">\r\n {{ user_picture }}\r\n</a>\r\n\r\n <div class=\"info\">\r\n\r\n <h2 class=\"name\"><a href=\"#\">\r\n{{ field_first_name }} {{ field_last_name }}\r\n<span class=\"nickname\">{{ field_nick_name }} </span></a>\r\n</h2>\r\n\r\n<span class=\"designation\">{{ field_craft }}</span>\r\n</div>"
             make_link: false
             path: ''
             absolute: false
@@ -897,7 +839,7 @@ display:
                   placeholder_text: ''
                   collapsible: false
                   is_secondary: false
-              field_crafts_skills_target_id:
+              eref_node_titles:
                 plugin_id: bef
                 advanced:
                   sort_options: false
@@ -995,55 +937,6 @@ display:
               1: {  }
               2: {  }
               3: {  }
-        field_crafts_skills_target_id:
-          id: field_crafts_skills_target_id
-          table: user__field_crafts_skills
-          field: field_crafts_skills_target_id
-          relationship: none
-          group_type: group
-          admin_label: ''
-          plugin_id: taxonomy_index_tid
-          operator: or
-          value: {  }
-          group: 1
-          exposed: true
-          expose:
-            operator_id: field_crafts_skills_target_id_op
-            label: 'SELECT CRAFTS'
-            description: ''
-            use_operator: false
-            operator: field_crafts_skills_target_id_op
-            operator_limit_selection: false
-            operator_list: {  }
-            identifier: field_crafts_skills_target_id
-            required: false
-            remember: false
-            multiple: true
-            remember_roles:
-              authenticated: authenticated
-              member: '0'
-              anonymous: '0'
-              content_editor: '0'
-              administrator: '0'
-            reduce: false
-          is_grouped: false
-          group_info:
-            label: ''
-            description: ''
-            identifier: ''
-            optional: true
-            widget: select
-            multiple: false
-            remember: false
-            default_group: All
-            default_group_multiple: {  }
-            group_items: {  }
-          reduce_duplicates: false
-          vid: crafts_skills
-          type: select
-          hierarchy: false
-          limit: true
-          error_message: true
         roles_target_id:
           id: roles_target_id
           table: user__roles
@@ -1087,6 +980,60 @@ display:
             default_group_multiple: {  }
             group_items: {  }
           reduce_duplicates: false
+        eref_node_titles:
+          id: eref_node_titles
+          table: node_field_data
+          field: eref_node_titles
+          relationship: field_craft
+          group_type: group
+          admin_label: ''
+          entity_type: node
+          plugin_id: eref_node_titles
+          operator: or
+          value: {  }
+          group: 1
+          exposed: true
+          expose:
+            operator_id: ''
+            label: ''
+            description: ''
+            use_operator: false
+            operator: ''
+            operator_limit_selection: false
+            operator_list:
+              or: or
+            identifier: field_craft
+            required: false
+            remember: false
+            multiple: true
+            remember_roles:
+              authenticated: authenticated
+              member: '0'
+              anonymous: '0'
+              content_editor: '0'
+              administrator: '0'
+            reduce: 0
+          is_grouped: false
+          group_info:
+            label: 'Entity Reference Exposed Filters Node Titles'
+            description: null
+            identifier: eref_node_titles
+            optional: true
+            widget: select
+            multiple: false
+            remember: false
+            default_group: All
+            default_group_multiple: {  }
+            group_items:
+              1: {  }
+              2: {  }
+              3: {  }
+          reduce_duplicates: false
+          sort_order: '0'
+          sort_by: '1'
+          get_unpublished: '1'
+          get_filter_no_results: '1'
+          sort_bundle_order: '0'
       filter_groups:
         operator: AND
         groups:
@@ -1115,11 +1062,22 @@ display:
         exposed_form: false
         style: false
         row: false
+        relationships: false
         fields: false
         arguments: false
         filters: false
         filter_groups: false
         header: false
+      relationships:
+        field_craft:
+          id: field_craft
+          table: user__field_craft
+          field: field_craft
+          relationship: none
+          group_type: group
+          admin_label: 'field_craft: Content'
+          plugin_id: standard
+          required: true
       use_ajax: true
       use_more: false
       use_more_always: false
@@ -1143,10 +1101,9 @@ display:
         - 'languages:language_content'
         - 'languages:language_interface'
         - url
-        - user
         - user.permissions
       tags:
-        - 'config:field.storage.user.field_crafts_skills'
+        - 'config:field.storage.user.field_craft'
         - 'config:field.storage.user.field_first_name'
         - 'config:field.storage.user.field_last_name'
         - 'config:field.storage.user.field_nick_name'
@@ -1157,6 +1114,262 @@ display:
     display_plugin: page
     position: 1
     display_options:
+      fields:
+        user_picture:
+          id: user_picture
+          table: user__user_picture
+          field: user_picture
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: field
+          label: ''
+          exclude: false
+          alter:
+            alter_text: false
+            text: ''
+            make_link: false
+            path: ''
+            absolute: false
+            external: false
+            replace_spaces: false
+            path_case: none
+            trim_whitespace: false
+            alt: ''
+            rel: ''
+            link_class: ''
+            prefix: ''
+            suffix: ''
+            target: ''
+            nl2br: false
+            max_length: 0
+            word_boundary: true
+            ellipsis: true
+            more_link: false
+            more_link_text: ''
+            more_link_path: ''
+            strip_tags: false
+            trim: false
+            preserve_tags: ''
+            html: false
+          element_type: ''
+          element_class: ''
+          element_label_type: ''
+          element_label_class: ''
+          element_label_colon: false
+          element_wrapper_type: ''
+          element_wrapper_class: ''
+          element_default_classes: true
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+          hide_alter_empty: true
+          click_sort_column: target_id
+          type: image
+          settings:
+            image_link: ''
+            image_style: ''
+            image_loading:
+              attribute: lazy
+          group_column: ''
+          group_columns: {  }
+          group_rows: true
+          delta_limit: 0
+          delta_offset: 0
+          delta_reversed: false
+          delta_first_last: false
+          multi_type: separator
+          separator: ', '
+          field_api_classes: false
+        field_first_name:
+          id: field_first_name
+          table: user__field_first_name
+          field: field_first_name
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: field
+          label: ''
+          exclude: false
+          alter:
+            alter_text: false
+            text: ''
+            make_link: false
+            path: ''
+            absolute: false
+            external: false
+            replace_spaces: false
+            path_case: none
+            trim_whitespace: false
+            alt: ''
+            rel: ''
+            link_class: ''
+            prefix: ''
+            suffix: ''
+            target: ''
+            nl2br: false
+            max_length: 0
+            word_boundary: true
+            ellipsis: true
+            more_link: false
+            more_link_text: ''
+            more_link_path: ''
+            strip_tags: false
+            trim: false
+            preserve_tags: ''
+            html: false
+          element_type: ''
+          element_class: ''
+          element_label_type: ''
+          element_label_class: ''
+          element_label_colon: false
+          element_wrapper_type: ''
+          element_wrapper_class: ''
+          element_default_classes: true
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+          hide_alter_empty: true
+          click_sort_column: value
+          type: string
+          settings:
+            link_to_entity: false
+          group_column: value
+          group_columns: {  }
+          group_rows: true
+          delta_limit: 0
+          delta_offset: 0
+          delta_reversed: false
+          delta_first_last: false
+          multi_type: separator
+          separator: ', '
+          field_api_classes: false
+        field_last_name:
+          id: field_last_name
+          table: user__field_last_name
+          field: field_last_name
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: field
+          label: ''
+          exclude: false
+          alter:
+            alter_text: false
+            text: ''
+            make_link: false
+            path: ''
+            absolute: false
+            external: false
+            replace_spaces: false
+            path_case: none
+            trim_whitespace: false
+            alt: ''
+            rel: ''
+            link_class: ''
+            prefix: ''
+            suffix: ''
+            target: ''
+            nl2br: false
+            max_length: 0
+            word_boundary: true
+            ellipsis: true
+            more_link: false
+            more_link_text: ''
+            more_link_path: ''
+            strip_tags: false
+            trim: false
+            preserve_tags: ''
+            html: false
+          element_type: ''
+          element_class: ''
+          element_label_type: ''
+          element_label_class: ''
+          element_label_colon: false
+          element_wrapper_type: ''
+          element_wrapper_class: ''
+          element_default_classes: true
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+          hide_alter_empty: true
+          click_sort_column: value
+          type: string
+          settings:
+            link_to_entity: false
+          group_column: value
+          group_columns: {  }
+          group_rows: true
+          delta_limit: 0
+          delta_offset: 0
+          delta_reversed: false
+          delta_first_last: false
+          multi_type: separator
+          separator: ', '
+          field_api_classes: false
+        field_craft:
+          id: field_craft
+          table: user__field_craft
+          field: field_craft
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: field
+          label: ''
+          exclude: false
+          alter:
+            alter_text: false
+            text: ''
+            make_link: false
+            path: ''
+            absolute: false
+            external: false
+            replace_spaces: false
+            path_case: none
+            trim_whitespace: false
+            alt: ''
+            rel: ''
+            link_class: ''
+            prefix: ''
+            suffix: ''
+            target: ''
+            nl2br: false
+            max_length: 0
+            word_boundary: true
+            ellipsis: true
+            more_link: false
+            more_link_text: ''
+            more_link_path: ''
+            strip_tags: false
+            trim: false
+            preserve_tags: ''
+            html: false
+          element_type: ''
+          element_class: ''
+          element_label_type: ''
+          element_label_class: ''
+          element_label_colon: false
+          element_wrapper_type: ''
+          element_wrapper_class: ''
+          element_default_classes: true
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+          hide_alter_empty: true
+          click_sort_column: target_id
+          type: entity_reference_label
+          settings:
+            link: true
+          group_column: target_id
+          group_columns: {  }
+          group_rows: true
+          delta_limit: 0
+          delta_offset: 0
+          delta_reversed: false
+          delta_first_last: false
+          multi_type: separator
+          separator: ', '
+          field_api_classes: false
       exposed_form:
         type: bef
         options:
@@ -1171,7 +1384,7 @@ display:
           text_input_required_format: full_html
           bef:
             general:
-              autosubmit: true
+              autosubmit: false
               autosubmit_exclude_textfield: false
               autosubmit_textfield_delay: 500
               autosubmit_hide: true
@@ -1185,6 +1398,14 @@ display:
                 plugin_id: default
                 advanced:
                   placeholder_text: ''
+                  collapsible: false
+                  is_secondary: false
+              eref_node_titles:
+                plugin_id: default
+                advanced:
+                  sort_options: false
+                  rewrite:
+                    filter_rewrite_values: ''
                   collapsible: false
                   is_secondary: false
       arguments:
@@ -1274,55 +1495,6 @@ display:
               1: {  }
               2: {  }
               3: {  }
-        field_crafts_skills_target_id:
-          id: field_crafts_skills_target_id
-          table: user__field_crafts_skills
-          field: field_crafts_skills_target_id
-          relationship: none
-          group_type: group
-          admin_label: ''
-          plugin_id: taxonomy_index_tid
-          operator: or
-          value: {  }
-          group: 1
-          exposed: true
-          expose:
-            operator_id: field_crafts_skills_target_id_op
-            label: 'SELECT CRAFTS'
-            description: ''
-            use_operator: false
-            operator: field_crafts_skills_target_id_op
-            operator_limit_selection: false
-            operator_list: {  }
-            identifier: field_crafts_skills_target_id
-            required: false
-            remember: false
-            multiple: false
-            remember_roles:
-              authenticated: authenticated
-              member: '0'
-              anonymous: '0'
-              content_editor: '0'
-              administrator: '0'
-            reduce: false
-          is_grouped: false
-          group_info:
-            label: ''
-            description: ''
-            identifier: ''
-            optional: true
-            widget: select
-            multiple: false
-            remember: false
-            default_group: All
-            default_group_multiple: {  }
-            group_items: {  }
-          reduce_duplicates: false
-          vid: crafts_skills
-          type: select
-          hierarchy: false
-          limit: true
-          error_message: true
         roles_target_id:
           id: roles_target_id
           table: user__roles
@@ -1366,6 +1538,56 @@ display:
             default_group_multiple: {  }
             group_items: {  }
           reduce_duplicates: false
+        eref_node_titles:
+          id: eref_node_titles
+          table: node_field_data
+          field: eref_node_titles
+          relationship: field_craft
+          group_type: group
+          admin_label: ''
+          entity_type: node
+          plugin_id: eref_node_titles
+          operator: or
+          value: {  }
+          group: 1
+          exposed: true
+          expose:
+            operator_id: ''
+            label: ''
+            description: ''
+            use_operator: false
+            operator: ''
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: field_craft
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+              member: '0'
+              anonymous: '0'
+              content_editor: '0'
+              administrator: '0'
+            reduce: 0
+          is_grouped: false
+          group_info:
+            label: ''
+            description: ''
+            identifier: ''
+            optional: true
+            widget: select
+            multiple: false
+            remember: false
+            default_group: All
+            default_group_multiple: {  }
+            group_items: {  }
+          reduce_duplicates: false
+          sort_order: '0'
+          sort_by: '1'
+          get_unpublished: '1'
+          get_filter_no_results: '1'
+          sort_bundle_order: '0'
       filter_groups:
         operator: AND
         groups:
@@ -1373,9 +1595,21 @@ display:
       defaults:
         use_ajax: false
         exposed_form: false
+        relationships: false
+        fields: false
         arguments: false
         filters: false
         filter_groups: false
+      relationships:
+        field_craft:
+          id: field_craft
+          table: user__field_craft
+          field: field_craft
+          relationship: none
+          group_type: group
+          admin_label: 'field_craft: Content'
+          plugin_id: standard
+          required: false
       use_ajax: true
       display_extenders: {  }
       path: directory-list
@@ -1385,10 +1619,9 @@ display:
         - 'languages:language_content'
         - 'languages:language_interface'
         - url
-        - user
         - user.permissions
       tags:
-        - 'config:field.storage.user.field_crafts_skills'
+        - 'config:field.storage.user.field_craft'
         - 'config:field.storage.user.field_first_name'
         - 'config:field.storage.user.field_last_name'
         - 'config:field.storage.user.user_picture'

@@ -1,0 +1,7 @@
+login_redirection:
+  member: /
+  anonymous: null
+  authenticated: /
+  content_editor: /
+  administrator: /
+exclude_urls: ''

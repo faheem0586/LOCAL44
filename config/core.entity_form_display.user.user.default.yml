@@ -132,13 +132,13 @@ third_party_settings:
       children:
         - field_first_name
         - field_last_name
+        - field_nick_name
         - account
         - field_craft
         - field_union_card_number
         - field_ssn
         - field_membership_standing
         - field_membership_status
-        - field_nick_name
       label: Account
       region: content
       parent_name: group_tabs

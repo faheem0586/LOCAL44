@@ -1,0 +1,22 @@
+uuid: a8f01d08-5bc1-4dca-9767-868b0035cbe2
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: newsletter_path
+label: 'Newsletter Path'
+type: 'canonical_entities:node'
+pattern: '/newsletter/[node:title]'
+selection_criteria:
+  44d043c7-8423-40cc-9994-56d9a99396c2:
+    id: 'entity_bundle:node'
+    negate: false
+    uuid: 44d043c7-8423-40cc-9994-56d9a99396c2
+    context_mapping:
+      node: node
+    bundles:
+      simplenews_issue: simplenews_issue
+selection_logic: and
+weight: -5
+relationships: {  }

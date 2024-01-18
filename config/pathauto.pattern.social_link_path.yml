@@ -1,0 +1,22 @@
+uuid: 08933aa7-bc10-445f-aaef-27879778aaf8
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: social_link_path
+label: 'Social Link Path'
+type: 'canonical_entities:node'
+pattern: '/social_link/[node:title]'
+selection_criteria:
+  604960c1-2323-466d-aa2b-0f541de89eb3:
+    id: 'entity_bundle:node'
+    negate: false
+    uuid: 604960c1-2323-466d-aa2b-0f541de89eb3
+    context_mapping:
+      node: node
+    bundles:
+      social_link: social_link
+selection_logic: and
+weight: -5
+relationships: {  }
