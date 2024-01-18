@@ -1,0 +1,22 @@
+uuid: e59fba06-5513-4250-b7ba-632c3dab7036
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: event_path
+label: 'Event Path'
+type: 'canonical_entities:node'
+pattern: '/event/[node:title]'
+selection_criteria:
+  97fecd88-702d-4f9f-a644-893a2a332727:
+    id: 'entity_bundle:node'
+    negate: false
+    uuid: 97fecd88-702d-4f9f-a644-893a2a332727
+    context_mapping:
+      node: node
+    bundles:
+      event: event
+selection_logic: and
+weight: -5
+relationships: {  }

@@ -1,0 +1,22 @@
+uuid: 9b6ac756-cff9-4ac7-ab93-d45d9966af4d
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: craft_path
+label: 'Craft Path'
+type: 'canonical_entities:node'
+pattern: '/craft/[node:title]'
+selection_criteria:
+  ab665dc3-2108-48d0-8b7a-7d985771bb01:
+    id: 'entity_bundle:node'
+    negate: false
+    uuid: ab665dc3-2108-48d0-8b7a-7d985771bb01
+    context_mapping:
+      node: node
+    bundles:
+      craft: craft
+selection_logic: and
+weight: -5
+relationships: {  }

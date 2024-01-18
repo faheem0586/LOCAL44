@@ -19,16 +19,27 @@
  */
 #}
 <ul class="letters">
- {% for row in rows  %}
+{% set data_alhpabets =  rows|column('link') %}
+ {# {% for alpha in range('A', 'Z' )  %}
+
+  {% endfor %} #}
+ {% for alpha in range('A', 'Z')  %}
   <li>
    {{ options.inline ? '<span' : '<div' }}
    class="views-summary views-summary-unformatted">
    {% if row.separator -%}
     {{ row.separator }}
    {%- endif %}
+   {% if alpha in data_alhpabets %}
+   {% set targetKey = data_alhpabets|keys|filter(key => data_alhpabets[key] == alpha)|first %}
+   {% set row = rows[targetKey] %}
    <a href="{{ row.url }}" {{ row.attributes.addClass(row.active ? 'is-active')|without('href') }}>{{ row.link }}</a>
    {% if options.count %}
     ({{ row.count }})
+   {% endif %}
+   {% else %}
+
+    {{ alpha }}
    {% endif %}
    {{ options.inline ? '</span>' : '</div>' }}
   </li>

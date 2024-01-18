@@ -1,0 +1,22 @@
+uuid: 1f4c8c37-7b14-453a-822b-490aaf6564a8
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: landing_page_path
+label: 'Landing Page Path'
+type: 'canonical_entities:node'
+pattern: '/landing_page/[node:title]'
+selection_criteria:
+  a55165b3-5dec-465b-8317-152a05251bb9:
+    id: 'entity_bundle:node'
+    negate: false
+    uuid: a55165b3-5dec-465b-8317-152a05251bb9
+    context_mapping:
+      node: node
+    bundles:
+      landing_page: landing_page
+selection_logic: and
+weight: -5
+relationships: {  }

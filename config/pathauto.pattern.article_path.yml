@@ -1,0 +1,22 @@
+uuid: 429c1e73-6378-4d24-adc7-ba5cbebb082b
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: article_path
+label: 'Article Path'
+type: 'canonical_entities:node'
+pattern: '/article/[node:title]'
+selection_criteria:
+  99946e7d-47f3-4ee5-ab36-f14b69ae2359:
+    id: 'entity_bundle:node'
+    negate: false
+    uuid: 99946e7d-47f3-4ee5-ab36-f14b69ae2359
+    context_mapping:
+      node: node
+    bundles:
+      article: article
+selection_logic: and
+weight: -5
+relationships: {  }

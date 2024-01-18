@@ -52,3 +52,12 @@ ul.tabs.primary li:last-child {
 .toolbar-fixed .toolbar-oriented .toolbar-bar {
  z-index: 100000;
 }
+
+input#edit-name {
+  width: 100%;
+  background: none;
+  border: 1px solid var(--blue-primary);
+  height: 50px;
+  line-height: 28px;
+  padding: 10px;
+}
