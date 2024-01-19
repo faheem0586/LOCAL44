@@ -8,6 +8,7 @@ dependencies:
     - field.storage.user.field_last_name
     - field.storage.user.field_nick_name
     - field.storage.user.user_picture
+    - image.style.directory_profile_picture
     - user.role.member
   module:
     - better_exposed_filters
@@ -495,7 +496,7 @@ display:
           type: image
           settings:
             image_link: ''
-            image_style: ''
+            image_style: directory_profile_picture
             image_loading:
               attribute: lazy
           group_column: ''
@@ -1168,7 +1169,7 @@ display:
           type: image
           settings:
             image_link: ''
-            image_style: ''
+            image_style: directory_profile_picture
             image_loading:
               attribute: lazy
           group_column: ''

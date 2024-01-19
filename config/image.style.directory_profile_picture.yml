@@ -1,0 +1,14 @@
+uuid: 3490be16-2300-4a36-b630-b41dcb44cc6a
+langcode: en
+status: true
+dependencies: {  }
+name: directory_profile_picture
+label: 'Directory Profile Picture'
+effects:
+  126b817b-83ef-457e-82f6-d8e2f4b96360:
+    uuid: 126b817b-83ef-457e-82f6-d8e2f4b96360
+    id: image_resize
+    weight: 1
+    data:
+      width: 303
+      height: 303
