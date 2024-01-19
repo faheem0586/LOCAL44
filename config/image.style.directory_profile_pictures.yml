@@ -1,0 +1,14 @@
+uuid: eda734fe-2fa2-47bd-be58-2bf7ec8c56a8
+langcode: en
+status: true
+dependencies: {  }
+name: directory_profile_pictures
+label: 'Directory Profile Pictures'
+effects:
+  bd38075e-6b4f-4b92-a4a3-953048bc8891:
+    uuid: bd38075e-6b4f-4b92-a4a3-953048bc8891
+    id: image_resize
+    weight: 1
+    data:
+      width: 303
+      height: 303

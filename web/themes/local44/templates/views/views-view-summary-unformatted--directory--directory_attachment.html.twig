@@ -20,9 +20,11 @@
 #}
 <ul class="letters">
 {% set data_alhpabets =  rows|column('link') %}
- {# {% for alpha in range('A', 'Z' )  %}
-
-  {% endfor %} #}
+ <li>
+ <span class="views-summary views-summary-unformatted">
+  <a href="/directory-list/" tabindex="-1">All</a>{{'&nbsp&nbsp&nbsp |' }}
+ </span>
+</li>
  {% for alpha in range('A', 'Z')  %}
   <li>
    {{ options.inline ? '<span' : '<div' }}

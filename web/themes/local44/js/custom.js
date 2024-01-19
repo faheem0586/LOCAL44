@@ -68,9 +68,8 @@
     changeDirectoryView: function () {
 
       const bodyTag = $('body');
-      const listIcon = $('.list-icon');
 
-      listIcon.on('click', function (e) {
+      $(once('list-icon', '.list-icon')).on('click', function (e) {
 
         e.preventDefault();
 
