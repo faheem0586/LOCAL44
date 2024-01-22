@@ -1,0 +1,35 @@
+uuid: b2d6d096-5362-456e-b5a2-53fa798cd647
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.news
+  module:
+    - content_access
+    - node
+    - system
+    - toolbar
+    - tour
+id: news_editor
+label: 'News Editor'
+weight: 4
+is_admin: null
+permissions:
+  - 'access administration pages'
+  - 'access content overview'
+  - 'access toolbar'
+  - 'access tour'
+  - 'create news content'
+  - 'delete any news content'
+  - 'delete news revisions'
+  - 'delete own news content'
+  - 'edit any news content'
+  - 'edit own news content'
+  - 'grant content access'
+  - 'grant own content access'
+  - 'revert all revisions'
+  - 'revert news revisions'
+  - 'view all revisions'
+  - 'view news revisions'
+  - 'view own unpublished content'
+  - 'view the administration theme'

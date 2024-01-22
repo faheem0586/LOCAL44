@@ -7,6 +7,7 @@ dependencies:
     - field.field.node.news.field_category
     - field.field.node.news.field_date
     - field.field.node.news.field_media_image
+    - field.field.node.news.field_pdf_document
     - field.field.node.news.field_tags
     - node.type.news
   module:
@@ -50,6 +51,13 @@ content:
   field_media_image:
     type: media_library_widget
     weight: 1
+    region: content
+    settings:
+      media_types: {  }
+    third_party_settings: {  }
+  field_pdf_document:
+    type: media_library_widget
+    weight: 26
     region: content
     settings:
       media_types: {  }

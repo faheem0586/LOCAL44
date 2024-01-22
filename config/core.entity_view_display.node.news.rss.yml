@@ -8,6 +8,7 @@ dependencies:
     - field.field.node.news.field_category
     - field.field.node.news.field_date
     - field.field.node.news.field_media_image
+    - field.field.node.news.field_pdf_document
     - field.field.node.news.field_tags
     - node.type.news
   module:
@@ -54,5 +55,6 @@ content:
     weight: 2
     region: content
 hidden:
+  field_pdf_document: true
   field_tags: true
   links: true
