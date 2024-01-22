@@ -4,6 +4,7 @@
       this.showMore(context);
       this.categoryFilter();
       this.changeDirectoryView();
+      this.autoSubmit();
     },
 
     /*
@@ -60,6 +61,13 @@
         $('.js-form-item-field-category-target-id .form-select').val(tid).trigger('change');
 
       });
+    },
+// Craft submit form
+    autoSubmit: function(){
+      $('.js-craft-submit').on('change', function () {
+          $(this).closest('form').find('[type="submit"]').click();
+      })
+
     },
 
     /*
