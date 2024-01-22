@@ -8,6 +8,7 @@ dependencies:
     - field.storage.user.field_last_name
     - field.storage.user.field_nick_name
     - field.storage.user.user_picture
+    - image.style.directory_profile_picture
     - user.role.member
   module:
     - better_exposed_filters
@@ -495,7 +496,7 @@ display:
           type: image
           settings:
             image_link: ''
-            image_style: ''
+            image_style: directory_profile_picture
             image_loading:
               attribute: lazy
           group_column: ''
@@ -823,7 +824,7 @@ display:
           text_input_required_format: full_html
           bef:
             general:
-              autosubmit: true
+              autosubmit: false
               autosubmit_exclude_textfield: false
               autosubmit_textfield_delay: 500
               autosubmit_hide: true
@@ -1114,6 +1115,7 @@ display:
     display_plugin: page
     position: 1
     display_options:
+      enabled: true
       fields:
         user_picture:
           id: user_picture
@@ -1168,7 +1170,7 @@ display:
           type: image
           settings:
             image_link: ''
-            image_style: ''
+            image_style: directory_profile_picture
             image_loading:
               attribute: lazy
           group_column: ''

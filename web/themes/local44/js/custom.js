@@ -4,6 +4,7 @@
       this.showMore(context);
       this.categoryFilter();
       this.changeDirectoryView();
+      this.autoSubmit();
     },
 
     /*
@@ -61,6 +62,13 @@
 
       });
     },
+// Craft submit form
+    autoSubmit: function(){
+      $('.js-craft-submit').on('change', function () {
+          $(this).closest('form').find('[type="submit"]').click();
+      })
+
+    },
 
     /*
      Change the Directory between list to grid view
@@ -68,9 +76,8 @@
     changeDirectoryView: function () {
 
       const bodyTag = $('body');
-      const listIcon = $('.list-icon');
 
-      listIcon.on('click', function (e) {
+      $(once('list-icon', '.list-icon')).on('click', function (e) {
 
         e.preventDefault();
 

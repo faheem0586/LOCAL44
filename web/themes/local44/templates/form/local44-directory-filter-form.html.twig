@@ -1,4 +1,4 @@
-{{ form|without('field_first_name_value', 'field_craft') }}
+{{ form|without('field_first_name_value', 'field_craft', 'actions') }}
 <div class="form-area">
   <div class="container">
     <div class="holder">
@@ -13,7 +13,7 @@
             {{ form.field_first_name_value }}
           </div>
           <div class="btn-holder">
-            <button class="button" type="button">Search</button>
+            {{ form.actions}}
           </div>
         </div>
         <div class="members-crafts">
@@ -25,7 +25,7 @@
               <button class="dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside">
                 Select crafts
               </button>
-              <ul class="dropdown-menu">
+              <ul class="dropdown-menu js-craft-submit">
 
                 {% for index, label in form.field_craft['#options'] %}
                   {% if index != 'All' %}
