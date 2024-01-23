@@ -13,6 +13,7 @@
 function local44_bundle_form_alter(&$form, FormStateInterface $form_state, $form_id) {
   // Check if the form is the user edit form.
   if ($form_id == 'user_form' || $form_id == 'user_register_form') {
+    $form['account']['mail']['#required'] = true;
     $fields_to_check = [
       'field_craft',
       'field_ssn',
