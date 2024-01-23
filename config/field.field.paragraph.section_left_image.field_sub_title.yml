@@ -1,18 +1,18 @@
-uuid: 78b98a3b-a2a0-44d0-a261-e3557644c2c1
+uuid: 3429780d-d072-460e-9265-6750c6572c31
 langcode: en
 status: true
 dependencies:
   config:
-    - field.storage.paragraph.field_title_formatted
+    - field.storage.paragraph.field_sub_title
     - filter.format.basic_html
-    - paragraphs.paragraphs_type.content_para_1
+    - paragraphs.paragraphs_type.section_left_image
   module:
     - text
-id: paragraph.content_para_1.field_title_formatted
-field_name: field_title_formatted
+id: paragraph.section_left_image.field_sub_title
+field_name: field_sub_title
 entity_type: paragraph
-bundle: content_para_1
-label: Title
+bundle: section_left_image
+label: 'Sub Title'
 description: ''
 required: false
 translatable: false

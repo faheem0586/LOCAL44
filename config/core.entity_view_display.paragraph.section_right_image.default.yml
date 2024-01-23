@@ -1,20 +1,20 @@
-uuid: 13d3b8f3-7315-4491-bd93-b6bb20e0aecf
+uuid: e6ca0884-8296-4335-ab7b-b8d0cb2e6143
 langcode: en
 status: true
 dependencies:
   config:
-    - field.field.paragraph.content_para_2.field_content
-    - field.field.paragraph.content_para_2.field_image
-    - field.field.paragraph.content_para_2.field_sub_title
-    - field.field.paragraph.content_para_2.field_title_formatted
-    - field.field.paragraph.content_para_2.field_view_more
-    - paragraphs.paragraphs_type.content_para_2
+    - field.field.paragraph.section_right_image.field_content
+    - field.field.paragraph.section_right_image.field_image
+    - field.field.paragraph.section_right_image.field_sub_title
+    - field.field.paragraph.section_right_image.field_title
+    - field.field.paragraph.section_right_image.field_view_more
+    - paragraphs.paragraphs_type.section_right_image
   module:
     - link
     - text
-id: paragraph.content_para_2.default
+id: paragraph.section_right_image.default
 targetEntityType: paragraph
-bundle: content_para_2
+bundle: section_right_image
 mode: default
 content:
   field_content:
@@ -40,12 +40,13 @@ content:
     third_party_settings: {  }
     weight: 4
     region: content
-  field_title_formatted:
-    type: text_default
+  field_title:
+    type: string
     label: hidden
-    settings: {  }
+    settings:
+      link_to_entity: false
     third_party_settings: {  }
-    weight: 2
+    weight: 0
     region: content
   field_view_more:
     type: link

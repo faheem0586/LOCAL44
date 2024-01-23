@@ -1,21 +1,21 @@
-uuid: 774e24f8-57b2-42c1-a04a-d32faef25d06
+uuid: 214ede07-5937-42ea-a3c1-722386c3ea14
 langcode: en
 status: true
 dependencies:
   config:
-    - field.field.paragraph.content_para_2.field_content
-    - field.field.paragraph.content_para_2.field_image
-    - field.field.paragraph.content_para_2.field_sub_title
-    - field.field.paragraph.content_para_2.field_title_formatted
-    - field.field.paragraph.content_para_2.field_view_more
-    - paragraphs.paragraphs_type.content_para_2
+    - field.field.paragraph.section_left_image.field_content
+    - field.field.paragraph.section_left_image.field_image
+    - field.field.paragraph.section_left_image.field_sub_title
+    - field.field.paragraph.section_left_image.field_title_formatted
+    - field.field.paragraph.section_left_image.field_view_more
+    - paragraphs.paragraphs_type.section_left_image
   module:
     - link
     - media_library
     - text
-id: paragraph.content_para_2.default
+id: paragraph.section_left_image.default
 targetEntityType: paragraph
-bundle: content_para_2
+bundle: section_left_image
 mode: default
 content:
   field_content:

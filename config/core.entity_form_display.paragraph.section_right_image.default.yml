@@ -1,21 +1,21 @@
-uuid: eafdd802-7384-4364-839a-674d27e7869d
+uuid: 4b445532-0314-4ded-948a-d0d5ed47c6c8
 langcode: en
 status: true
 dependencies:
   config:
-    - field.field.paragraph.content_para_1.field_content
-    - field.field.paragraph.content_para_1.field_image
-    - field.field.paragraph.content_para_1.field_sub_title
-    - field.field.paragraph.content_para_1.field_title_formatted
-    - field.field.paragraph.content_para_1.field_view_more
-    - paragraphs.paragraphs_type.content_para_1
+    - field.field.paragraph.section_right_image.field_content
+    - field.field.paragraph.section_right_image.field_image
+    - field.field.paragraph.section_right_image.field_sub_title
+    - field.field.paragraph.section_right_image.field_title
+    - field.field.paragraph.section_right_image.field_view_more
+    - paragraphs.paragraphs_type.section_right_image
   module:
     - link
     - media_library
     - text
-id: paragraph.content_para_1.default
+id: paragraph.section_right_image.default
 targetEntityType: paragraph
-bundle: content_para_1
+bundle: section_right_image
 mode: default
 content:
   field_content:
@@ -41,9 +41,9 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
-  field_title_formatted:
-    type: text_textfield
-    weight: 1
+  field_title:
+    type: string_textfield
+    weight: 0
     region: content
     settings:
       size: 60

@@ -1,15 +1,15 @@
-uuid: fe0c3684-c63e-415a-a666-79dc23f6b696
+uuid: 98979130-d13e-489c-9b2d-75bb395d4187
 langcode: en
 status: true
 dependencies:
   config:
     - field.storage.paragraph.field_image
     - media.type.image
-    - paragraphs.paragraphs_type.content_para_2
-id: paragraph.content_para_2.field_image
+    - paragraphs.paragraphs_type.section_right_image
+id: paragraph.section_right_image.field_image
 field_name: field_image
 entity_type: paragraph
-bundle: content_para_2
+bundle: section_right_image
 label: Image
 description: ''
 required: true

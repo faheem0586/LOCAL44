@@ -1,17 +1,17 @@
-uuid: 266186f8-cdfd-4f27-8a37-0182b994742b
+uuid: 8b5602d3-7dfe-4299-a100-1bbcbdd4fa82
 langcode: en
 status: true
 dependencies:
   config:
     - field.storage.paragraph.field_title_formatted
     - filter.format.basic_html
-    - paragraphs.paragraphs_type.content_para_2
+    - paragraphs.paragraphs_type.section_left_image
   module:
     - text
-id: paragraph.content_para_2.field_title_formatted
+id: paragraph.section_left_image.field_title_formatted
 field_name: field_title_formatted
 entity_type: paragraph
-bundle: content_para_2
+bundle: section_left_image
 label: Title
 description: ''
 required: false

@@ -1,17 +1,17 @@
-uuid: b983ade3-413f-4023-8e9d-3a4edfa805be
+uuid: 007a633f-bc0a-4a09-b979-91d74b8065d4
 langcode: en
 status: true
 dependencies:
   config:
     - field.storage.paragraph.field_content
     - filter.format.full_html
-    - paragraphs.paragraphs_type.content_para_1
+    - paragraphs.paragraphs_type.section_right_image
   module:
     - text
-id: paragraph.content_para_1.field_content
+id: paragraph.section_right_image.field_content
 field_name: field_content
 entity_type: paragraph
-bundle: content_para_1
+bundle: section_right_image
 label: Content
 description: ''
 required: true

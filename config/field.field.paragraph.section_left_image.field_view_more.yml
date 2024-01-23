@@ -1,16 +1,16 @@
-uuid: eeae4f88-e52f-485d-baea-1fd772bf4b7f
+uuid: 6c43dc45-c637-48c5-b7d3-e5ce86a1a574
 langcode: en
 status: true
 dependencies:
   config:
     - field.storage.paragraph.field_view_more
-    - paragraphs.paragraphs_type.content_para_1
+    - paragraphs.paragraphs_type.section_left_image
   module:
     - link
-id: paragraph.content_para_1.field_view_more
+id: paragraph.section_left_image.field_view_more
 field_name: field_view_more
 entity_type: paragraph
-bundle: content_para_1
+bundle: section_left_image
 label: 'View More'
 description: ''
 required: false
