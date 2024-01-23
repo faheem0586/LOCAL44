@@ -1,0 +1,24 @@
+uuid: c73bffb8-2d8c-446f-bbdd-be415101387d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_sub_title
+    - filter.format.basic_html
+    - paragraphs.paragraphs_type.content_para_2
+  module:
+    - text
+id: paragraph.content_para_2.field_sub_title
+field_name: field_sub_title
+entity_type: paragraph
+bundle: content_para_2
+label: 'Sub Title'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - basic_html
+field_type: text

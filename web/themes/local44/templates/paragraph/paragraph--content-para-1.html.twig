@@ -1,4 +1,5 @@
-<section class="section about">
+
+<section class="left-img-section">
   <div class="right-icon">
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -34,7 +35,12 @@
       </div>
       <div class="col-lg-6">
         <div class="text">
-          <h2>{{ paragraph.field_title_formatted.value | raw }}</h2>
+          <h2>
+            {{ paragraph.field_title_formatted.value | raw }}
+            {% if content.field_sub_title %}
+              <span>{{ content.field_sub_title.0['#text'] | raw }}</span>
+            {% endif %}
+          </h2>
           {{ content.field_content }}
 
           {# Check if the link field exists before rendering it #}

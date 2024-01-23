@@ -1,4 +1,8 @@
-<section class="section members emmy">
+
+<section class="right-img-section">
+  <div class="icon-left-bottom">
+    <img src="images/img8.png" alt="" />
+  </div>
   <div class="container">
     <div class="row">
       <div class="col-lg-5 order-lg-2">
@@ -12,6 +16,9 @@
         <div class="text">
           <h2>
             {{ paragraph.field_title_formatted.value | raw }}
+            {% if content.field_sub_title %}
+              <span>{{ content.field_sub_title.0['#text'] | raw }}</span>
+            {% endif %}
           </h2>
 
           {{ content.field_content }}
