@@ -1,0 +1,23 @@
+uuid: 0686185c-d54f-4b26-b7b5-08a81d3bc549
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.home_awards
+    - field.storage.block_content.field_link
+  module:
+    - link
+id: block_content.home_awards.field_link
+field_name: field_link
+entity_type: block_content
+bundle: home_awards
+label: Link
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 1
+  link_type: 17
+field_type: link

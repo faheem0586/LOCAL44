@@ -5,7 +5,10 @@ dependencies:
   config:
     - block_content.type.home_awards
     - field.field.block_content.home_awards.body
+    - field.field.block_content.home_awards.field_link
+    - field.field.block_content.home_awards.field_section_title
   module:
+    - link
     - text
 id: block_content.home_awards.default
 targetEntityType: block_content
@@ -14,13 +17,29 @@ mode: default
 content:
   body:
     type: text_textarea_with_summary
-    weight: 26
+    weight: 2
     region: content
     settings:
       rows: 9
       summary_rows: 3
       placeholder: ''
       show_summary: false
+    third_party_settings: {  }
+  field_link:
+    type: link_default
+    weight: 3
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_section_title:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
     third_party_settings: {  }
   info:
     type: string_textfield

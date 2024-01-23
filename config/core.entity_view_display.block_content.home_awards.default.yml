@@ -5,7 +5,10 @@ dependencies:
   config:
     - block_content.type.home_awards
     - field.field.block_content.home_awards.body
+    - field.field.block_content.home_awards.field_link
+    - field.field.block_content.home_awards.field_section_title
   module:
+    - link
     - text
 id: block_content.home_awards.default
 targetEntityType: block_content
@@ -16,6 +19,26 @@ content:
     type: text_default
     label: hidden
     settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_link:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_section_title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
     third_party_settings: {  }
     weight: 0
     region: content

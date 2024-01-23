@@ -1,6 +1,6 @@
 <section class="section awards">
   <h1 class="section-heading">
-    AWARDS
+    {{ content.field_section_title }}
     <svg
       xmlns="http://www.w3.org/2000/svg"
       width="200"
@@ -19,18 +19,10 @@
     <div class="row">
       <div class="col-lg-6">
         <div class="text">
-          <p>
-            Convallis volutpat felis nunc amet nibh. Nec ut nibh vivamus
-            vel. Massa sit libero blandit quis et purus dictumst etiam
-            mauris. Fermentum praesent integer faucibus fermentum
-            aliquet. Fringilla aliquet non morbi sit.
-          </p>
-          <p>
-            Cursus volutpat turpis nullam vestibulum bibendum dictum
-            rutrum. Mauris sem lorem nisl diam lacus sodales purus sed.
-            Quis volutpat nulla justo leo curabitur nec erat.
-          </p>
-          <a href="#" class="button">View More</a>
+          {{ content.body }}
+          {% if content.field_link.0['#url'] %}
+            <a href="{{ content.field_link.0['#url']}}" class="button">{{ content.field_link.0['#title'] | default('View More') }}</a>
+          {% endif %}
         </div>
       </div>
       <div class="col-lg-6">
