@@ -6,7 +6,7 @@ dependencies:
     - field.field.paragraph.section_right_image.field_content
     - field.field.paragraph.section_right_image.field_image
     - field.field.paragraph.section_right_image.field_sub_title
-    - field.field.paragraph.section_right_image.field_title
+    - field.field.paragraph.section_right_image.field_title_formatted
     - field.field.paragraph.section_right_image.field_view_more
     - paragraphs.paragraphs_type.section_right_image
   module:
@@ -40,13 +40,12 @@ content:
     third_party_settings: {  }
     weight: 4
     region: content
-  field_title:
-    type: string
+  field_title_formatted:
+    type: text_default
     label: hidden
-    settings:
-      link_to_entity: false
+    settings: {  }
     third_party_settings: {  }
-    weight: 0
+    weight: 2
     region: content
   field_view_more:
     type: link

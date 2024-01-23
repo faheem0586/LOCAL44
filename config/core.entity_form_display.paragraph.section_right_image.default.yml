@@ -6,7 +6,7 @@ dependencies:
     - field.field.paragraph.section_right_image.field_content
     - field.field.paragraph.section_right_image.field_image
     - field.field.paragraph.section_right_image.field_sub_title
-    - field.field.paragraph.section_right_image.field_title
+    - field.field.paragraph.section_right_image.field_title_formatted
     - field.field.paragraph.section_right_image.field_view_more
     - paragraphs.paragraphs_type.section_right_image
   module:
@@ -41,9 +41,9 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
-  field_title:
-    type: string_textfield
-    weight: 0
+  field_title_formatted:
+    type: text_textfield
+    weight: 1
     region: content
     settings:
       size: 60
