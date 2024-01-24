@@ -35,7 +35,7 @@ dependencies:
     - field.field.user.user.field_work_phone
     - field.field.user.user.field_zip
     - field.field.user.user.user_picture
-    - image.style.thumbnail
+    - image.style.user_profile
   module:
     - entity_reference_revisions
     - file
@@ -233,7 +233,7 @@ content:
     label: hidden
     settings:
       image_link: content
-      image_style: thumbnail
+      image_style: user_profile
       image_loading:
         attribute: lazy
     third_party_settings: {  }
