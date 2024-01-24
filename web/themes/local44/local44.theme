@@ -17,6 +17,39 @@ function local44_preprocess_page(array &$variables)
   $variables['company_phone'] = theme_get_setting('local44_company_phone');
   $variables['company_email'] = theme_get_setting('local44_company_email');
   $variables['site_copyright'] = theme_get_setting('local44_site_copyright');
+
+  // Add a flag "is_general_page" for general pages only.
+  $variables['is_general_page'] = local44_is_general_page();
+
+  // Add page title variable.
+  $request = \Drupal::request();
+  $route_match = \Drupal::routeMatch();
+  $variables['title'] = \Drupal::service('title_resolver')->getTitle($request, $route_match->getRouteObject());
+}
+
+/**
+ * Check if it's a general page or not.
+ */
+function local44_is_general_page() {
+ // Return false if it's the front page.
+ if (\Drupal::service('path.matcher')->isFrontPage()) {
+  return FALSE;
+ }
+
+ // Return false if it's the user page.
+ $route_name = \Drupal::routeMatch()->getRouteName();
+ if (in_array($route_name, ['entity.user.canonical'])) {
+  return FALSE;
+ }
+
+ // Return false if it's "landing_page", "news", or "event" page.
+ if ($node = \Drupal::routeMatch()->getParameter('node')) {
+   $node_type = $node->getType();
+   if (in_array($node_type, ['news', 'event', 'landing_page'])) {
+     return FALSE;
+   }
+ }
+ return TRUE;
 }
 
 
