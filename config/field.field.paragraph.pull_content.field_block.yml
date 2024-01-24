@@ -25,4 +25,5 @@ settings:
       'views_block:events-block_1': 'views_block:events-block_1'
       'views_block:reels-block_list_reels': 'views_block:reels-block_list_reels'
       'views_block:news-block_1': 'views_block:news-block_1'
+      'views_block:staff-block_1': 'views_block:staff-block_1'
 field_type: block_field

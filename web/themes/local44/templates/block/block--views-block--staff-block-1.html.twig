@@ -1,0 +1,19 @@
+
+<div class="office-staff-page">
+  <div class="page-holder">
+    <div class="icon-left">
+      <img src="{{ drupal_url(active_theme_path() ~ '/images/img10.png', {absolute: true}) }}" alt="" />
+    </div>
+    <div class="icon-right">
+      <img src="{{ drupal_url(active_theme_path() ~ '/images/img3.png', {absolute: true}) }}" alt="" />
+    </div>
+    <div class="container">
+      <div class="holder">
+        {% block content %}
+          {{ content }}
+        {% endblock %}
+      </div>
+    </div>
+  </div>
+
+</div>
