@@ -3,9 +3,12 @@ langcode: en
 status: true
 dependencies:
   config:
+    - media.type.document
+    - media.type.image
     - node.type.news
   module:
     - content_access
+    - media
     - node
     - system
     - toolbar
@@ -19,11 +22,18 @@ permissions:
   - 'access content overview'
   - 'access toolbar'
   - 'access tour'
+  - 'create document media'
+  - 'create image media'
+  - 'create media'
   - 'create news content'
   - 'delete any news content'
   - 'delete news revisions'
+  - 'delete own document media'
+  - 'delete own image media'
   - 'delete own news content'
   - 'edit any news content'
+  - 'edit own document media'
+  - 'edit own image media'
   - 'edit own news content'
   - 'grant content access'
   - 'grant own content access'
