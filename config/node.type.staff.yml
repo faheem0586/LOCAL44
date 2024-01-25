@@ -1,0 +1,18 @@
+uuid: c988570c-2d3a-4e29-b152-e02b61071b95
+langcode: en
+status: true
+dependencies:
+  module:
+    - menu_ui
+third_party_settings:
+  menu_ui:
+    available_menus:
+      - main
+    parent: 'main:'
+name: Staff
+type: staff
+description: 'Office staff members'
+help: ''
+new_revision: true
+preview_mode: 1
+display_submitted: true

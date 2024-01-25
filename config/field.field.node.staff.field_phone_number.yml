@@ -1,0 +1,24 @@
+uuid: 4c5eaa94-7d2b-4142-942a-58d6a985bb2b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_phone_number
+    - node.type.staff
+  module:
+    - phone_number
+id: node.staff.field_phone_number
+field_name: field_phone_number
+entity_type: node
+bundle: staff
+label: 'Phone Number'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_countries: {  }
+  allowed_types: {  }
+  extension_field: false
+field_type: phone_number
