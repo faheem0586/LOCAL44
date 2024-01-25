@@ -1,0 +1,15 @@
+uuid: 4ebb6a0b-a58b-47e4-9158-5dcb390cc76d
+langcode: en
+status: true
+dependencies: {  }
+name: user_profile
+label: 'User Profile'
+effects:
+  c457f94f-5582-4257-b320-e098ca89ff8f:
+    uuid: c457f94f-5582-4257-b320-e098ca89ff8f
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 196
+      height: 196
+      anchor: center-center
