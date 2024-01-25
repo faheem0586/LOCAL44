@@ -6,6 +6,9 @@
  */
 
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Messenger\MessengerInterface;
+use Drupal\Core\Url;
+
 
 /**
  * Implements hook_preprocessor_page().
@@ -77,10 +80,14 @@ function local44_form_alter(&$form, FormStateInterface $form_state, $form_id)
       // $form['name']['#type'] = 'email';
       unset($form['name']['#description']);
       unset($form['pass']['#description']);
+      // Add a custom validation for the user login form.
+      $form['#validate'][] = 'local44_user_login_form_validate';
       break;
     case 'local44_misc_user_login_form':
       $form['#theme'] = 'local44_user_dropdown_login_form';
       $form['actions']['submit']['#value'] = t('LOGIN');
+      // Add a custom validation for the user login form.
+      $form['#validate'][] = 'local44_user_login_form_validate';
       unset($form['name']['#description']);
       unset($form['pass']['#description']);
       break;
@@ -108,5 +115,22 @@ function local44_form_alter(&$form, FormStateInterface $form_state, $form_id)
     case 'user_form':
       $form['#attached']['library'][] = 'local44/editprofile';
       break;
+  }
+}
+
+/**
+ * Custom validation handler for the user login form.
+ */
+function local44_user_login_form_validate(&$form, FormStateInterface $form_state) {
+  $name = $form_state->getValue('name');
+  $pass = $form_state->getValue('pass');
+
+  // Get the user entity by username.
+  $user = user_load_by_name($name);
+
+  // Check if the user exists and the password is correct.
+  if ($user && \Drupal::service('password')->check($pass, $user->getPassword())) {
+    // Successful login, display a success message.
+    \Drupal::messenger()->addMessage(t('Login successful'), 'status');
   }
 }
