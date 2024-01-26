@@ -71,7 +71,7 @@
 <div class="col-md-6 list-wrapper">
   <div class="news-info">
     <div class="time-tag">
-      <time datetime="2023-11-27">{{content.field_date.0['#text']|date('d M Y')}}</time>
+      <time datetime="{{ content.field_date.0['#attributes']['datetime']|date('Y-m-d') }}">{{content.field_date.0['#attributes']['datetime']|date('d M Y')}}</time>
       <span class="tag news-tag">{{ content.field_category[0]['#title'] }}</span>
     </div>
     <div class="overflow-hidden">
