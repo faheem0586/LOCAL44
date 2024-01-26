@@ -622,6 +622,11 @@ img {
   font-weight: 700;
 }
 
+.left-img-section h2 span {
+  display: block;
+  font-size: 24px;
+}
+
 .right-img-section .button,
 .left-img-section .button,
 .about .button {
@@ -4800,6 +4805,212 @@ img {
   line-height: 30px;
 }
 
+.crafts-detail-page .page-holder {
+  position: relative;
+  padding: 50px 0;
+}
+
+.crafts-detail-page .page-holder .icon-left {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: -1;
+}
+
+.crafts-detail-page .page-holder .icon-left img {
+  width: 60%;
+}
+
+.crafts-detail-page .page-holder .icon-right-center {
+  position: absolute;
+  right: 0;
+  text-align: right;
+  top: 40%;
+  z-index: -1;
+}
+
+.crafts-detail-page .page-holder .icon-right-center img {
+  width: 60%;
+}
+
+.right-circle-section {
+  padding: 50px 0;
+}
+
+.right-circle-section .circle {
+  border-radius: 100%;
+  background-color: #cdcdcd;
+  width: 1023px;
+  height: 1023px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.office-staff-page {
+  padding-bottom: 100px;
+}
+
+.office-staff-page .banner {
+  overflow: hidden;
+  background: url(../images/bg-office-staff-banner.jpg) no-repeat
+    var(--blue-primary);
+  background-size: cover;
+  background-position: center bottom;
+  padding: 50px 0 0;
+  min-height: 800px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.office-staff-page .banner h1 {
+  position: relative;
+  z-index: 1;
+}
+
+.office-staff-page .banner h1:before {
+  content: "";
+  z-index: -1;
+  background-color: var(--black);
+  filter: blur(50px);
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+}
+
+.office-staff-page .page-holder {
+  position: relative;
+}
+
+.office-staff-page .icon-left {
+  position: absolute;
+  left: 0;
+  top: 10%;
+  z-index: -1;
+}
+
+.office-staff-page .icon-left img {
+  width: 60%;
+}
+
+.office-staff-page .icon-right {
+  position: absolute;
+  right: 0;
+  text-align: right;
+  bottom: 15%;
+  z-index: -1;
+}
+
+.office-staff-page .icon-right img {
+  width: 60%;
+}
+
+.office-staff-page .page-holder .holder {
+  max-width: 1272px;
+  margin: 0 auto;
+}
+
+.office-staff-list {
+  list-style: none;
+  padding: 10px 0;
+  margin: 0 -40px;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.office-staff-list li {
+  width: 33.33%;
+  padding: 40px;
+}
+
+.office-staff-list .img-holder {
+  position: relative;
+  padding: 40px;
+  margin-bottom: 15px;
+}
+
+.office-staff-list .img-holder:before,
+.office-staff-list .img-holder:after {
+  content: "";
+  position: absolute;
+  border: 1px solid var(--blue-primary);
+  left: 0;
+  top: 60px;
+  bottom: 20px;
+  right: 80px;
+  z-index: -1;
+}
+
+.office-staff-list .img-holder:after {
+  left: 80px;
+  top: 0;
+  right: 0;
+  bottom: 80px;
+}
+
+.office-staff-list .img:before,
+.office-staff-list .img:after {
+  content: "";
+  position: absolute;
+  border: 1px solid var(--yello-secondary);
+  top: 80px;
+  left: 20px;
+  bottom: 0;
+  right: 60px;
+  z-index: -1;
+}
+
+.office-staff-list .img:after {
+  top: 20px;
+  left: 60px;
+  right: 20px;
+  bottom: 60px;
+}
+
+.office-staff-list img {
+  display: block;
+  width: 100%;
+}
+
+.office-staff-list .info {
+  padding: 0 40px;
+}
+
+.office-staff-list .name {
+  color: var(--blue-primary);
+  font-family: var(--oswald-font);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 123.077%;
+  text-transform: uppercase;
+  margin: 0 0 5px;
+}
+
+.office-staff-list .email {
+  display: block;
+}
+
+.office-staff-list .email a {
+  color: var(--yello-secondary);
+  text-decoration: none;
+}
+
+.office-staff-list .email a:hover {
+  color: var(--blue-primary);
+}
+
+.office-staff-list .contact-number {
+  color: var(--gray-2);
+  text-decoration: none;
+}
+
+.office-staff-list .contact-number:hover {
+  color: var(--blue-primary);
+}
+
 @media (max-width: 1920px) {
   .login-page .img {
     margin-right: -6px;
@@ -5017,6 +5228,14 @@ img {
   .crafts-detail-page .img-text .img-area {
     margin-right: -10px;
   }
+
+  .office-staff-list {
+    margin: 0 -30px;
+  }
+
+  .office-staff-list li {
+    padding: 30px;
+  }
 }
 
 @media (max-width: 1199.98px) {
@@ -5101,6 +5320,9 @@ img {
   .news-page .icon-center-right img,
   .general-page .page-holder .icon-center-right img,
   .about-us .about .right-bottom-icon img,
+  .crafts-detail-page .page-holder .icon-right-center img,
+  .office-staff-page .icon-left img,
+  .office-staff-page .icon-right img,
   .news .right-icon img {
     width: 50%;
   }
@@ -5156,6 +5378,10 @@ img {
   }
 
   .awards-page .banner {
+    min-height: 600px;
+  }
+
+  .office-staff-page .banner {
     min-height: 600px;
   }
 
@@ -5360,6 +5586,8 @@ img {
   .newsreel-page .icon-left img,
   .general-page .page-holder .icon-top-left img,
   .about-us .our-mission .left-icon img,
+  .crafts-detail-page .page-holder .icon-left img,
+  .office-staff-page .icon-left img,
   .we-represent .left-icon img {
     width: 40%;
   }
@@ -5460,6 +5688,10 @@ img {
   }
 
   .awards-page .banner {
+    min-height: 400px;
+  }
+
+  .office-staff-page .banner {
     min-height: 400px;
   }
 
@@ -5676,6 +5908,10 @@ img {
   .crafts-detail-page .img-text h2 {
     font-size: 36px;
   }
+
+  .office-staff-list li {
+    width: 50%;
+  }
 }
 
 @media (max-width: 767.98px) {
@@ -5775,6 +6011,9 @@ img {
   .news-page .icon-center-right img,
   .general-page .page-holder .icon-center-right img,
   .about-us .about .right-bottom-icon img,
+  .crafts-detail-page .page-holder .icon-right-center img,
+  .office-staff-page .icon-left img,
+  .office-staff-page .icon-right img,
   .news .right-icon img {
     width: 30%;
   }
@@ -5958,6 +6197,10 @@ img {
   }
 
   .awards-page .banner {
+    min-height: 200px;
+  }
+
+  .office-staff-page .banner {
     min-height: 200px;
   }
 
@@ -6282,6 +6525,7 @@ img {
     right: -19px;
   }
 
+  .left-img-section h2 span,
   .right-img-section h2 span {
     font-size: 18px;
   }
@@ -6517,19 +6761,60 @@ img {
   .left-img-section {
     padding: 50px 0;
   }
-}
 
-.content-para-2 h2 {
-  text-transform: uppercase;
-  color: var(--blue-primary);
-  font-family: var(--poppins-font);
-  font-size: 40px;
-  font-weight: 700;
-}
+  .office-staff-page {
+    padding-bottom: 50px;
+  }
 
-.content-para-2 h2 span {
-  font-size: 18px;
-  display: block;
+  .office-staff-list {
+    margin: 0;
+  }
+
+  .office-staff-list li {
+    width: 100%;
+    padding: 20px 0;
+  }
+
+  .office-staff-list .img-holder {
+    padding: 20px;
+    margin-bottom: 10px;
+  }
+
+  .office-staff-list .img-holder:before,
+  .office-staff-list .img-holder:after {
+    top: 30px;
+    bottom: 10px;
+    right: 40px;
+  }
+
+  .office-staff-list .img-holder:after {
+    top: 0;
+    right: 0;
+    left: 40px;
+    bottom: 40px;
+  }
+
+  .office-staff-list .img:before,
+  .office-staff-list .img:after {
+    top: 40px;
+    left: 10px;
+    right: 30px;
+  }
+
+  .office-staff-list .img:after {
+    top: 10px;
+    left: 30px;
+    right: 10px;
+    bottom: 30px;
+  }
+
+  .office-staff-list .info {
+    padding: 0 20px;
+  }
+
+  .office-staff-list .name {
+    font-size: 22px;
+  }
 }
 
 @media (max-width: 700px) {
