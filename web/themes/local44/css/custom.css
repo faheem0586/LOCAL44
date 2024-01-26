@@ -76,7 +76,7 @@ input#edit-name {
 }
 
 /* Apply styling for custom error message */
-.messages.messages--error {
+.path-frontpage .messages.messages--error {
   color: red;
   padding: 15px;
   text-align: center;
@@ -88,6 +88,10 @@ input#edit-name {
   z-index: 2;
 }
 
-.messages.messages--status h2, .messages.messages--error h2 {
+.path-frontpage .messages.messages--status h2, .path-frontpage .messages.messages--error h2 {
+  display: none;
+}
+
+.path-user .messages.messages--error h2 {
   display: none;
 }
