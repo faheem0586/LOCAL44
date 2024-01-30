@@ -18,8 +18,8 @@ definitions:
     weight: -10
     enabled: true
   user__logout:
+    enabled: true
     menu_name: account
     parent: ''
-    weight: 10
     expanded: false
-    enabled: false
+    weight: 10
