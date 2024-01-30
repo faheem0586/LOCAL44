@@ -6,6 +6,7 @@ dependencies:
     - field.field.node.staff.body
     - field.field.node.staff.field_designation
     - field.field.node.staff.field_email
+    - field.field.node.staff.field_order
     - field.field.node.staff.field_phone_number
     - field.field.node.staff.field_thumbnail
     - node.type.staff
@@ -21,7 +22,7 @@ mode: default
 content:
   body:
     type: text_textarea_with_summary
-    weight: 121
+    weight: 123
     region: content
     settings:
       rows: 9
@@ -51,6 +52,13 @@ content:
       placeholder: ''
       size: 60
     third_party_settings: {  }
+  field_order:
+    type: number
+    weight: 126
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
   field_phone_number:
     type: phone_number_default
     weight: 125
@@ -63,7 +71,7 @@ content:
     third_party_settings: {  }
   field_thumbnail:
     type: media_library_widget
-    weight: 123
+    weight: 122
     region: content
     settings:
       media_types: {  }

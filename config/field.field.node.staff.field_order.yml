@@ -1,0 +1,23 @@
+uuid: 5f25f645-93f4-43f9-92f3-d174d066ba9a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_order
+    - node.type.staff
+id: node.staff.field_order
+field_name: field_order
+entity_type: node
+bundle: staff
+label: Order
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

@@ -6,6 +6,7 @@ dependencies:
     - field.field.node.staff.body
     - field.field.node.staff.field_designation
     - field.field.node.staff.field_email
+    - field.field.node.staff.field_order
     - field.field.node.staff.field_phone_number
     - field.field.node.staff.field_thumbnail
     - node.type.staff
@@ -39,6 +40,15 @@ content:
     settings: {  }
     third_party_settings: {  }
     weight: 104
+    region: content
+  field_order:
+    type: number_integer
+    label: above
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 106
     region: content
   field_phone_number:
     type: phone_number_international

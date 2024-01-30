@@ -7,6 +7,7 @@ dependencies:
     - field.field.node.staff.body
     - field.field.node.staff.field_designation
     - field.field.node.staff.field_email
+    - field.field.node.staff.field_order
     - field.field.node.staff.field_phone_number
     - field.field.node.staff.field_thumbnail
     - node.type.staff
@@ -34,5 +35,6 @@ content:
 hidden:
   field_designation: true
   field_email: true
+  field_order: true
   field_phone_number: true
   field_thumbnail: true
