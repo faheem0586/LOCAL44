@@ -1,0 +1,14 @@
+uuid: 02b0f24b-5295-44a9-b854-4f92e4348be2
+langcode: en
+status: true
+dependencies:
+  config:
+    - domain.record.my_local44
+  module:
+    - domain_access
+id: domain_access_add_editor_action.my_local44
+label: 'Add editors to the My domain'
+type: user
+plugin: domain_access_add_editor_action
+configuration:
+  domain_id: my_local44

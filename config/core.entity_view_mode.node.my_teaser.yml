@@ -1,0 +1,10 @@
+uuid: 58354630-088e-4f7f-82d5-afba62c6618c
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.my_teaser
+label: 'My Teaser'
+targetEntityType: node
+cache: true

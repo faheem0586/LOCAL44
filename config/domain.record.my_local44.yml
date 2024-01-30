@@ -1,0 +1,11 @@
+uuid: 99de9054-a5cf-4e42-8cc2-65c6a6e64bed
+langcode: en
+status: true
+dependencies: {  }
+id: my_local44
+domain_id: 8483136
+hostname: my.local44-drupal.ddev.site
+name: My
+scheme: https
+weight: 1
+is_default: false

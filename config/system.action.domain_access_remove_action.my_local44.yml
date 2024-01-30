@@ -1,0 +1,14 @@
+uuid: 032a72e5-4be1-4600-8574-b2695f7da2d6
+langcode: en
+status: true
+dependencies:
+  config:
+    - domain.record.my_local44
+  module:
+    - domain_access
+id: domain_access_remove_action.my_local44
+label: 'Remove selected content from the My domain'
+type: node
+plugin: domain_access_remove_action
+configuration:
+  domain_id: my_local44

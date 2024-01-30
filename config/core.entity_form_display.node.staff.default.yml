@@ -5,6 +5,9 @@ dependencies:
   config:
     - field.field.node.staff.body
     - field.field.node.staff.field_designation
+    - field.field.node.staff.field_domain_access
+    - field.field.node.staff.field_domain_all_affiliates
+    - field.field.node.staff.field_domain_source
     - field.field.node.staff.field_email
     - field.field.node.staff.field_phone_number
     - field.field.node.staff.field_thumbnail
@@ -42,6 +45,25 @@ content:
     settings:
       size: 60
       placeholder: ''
+    third_party_settings: {  }
+  field_domain_access:
+    type: options_buttons
+    weight: 40
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_domain_all_affiliates:
+    type: boolean_checkbox
+    weight: 41
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  field_domain_source:
+    type: options_select
+    weight: 42
+    region: content
+    settings: {  }
     third_party_settings: {  }
   field_email:
     type: email_default

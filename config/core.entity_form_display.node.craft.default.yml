@@ -5,6 +5,9 @@ dependencies:
   config:
     - field.field.node.craft.body
     - field.field.node.craft.field_craft_image
+    - field.field.node.craft.field_domain_access
+    - field.field.node.craft.field_domain_all_affiliates
+    - field.field.node.craft.field_domain_source
     - node.type.craft
   module:
     - media_library
@@ -31,6 +34,25 @@ content:
     region: content
     settings:
       media_types: {  }
+    third_party_settings: {  }
+  field_domain_access:
+    type: options_buttons
+    weight: 40
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_domain_all_affiliates:
+    type: boolean_checkbox
+    weight: 41
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  field_domain_source:
+    type: options_select
+    weight: 42
+    region: content
+    settings: {  }
     third_party_settings: {  }
   path:
     type: path

@@ -1,0 +1,14 @@
+uuid: 4142de39-9014-4e8d-992a-a73ea09f429b
+langcode: en
+status: true
+dependencies:
+  config:
+    - domain.record.my_local44
+  module:
+    - domain_access
+id: domain_access_remove_editor_action.my_local44
+label: 'Remove editors from the My domain'
+type: user
+plugin: domain_access_remove_editor_action
+configuration:
+  domain_id: my_local44

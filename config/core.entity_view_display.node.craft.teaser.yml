@@ -6,6 +6,9 @@ dependencies:
     - core.entity_view_mode.node.teaser
     - field.field.node.craft.body
     - field.field.node.craft.field_craft_image
+    - field.field.node.craft.field_domain_access
+    - field.field.node.craft.field_domain_all_affiliates
+    - field.field.node.craft.field_domain_source
     - node.type.craft
   module:
     - text
@@ -30,3 +33,6 @@ content:
     region: content
 hidden:
   field_craft_image: true
+  field_domain_access: true
+  field_domain_all_affiliates: true
+  field_domain_source: true

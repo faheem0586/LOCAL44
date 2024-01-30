@@ -1,0 +1,8 @@
+uuid: 893d8eda-d89f-4dbf-8849-7871f0ed300b
+langcode: en
+status: true
+dependencies: {  }
+id: my-quick-links
+label: 'My Quick Links'
+description: "Quick links shows on the My domain's front page."
+locked: false

@@ -5,6 +5,9 @@ dependencies:
   config:
     - field.field.node.staff.body
     - field.field.node.staff.field_designation
+    - field.field.node.staff.field_domain_access
+    - field.field.node.staff.field_domain_all_affiliates
+    - field.field.node.staff.field_domain_source
     - field.field.node.staff.field_email
     - field.field.node.staff.field_phone_number
     - field.field.node.staff.field_thumbnail
@@ -62,4 +65,7 @@ content:
     third_party_settings: {  }
     weight: 100
     region: content
-hidden: {  }
+hidden:
+  field_domain_access: true
+  field_domain_all_affiliates: true
+  field_domain_source: true

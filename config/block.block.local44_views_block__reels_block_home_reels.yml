@@ -5,6 +5,7 @@ dependencies:
   config:
     - views.view.reels
   module:
+    - domain
     - system
     - views
   theme:
@@ -12,7 +13,7 @@ dependencies:
 id: local44_views_block__reels_block_home_reels
 theme: local44
 region: content
-weight: -13
+weight: -14
 provider: null
 plugin: 'views_block:reels-block_home_reels'
 settings:
@@ -27,3 +28,10 @@ visibility:
     id: request_path
     negate: false
     pages: '<front>'
+  domain:
+    id: domain
+    negate: false
+    context_mapping:
+      domain: '@domain.current_domain_context:domain'
+    domains:
+      local44: local44

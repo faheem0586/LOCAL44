@@ -1,0 +1,14 @@
+uuid: 7d37b6e0-2324-4642-9102-3404f7883bed
+langcode: en
+status: true
+dependencies:
+  config:
+    - domain.record.local44
+  module:
+    - domain_access
+id: domain_access_add_action.local44
+label: 'Add selected content to the Local44 domain'
+type: node
+plugin: domain_access_add_action
+configuration:
+  domain_id: local44

@@ -4,6 +4,9 @@ status: true
 dependencies:
   config:
     - field.field.node.simplenews_issue.body
+    - field.field.node.simplenews_issue.field_domain_access
+    - field.field.node.simplenews_issue.field_domain_all_affiliates
+    - field.field.node.simplenews_issue.field_domain_source
     - field.field.node.simplenews_issue.simplenews_issue
     - node.type.simplenews_issue
   module:
@@ -29,4 +32,7 @@ content:
     weight: 1
     region: content
 hidden:
+  field_domain_access: true
+  field_domain_all_affiliates: true
+  field_domain_source: true
   simplenews_issue: true

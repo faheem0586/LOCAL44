@@ -4,6 +4,9 @@ status: true
 dependencies:
   config:
     - field.field.node.social_link.body
+    - field.field.node.social_link.field_domain_access
+    - field.field.node.social_link.field_domain_all_affiliates
+    - field.field.node.social_link.field_domain_source
     - node.type.social_link
   module:
     - text
@@ -25,4 +28,7 @@ content:
     third_party_settings: {  }
     weight: 100
     region: content
-hidden: {  }
+hidden:
+  field_domain_access: true
+  field_domain_all_affiliates: true
+  field_domain_source: true

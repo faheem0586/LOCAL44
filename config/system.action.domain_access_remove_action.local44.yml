@@ -1,0 +1,14 @@
+uuid: 4c4f516f-8bc8-4e8d-8d55-168d1af2437f
+langcode: en
+status: true
+dependencies:
+  config:
+    - domain.record.local44
+  module:
+    - domain_access
+id: domain_access_remove_action.local44
+label: 'Remove selected content from the Local44 domain'
+type: node
+plugin: domain_access_remove_action
+configuration:
+  domain_id: local44
