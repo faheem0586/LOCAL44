@@ -1,0 +1,19 @@
+uuid: a97cc637-c4fd-4a36-b22f-b8847346cdb9
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_craft
+    - node.type.committee_member
+id: node.committee_member.field_craft
+field_name: field_craft
+entity_type: node
+bundle: committee_member
+label: Craft
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

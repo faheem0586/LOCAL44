@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.field.node.committee_member.body
+    - field.field.node.committee_member.field_craft
     - field.field.node.committee_member.field_designation
     - field.field.node.committee_member.field_email
     - field.field.node.committee_member.field_phone_number
@@ -34,6 +35,14 @@ content:
     weight: 10
     region: content
     settings: {  }
+    third_party_settings: {  }
+  field_craft:
+    type: string_textfield
+    weight: 126
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
     third_party_settings: {  }
   field_designation:
     type: string_textfield
