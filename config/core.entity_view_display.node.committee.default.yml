@@ -1,0 +1,37 @@
+uuid: c0fa2504-8c12-4f12-a0d7-8c088ce050e6
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.committee.body
+    - field.field.node.committee.field_members
+    - node.type.committee
+  module:
+    - text
+    - user
+id: node.committee.default
+targetEntityType: node
+bundle: committee
+mode: default
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 101
+    region: content
+  field_members:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 102
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden: {  }

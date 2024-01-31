@@ -1,0 +1,38 @@
+uuid: 530f108d-a626-4cf2-8c21-ec633e96eae7
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.committee_member.body
+    - field.field.node.committee_member.field_designation
+    - field.field.node.committee_member.field_email
+    - field.field.node.committee_member.field_phone_number
+    - field.field.node.committee_member.field_thumbnail
+    - node.type.committee_member
+  module:
+    - text
+    - user
+id: node.committee_member.teaser
+targetEntityType: node
+bundle: committee_member
+mode: teaser
+content:
+  body:
+    type: text_summary_or_trimmed
+    label: hidden
+    settings:
+      trim_length: 600
+    third_party_settings: {  }
+    weight: 101
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_designation: true
+  field_email: true
+  field_phone_number: true
+  field_thumbnail: true

@@ -1,0 +1,24 @@
+uuid: e3d33a0e-1a74-407e-85f3-060869e7af6c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - node.type.committee
+  module:
+    - text
+id: node.committee.body
+field_name: body
+entity_type: node
+bundle: committee
+label: Body
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: true
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

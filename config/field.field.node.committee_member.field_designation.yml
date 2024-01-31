@@ -1,0 +1,19 @@
+uuid: 391bc798-5d9a-4c30-ab3c-d7e789fc6099
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_designation
+    - node.type.committee_member
+id: node.committee_member.field_designation
+field_name: field_designation
+entity_type: node
+bundle: committee_member
+label: Designation
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,19 @@
+uuid: 6a6fcfd7-cfbc-46c3-bf73-0a00ba94c593
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_email
+    - node.type.committee_member
+id: node.committee_member.field_email
+field_name: field_email
+entity_type: node
+bundle: committee_member
+label: Email
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: email
