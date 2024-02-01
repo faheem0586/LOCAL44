@@ -9,7 +9,9 @@ dependencies:
     - paragraphs.paragraphs_type.image_with_content
     - paragraphs.paragraphs_type.promoted_news
     - paragraphs.paragraphs_type.pull_content
+    - paragraphs.paragraphs_type.section_dark_background
     - paragraphs.paragraphs_type.section_left_image
+    - paragraphs.paragraphs_type.section_light_background
     - paragraphs.paragraphs_type.section_right_image
     - paragraphs.paragraphs_type.text
   module:
@@ -35,6 +37,8 @@ settings:
       promoted_news: promoted_news
       section_left_image: section_left_image
       section_right_image: section_right_image
+      section_dark_background: section_dark_background
+      section_light_background: section_light_background
     negate: 0
     target_bundles_drag_drop:
       certification:
@@ -55,8 +59,14 @@ settings:
       recognition:
         weight: 14
         enabled: false
+      section_dark_background:
+        weight: 19
+        enabled: true
       section_left_image:
         weight: 17
+        enabled: true
+      section_light_background:
+        weight: 21
         enabled: true
       section_right_image:
         weight: 18

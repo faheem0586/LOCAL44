@@ -4653,6 +4653,10 @@ img {
   margin: 0 20px 5px 0;
 }
 
+.crafts-detail-page {
+  padding-bottom: 50px;
+}
+
 .crafts-detail-page .banner {
   overflow: hidden;
   background: url(../images/bg-newsreel-banner.jpg) no-repeat
@@ -4833,10 +4837,12 @@ img {
   width: 60%;
 }
 
+.left-circle-section,
 .right-circle-section {
   padding: 50px 0;
 }
 
+.left-circle-section .circle,
 .right-circle-section .circle {
   border-radius: 100%;
   background-color: #cdcdcd;
@@ -4845,6 +4851,120 @@ img {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  padding: 100px 300px 100px 150px;
+}
+
+.left-circle-section .circle {
+  margin-left: -399px;
+  padding: 100px 100px 100px 300px;
+}
+
+.left-circle-section .qualification-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.left-circle-section .qualification-list > li {
+  margin-bottom: 10px;
+}
+
+.left-circle-section .qualification-list .list {
+  padding-left: 30px;
+}
+
+.left-circle-section .list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.left-circle-section .list li {
+  padding: 5px 0 5px 20px;
+  position: relative;
+}
+
+.left-circle-section .list li:before {
+  font-family: var(--icomoon);
+  content: "\e902";
+  position: absolute;
+  top: 5px;
+  left: 0;
+  font-size: 9px;
+  line-height: 30px;
+}
+
+.left-circle-section h2,
+.right-circle-section h2 {
+  color: var(--blue-primary);
+  font-family: var(--poppins-font);
+  font-size: 62px;
+  font-weight: 700;
+  line-height: 104.839%;
+  text-transform: uppercase;
+  margin: 0 0 25px;
+}
+
+.right-circle-section .departmental-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.right-circle-section .departmental-list li {
+  margin-bottom: 20px;
+}
+
+.crafts-detail-page .text-area {
+  max-width: 1024px;
+}
+
+.crafts-detail-page .text-area h2 {
+  color: var(--blue-primary);
+  font-family: var(--poppins-font);
+  font-size: 62px;
+  font-weight: 700;
+  line-height: 104.839%;
+  text-transform: uppercase;
+  margin: 0 0 40px;
+}
+
+.crafts-detail-page .text-area .text {
+  padding-bottom: 70px;
+}
+
+.crafts-detail-page .text-area .list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.crafts-detail-page .text-area .list li {
+  padding: 5px 0 5px 20px;
+  position: relative;
+}
+
+.crafts-detail-page .text-area .list li:before {
+  font-family: var(--icomoon);
+  content: "\e902";
+  position: absolute;
+  top: 5px;
+  left: 0;
+  font-size: 9px;
+  line-height: 30px;
+}
+
+.crafts-detail-page .text-area address {
+  margin: 0;
+}
+
+.crafts-detail-page .text-area address a {
+  color: var(--body-text-color);
+  text-decoration: none;
+}
+
+.crafts-detail-page .text-area address a:hover {
+  color: var(--blue-primary);
 }
 
 .office-staff-page {
@@ -5011,6 +5131,327 @@ img {
   color: var(--blue-primary);
 }
 
+.the-crafts-page {
+  padding-bottom: 50px;
+}
+
+.the-crafts-page .banner {
+  overflow: hidden;
+  background: url(../images/bg-the-crafts-banner.jpg) no-repeat
+    var(--blue-primary);
+  background-size: cover;
+  background-position: center bottom;
+  padding: 50px 0 0;
+  min-height: 800px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.the-crafts-page .banner h1 {
+  position: relative;
+  z-index: 1;
+}
+
+.the-crafts-page .banner h1:before {
+  content: "";
+  z-index: -1;
+  background-color: var(--black);
+  filter: blur(50px);
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+}
+
+.the-crafts-page .holder {
+  max-width: 1272px;
+  margin: 0 auto;
+}
+
+.the-crafts-page .text-holder {
+  position: relative;
+  padding: 150px 0;
+  font-style: italic;
+  font-size: 32px;
+  line-height: normal;
+}
+
+.the-crafts-page .text-holder h2 {
+  text-transform: uppercase;
+  color: var(--blue-primary);
+  font-family: var(--poppins-font);
+  font-size: 60px;
+  font-weight: 700;
+  line-height: 104.839%;
+  margin: 0 0 30px;
+  font-style: normal;
+}
+
+.the-crafts-page .text-holder .icon-left {
+  position: absolute;
+  top: 20%;
+  left: 0;
+  z-index: -1;
+}
+
+.the-crafts-page .text-holder .icon-left img {
+  width: 60%;
+}
+
+.the-crafts-page .text-area {
+  background: #cdcdcd;
+  padding: 150px 0;
+  margin-bottom: 100px;
+}
+
+.admin-dashboard {
+  position: relative;
+  padding: 100px 0;
+}
+
+.admin-dashboard .icon-left {
+  position: absolute;
+  left: 0;
+  top: 40%;
+  z-index: -1;
+}
+
+.admin-dashboard .icon-left img {
+  width: 60%;
+}
+
+.admin-dashboard .icon-right {
+  position: absolute;
+  right: 0;
+  text-align: right;
+  bottom: 0;
+  z-index: -1;
+}
+
+.admin-dashboard .icon-right img {
+  width: 60%;
+}
+
+.admin-dashboard .row > * {
+  padding: calc(var(--bs-gutter-x) * 0.5);
+}
+
+.admin-dashboard .box {
+  height: 100%;
+  padding: 30px;
+  background-color: #e4e4e4;
+  border: 1px solid var(--gray-3);
+  border-radius: 10px;
+}
+
+.admin-dashboard .box h2 {
+  color: white;
+  text-shadow: -1px -1px 0 var(--yello-secondary),
+    1px -1px 0 var(--yello-secondary), -1px 1px 0 var(--yello-secondary),
+    1px 1px 0 var(--yello-secondary);
+  font-family: var(--oswald-font);
+  font-size: 50px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: 0 0 20px;
+}
+
+@supports ((text-stroke: 2px black) or (-webkit-text-stroke: 2px black)) {
+  .admin-dashboard .box h2 {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--yello-secondary);
+    text-stroke: 1px var(--yello-secondary);
+    text-shadow: none;
+  }
+}
+
+.admin-dashboard .box .list {
+  list-style: none;
+  padding: 0 0 30px;
+  margin: 0;
+}
+
+.admin-dashboard .box .list li {
+  padding: 20px 0 10px;
+  border-bottom: 1px solid var(--black);
+}
+
+.admin-dashboard .box .list .date-holder {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.admin-dashboard .box .list .date-holder time {
+  margin-right: 10px;
+}
+
+.admin-dashboard .box .list .date-holder .news-tag {
+  background-color: var(--yello-secondary);
+  color: var(--white);
+  font-size: 10px;
+  line-height: 12px;
+  padding: 3px 5px;
+}
+
+.admin-dashboard .box h3 {
+  color: var(--blue-primary);
+  font-family: var(--poppins-font);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.5em;
+  text-transform: capitalize;
+  margin: 0 0 5px;
+}
+
+.admin-dashboard .box h3 a {
+  color: var(--blue-primary);
+  text-decoration: none;
+}
+
+.admin-dashboard .box h3 a:hover {
+  color: var(--yello-secondary);
+}
+
+.admin-dashboard .box .time-location {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.admin-dashboard .box-area {
+  height: 100%;
+}
+
+.admin-dashboard .box-area .box-holder {
+  height: 50%;
+}
+
+.admin-dashboard .box-area .box-holder:first-child {
+  padding-bottom: calc(var(--bs-gutter-x) * 0.5);
+}
+
+.admin-dashboard .box-area .box-holder:last-child {
+  padding-top: calc(var(--bs-gutter-x) * 0.5);
+}
+
+.admin-dashboard .box .quick-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-weight: 500;
+}
+
+.admin-dashboard .box .quick-links li {
+  padding: 5px 0;
+}
+
+.admin-dashboard .box .quick-links a {
+  display: inline-block;
+  vertical-align: top;
+  position: relative;
+  text-decoration: none;
+  color: var(--gray-2);
+  padding-left: 25px;
+}
+
+.admin-dashboard .box .quick-links a:hover {
+  color: var(--yello-secondary);
+}
+
+.admin-dashboard .box .quick-links a:before {
+  font-family: var(--icomoon);
+  content: "\e903";
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.admin-dashboard .box .list .li-holder {
+  display: flex;
+}
+
+.admin-dashboard .box .list .date-area {
+  text-align: center;
+  margin-right: 20px;
+}
+
+.admin-dashboard .box .list .date {
+  color: white;
+  text-shadow: -1px -1px 0 var(--yello-secondary),
+    1px -1px 0 var(--yello-secondary), -1px 1px 0 var(--yello-secondary),
+    1px 1px 0 var(--yello-secondary);
+  font-family: var(--oswald-font);
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1em;
+  display: block;
+}
+
+@supports ((text-stroke: 2px black) or (-webkit-text-stroke: 2px black)) {
+  .admin-dashboard .box .list .date {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--yello-secondary);
+    text-stroke: 1px var(--yello-secondary);
+    text-shadow: none;
+  }
+}
+
+.admin-dashboard .box .list .month {
+  display: block;
+  text-transform: uppercase;
+  color: var(--blue-primary);
+  font-family: var(--oswald-font);
+  font-weight: 700;
+}
+
+.admin-dashboard .box .from-desk-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.35em;
+}
+
+.admin-dashboard .box .from-desk-list li {
+  border-bottom: 1px solid var(--black);
+  padding: 30px 0 5px;
+}
+
+.admin-dashboard .box .from-desk-list .info-holder {
+  display: flex;
+  align-items: flex-end;
+  margin-bottom: 15px;
+}
+
+.admin-dashboard .box .from-desk-list .img {
+  margin-right: 20px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.admin-dashboard .box .from-desk-list h4 {
+  text-transform: uppercase;
+  color: var(--blue-primary);
+  font-family: var(--oswald-font);
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.admin-dashboard .box .from-desk-list .read-more {
+  float: right;
+  text-decoration: none;
+  color: var(--yello-secondary);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.admin-dashboard .box .from-desk-list .read-more:hover {
+  color: var(--blue-primary);
+}
+
 @media (max-width: 1920px) {
   .login-page .img {
     margin-right: -6px;
@@ -5155,6 +5596,36 @@ img {
   .members .img-area:before {
     bottom: -140px;
   }
+
+  .left-circle-section,
+  .right-circle-section {
+    font-size: 16px;
+  }
+
+  .left-circle-section h2,
+  .right-circle-section h2 {
+    font-size: 50px;
+  }
+
+  .left-circle-section .circle,
+  .right-circle-section .circle {
+    width: 800px;
+    height: 800px;
+    padding: 100px 230px 100px 90px;
+  }
+
+  .left-circle-section .circle {
+    margin-left: -176px;
+    padding: 100px 50px 100px 120px;
+  }
+
+  .left-circle-section .list li:before {
+    line-height: 24px;
+  }
+
+  .crafts-detail-page .text-area h2 {
+    font-size: 50px;
+  }
 }
 
 @media (max-width: 1399.98px) {
@@ -5235,6 +5706,11 @@ img {
 
   .office-staff-list li {
     padding: 30px;
+  }
+
+  .left-circle-section .circle {
+    margin-left: -220px;
+    padding: 100px 50px 100px 220px;
   }
 }
 
@@ -5321,6 +5797,7 @@ img {
   .general-page .page-holder .icon-center-right img,
   .about-us .about .right-bottom-icon img,
   .crafts-detail-page .page-holder .icon-right-center img,
+  .admin-dashboard .icon-right img,
   .office-staff-page .icon-left img,
   .office-staff-page .icon-right img,
   .news .right-icon img {
@@ -5385,6 +5862,10 @@ img {
     min-height: 600px;
   }
 
+  .the-crafts-page .banner {
+    min-height: 600px;
+  }
+
   .directory-page .banner {
     min-height: 600px;
   }
@@ -5436,6 +5917,46 @@ img {
 
   .shows-page .shows-list dl {
     margin-right: -10px;
+  }
+
+  .crafts-detail-page .responsibilities h2 {
+    font-size: 40px;
+  }
+
+  .left-circle-section,
+  .right-circle-section {
+    padding: 0;
+  }
+
+  .left-circle-section .row > *,
+  .right-circle-section .row > * {
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  .left-circle-section .circle,
+  .right-circle-section .circle {
+    width: auto;
+    height: auto;
+    padding: 120px;
+  }
+
+  .left-circle-section .circle {
+    margin-left: 0;
+  }
+
+  .left-circle-section h2,
+  .right-circle-section h2 {
+    font-size: 40px;
+  }
+
+  .crafts-detail-page .text-area h2 {
+    font-size: 40px;
+    margin-bottom: 30px;
+  }
+
+  .admin-dashboard .box h2 {
+    font-size: 40px;
   }
 }
 
@@ -5587,6 +6108,8 @@ img {
   .general-page .page-holder .icon-top-left img,
   .about-us .our-mission .left-icon img,
   .crafts-detail-page .page-holder .icon-left img,
+  .the-crafts-page .text-holder .icon-left img,
+  .admin-dashboard .icon-left img,
   .office-staff-page .icon-left img,
   .we-represent .left-icon img {
     width: 40%;
@@ -5692,6 +6215,10 @@ img {
   }
 
   .office-staff-page .banner {
+    min-height: 400px;
+  }
+
+  .the-crafts-page .banner {
     min-height: 400px;
   }
 
@@ -5912,6 +6439,28 @@ img {
   .office-staff-list li {
     width: 50%;
   }
+
+  .admin-dashboard .box-area .box-holder {
+    height: auto;
+  }
+
+  .the-crafts-page {
+    padding: 0;
+  }
+
+  .the-crafts-page .text-holder {
+    padding: 100px 0;
+    font-size: 26px;
+  }
+
+  .the-crafts-page .text-holder h2 {
+    font-size: 40px;
+    margin-bottom: 20px;
+  }
+
+  .the-crafts-page .text-area {
+    padding: 100px 0;
+  }
 }
 
 @media (max-width: 767.98px) {
@@ -6012,6 +6561,7 @@ img {
   .general-page .page-holder .icon-center-right img,
   .about-us .about .right-bottom-icon img,
   .crafts-detail-page .page-holder .icon-right-center img,
+  .admin-dashboard .icon-right img,
   .office-staff-page .icon-left img,
   .office-staff-page .icon-right img,
   .news .right-icon img {
@@ -6201,6 +6751,10 @@ img {
   }
 
   .office-staff-page .banner {
+    min-height: 200px;
+  }
+
+  .the-crafts-page .banner {
     min-height: 200px;
   }
 
@@ -6814,6 +7368,113 @@ img {
 
   .office-staff-list .name {
     font-size: 22px;
+  }
+
+  .crafts-detail-page .responsibilities {
+    padding: 50px 0;
+  }
+
+  .crafts-detail-page .responsibilities h2 {
+    font-size: 26px;
+    margin-bottom: 15px;
+  }
+
+  .crafts-detail-page .page-holder {
+    padding: 30px 0;
+  }
+
+  .left-circle-section h2,
+  .right-circle-section h2 {
+    font-size: 26px;
+    margin-bottom: 15px;
+  }
+
+  .left-circle-section .circle,
+  .right-circle-section .circle {
+    border-radius: 25px;
+    padding: 40px 10px 30px;
+  }
+
+  .right-circle-section .departmental-list li {
+    margin-bottom: 15px;
+  }
+
+  .crafts-detail-page .text-area .text {
+    padding-bottom: 30px;
+  }
+
+  .crafts-detail-page .text-area h2 {
+    font-size: 26px;
+    margin-bottom: 20px;
+  }
+
+  .admin-dashboard {
+    padding: 50px 0;
+  }
+
+  .admin-dashboard .box {
+    padding: 20px 10px;
+  }
+
+  .admin-dashboard .box h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+  }
+
+  .admin-dashboard .box .list li {
+    padding: 10px 0 5px;
+  }
+
+  .admin-dashboard .box h3 {
+    font-size: 22px;
+    line-height: 1.25em;
+  }
+
+  .admin-dashboard .box .list {
+    padding-bottom: 20px;
+  }
+
+  .admin-dashboard .box .list .date-area {
+    margin-right: 10px;
+  }
+
+  .admin-dashboard .box .list .date {
+    font-size: 36px;
+  }
+
+  .admin-dashboard .box .from-desk-list h4 {
+    font-size: 20px;
+  }
+
+  .admin-dashboard .box .from-desk-list {
+    font-size: 16px;
+  }
+
+  .admin-dashboard .box .from-desk-list .read-more {
+    font-size: 14px;
+  }
+
+  .admin-dashboard .box .from-desk-list li {
+    padding-top: 20px;
+  }
+
+  .admin-dashboard .box .from-desk-list .img {
+    margin-right: 10px;
+  }
+
+  .the-crafts-page .text-holder {
+    padding: 50px 0;
+    font-size: 18px;
+  }
+
+  .the-crafts-page .text-holder h2 {
+    font-size: 26px;
+    margin-bottom: 10px;
+  }
+
+  .the-crafts-page .text-area {
+    padding: 50px 0;
+    margin-bottom: 20px;
   }
 }
 

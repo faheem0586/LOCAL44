@@ -1,0 +1,24 @@
+{%
+  set classes = [
+  'paragraph',
+  'text-holder',
+  'paragraph--type--' ~ paragraph.bundle|clean_class,
+  view_mode ? 'paragraph--view-mode--' ~ view_mode|clean_class,
+  not paragraph.isPublished() ? 'paragraph--unpublished'
+]
+%}
+{% block paragraph %}
+
+  <div{{attributes.addClass(classes)}}>
+    <div class="icon-left">
+      <img src="images/img10.png" alt="" />
+    </div>
+    <div class="container">
+      <div class="holder">
+        {% block content %}
+          {{ content }}
+        {% endblock %}
+      </div>
+    </div>
+  </div>
+{% endblock paragraph %}
