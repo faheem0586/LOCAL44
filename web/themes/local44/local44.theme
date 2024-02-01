@@ -48,7 +48,7 @@ function local44_is_general_page() {
  // Return false if it's "landing_page", "news", or "event" page.
  if ($node = \Drupal::routeMatch()->getParameter('node')) {
    $node_type = $node->getType();
-   if (in_array($node_type, ['news', 'event', 'landing_page'])) {
+   if (in_array($node_type, ['news', 'event', 'landing_page', 'craft'])) {
      return FALSE;
    }
  }

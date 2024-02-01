@@ -9,6 +9,7 @@ dependencies:
     - field.field.node.craft.field_domain_access
     - field.field.node.craft.field_domain_all_affiliates
     - field.field.node.craft.field_domain_source
+    - field.field.node.craft.field_hero_image
     - node.type.craft
   module:
     - text
@@ -36,3 +37,4 @@ hidden:
   field_domain_access: true
   field_domain_all_affiliates: true
   field_domain_source: true
+  field_hero_image: true

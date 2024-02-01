@@ -4653,6 +4653,10 @@ img {
   margin: 0 20px 5px 0;
 }
 
+.crafts-detail-page {
+  padding-bottom: 50px;
+}
+
 .crafts-detail-page .banner {
   overflow: hidden;
   background: url(../images/bg-newsreel-banner.jpg) no-repeat
@@ -4833,10 +4837,12 @@ img {
   width: 60%;
 }
 
+.left-circle-section,
 .right-circle-section {
   padding: 50px 0;
 }
 
+.left-circle-section .circle,
 .right-circle-section .circle {
   border-radius: 100%;
   background-color: #cdcdcd;
@@ -4845,6 +4851,120 @@ img {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  padding: 100px 300px 100px 150px;
+}
+
+.left-circle-section .circle {
+  margin-left: -399px;
+  padding: 100px 100px 100px 300px;
+}
+
+.left-circle-section .qualification-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.left-circle-section .qualification-list > li {
+  margin-bottom: 10px;
+}
+
+.left-circle-section .qualification-list .list {
+  padding-left: 30px;
+}
+
+.left-circle-section .list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.left-circle-section .list li {
+  padding: 5px 0 5px 20px;
+  position: relative;
+}
+
+.left-circle-section .list li:before {
+  font-family: var(--icomoon);
+  content: "\e902";
+  position: absolute;
+  top: 5px;
+  left: 0;
+  font-size: 9px;
+  line-height: 30px;
+}
+
+.left-circle-section h2,
+.right-circle-section h2 {
+  color: var(--blue-primary);
+  font-family: var(--poppins-font);
+  font-size: 62px;
+  font-weight: 700;
+  line-height: 104.839%;
+  text-transform: uppercase;
+  margin: 0 0 25px;
+}
+
+.right-circle-section .departmental-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.right-circle-section .departmental-list li {
+  margin-bottom: 20px;
+}
+
+.crafts-detail-page .text-area {
+  max-width: 1024px;
+}
+
+.crafts-detail-page .text-area h2 {
+  color: var(--blue-primary);
+  font-family: var(--poppins-font);
+  font-size: 62px;
+  font-weight: 700;
+  line-height: 104.839%;
+  text-transform: uppercase;
+  margin: 0 0 40px;
+}
+
+.crafts-detail-page .text-area .text {
+  padding-bottom: 70px;
+}
+
+.crafts-detail-page .text-area .list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.crafts-detail-page .text-area .list li {
+  padding: 5px 0 5px 20px;
+  position: relative;
+}
+
+.crafts-detail-page .text-area .list li:before {
+  font-family: var(--icomoon);
+  content: "\e902";
+  position: absolute;
+  top: 5px;
+  left: 0;
+  font-size: 9px;
+  line-height: 30px;
+}
+
+.crafts-detail-page .text-area address {
+  margin: 0;
+}
+
+.crafts-detail-page .text-area address a {
+  color: var(--body-text-color);
+  text-decoration: none;
+}
+
+.crafts-detail-page .text-area address a:hover {
+  color: var(--blue-primary);
 }
 
 .office-staff-page {
@@ -5155,6 +5275,36 @@ img {
   .members .img-area:before {
     bottom: -140px;
   }
+
+  .left-circle-section,
+  .right-circle-section {
+    font-size: 16px;
+  }
+
+  .left-circle-section h2,
+  .right-circle-section h2 {
+    font-size: 50px;
+  }
+
+  .left-circle-section .circle,
+  .right-circle-section .circle {
+    width: 800px;
+    height: 800px;
+    padding: 100px 230px 100px 90px;
+  }
+
+  .left-circle-section .circle {
+    margin-left: -176px;
+    padding: 100px 50px 100px 90px;
+  }
+
+  .left-circle-section .list li:before {
+    line-height: 24px;
+  }
+
+  .crafts-detail-page .text-area h2 {
+    font-size: 50px;
+  }
 }
 
 @media (max-width: 1399.98px) {
@@ -5235,6 +5385,10 @@ img {
 
   .office-staff-list li {
     padding: 30px;
+  }
+
+  .left-circle-section .circle {
+    margin-left: 0;
   }
 }
 
@@ -5436,6 +5590,38 @@ img {
 
   .shows-page .shows-list dl {
     margin-right: -10px;
+  }
+
+  .crafts-detail-page .responsibilities h2 {
+    font-size: 40px;
+  }
+
+  .left-circle-section,
+  .right-circle-section {
+    padding: 0;
+  }
+
+  .left-circle-section .row > *,
+  .right-circle-section .row > * {
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  .left-circle-section .circle,
+  .right-circle-section .circle {
+    width: auto;
+    height: auto;
+    padding: 120px;
+  }
+
+  .left-circle-section h2,
+  .right-circle-section h2 {
+    font-size: 40px;
+  }
+
+  .crafts-detail-page .text-area h2 {
+    font-size: 40px;
+    margin-bottom: 30px;
   }
 }
 
@@ -6814,6 +7000,44 @@ img {
 
   .office-staff-list .name {
     font-size: 22px;
+  }
+
+  .crafts-detail-page .responsibilities {
+    padding: 50px 0;
+  }
+
+  .crafts-detail-page .responsibilities h2 {
+    font-size: 26px;
+    margin-bottom: 15px;
+  }
+
+  .crafts-detail-page .page-holder {
+    padding: 30px 0;
+  }
+
+  .left-circle-section h2,
+  .right-circle-section h2 {
+    font-size: 26px;
+    margin-bottom: 15px;
+  }
+
+  .left-circle-section .circle,
+  .right-circle-section .circle {
+    border-radius: 25px;
+    padding: 40px 10px 30px;
+  }
+
+  .right-circle-section .departmental-list li {
+    margin-bottom: 15px;
+  }
+
+  .crafts-detail-page .text-area .text {
+    padding-bottom: 30px;
+  }
+
+  .crafts-detail-page .text-area h2 {
+    font-size: 26px;
+    margin-bottom: 20px;
   }
 }
 
