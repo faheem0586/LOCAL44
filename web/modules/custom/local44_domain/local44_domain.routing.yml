@@ -1,0 +1,7 @@
+local44_domain.my:
+  path: '/my'
+  defaults:
+    _controller: '\Drupal\local44_domain\Controller\DomainAccessController::my'
+    _title: 'MY LOCAL44'
+  requirements:
+    _permission: 'access content' 

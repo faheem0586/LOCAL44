@@ -5,6 +5,9 @@ dependencies:
   config:
     - core.entity_view_mode.node.short_teaser
     - field.field.node.reel.body
+    - field.field.node.reel.field_domain_access
+    - field.field.node.reel.field_domain_all_affiliates
+    - field.field.node.reel.field_domain_source
     - field.field.node.reel.field_issue_date
     - field.field.node.reel.field_reel_image
     - field.field.node.reel.field_reel_link
@@ -40,5 +43,8 @@ content:
     region: content
 hidden:
   body: true
+  field_domain_access: true
+  field_domain_all_affiliates: true
+  field_domain_source: true
   field_reel_link: true
   links: true

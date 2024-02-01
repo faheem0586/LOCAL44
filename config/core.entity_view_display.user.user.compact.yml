@@ -11,6 +11,9 @@ dependencies:
     - field.field.user.user.field_cover_image
     - field.field.user.user.field_craft
     - field.field.user.user.field_crafts_skills
+    - field.field.user.user.field_domain_access
+    - field.field.user.user.field_domain_admin
+    - field.field.user.user.field_domain_all_affiliates
     - field.field.user.user.field_emergency_phone
     - field.field.user.user.field_facebook
     - field.field.user.user.field_first_name
@@ -65,6 +68,9 @@ hidden:
   field_cover_image: true
   field_craft: true
   field_crafts_skills: true
+  field_domain_access: true
+  field_domain_admin: true
+  field_domain_all_affiliates: true
   field_emergency_phone: true
   field_facebook: true
   field_first_name: true

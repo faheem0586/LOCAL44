@@ -1,0 +1,32 @@
+uuid: 2fb1061a-a5b7-4aa8-91f9-dd76d3a03ae3
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.full
+    - field.field.node.craft.body
+    - field.field.node.craft.field_craft_image
+    - field.field.node.craft.field_domain_access
+    - field.field.node.craft.field_domain_all_affiliates
+    - field.field.node.craft.field_domain_source
+    - field.field.node.craft.field_hero_image
+    - node.type.craft
+  module:
+    - user
+id: node.craft.full
+targetEntityType: node
+bundle: craft
+mode: full
+content:
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  body: true
+  field_craft_image: true
+  field_domain_access: true
+  field_domain_all_affiliates: true
+  field_domain_source: true
+  field_hero_image: true

@@ -12,7 +12,7 @@ dependencies:
 id: local44_homenewsreel
 theme: local44
 region: content
-weight: -5
+weight: -6
 provider: null
 plugin: 'block_content:4e499818-db03-40aa-8b5d-a983f73c39c8'
 settings:

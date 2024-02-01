@@ -7,7 +7,7 @@ dependencies:
 id: local44_tabs
 theme: local44
 region: content
-weight: -6
+weight: -7
 provider: null
 plugin: local_tasks_block
 settings:

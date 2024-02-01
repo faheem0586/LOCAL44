@@ -5,8 +5,13 @@ dependencies:
   config:
     - field.field.node.craft.body
     - field.field.node.craft.field_craft_image
+    - field.field.node.craft.field_domain_access
+    - field.field.node.craft.field_domain_all_affiliates
+    - field.field.node.craft.field_domain_source
+    - field.field.node.craft.field_hero_image
     - node.type.craft
   module:
+    - image
     - text
     - user
 id: node.craft.default
@@ -16,23 +21,32 @@ mode: default
 content:
   body:
     type: text_default
-    label: hidden
+    label: above
     settings: {  }
     third_party_settings: {  }
-    weight: 2
+    weight: 0
     region: content
   field_craft_image:
-    type: entity_reference_entity_view
+    type: entity_reference_label
     label: above
     settings:
-      view_mode: default
-      link: false
+      link: true
     third_party_settings: {  }
     weight: 1
     region: content
-  links:
-    settings: {  }
+  field_hero_image:
+    type: image
+    label: above
+    settings:
+      image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
     third_party_settings: {  }
-    weight: 3
+    weight: 2
     region: content
-hidden: {  }
+hidden:
+  field_domain_access: true
+  field_domain_all_affiliates: true
+  field_domain_source: true
+  links: true

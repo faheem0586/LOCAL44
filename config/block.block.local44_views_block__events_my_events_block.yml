@@ -1,0 +1,37 @@
+uuid: f98da8a4-cfb5-4e4f-b1ac-367057f538ed
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.events
+  module:
+    - domain
+    - system
+    - views
+  theme:
+    - local44
+id: local44_views_block__events_my_events_block
+theme: local44
+region: content
+weight: -9
+provider: null
+plugin: 'views_block:events-my_events_block'
+settings:
+  id: 'views_block:events-my_events_block'
+  label: 'Local 44 Events'
+  label_display: visible
+  provider: views
+  views_label: 'Local 44 Events'
+  items_per_page: none
+visibility:
+  domain:
+    id: domain
+    negate: false
+    context_mapping:
+      domain: '@domain.current_domain_context:domain'
+    domains:
+      my_local44: my_local44
+  request_path:
+    id: request_path
+    negate: false
+    pages: '<front>'

@@ -1,0 +1,37 @@
+uuid: 59905845-49be-47bb-85f1-de1d81414b71
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.latest_news
+  module:
+    - domain
+    - system
+    - views
+  theme:
+    - local44
+id: local44_views_block__latest_news_my_latest_news_block
+theme: local44
+region: content
+weight: -10
+provider: null
+plugin: 'views_block:latest_news-my_latest_news_block'
+settings:
+  id: 'views_block:latest_news-my_latest_news_block'
+  label: 'Local 44 News'
+  label_display: visible
+  provider: views
+  views_label: 'Local 44 News'
+  items_per_page: none
+visibility:
+  domain:
+    id: domain
+    negate: false
+    context_mapping:
+      domain: '@domain.current_domain_context:domain'
+    domains:
+      my_local44: my_local44
+  request_path:
+    id: request_path
+    negate: false
+    pages: '<front>'

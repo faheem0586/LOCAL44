@@ -5,6 +5,7 @@ dependencies:
   config:
     - views.view.latest_news
   module:
+    - domain
     - system
     - views
   theme:
@@ -12,7 +13,7 @@ dependencies:
 id: local44_views_block__latest_news_block_latest_news
 theme: local44
 region: content
-weight: -14
+weight: -15
 provider: null
 plugin: 'views_block:latest_news-block_latest_news'
 settings:
@@ -27,3 +28,10 @@ visibility:
     id: request_path
     negate: false
     pages: '<front>'
+  domain:
+    id: domain
+    negate: false
+    context_mapping:
+      domain: '@domain.current_domain_context:domain'
+    domains:
+      local44: local44

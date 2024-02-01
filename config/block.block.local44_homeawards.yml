@@ -6,13 +6,14 @@ dependencies:
     - 'block_content:home_awards:d1b7ae62-c20c-485c-8145-cf8ae743782d'
   module:
     - block_content
+    - domain
     - system
   theme:
     - local44
 id: local44_homeawards
 theme: local44
 region: content
-weight: -8
+weight: -11
 provider: null
 plugin: 'block_content:d1b7ae62-c20c-485c-8145-cf8ae743782d'
 settings:
@@ -28,3 +29,10 @@ visibility:
     id: request_path
     negate: false
     pages: '<front>'
+  domain:
+    id: domain
+    negate: false
+    context_mapping:
+      domain: '@domain.current_domain_context:domain'
+    domains:
+      local44: local44

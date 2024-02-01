@@ -1,0 +1,37 @@
+uuid: b1de0507-aa50-4702-9a30-700b18cd3b60
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.my-quick-links
+  module:
+    - domain
+    - system
+  theme:
+    - local44
+id: local44_myquicklinks
+theme: local44
+region: content
+weight: 0
+provider: null
+plugin: 'system_menu_block:my-quick-links'
+settings:
+  id: 'system_menu_block:my-quick-links'
+  label: 'Quick Links'
+  label_display: visible
+  provider: system
+  level: 1
+  depth: 0
+  expand_all_items: false
+visibility:
+  domain:
+    id: domain
+    negate: false
+    context_mapping:
+      domain: '@domain.current_domain_context:domain'
+    domains:
+      my_local44: my_local44
+  request_path:
+    id: request_path
+    negate: false
+    pages: '<front>'
