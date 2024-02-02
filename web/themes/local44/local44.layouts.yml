@@ -1,0 +1,29 @@
+one_column:
+  label: One column
+  category: Local44
+  template: templates/layout/one-column
+  regions:
+    main:
+      label: Main content
+two_column:
+  label: Two column
+  category: Local44
+  template: templates/layout/two-column
+  regions:
+    main:
+      label: Main content
+    sidebar:
+      label: Sidebar
+my_home:
+  label: My Home
+  category: Local44
+  template: templates/layout/my-home
+  regions:
+    box1:
+      label: Box 1
+    box2:
+      label: Box 2
+    box3:
+      label: Box 3
+    box4:
+      label: Box 4  

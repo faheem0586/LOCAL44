@@ -48,3 +48,5 @@ cloneable_entities:
   - fixed_block_content
   - domain
   - domain_alias
+  - page
+  - page_variant

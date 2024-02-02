@@ -19,6 +19,7 @@ module:
   contact: 0
   content_access: 0
   contextual: 0
+  ctools: 0
   datetime: 0
   datetime_range: 0
   dblog: 0
@@ -51,8 +52,11 @@ module:
   image: 0
   jquery_ui: 0
   jquery_ui_datepicker: 0
+  jquery_ui_draggable: 0
+  jquery_ui_droppable: 0
   jquery_ui_slider: 0
   jquery_ui_touch_punch: 0
+  layout_discovery: 0
   link: 0
   local44_bundle: 0
   local44_domain: 0
@@ -69,6 +73,10 @@ module:
   node: 0
   options: 0
   page_cache: 0
+  page_manager: 0
+  page_manager_ui: 0
+  panels: 0
+  panels_ipe: 0
   path: 0
   path_alias: 0
   phone_number: 0

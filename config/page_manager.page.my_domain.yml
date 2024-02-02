@@ -1,0 +1,12 @@
+uuid: 0c25954e-97ab-4efc-abbd-d08b16603393
+langcode: en
+status: true
+dependencies: {  }
+id: my_domain
+label: 'My Domain'
+description: ''
+use_admin_theme: false
+path: /my
+access_logic: and
+access_conditions: {  }
+parameters: {  }

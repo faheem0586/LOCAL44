@@ -1,0 +1,24 @@
+ <div class="li-holder"> 
+  <div class="date-area">
+   <span class="date">{{content.field_event_start_date['#items'][0].value|date('d')}}</span>
+   <span class="month">{{content.field_event_start_date['#items'][0].value|date('M')}}</span>
+  </div>
+
+  <div class="text-holder">
+   <h3>
+    <a href="{{ url }}">{{label}}</a>
+   </h3>
+
+   {% set field_event_location = content.field_event_location['#items'][0].value %}
+
+   {% set start_time = content.field_event_start_date['#items'][0].value|date('h:i a') %}
+   {% set end_time = content.field_event_end_date['#items'][0].value|date('h:i a') %}
+   {% set timing = start_time ~ ' to ' ~ end_time %}
+
+   {% if field_event_location %}
+    <span class="time-location">{{ timing ~ ' - ' ~ field_event_location}}</span>
+   {% else %}
+    <span class="time-location">{{timing}}</span>
+   {% endif %} 
+  </div>
+ </div> 
