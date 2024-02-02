@@ -1,0 +1,7 @@
+   <div class="date-holder">
+    <time datetime="{{ node.field_date.value|date('Y-m-d') }}">{{ node.field_date.value|date('j M Y') }}</time>
+    <span class="news-tag">{{ node.type.entity.label() }}</span>
+   </div>
+   <h3>
+    <a href="{{ url }}">{{ label}}</a>
+   </h3>

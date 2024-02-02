@@ -1172,7 +1172,7 @@ display:
         type: some
         options:
           offset: 0
-          items_per_page: 3
+          items_per_page: 5
       style:
         type: html_list
         options:
@@ -1180,8 +1180,8 @@ display:
           default_row_class: true
           uses_fields: false
           type: ul
-          wrapper_class: item-list
-          class: ''
+          wrapper_class: ''
+          class: list
       row:
         type: 'entity:node'
         options:

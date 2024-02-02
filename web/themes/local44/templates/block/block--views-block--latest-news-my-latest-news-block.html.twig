@@ -1,0 +1,36 @@
+{#
+/**
+ * @file
+ * Default theme implementation for the block.
+ *
+ * Removes wrapper elements from block so that empty block does not appear when
+ * there are no messages.
+ *
+ * Available variables:
+ * - content: The content of this block.
+ *
+ * @ingroup themeable
+ */
+#}
+ 
+<h2>{{ content['#title']['#markup'] }}</h2>
+
+{{ content }}
+{# <ul class="list">
+ {% for row in content['#view'].result %}
+  {% set node = row._entity %}
+  <li>
+   <div class="date-holder">
+    <time datetime="{{ node.field_date.value|date('Y-m-d') }}">{{ node.field_date.value|date('j M Y') }}</time>
+    <span class="news-tag">{{ node.type.entity.label() }}</span>
+   </div>
+   <h3>
+    <a href="{{ path('entity.node.canonical', {'node': node.id}) }}">{{ node.title.value }}</a>
+   </h3>
+  </li>
+ {% endfor %}
+</ul>
+<div class="text-end">
+ {% set viewMoreLink = 'View More' %}
+ <a href="#" class="button">{{ viewMoreLink }}</a>
+</div> #}
