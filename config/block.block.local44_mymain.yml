@@ -1,0 +1,33 @@
+uuid: 43f05fc8-adc8-4f5e-8497-25cc7cdb28a4
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.my-main
+  module:
+    - domain
+    - system
+  theme:
+    - local44
+id: local44_mymain
+theme: local44
+region: primary_menu
+weight: 0
+provider: null
+plugin: 'system_menu_block:my-main'
+settings:
+  id: 'system_menu_block:my-main'
+  label: 'My Main'
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 0
+  expand_all_items: false
+visibility:
+  domain:
+    id: domain
+    negate: false
+    context_mapping:
+      domain: '@domain.current_domain_context:domain'
+    domains:
+      my_local44: my_local44

@@ -5,6 +5,7 @@ dependencies:
   config:
     - system.menu.main
   module:
+    - domain
     - system
   theme:
     - local44
@@ -24,4 +25,11 @@ settings:
   level: 1
   depth: 2
   expand_all_items: true
-visibility: {  }
+visibility:
+  domain:
+    id: domain
+    negate: false
+    context_mapping:
+      domain: '@domain.current_domain_context:domain'
+    domains:
+      local44: local44
