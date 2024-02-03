@@ -1,0 +1,64 @@
+uuid: 8245bc9b-9598-43f4-8a87-f4c2b7ac951b
+langcode: en
+status: true
+dependencies:
+  config:
+    - filter.format.full_html_news_editors
+  module:
+    - ckeditor5
+format: full_html_news_editors
+editor: ckeditor5
+settings:
+  toolbar:
+    items:
+      - bold
+      - italic
+      - underline
+      - alignment
+      - '|'
+      - heading
+      - '|'
+      - link
+      - drupalInsertImage
+      - insertTable
+      - '|'
+      - bulletedList
+      - numberedList
+      - '|'
+      - strikethrough
+      - subscript
+      - superscript
+      - horizontalLine
+      - blockQuote
+      - removeFormat
+      - '|'
+      - sourceEditing
+  plugins:
+    ckeditor5_alignment:
+      enabled_alignments:
+        - center
+        - justify
+        - left
+        - right
+    ckeditor5_heading:
+      enabled_headings:
+        - heading2
+        - heading3
+        - heading4
+        - heading5
+        - heading6
+    ckeditor5_imageResize:
+      allow_resize: true
+    ckeditor5_list:
+      reversed: true
+      startIndex: true
+    ckeditor5_sourceEditing:
+      allowed_tags: {  }
+image_upload:
+  status: false
+  scheme: public
+  directory: inline-images
+  max_size: ''
+  max_dimensions:
+    width: 0
+    height: 0
