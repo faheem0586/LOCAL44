@@ -3,11 +3,13 @@ langcode: en
 status: true
 dependencies:
   config:
+    - filter.format.full_html_news_editors
     - media.type.document
     - media.type.image
     - node.type.news
   module:
     - content_access
+    - filter
     - media
     - node
     - system
@@ -39,6 +41,7 @@ permissions:
   - 'grant own content access'
   - 'revert all revisions'
   - 'revert news revisions'
+  - 'use text format full_html_news_editors'
   - 'view all revisions'
   - 'view news revisions'
   - 'view own unpublished content'
