@@ -16,7 +16,9 @@
     ],
     "require": {
         "composer/installers": "^2.0",
+        "cweagans/composer-patches": "^1.7",
         "drupal/admin_toolbar": "^3.4",
+        "drupal/advanced_text_formatter": "^3.0@RC",
         "drupal/backup_migrate": "^5.0",
         "drupal/better_exposed_filters": "^6.0",
         "drupal/block_field": "^1.0@RC",
@@ -29,6 +31,8 @@
         "drupal/core-recommended": "^10.1",
         "drupal/devel": "^5.1",
         "drupal/domain": "^2.0@beta",
+        "drupal/domain_menu_access": "^2.0@alpha",
+        "drupal/domain_menus": "^3.6",
         "drupal/entity_clone": "^2.0@beta",
         "drupal/entity_reference_exposed_filters": "^2.0@alpha",
         "drupal/field_group": "^3.4",
@@ -54,7 +58,7 @@
     "conflict": {
         "drupal/drupal": "*"
     },
-    "minimum-stability": "stable",
+    "minimum-stability": "dev",
     "prefer-stable": true,
     "config": {
         "allow-plugins": {
@@ -62,7 +66,8 @@
             "drupal/core-composer-scaffold": true,
             "drupal/core-project-message": true,
             "phpstan/extension-installer": true,
-            "dealerdirect/phpcodesniffer-composer-installer": true
+            "dealerdirect/phpcodesniffer-composer-installer": true,
+            "cweagans/composer-patches": true
         },
         "sort-packages": true
     },
@@ -71,6 +76,8 @@
             "locations": {
                 "web-root": "web/"
             }
+        },
+        "patches": {
         },
         "installer-paths": {
             "web/core": [

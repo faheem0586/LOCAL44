@@ -23,19 +23,20 @@
   default_row_class ? 'news-categories-list',
 ] %}
 
-<{{ list.type }}{{ row.attributes.addClass(row_classes) }}>
+
+<ul class="news-categories-list">
   {% for row in rows %}
     {% if loop.first %}
       {% for inner_row in row.content['#view'].result %}
         {% set tid = inner_row._entity.tid.value %}
         <li{{ row.attributes }}>
           <a data-tag-tid="{{ tid }}" href="#" class="category">{{ inner_row.taxonomy_term_field_data_name }}</a>
-          <span class="amount">{{ inner_row.field_category_taxonomy_term_field_data__node__field_categor }}</span> 
+          <span class="amount">{{ inner_row.field_category_taxonomy_term_field_data__node__field_categor }}</span>
         </li>
       {% endfor %}
     {% endif %}
   {% endfor %}
-</{{ list.type }}>
+</ul>
 
 <div class="text-end">
   <a href="#" class="view-more">{{ "View More"|t }}</a>

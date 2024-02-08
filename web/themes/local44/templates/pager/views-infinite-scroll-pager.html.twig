@@ -1,0 +1,20 @@
+{#
+/**
+ * @file
+ * The views infinite scroll pager template.
+ */
+#}
+
+{% if items.next %}
+  <div class="news-page">
+  <div{{ attributes }}>
+    <div class="pager__item load-more-area">
+      <a class="button btn-load-more show-more-list" href="{{ items.next.href }}" title="{{ 'Load more items'|t }}" rel="next">{{ options.button_text }}</a>
+    </div>
+  </div>
+  </div>
+{#  <div class="load-more-area">#}
+{#    <a class="btn-load-more show-more-list" href="{{ items.next.href }}" title="{{ 'Load more items'|t }}" rel="next">{{ options.button_text }}</a>#}
+{#  </div>#}
+
+{% endif %}

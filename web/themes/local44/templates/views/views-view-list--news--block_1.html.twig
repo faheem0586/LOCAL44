@@ -17,13 +17,20 @@
 #}
 
 {#{{ dump(rows[0].content.fields) }}#}
+
 <div class="news-page">
 <div class="container">
   <div class="holder">
-    <div class="news-info-categories">
+    <div class="news-info-categories ">
+{#      {{ kint(rows) }}#}
+{#      {% set row_1 = rows|first %}#}
+{#      {% set row_1 = row_1|merge({'content': row_1.content|merge({'#view_mode': 'rss' })}) %}#}
+{#      {{ row_1 }}#}
+      <div class="row">
       {% for row in rows %}
           {{ row.content }}
       {% endfor %}
+      </div>
     </div>
   </div>
 </div>

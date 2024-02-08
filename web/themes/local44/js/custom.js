@@ -1,7 +1,9 @@
 (function ($, Drupal, drupalSettings) {
   Drupal.behaviors.local44Custom = {
     attach: function (context, settings) {
-      this.showMore(context);
+      // DON'T un-comment the below because it creates problem on
+      // the News Landing Page infinite pager.
+     // this.showMore(context);
       this.categoryFilter();
       this.changeDirectoryView();
       this.autoSubmit();

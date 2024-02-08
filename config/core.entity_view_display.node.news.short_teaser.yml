@@ -16,9 +16,9 @@ dependencies:
     - image.style.news_short_teaser
     - node.type.news
   module:
+    - advanced_text_formatter
     - datetime
     - media
-    - text
     - user
 id: node.news.short_teaser
 targetEntityType: node
@@ -26,10 +26,19 @@ bundle: news
 mode: short_teaser
 content:
   body:
-    type: text_summary_or_trimmed
+    type: advanced_text
     label: hidden
     settings:
-      trim_length: 400
+      trim_length: '400'
+      ellipsis: '1'
+      word_boundary: '1'
+      use_summary: '1'
+      filter: limit_html
+      format: plain_text
+      allowed_html: {  }
+      token_replace: 0
+      link_to_entity: 0
+      autop: 0
     third_party_settings: {  }
     weight: 3
     region: content
