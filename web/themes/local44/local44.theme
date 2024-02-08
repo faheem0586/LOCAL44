@@ -167,3 +167,18 @@ function local44_user_login_form_validate(&$form, FormStateInterface $form_state
     \Drupal::messenger()->addMessage(t('Login successful'), 'status');
   }
 }
+
+/**
+ * Implements hook_preprocess_status_messages().
+ */
+function local44_preprocess_status_messages(&$variables) {
+  $variables['#attached']['library'][] = 'local44/notifyjs';
+  $messages = [];
+  foreach ($variables['message_list'] as $type => $msgs) {
+    foreach ($msgs as $key => $msg) {
+      $messages[$type][$key] = strip_tags($msg);
+    }
+  }
+  $variables['#attached']['drupalSettings']['local44_notifyjs']['messages'] = $messages;
+  unset($variables['message_list']);
+}

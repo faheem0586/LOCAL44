@@ -1,4 +1,4 @@
-(function ($, Drupal, drupalSettings) {
+(function ($, Drupal, drupalSettings, once) {
   Drupal.behaviors.local44Custom = {
     attach: function (context, settings) {
       // DON'T un-comment the below because it creates problem on
@@ -120,4 +120,4 @@
     }
 
   };
-})(jQuery, Drupal, drupalSettings);
+})(jQuery, Drupal, drupalSettings, once);

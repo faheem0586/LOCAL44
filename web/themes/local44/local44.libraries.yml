@@ -33,6 +33,7 @@ global-styling:
     - core/jquery.form
     - core/internal.jquery.form
     - core/drupal
+    - core/once
 editprofile:
   version: VERSION
   css:
@@ -143,3 +144,7 @@ user:
     component:
       css/components/user.css:
         weight: -10
+notifyjs:
+  js:
+    https://rawgit.com/notifyjs/notifyjs/master/dist/notify.js: {type: external, minified: true}
+    js/notifyjs.js: {}
