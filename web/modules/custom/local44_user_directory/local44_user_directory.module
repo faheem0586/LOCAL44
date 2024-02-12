@@ -24,6 +24,11 @@ function local44_user_directory_theme($existing, $type, $theme, $path) {
     ],
     'local44_user_directory_form' => [
       'render element' => 'form'
+    ],
+        'local44_user_member_view' => [
+         'variables' => [
+        'member' =>  [],
+      ],
     ]
   ];
 }
