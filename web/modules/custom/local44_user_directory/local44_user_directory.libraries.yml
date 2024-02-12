@@ -1,0 +1,5 @@
+script:
+  js:
+    js/script.js: {}
+  dependencies:
+    - core/drupal

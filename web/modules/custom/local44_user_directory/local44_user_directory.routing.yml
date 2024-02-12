@@ -1,0 +1,14 @@
+local44_user_directory.member_directory:
+  path: '/members/pager'
+  defaults:
+    _controller: '\Drupal\local44_user_directory\Controller\Local44UserDirectoryController:pager'
+  requirements:
+    _permission: 'access content'
+
+local44_user_directory.member_edit:
+  path: '/member/%mid/edit'
+  defaults:
+    _title: 'Member Edit'
+    _form: 'Drupal\local44_user_directory\Form\MemberEditForm'
+  requirements:
+    _permission: 'access content'

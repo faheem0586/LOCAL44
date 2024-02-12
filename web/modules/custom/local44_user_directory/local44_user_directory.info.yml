@@ -1,0 +1,5 @@
+name: 'Local44 User Directory'
+type: module
+description: 'User directory.'
+package: Custom
+core_version_requirement: ^10

@@ -1,0 +1,29 @@
+<?php
+
+/**
+ * @file
+ * Primary module hooks for Local44 User Directory module.
+ */
+/**
+ * Implements hook_theme().
+ */
+function local44_user_directory_theme($existing, $type, $theme, $path) {
+  return [
+    'local44_user_directory_members' => [
+      'variables' => [
+        'members_list' =>  [],
+        'meta' => [],
+        'form' => [],
+        'pager_url' => [],
+      ],
+    ],
+    'local44_user_directory_members_list' => [
+      'variables' => [
+        'items' =>  [],
+      ],
+    ],
+    'local44_user_directory_form' => [
+      'render element' => 'form'
+    ]
+  ];
+}

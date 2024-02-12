@@ -1,0 +1,79 @@
+<?php
+
+namespace Drupal\local44_user_directory\Service;
+
+use Drupal\Component\Utility\UrlHelper;
+use Drupal\Core\Logger\LoggerChannelFactoryInterface;
+use Drupal\Core\Url;
+use GuzzleHttp\ClientInterface;
+
+/**
+ * Defines a service provider for the Local44 User Directory module.
+ *
+ * @see https://www.drupal.org/node/2026959
+ */
+class MemberApi  implements  MemberApiInterface {
+  const API_HOST = 'http://api.ddev.local44.org/api';
+
+  protected $logger;
+
+  public function __construct(protected readonly ClientInterface $httpClient, LoggerChannelFactoryInterface $loggerFactory) {
+    $this->logger = $loggerFactory->get('local44_user_directory');
+  }
+  public function getMembers($query = []) {
+    return $this->callServer('members', $query);
+  }
+
+
+  public function getCrafts() {
+    $response = $this->callServer('crafts');
+    if (!empty($response['data'])) {
+      return $response['data'];
+    }
+    return [];
+  }
+
+  public function callServer($relativeUrl, array $data = [], $method = 'GET') {
+    $clientHost = self::API_HOST;
+    $endpoint = $clientHost . '/' . $relativeUrl;
+    try {
+      $request = $this->httpClient->request($method, $endpoint, [
+        'json' => $data,
+        'headers' => [],
+      ]);
+      $api_response = $request->getBody()->getContents();
+      return json_decode($api_response, TRUE);
+    } catch (\Exception $exception) {
+      $this->logger->error('Something wrong with the ' . 'request @url,  post @data and response is @response', [
+        '@url' => $endpoint,
+        '@data' => '<pre>' . print_r($data, TRUE) . '</pre>',
+        '@response' => $exception->getMessage(),
+      ]);
+    }
+  }
+
+
+  public function getMemberList($query = []) {
+    $members = $this->getMembers($query);
+    $pager_url = $this->getPagerUrl($members);
+    return [
+      '#members_list' => [
+        '#theme' => 'local44_user_directory_members_list',
+        '#items' => $members['data']['items'] ?? [],
+      ],
+      '#pager_url' => $pager_url,
+    ];
+  }
+
+
+  public function getPagerUrl($members) {
+    if ($members['data']['meta']['next_page_url']) {
+      $parse = UrlHelper::parse($members['data']['meta']['next_page_url']);
+      return Url::fromRoute('local44_user_directory.member_directory', [], ['query' => $parse['query']])->toString();
+    }
+  }
+
+  public function getMember($memberId) {
+    return $memberId;
+  }
+}

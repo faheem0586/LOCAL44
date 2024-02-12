@@ -1,0 +1,65 @@
+{#{{ form }}#}
+
+<div class="field-holder">
+                    <span class="searchIcon">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="60"
+                           height="60" viewBox="0 0 60 60" fill="none">
+                        <path
+                          d="M52.5 52.5L37.5 37.5M7.5 25C7.5 27.2981 7.95265 29.5738 8.83211 31.697C9.71157 33.8202 11.0006 35.7493 12.6256 37.3744C14.2507 38.9994 16.1798 40.2884 18.303 41.1679C20.4262 42.0474 22.7019 42.5 25 42.5C27.2981 42.5 29.5738 42.0474 31.697 41.1679C33.8202 40.2884 35.7493 38.9994 37.3744 37.3744C38.9994 35.7493 40.2884 33.8202 41.1679 31.697C42.0474 29.5738 42.5 27.2981 42.5 25C42.5 22.7019 42.0474 20.4262 41.1679 18.303C40.2884 16.1798 38.9994 14.2507 37.3744 12.6256C35.7493 11.0006 33.8202 9.71157 31.697 8.83211C29.5738 7.95265 27.2981 7.5 25 7.5C22.7019 7.5 20.4262 7.95265 18.303 8.83211C16.1798 9.71157 14.2507 11.0006 12.6256 12.6256C11.0006 14.2507 9.71157 16.1798 8.83211 18.303C7.95265 20.4262 7.5 22.7019 7.5 25Z"
+                          stroke="black" stroke-width="2" stroke-linecap="round"
+                          stroke-linejoin="round"></path>
+                      </svg>
+                    </span>
+  <div class="field">
+{#    <input type="search" placeholder="Type to search">#}
+    {{ form.keys }}
+  </div>
+  <div class="btn-holder">
+{#    <button class="button" type="button">Search</button>#}
+    {{ form.actions }}
+  </div>
+</div>
+{#{{ kint(form) }}#}
+<div class="members-crafts">
+  <div class="member-record">
+    <p>
+      IATSE LOCAL 44 has
+      <strong class="number">10024</strong> registered members
+    </p>
+  </div>
+  <div class="select-crafts">
+    <div class="dropdown">
+      <button class="dropdown-toggle" type="button" data-bs-toggle="dropdown"
+              aria-expanded="false" data-bs-auto-close="outside">
+        Select crafts
+      </button>
+      <ul class="dropdown-menu js-craft-submit">
+
+        {% for index, label in form.crafts['#options'] %}
+          {% if index != 'All' %}
+            <li>
+              <label for="{{ form.crafts[index]['#id']}}">
+                {{ form.crafts[index]|without('#title', '#theme_wrappers') }}
+                <span class="checkbox-icon">
+                          <span class="icon-check"></span>
+                        </span>
+                <span class="text">{{ label }}</span>
+              </label>
+
+            </li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+<ul class="letters">
+  {% for index, label in form.alphabets['#options'] %}
+    <li>
+      <label for="{{ form.alphabets[index]['#id']}}">
+        <span class="hidden">{{ form.alphabets[index]|without('#title', '#theme_wrappers') }}</span>
+        <span class="text">{{ label }}</span>
+      </label>
+    </li>
+  {% endfor %}
+</ul>

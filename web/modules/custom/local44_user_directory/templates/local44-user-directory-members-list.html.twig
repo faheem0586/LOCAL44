@@ -1,0 +1,13 @@
+        {% for item in items %}
+        <li>
+          <a href="#" class="img">
+            {% set module_path = _self|split('/templates') %}
+
+            <img src="/{{ module_path[0] ~ '/assets/img/member-default-pic.jpg'  }}" alt="Member Picture">
+          </a>
+          <div class="info">
+            <h2 class="name"><a href="#">{{ [item.first_name, item.middle_name, item.last_name]|join(' ')  }}</a></h2>
+            <span class="designation">{{ item.craft }}</span>
+          </div>
+        </li>
+        {% endfor %}

@@ -1,0 +1,7 @@
+local44_payment.example:
+  path: '/local44-payment/example'
+  defaults:
+    _title: 'Example'
+    _controller: '\Drupal\local44_payment\Controller\Local44PaymentController'
+  requirements:
+    _permission: 'access content'

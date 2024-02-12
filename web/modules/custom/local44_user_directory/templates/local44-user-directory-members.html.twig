@@ -1,0 +1,51 @@
+<div class="directory-page">
+<div class="form-area">
+  <div class="container">
+    <div class="holder">
+      {{ form }}
+    </div>
+  </div>
+</div>
+<div class="page-holder">
+  <div class="icon-left">
+    <img src="images/img10.png" alt="">
+  </div>
+  <div class="icon-right-bottom">
+    <img src="images/img3.png" alt="">
+  </div>
+  <div class="container">
+    <div class="holder">
+      <div class="text-end">
+        <a href="#" class="list-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <path d="M11.9993 8H26.666M11.9993 16H26.666M11.9993 24H26.666M6.66602 8V8.01333M6.66602 16V16.0133M6.66602 24V24.0133" stroke="#15234A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </a>
+      </div>
+      <ul class="directory-list">
+{#        {% for item in items %}#}
+{#        <li>#}
+{#          <a href="#" class="img">#}
+{#            {% set module_path = _self|split('/templates') %}#}
+
+{#            <img src="/{{ module_path[0] ~ '/assets/img/member-default-pic.jpg'  }}" alt="Member Picture">#}
+{#          </a>#}
+{#          <div class="info">#}
+{#            <h2 class="name"><a href="#">{{ [item.first_name, item.middle_name, item.last_name]|join(' ')  }}</a></h2>#}
+{#            <span class="designation">{{ item.craft }}</span>#}
+{#          </div>#}
+{#        </li>#}
+{#        {% endfor %}#}
+        {{ members_list }}
+      </ul>
+
+      {% if pager_url %}
+      <div class="text-center">
+        <a href="{{ pager_url }}" class="btn-load-more js-load-more">Load More</a>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+</div>
