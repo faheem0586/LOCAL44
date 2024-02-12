@@ -3,6 +3,7 @@ services:
     class: Drupal\local44_user_directory\Service\MemberApi
     arguments: ['@http_client', '@logger.factory']
   local44_user_directory.param_converter:
-    class: Drupal\local44_user_directory\Routing\ParamConverter
+    class: Drupal\local44_user_directory\Routing\MemberParamConverter
+    arguments: ['@local44_user_directory.member_api']
     tags:
       - { name: paramconverter }
