@@ -62,6 +62,7 @@ module:
   local44_bundle: 0
   local44_domain: 0
   local44_misc: 0
+  local44_user_directory: 0
   mail_login: 0
   media: 0
   media_library: 0
