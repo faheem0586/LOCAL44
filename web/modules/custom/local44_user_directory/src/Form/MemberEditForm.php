@@ -157,7 +157,7 @@ final class MemberEditForm extends FormBase
       '#description' => $this->t('Password must be at least <span class="green">6 Characters</span> and must contain at least a <span class="green">Lower and Upper Case Letter</span>, a <span class="green">Number</span>, and a <span class="green">Special Character</span>.'),
       '#attributes' => ['pattern' => '^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^\da-zA-Z]).{6,}$'],
     ];
-    
+
 
     $form['security']['confirm_new_password'] = [
       '#type' => 'password',
@@ -174,6 +174,95 @@ final class MemberEditForm extends FormBase
     $form['security']['save'] = [
       '#type' => 'submit',
       '#value' => $this->t('Save'),
+    ];
+
+    //Third tab: Union Card.
+    $form['union_card']['union_card_number'] = [
+      '#type' => 'textfield',
+      '#title' => $this->t('Union Card Number'),
+    ];
+
+    $form['union_card']['last_4ssn_digits'] = [
+      '#type' => 'textfield',
+      '#title' => $this->t('Last 4 SSN Digits'),
+    ];
+
+    $form['union_card']['membership_standing'] = [
+      '#type' => 'textfield',
+      '#title' => $this->t('Membership Standing'),
+
+    ];
+
+    $form['union_card']['membership_type'] = [
+      '#type' => 'textfield',
+      '#title' => $this->t(' Membership Type '),
+    ];
+
+    //Fourth tab: Time zone & Language.
+
+    $form['time_zone_language']['time_zone'] = [
+      '#type' => 'select',
+      '#title' => $this->t('Time Zone'),
+      '#options' => [
+      'use-default' => $this->t('Use 67Default'),
+      // Add more options as needed
+      ],
+    ];
+
+
+    $form['time_zone_language']['frontend_language'] = [
+      '#type' => 'select',
+      '#title' => $this->t('Frontend Language'),
+      '#options' => [
+      'use-default' => $this->t('English (USA)'),
+      // Add more options as needed
+      ],
+      ];
+
+    $form['time_zone_language']['backend_language'] = [
+      '#type' => 'select',
+      '#title' => $this->t(' Backend Language '),
+      '#options' => [
+      'use-default' => $this->t('English (USA)'),
+      // Add more options as needed
+      ],
+      ];
+
+    $form['time_zone_language']['accept_low_scale'] = [
+      '#type' => 'checkbox',
+      '#title' => $this->t('Accept Low Scale'),
+       '#id' => 'accept-low-scale',
+      ];
+
+    $form['time_zone_language']['update'] = [
+      '#type' => 'submit',
+      '#value' => $this->t('Update'),
+    ];
+
+    //Fifth tab.Resume
+    $form['resume']['resume_upload'] = [
+      '#type' => 'file',
+      '#title' => $this->t('Resume File Upload'),
+      '#description' => $this->t('Upload your resume file here. <span class="gray-2">Please Note:</span> Your file must be of docx, doc, pdf type. Your file should exceed 1 KB. Your file should not exceed 5 MBs. By uploading, you certify that you have the right to distribute this file.'),
+    ];
+    $form['resume']['display_resume'] = [
+      '#type' => 'checkbox',
+      '#title' => $this->t('Display Resume to Public'),
+    ];
+    $form['resume']['resume_details'] = [
+      '#type' => 'textarea',
+      '#title' => $this->t('Resume'),
+      '#maxlength' => 4000,
+      '#minlength' => 0,
+    ];
+    $form['resume']['resume_update'] = [
+      '#type' => 'submit',
+      '#value' => $this->t('Update'),
+    ];
+    //Last tab. Work Experince.
+    $form['work_experince']['project_name'] = [
+      '#type' => 'textfield',
+      '#title' => $this->t('Project Name'),
     ];
 
   // Theme template.
