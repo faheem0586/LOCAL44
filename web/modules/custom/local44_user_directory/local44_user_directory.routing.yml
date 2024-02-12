@@ -6,7 +6,7 @@ local44_user_directory.member_directory:
     _permission: 'access content'
 
 local44_user_directory.member_edit:
-  path: '/member/%mid/edit'
+  path: '/member/{member}/edit'
   defaults:
     _title: 'Member Edit'
     _form: 'Drupal\local44_user_directory\Form\MemberEditForm'
