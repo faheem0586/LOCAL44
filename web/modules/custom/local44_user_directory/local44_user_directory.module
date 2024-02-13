@@ -11,7 +11,7 @@ function local44_user_directory_theme($existing, $type, $theme, $path) {
   return [
     'local44_user_directory_members' => [
       'variables' => [
-        'members_list' =>  [],
+        'members_list' => [],
         'meta' => [],
         'form' => [],
         'pager_url' => [],
@@ -19,11 +19,20 @@ function local44_user_directory_theme($existing, $type, $theme, $path) {
     ],
     'local44_user_directory_members_list' => [
       'variables' => [
-        'items' =>  [],
+        'items' => [],
       ],
     ],
     'local44_user_directory_form' => [
-      'render element' => 'form'
-    ]
+      'render element' => 'form',
+    ],
+    'local44_user_member_view' => [
+      'variables' => [
+        'member' => [],
+      ],
+
+    ],
+    'local44_user_directory_member_edit_form' => [
+      'render element' => 'form',
+    ],
   ];
 }

@@ -6,6 +6,7 @@ use Drupal\Component\Utility\UrlHelper;
 use Drupal\Core\Logger\LoggerChannelFactoryInterface;
 use Drupal\Core\Url;
 use GuzzleHttp\ClientInterface;
+use Drupal\local44_user_directory\Member;
 
 /**
  * Defines a service provider for the Local44 User Directory module.
@@ -74,6 +75,7 @@ class MemberApi  implements  MemberApiInterface {
   }
 
   public function getMember($memberId) {
-    return $memberId;
+    $response = $this->callServer('members/' . $memberId);
+    return new Member($response['data']);
   }
 }
