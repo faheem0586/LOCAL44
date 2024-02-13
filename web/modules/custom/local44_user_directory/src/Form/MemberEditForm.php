@@ -204,7 +204,7 @@ final class MemberEditForm extends FormBase
       '#type' => 'select',
       '#title' => $this->t('Time Zone'),
       '#options' => [
-      'use-default' => $this->t('Use 67Default'),
+      'use-default' => $this->t('Use Default'),
       // Add more options as needed
       ],
     ];
@@ -260,9 +260,68 @@ final class MemberEditForm extends FormBase
       '#value' => $this->t('Update'),
     ];
     //Last tab. Work Experince.
-    $form['work_experince']['project_name'] = [
+    $form['project_name'] = [
       '#type' => 'textfield',
       '#title' => $this->t('Project Name'),
+    ];
+
+    $form['project_type'] = [
+      '#type' => 'select',
+      '#title' => $this->t('Project Type'),
+      '#options' => [
+      'use-default' => $this->t('Please select'),
+      // Add more options as needed
+      ],
+    ];
+
+    $form['payroll_company'] = [
+      '#type' => 'select',
+      '#title' => $this->t('Payroll Company'),
+      '#options' => [
+        'use-default' => $this->t('Please select'),
+        // Add more options as needed
+      ],
+    ];
+
+    $form['work_experience']['start_date'] = [
+      '#type' => 'date',
+      '#title' => $this->t('Start Date'),
+      '#date_format' => 'm/d/Y',
+    ];
+    
+    $form['work_experience']['end_date'] = [
+      '#type' => 'date',
+      '#title' => $this->t('End Date'),
+      '#date_format' => 'm/d/Y',
+    ];
+
+    $form['work_experience'] = [
+      '#type' => 'fieldset',
+      '#title' => $this->t('Work Experience'),
+    ];
+    
+    $form['work_experience']['start_date'] = [
+      '#type' => 'date',
+      '#title' => $this->t('Start Date'),
+      '#date_format' => 'm/d/Y',
+    ];
+    
+    $form['work_experience']['end_date'] = [
+      '#type' => 'date',
+      '#title' => $this->t('End Date'),
+      '#date_format' => 'm/d/Y',
+    ];
+    
+    $form['work_experience']['short_description'] = [
+      '#type' => 'textarea',
+      '#title' => $this->t('Short Description'),
+      '#maxlength' => 200,
+      '#minlength' => 0,
+    ];
+    
+    $form['work_experience']['save'] = [
+      '#type' => 'submit',
+      '#value' => $this->t('Save'),
     ];
 
   // Theme template.

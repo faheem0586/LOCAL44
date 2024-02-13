@@ -1,4 +1,4 @@
-<section class="section banner">
+<section class="section banner" style="background: url('../assets/img/bg-edit-profile-banner.jpg') center bottom/cover no-repeat var(--blue-primary)">
   <h1 class="section-heading">
     My Profile
     <svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewbox="0 0 200 200" fill="none">
@@ -16,9 +16,9 @@
         <p>
           <strong>Please Note:</strong>
           some fields are read-only --
-                                        you cannot change them. If one of these fields is incorrect,
-                                        please contact the local office at (818) 769-2500 to have
-                                        the information corrected.
+                                                                      you cannot change them. If one of these fields is incorrect,
+                                                                      please contact the local office at (818) 769-2500 to have
+                                                                      the information corrected.
         </p>
       </div>
       <ul class="nav nav-tabs" id="myTab" role="tablist">
@@ -320,7 +320,7 @@
           </div>
         </div>
         <div class="tab-pane fade active show" id="security-tab-pane" role="tabpanel" aria-labelledby="security-tab" tabindex="0">
-          <form action="#" class="security-form">
+          <div action="#" class="security-form">
             <div class="fieldset">
               <div class="row">
                 <div class="col-md-6">
@@ -418,7 +418,7 @@
               <button type="submit" class="button">
                 {{form.security.save['#value']}}</button>
             </div>
-          </form>
+          </div>
         </div>
         <div class="tab-pane fade" id="union-card-tab-pane" role="tabpanel" aria-labelledby="union-card-tab" tabindex="0">
           <div action="#" class="union-card-form">
@@ -489,7 +489,7 @@
           </div>
         </div>
         <div class="tab-pane fade" id="time-language-tab-pane" role="tabpanel" aria-labelledby="time-language-tab" tabindex="0">
-          <form action="#" class="time-language-form">
+          <div action="#" class="time-language-form">
             <div class="fieldset">
               <div class="row">
                 <div class="col-md-6">
@@ -563,7 +563,7 @@
             <div class="text-end">
               <button type="button" class="button">{{form.time_zone_language.update['#value']}}</button>
             </div>
-          </form>
+          </div>
         </div>
         <div class="tab-pane fade" id="resume-tab-pane" role="tabpanel" aria-labelledby="resume-tab" tabindex="0">
           <div action="#" class="resume-form">
@@ -611,51 +611,43 @@
             <div class="fieldset">
               <div class="row">
                 <div class="col-md-6">
-                  <label for="project-name">{{form.work_experince.project_name['#title']}}</label>
+                  <label for="project-name">{{form.project_name['#title']}}</label>
                   <div class="input-holder">
-                    {{form.work_experince.project_name|without('#title', '#theme_wrappers')}}
+                    {{form.project_name|without('#title', '#theme_wrappers')}}
                   </div>
                 </div>
                 <div class="col-md-6">
-                  <label for="project-type">Project Type *</label>
+                  <label for="project-type">{{form.project_type['#title']}}</label>
                   <div class="input-holder">
-                    <select name="project-type" id="project-type">
-                      <option value="please-select">
-                        Please select
-                      </option>
-                    </select>
+                    {{form.project_type|without('#title', '#theme_wrappers')}}
                   </div>
                 </div>
                 <div class="col-md-6">
-                  <label for="payroll-company">Payroll Company</label>
+                  <label for="payroll-company">{{form.payroll_company['#title']}}</label>
                   <div class="input-holder">
-                    <select name="payroll-company" id="payroll-company">
-                      <option value="please-select">
-                        Please select
-                      </option>
-                    </select>
+                    {{form.payroll_company|without('#title', '#theme_wrappers')}}
                   </div>
                 </div>
               </div>
               <div class="row">
                 <div class="col-md-6">
-                  <label for="start-date">Start Date</label>
+                  <label for="start-date">{{form.work_experience.start_date['#title']}}</label>
                   <div class="input-holder">
-                    <input type="date" id="start-date">
+                    {{form.work_experience.start_date|without('#title', '#theme_wrappers')}}
                   </div>
                 </div>
                 <div class="col-md-6">
-                  <label for="end-date">End Date</label>
+                  <label for="end-date">{{form.work_experience.end_date['#title']}}</label>
                   <div class="input-holder">
-                    <input type="date" id="end-date">
+                    {{form.work_experience.end_date|without('#title', '#theme_wrappers')}}
                   </div>
                 </div>
                 <div class="col-md-12">
-                  <label for="short-description">Short Description</label>
+                  <label for="short-description">{{form.work_experience.short_description['#title']}}</label>
                   <div class="input-holder">
-                    <textarea id="short-description"></textarea>
+                    {{form.work_experience.short_description|without('#title', '#theme_wrappers')}}
                     <span class="word-limit">
-                      <span class="word">0</span>/<span class="total-words">200</span>
+                      <span class="word">{{form.work_experience.short_description['#minlength']}}</span>/<span class="total-words">{{form.work_experience.short_description['#maxlength']}}</span>
                     </span>
                   </div>
                 </div>
@@ -664,8 +656,8 @@
                     <p>
                       <span class="gray-2">Please Note:</span>
                       may be
-                                                                    submitted separately after your project is
-                                                                    listed below, or contact the Local 44 Callboard.
+                                                                                                                                      submitted separately after your project is
+                                                                                                                                      listed below, or contact the Local 44 Callboard.
                     </p>
                   </div>
                   <div class="checkbox-holder">
@@ -684,7 +676,7 @@
                 </div>
               </div>
               <div class="text-end">
-                <button type="button" class="button">Save</button>
+                <button type="button" class="button">{{form.work_experience.save['#value']}}</button>
               </div>
             </div>
           </div>
@@ -721,10 +713,10 @@
             </div>
             <p>
               Maecenas pretium duis nibh mi magnis dui eget diam. In
-                                            tristique posuere rhoncus integer id. Mauris elit dui ac
-                                            amet etiam donec. Viverra eu lectus facilisis odio
-                                            nullam varius feugiat massa. Pellentesque lacus diam
-                                            cursus cras non facilisis nec. Ullamcorper et ut ut in.
+                                                                                      tristique posuere rhoncus integer id. Mauris elit dui ac
+                                                                                      amet etiam donec. Viverra eu lectus facilisis odio
+                                                                                      nullam varius feugiat massa. Pellentesque lacus diam
+                                                                                      cursus cras non facilisis nec. Ullamcorper et ut ut in.
             </p>
             <h3>DEAN SLATER: RESIDENT ADVISOR</h3>
             <div class="row">
