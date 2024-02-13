@@ -22,6 +22,8 @@ dependencies:
     - field.field.user.user.field_location
     - field.field.user.user.field_membership_standing
     - field.field.user.user.field_membership_status
+    - field.field.user.user.field_migrate_example_favbeers
+    - field.field.user.user.field_migrate_example_gender
     - field.field.user.user.field_nick_name
     - field.field.user.user.field_recognition
     - field.field.user.user.field_selected_portfolio
@@ -337,4 +339,6 @@ hidden:
   field_domain_access: true
   field_domain_admin: true
   field_domain_all_affiliates: true
+  field_migrate_example_favbeers: true
+  field_migrate_example_gender: true
   simplenews: true

@@ -1,0 +1,61 @@
+uuid: c398d6e3-c5ce-4f3b-90a9-f451f2c68964
+langcode: en
+status: true
+dependencies: {  }
+id: custom_users_migration
+class: null
+field_plugin_method: null
+cck_plugin_method: null
+migration_tags: null
+migration_group: users
+label: 'Custom Users Migration'
+source:
+  plugin: url
+  data_fetcher_plugin: http
+  data_parser_plugin: json
+  urls:
+    - 'https://local44-drupal.ddev.site/json/users.json'
+  item_selector: /data
+  fields:
+    -
+      name: uid
+      label: 'User ID'
+      selector: user_id
+    -
+      name: name
+      label: Name
+      selector: name
+    -
+      name: username
+      label: Username
+      selector: username
+    -
+      name: mail
+      label: Email
+      selector: email
+    -
+      name: pass
+      label: Password
+      selector: password
+    -
+      name: status
+      label: Status
+      selector: blocked
+  ids:
+    uid:
+      type: string
+process:
+  uid: uid
+  name: name
+  mail: mail
+  pass: pass
+  status:
+    plugin: static_map
+    source: blocked
+    map:
+      1: blocked
+      0: active
+destination:
+  plugin: 'entity:user'
+migration_dependencies:
+  required: {  }

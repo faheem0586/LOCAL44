@@ -23,6 +23,8 @@ dependencies:
     - field.field.user.user.field_location
     - field.field.user.user.field_membership_standing
     - field.field.user.user.field_membership_status
+    - field.field.user.user.field_migrate_example_favbeers
+    - field.field.user.user.field_migrate_example_gender
     - field.field.user.user.field_nick_name
     - field.field.user.user.field_recognition
     - field.field.user.user.field_selected_portfolio
@@ -80,6 +82,8 @@ hidden:
   field_location: true
   field_membership_standing: true
   field_membership_status: true
+  field_migrate_example_favbeers: true
+  field_migrate_example_gender: true
   field_nick_name: true
   field_recognition: true
   field_selected_portfolio: true

@@ -1,0 +1,25 @@
+uuid: 5a37cd3b-baad-4a01-a168-b91b36c41356
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_price
+    - node.type.product
+_core:
+  default_config_hash: zMbtFH4Ql4lnpaw7VBoGCsxZuGi3C0tDXfihKKcUqaE
+id: node.product.field_price
+field_name: field_price
+entity_type: node
+bundle: product
+label: Price
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: float

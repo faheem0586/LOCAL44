@@ -1,0 +1,25 @@
+uuid: 63a5f76c-273a-4894-9672-5c3dc0877a4a
+langcode: en
+status: true
+dependencies:
+  module:
+    - comment
+    - node
+  enforced:
+    module:
+      - migrate_example_setup
+_core:
+  default_config_hash: 47aM5sPu7ruIg6uxuDgZc-rC_h9HddQfBAPEx_BkAOM
+id: node.field_comments
+field_name: field_comments
+entity_type: node
+type: comment
+settings:
+  comment_type: node_comments
+module: comment
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false
