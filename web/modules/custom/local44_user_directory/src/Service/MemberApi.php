@@ -55,6 +55,7 @@ class MemberApi  implements  MemberApiInterface {
 
 
   public function getMemberList($query = []) {
+   $this->prepareQuery($query);
     $members = $this->getMembers($query);
     $pager_url = $this->getPagerUrl($members);
     return [
@@ -66,6 +67,21 @@ class MemberApi  implements  MemberApiInterface {
     ];
   }
 
+  protected function prepareQuery(&$query) {
+   if (isset($query['keys'])) {
+    $query['s'] = $query['keys'];
+    unset($query['keys']);
+  }
+
+  if (isset($query['crafts'])) {
+    $query['c'] = implode(',', $query['crafts']);
+  }
+
+  if (isset($query['alphabets'])) {
+   $query['a'] = $query['alphabets'];
+   unset($query['alphabets']);
+ }
+}
 
   public function getPagerUrl($members) {
     if ($members['data']['meta']['next_page_url']) {

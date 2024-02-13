@@ -49,6 +49,16 @@ ul.tabs.primary li:last-child {
  box-shadow: none;
 }
 
+.directory-page .directory-search-form .letters .text {
+ color: #967DAB;
+ cursor: pointer;
+}
+
+.directory-page .directory-search-form .letters .text:hover,
+.directory-page .directory-search-form .letters .text:active {
+ color: #602d89;
+}
+
 .toolbar-fixed .toolbar-oriented .toolbar-bar {
  z-index: 100000;
 }
