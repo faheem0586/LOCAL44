@@ -18,8 +18,10 @@
   --white: #fff;
   --black: #000;
   --black-1: #cfd3d4;
+  --black-2: #abafb1;
   --black-5: #2b2f32;
   --danger: #f57e77;
+  --green: #32936f;
 }
 
 @font-face {
@@ -2972,7 +2974,8 @@ img {
 
 .profile-page .banner {
   overflow: hidden;
-  background: url(../images/bg-profile-banner.jpg) no-repeat var(--blue-primary);
+  background: url(../images/bg-profile-banner-new.jpg) no-repeat
+    var(--blue-primary);
   background-size: cover;
   background-position: center bottom;
   padding: 50px 0 0;
@@ -5131,6 +5134,10 @@ img {
   color: var(--blue-primary);
 }
 
+.the-crafts-page {
+  padding-bottom: 50px;
+}
+
 .the-crafts-page .banner {
   overflow: hidden;
   background: url(../images/bg-the-crafts-banner.jpg) no-repeat
@@ -5159,6 +5166,47 @@ img {
   right: 0;
   top: 0;
   bottom: 0;
+}
+
+.the-crafts-page .holder {
+  max-width: 1272px;
+  margin: 0 auto;
+}
+
+.the-crafts-page .text-holder {
+  position: relative;
+  padding: 150px 0;
+  font-style: italic;
+  font-size: 32px;
+  line-height: normal;
+}
+
+.the-crafts-page .text-holder h2 {
+  text-transform: uppercase;
+  color: var(--blue-primary);
+  font-family: var(--poppins-font);
+  font-size: 60px;
+  font-weight: 700;
+  line-height: 104.839%;
+  margin: 0 0 30px;
+  font-style: normal;
+}
+
+.the-crafts-page .text-holder .icon-left {
+  position: absolute;
+  top: 20%;
+  left: 0;
+  z-index: -1;
+}
+
+.the-crafts-page .text-holder .icon-left img {
+  width: 60%;
+}
+
+.the-crafts-page .text-area {
+  background: #cdcdcd;
+  padding: 150px 0;
+  margin-bottom: 100px;
 }
 
 .admin-dashboard {
@@ -5405,6 +5453,609 @@ img {
 
 .admin-dashboard .box .from-desk-list .read-more:hover {
   color: var(--blue-primary);
+}
+
+.committees-page {
+  padding-bottom: 100px;
+}
+
+.committees-page .banner {
+  overflow: hidden;
+  background: url(../images/bg-committees-banner.jpg) no-repeat
+    var(--blue-primary);
+  background-size: cover;
+  background-position: center bottom;
+  padding: 50px 0 0;
+  min-height: 800px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.committees-page .banner h1 {
+  position: relative;
+  z-index: 1;
+}
+
+.committees-page .banner h1:before {
+  content: "";
+  z-index: -1;
+  background-color: var(--black);
+  filter: blur(50px);
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+}
+
+.committees-page .page-holder {
+  position: relative;
+}
+
+.committees-page .icon-left {
+  position: absolute;
+  left: 0;
+  top: 20%;
+  z-index: -1;
+}
+
+.committees-page .icon-left img {
+  width: 60%;
+}
+
+.committees-page .icon-right-bottom {
+  position: absolute;
+  right: 0;
+  text-align: right;
+  bottom: 5%;
+  z-index: -1;
+}
+
+.committees-page .icon-right-bottom img {
+  width: 60%;
+}
+
+.committees-page .holder {
+  max-width: 1272px;
+  margin: 0 auto;
+}
+
+.committees-list {
+  list-style: none;
+  padding: 50px 0;
+  margin: 0;
+}
+
+.committees-list li {
+  border-bottom: 1px solid var(--blue-primary);
+  padding: 25px 0;
+}
+
+.committees-list h2 {
+  color: var(--blue-primary);
+  font-family: var(--oswald-font);
+  font-size: 60px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.committees-list h2 a {
+  color: var(--blue-primary);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  text-decoration: none;
+}
+
+.committees-list h2 a svg {
+  width: 40px;
+  height: auto;
+  margin-left: 10px;
+  flex: 0 0 auto;
+}
+
+.committees-list h2 a svg path {
+  fill: var(--blue-primary);
+}
+
+.committees-list h2 a:hover {
+  color: var(--yello-secondary);
+}
+
+.committees-list h2 a:hover svg path {
+  fill: var(--yello-secondary);
+}
+
+.committees-detail-page {
+  padding-bottom: 50px;
+}
+
+.committees-detail-page .banner {
+  overflow: hidden;
+  background: url(../images/bg-committees-banner.jpg) no-repeat
+    var(--blue-primary);
+  background-size: cover;
+  background-position: center bottom;
+  padding: 50px 0 0;
+  min-height: 800px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.committees-detail-page .banner h1 {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 20px;
+}
+
+.committees-detail-page .banner h1:before {
+  content: "";
+  z-index: -1;
+  background-color: var(--black);
+  filter: blur(50px);
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+}
+
+.committees-detail-page .banner .section-heading {
+  font-size: 80px;
+}
+
+.committees-detail-page .banner .section-heading svg {
+  width: 80px;
+  height: 80px;
+}
+
+.committees-detail-page .banner h2 {
+  color: var(--white);
+  font-family: var(--poppins-font);
+  font-size: 60px;
+  font-weight: 700;
+  margin: 0 0 50px 20px;
+}
+
+.committees-detail-page .page-holder {
+  position: relative;
+  padding-top: 50px;
+}
+
+.committees-detail-page .icon-left {
+  position: absolute;
+  left: 0;
+  top: 20%;
+  z-index: -1;
+}
+
+.committees-detail-page .icon-left img {
+  width: 60%;
+}
+
+.committees-detail-page .holder {
+  max-width: 1272px;
+  margin: 0 auto;
+}
+
+.committees-detail-page .page-holder h3 {
+  color: var(--blue-primary);
+  font-family: var(--poppins-font);
+  font-size: 60px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: 0 0 50px;
+}
+
+.committees-detail-page .office-staff-list {
+  margin-top: -50px;
+  margin-bottom: 25px;
+}
+
+.representatives-page {
+  padding-bottom: 50px;
+}
+
+.representatives-page .banner {
+  overflow: hidden;
+  background: url(../images/bg-representatives-banner.jpg) no-repeat
+    var(--blue-primary);
+  background-size: cover;
+  background-position: center bottom;
+  padding: 50px 0 0;
+  min-height: 800px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.representatives-page .banner h1 {
+  position: relative;
+  z-index: 1;
+}
+
+.representatives-page .banner h1:before {
+  content: "";
+  z-index: -1;
+  background-color: var(--black);
+  filter: blur(50px);
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+}
+
+.representatives-page .page-holder {
+  position: relative;
+  padding-top: 50px;
+}
+
+.representatives-page .icon-left {
+  position: absolute;
+  left: 0;
+  top: 7%;
+  z-index: -1;
+}
+
+.representatives-page .icon-left img {
+  width: 60%;
+}
+
+.representatives-page .icon-right {
+  position: absolute;
+  right: 0;
+  text-align: right;
+  top: 33%;
+  z-index: -1;
+}
+
+.representatives-page .icon-right img {
+  width: 60%;
+}
+
+.representatives-page .holder {
+  max-width: 1272px;
+  margin: 0 auto;
+}
+
+.representatives-page .page-holder .heading {
+  display: block;
+  color: var(--blue-primary);
+  font-family: var(--poppins-font);
+  font-size: 60px;
+  font-weight: 700;
+  line-height: 104.839%;
+  text-transform: uppercase;
+  margin-bottom: 50px;
+}
+
+.representatives-page .page-holder .sub-heading {
+  display: block;
+  color: var(--yello-secondary);
+  font-family: var(--poppins-font);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 114.286%;
+  margin-bottom: 50px;
+}
+
+.representatives-page .office-staff-list {
+  margin-top: -50px;
+  margin-bottom: 25px;
+}
+
+.edit-profile-page {
+  padding-bottom: 150px;
+}
+
+.edit-profile-page .banner {
+  overflow: hidden;
+  background: url(../images/bg-edit-profile-banner.jpg) no-repeat
+    var(--blue-primary);
+  background-size: cover;
+  background-position: center bottom;
+  padding: 50px 0 0;
+  min-height: 500px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.edit-profile-page .banner h1 {
+  position: relative;
+  z-index: 1;
+}
+
+.edit-profile-page .banner h1:before {
+  content: "";
+  z-index: -1;
+  background-color: var(--black);
+  filter: blur(50px);
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+}
+
+.edit-profile-page .page-holder {
+  position: relative;
+  padding-top: 100px;
+}
+
+.edit-profile-page .page-holder .icon-left {
+  position: absolute;
+  left: 0;
+  top: 50px;
+  z-index: -1;
+}
+
+.edit-profile-page .page-holder .icon-left img {
+  width: 60%;
+}
+
+.edit-profile-page .page-holder .holder {
+  max-width: 1272px;
+  margin: 0 auto;
+}
+
+.edit-profile-page .note-text {
+  font-size: 16px;
+  line-height: normal;
+  padding-bottom: 30px;
+}
+
+.edit-profile-page .note-text p strong {
+  color: var(--blue-primary);
+}
+
+.edit-profile-page .nav-tabs {
+  font-size: 16px;
+  line-height: 1em;
+  align-items: flex-end;
+  border: none;
+  padding-bottom: 2px;
+}
+
+.edit-profile-page .nav-tabs .nav-item {
+  padding-right: 4px;
+}
+
+.edit-profile-page .nav-tabs .nav-link {
+  margin: 0;
+  color: var(--black, 0.8);
+  padding: 9px 20px;
+  border-radius: 4px 4px 0px 0px;
+  background: #f2f2f2;
+  border-style: solid;
+  border-width: 1px 1px 0;
+  border-color: #dbdbdb;
+}
+
+.edit-profile-page .nav-tabs .nav-link.active {
+  padding: 11px 20px 14px;
+  font-weight: 700;
+  background-color: var(--white);
+  border-color: var(--gray-3);
+  margin-bottom: -3px;
+}
+
+.edit-profile-page .tab-content {
+  background-color: var(--white);
+  border: 1px solid var(--gray-3);
+  border-radius: 0px 0px 4px 4px;
+}
+
+.edit-profile-page .tab-content {
+  padding: 35px 30px 50px;
+}
+
+.edit-profile-page form .fieldset {
+  padding: 0 120px 30px;
+}
+
+.edit-profile-page form .row {
+  margin: 0 -50px;
+}
+
+.edit-profile-page form .row > * {
+  padding: 15px 50px;
+}
+
+.edit-profile-page form input[type="text"],
+.edit-profile-page form input[type="email"],
+.edit-profile-page form input[type="password"],
+.edit-profile-page form input[type="file"],
+.edit-profile-page form input[type="date"],
+.edit-profile-page form select,
+.edit-profile-page form textarea,
+.edit-profile-page form input[type="tel"] {
+  background-color: var(--white);
+  width: 100%;
+  height: 52px;
+  padding: 8px 40px 8px 16px;
+  border-radius: 8px;
+  border: 1px solid #cfd3d4;
+  display: block;
+}
+
+.edit-profile-page form input[type="date"] {
+  padding-right: 16px;
+}
+
+.edit-profile-page form textarea {
+  height: 150px;
+}
+
+.edit-profile-page form select {
+  -ms-progress-appearance: none;
+  appearance: none;
+  background-image: url(../images/arrow-down2.svg);
+  background-repeat: no-repeat;
+  background-position: calc(100% - 15px) center;
+}
+
+.edit-profile-page form label {
+  display: inline-block;
+  vertical-align: top;
+  color: var(--blue-primary);
+  margin-bottom: 8px;
+}
+
+.edit-profile-page form .input-holder {
+  position: relative;
+}
+
+.edit-profile-page form .input-holder .icon {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.edit-profile-page form .input-holder select + .icon {
+  right: 40px;
+}
+
+.edit-profile-page form .input-holder .lock-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.edit-profile-page form .input-holder .lock-icon + input[type="password"] {
+  padding-left: 50px;
+}
+
+.edit-profile-page form .checkbox-holder {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.edit-profile-page form .email-opt-in-text {
+  font-size: 16px;
+  line-height: 112.5%;
+  color: var(--black-2);
+}
+
+.edit-profile-page form .checkbox-holder label {
+  font-size: 16px;
+  color: var(--black-5);
+  margin-left: 10px;
+  margin: 0 0 0 10px;
+}
+
+.edit-profile-page form button[type="button"],
+.edit-profile-page form button[type="submit"] {
+  background-color: transparent;
+}
+
+.edit-profile-page form button[type="button"]:hover,
+.edit-profile-page form button[type="submit"]:hover {
+  background-color: var(--blue-primary);
+}
+
+.edit-profile-page form .new-password-instruction {
+  padding-top: 8px;
+  font-size: 12px;
+  line-height: normal;
+  color: var(--black-2);
+}
+
+.edit-profile-page form .new-password-instruction .green {
+  color: var(--green);
+}
+
+.edit-profile-page form .btns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  margin: 0 -10px;
+}
+
+.edit-profile-page form .btns button {
+  margin: 10px;
+}
+
+.edit-profile-page form .file-uploading-instruction {
+  color: var(--black-2);
+  font-size: 16px;
+  line-height: normal;
+}
+
+.edit-profile-page form .file-uploading-instruction .gray-2 {
+  color: var(--gray-2);
+}
+
+.edit-profile-page form .word-limit {
+  color: var(--black-2);
+  font-size: 14px;
+  line-height: normal;
+}
+
+.edit-profile-page form .please-note {
+  color: var(--black-2);
+  font-size: 16px;
+  line-height: normal;
+}
+
+.edit-profile-page form .please-note .gray-2 {
+  color: var(--gray-2);
+}
+
+.edit-profile-page form .please-note .blue-primary {
+  color: var(--blue-primary);
+}
+
+.edit-profile-page .work-history {
+  padding-top: 50px;
+}
+
+.edit-profile-page .work-history h2 {
+  color: var(--yello-secondary);
+  font-family: var(--poppins-font);
+  font-size: 32px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: 0 0 30px;
+}
+
+.edit-profile-page .work-history h3 {
+  color: var(--blue-primary);
+  font-family: var(--oswald-font);
+  font-size: 28px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.edit-profile-page .work-history dl dt,
+.edit-profile-page .work-history dl dd {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.edit-profile-page .work-history dl dd {
+  margin: 0 10px 0 0;
+}
+
+.edit-profile-page .work-history dl dd:last-child {
+  margin: 0;
+}
+
+.edit-profile-page .work-history .heading-holder {
+  display: flex;
+  justify-content: space-between;
+}
+
+.edit-profile-page .work-history .disapproved {
+  color: #f00;
 }
 
 @media (max-width: 1920px) {
@@ -5746,6 +6397,7 @@ img {
 
   .bill-page .page-holder .icon-right-bottom img,
   .directory-page .page-holder .icon-right-bottom img,
+  .committees-page .icon-right-bottom img,
   .profile-page .page-holder .icon-right img,
   .news-detail-page .icon-center-right img,
   .news-page .icon-center-right img,
@@ -5755,6 +6407,7 @@ img {
   .admin-dashboard .icon-right img,
   .office-staff-page .icon-left img,
   .office-staff-page .icon-right img,
+  .representatives-page .icon-right img,
   .news .right-icon img {
     width: 50%;
   }
@@ -5809,6 +6462,10 @@ img {
     min-height: 600px;
   }
 
+  .committees-detail-page .banner {
+    min-height: 600px;
+  }
+
   .awards-page .banner {
     min-height: 600px;
   }
@@ -5818,6 +6475,14 @@ img {
   }
 
   .the-crafts-page .banner {
+    min-height: 600px;
+  }
+
+  .committees-page .banner {
+    min-height: 600px;
+  }
+
+  .representatives-page .banner {
     min-height: 600px;
   }
 
@@ -6056,13 +6721,18 @@ img {
 
   .shows-page .page-holder .icon-left img,
   .bill-page .page-holder .icon-left img,
+  .edit-profile-page .page-holder .icon-left img,
   .directory-page .page-holder .icon-left img,
+  .committees-page .icon-left img,
+  .committees-detail-page .icon-left img,
+  .representatives-page .icon-left img,
   .awards-detail-page .info .icon-left img,
   .profile-page .page-holder .icon-left img,
   .newsreel-page .icon-left img,
   .general-page .page-holder .icon-top-left img,
   .about-us .our-mission .left-icon img,
   .crafts-detail-page .page-holder .icon-left img,
+  .the-crafts-page .text-holder .icon-left img,
   .admin-dashboard .icon-left img,
   .office-staff-page .icon-left img,
   .we-represent .left-icon img {
@@ -6164,6 +6834,10 @@ img {
     min-height: 400px;
   }
 
+  .committees-detail-page .banner {
+    min-height: 400px;
+  }
+
   .awards-page .banner {
     min-height: 400px;
   }
@@ -6176,6 +6850,14 @@ img {
     min-height: 400px;
   }
 
+  .committees-page .banner {
+    min-height: 400px;
+  }
+
+  .representatives-page .banner {
+    min-height: 400px;
+  }
+
   .directory-page .banner {
     min-height: 400px;
   }
@@ -6185,6 +6867,10 @@ img {
   }
 
   .bill-page .banner {
+    min-height: 400px;
+  }
+
+  .edit-profile-page .banner {
     min-height: 400px;
   }
 
@@ -6397,6 +7083,97 @@ img {
   .admin-dashboard .box-area .box-holder {
     height: auto;
   }
+
+  .the-crafts-page {
+    padding: 0;
+  }
+
+  .the-crafts-page .text-holder {
+    padding: 100px 0;
+    font-size: 26px;
+  }
+
+  .the-crafts-page .text-holder h2 {
+    font-size: 40px;
+    margin-bottom: 20px;
+  }
+
+  .the-crafts-page .text-area {
+    padding: 100px 0;
+  }
+
+  .committees-list h2 {
+    font-size: 40px;
+  }
+
+  .committees-detail-page .banner h2 {
+    font-size: 40px;
+  }
+
+  .committees-detail-page .page-holder h3 {
+    font-size: 40px;
+  }
+
+  .committees-detail-page .office-staff-list {
+    margin-top: -40px;
+  }
+
+  .representatives-page .office-staff-list {
+    margin-top: -40px;
+  }
+
+  .representatives-page .page-holder .heading {
+    font-size: 40px;
+    margin-bottom: 40px;
+  }
+
+  .representatives-page .page-holder .sub-heading {
+    font-size: 30px;
+    margin-bottom: 40px;
+  }
+
+  .edit-profile-page {
+    padding-bottom: 100px;
+  }
+
+  .edit-profile-page .page-holder {
+    padding-top: 50px;
+  }
+
+  .edit-profile-page .nav-tabs {
+    display: block;
+    padding: 0;
+  }
+
+  .edit-profile-page .nav-tabs .nav-item {
+    padding: 0;
+  }
+
+  .edit-profile-page .nav-tabs .nav-link {
+    width: 100%;
+    padding: 10px;
+  }
+
+  .edit-profile-page .nav-tabs .nav-link.active {
+    margin: 0;
+    padding: 10px;
+  }
+
+  .edit-profile-page .tab-content {
+    border-top: none;
+  }
+
+  .edit-profile-page form .fieldset {
+    padding: 0 0 30px;
+  }
+
+  .edit-profile-page form .row {
+    margin: 0 -15px;
+  }
+
+  .edit-profile-page form .row > * {
+    padding: 15px;
+  }
 }
 
 @media (max-width: 767.98px) {
@@ -6491,6 +7268,7 @@ img {
 
   .bill-page .page-holder .icon-right-bottom img,
   .directory-page .page-holder .icon-right-bottom img,
+  .committees-page .icon-right-bottom img,
   .profile-page .page-holder .icon-right img,
   .news-detail-page .icon-center-right img,
   .news-page .icon-center-right img,
@@ -6500,6 +7278,7 @@ img {
   .admin-dashboard .icon-right img,
   .office-staff-page .icon-left img,
   .office-staff-page .icon-right img,
+  .representatives-page .icon-right img,
   .news .right-icon img {
     width: 30%;
   }
@@ -6682,6 +7461,10 @@ img {
     min-height: 200px;
   }
 
+  .committees-detail-page .banner {
+    min-height: 200px;
+  }
+
   .awards-page .banner {
     min-height: 200px;
   }
@@ -6694,6 +7477,14 @@ img {
     min-height: 200px;
   }
 
+  .committees-page .banner {
+    min-height: 200px;
+  }
+
+  .representatives-page .banner {
+    min-height: 200px;
+  }
+
   .directory-page .banner {
     min-height: 200px;
   }
@@ -6703,6 +7494,10 @@ img {
   }
 
   .bill-page .banner {
+    min-height: 200px;
+  }
+
+  .edit-profile-page .banner {
     min-height: 200px;
   }
 
@@ -6996,6 +7791,14 @@ img {
   }
 
   .profile-page .profile-info-list h3 {
+    font-size: 20px;
+  }
+
+  .edit-profile-page .work-history h2 {
+    font-size: 24px;
+  }
+
+  .edit-profile-page .work-history h3 {
     font-size: 20px;
   }
 
@@ -7396,6 +8199,115 @@ img {
 
   .admin-dashboard .box .from-desk-list .img {
     margin-right: 10px;
+  }
+
+  .the-crafts-page .text-holder {
+    padding: 50px 0;
+    font-size: 18px;
+  }
+
+  .the-crafts-page .text-holder h2 {
+    font-size: 26px;
+    margin-bottom: 10px;
+  }
+
+  .the-crafts-page .text-area {
+    padding: 50px 0;
+    margin-bottom: 20px;
+  }
+
+  .committees-page {
+    padding-bottom: 50px;
+  }
+
+  .committees-list {
+    padding: 20px 0;
+  }
+
+  .committees-list li {
+    padding: 10px 0;
+  }
+
+  .committees-list h2 {
+    font-size: 26px;
+  }
+
+  .committees-list h2 a svg {
+    width: 20px;
+  }
+
+  .committees-detail-page {
+    padding-bottom: 30px;
+  }
+
+  .committees-detail-page .banner h2 {
+    font-size: 30px;
+    margin: 0 0 20px 10px;
+  }
+
+  .committees-detail-page .page-holder h3 {
+    font-size: 30px;
+    margin-bottom: 10px;
+  }
+
+  .committees-detail-page .office-staff-list {
+    margin-top: -20px;
+    margin-bottom: 10px;
+  }
+
+  .representatives-page .office-staff-list {
+    margin-top: -20px;
+    margin-bottom: 10px;
+  }
+
+  .committees-detail-page .page-holder {
+    padding-top: 30px;
+  }
+
+  .representatives-page {
+    padding-bottom: 30px;
+  }
+
+  .representatives-page .banner h1 {
+    font-size: 40px !important;
+  }
+
+  .representatives-page .page-holder {
+    padding-top: 30px;
+  }
+
+  .representatives-page .page-holder .heading {
+    font-size: 26px;
+    margin-bottom: 20px;
+  }
+
+  .representatives-page .page-holder .sub-heading {
+    font-size: 20px;
+    margin-bottom: 20px;
+  }
+
+  .edit-profile-page {
+    padding-bottom: 50px;
+  }
+
+  .edit-profile-page .page-holder {
+    padding-top: 30px;
+  }
+
+  .edit-profile-page .note-text {
+    padding-bottom: 10px;
+  }
+
+  .edit-profile-page .tab-content {
+    padding: 15px 15px 30px;
+  }
+
+  .edit-profile-page form .fieldset {
+    padding-bottom: 10px;
+  }
+
+  .edit-profile-page form .row > * {
+    padding: 10px 15px;
   }
 }
 

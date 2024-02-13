@@ -9,6 +9,15 @@ use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Messenger\MessengerInterface;
 use Drupal\Core\Url;
 
+/**
+ * Implements hook_preprocessor_html().
+ */
+function local44_preprocess_html(array &$variables) {
+  $user_edit = \Drupal::routeMatch()->getParameter('member');
+  if ($user_edit){
+  $variables['attributes']['class'][]  = 'edit-profile-page';
+  }
+}
 
 /**
  * Implements hook_preprocessor_page().
@@ -41,7 +50,7 @@ function local44_is_general_page() {
 
  // Return false if it's the user page.
  $route_name = \Drupal::routeMatch()->getRouteName();
- if (in_array($route_name, ['entity.user.canonical', 'local44_domain.my'])) {
+ if (in_array($route_name, ['entity.user.canonical', 'local44_domain.my', 'local44_user_directory.member_edit'])) {
   return FALSE;
  }
 
