@@ -78,4 +78,8 @@ class MemberApi  implements  MemberApiInterface {
     $response = $this->callServer('members/' . $memberId);
     return new Member($response['data']);
   }
+
+  public function updateProfile($member) {
+    $response = $this->callServer('members/' . $member .'/profile',[],'POST');
+  }
 }

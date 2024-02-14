@@ -12,7 +12,10 @@ local44_user_directory.member_edit:
     _form: 'Drupal\local44_user_directory\Form\MemberEditForm'
   requirements:
     _permission: 'access content'
-
+  options:
+    parameters:
+      member:
+        type: member
 local44_user_directory.member_view:
   path: '/member/{member}'
   defaults:
