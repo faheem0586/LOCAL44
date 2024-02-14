@@ -20,6 +20,7 @@ dependencies:
     - field.field.user.user.field_imdb_profile
     - field.field.user.user.field_last_name
     - field.field.user.user.field_location
+    - field.field.user.user.field_member_id
     - field.field.user.user.field_membership_standing
     - field.field.user.user.field_membership_status
     - field.field.user.user.field_migrate_example_favbeers
@@ -176,6 +177,15 @@ content:
       link_to_entity: false
     third_party_settings: {  }
     weight: 9
+    region: content
+  field_member_id:
+    type: number_integer
+    label: above
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 42
     region: content
   field_membership_standing:
     type: entity_reference_label

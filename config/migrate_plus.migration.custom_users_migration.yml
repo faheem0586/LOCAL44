@@ -51,10 +51,12 @@ process:
   pass: pass
   status:
     plugin: static_map
-    source: blocked
+    source: status
     map:
-      1: blocked
-      0: active
+      1: 0
+      0: 1
+    fallback_strategy: set
+    default_value: 1
 destination:
   plugin: 'entity:user'
 migration_dependencies:
