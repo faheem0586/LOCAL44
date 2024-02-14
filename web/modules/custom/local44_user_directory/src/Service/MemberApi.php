@@ -6,6 +6,7 @@ use Drupal\Component\Utility\UrlHelper;
 use Drupal\Core\Logger\LoggerChannelFactoryInterface;
 use Drupal\Core\Url;
 use GuzzleHttp\ClientInterface;
+use Drupal\local44_user_directory\Member;
 
 /**
  * Defines a service provider for the Local44 User Directory module.
@@ -54,6 +55,7 @@ class MemberApi  implements  MemberApiInterface {
 
 
   public function getMemberList($query = []) {
+   $this->prepareQuery($query);
     $members = $this->getMembers($query);
     $pager_url = $this->getPagerUrl($members);
     return [
@@ -65,6 +67,21 @@ class MemberApi  implements  MemberApiInterface {
     ];
   }
 
+  protected function prepareQuery(&$query) {
+   if (isset($query['keys'])) {
+    $query['s'] = $query['keys'];
+    unset($query['keys']);
+  }
+
+  if (isset($query['crafts'])) {
+    $query['c'] = implode(',', $query['crafts']);
+  }
+
+  if (isset($query['alphabets'])) {
+   $query['a'] = $query['alphabets'];
+   unset($query['alphabets']);
+ }
+}
 
   public function getPagerUrl($members) {
     if ($members['data']['meta']['next_page_url']) {
@@ -74,6 +91,7 @@ class MemberApi  implements  MemberApiInterface {
   }
 
   public function getMember($memberId) {
-    return $memberId;
+    $response = $this->callServer('members/' . $memberId);
+    return new Member($response['data']);
   }
 }

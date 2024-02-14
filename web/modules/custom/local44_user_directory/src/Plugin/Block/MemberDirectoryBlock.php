@@ -61,7 +61,7 @@ final class MemberDirectoryBlock extends BlockBase implements ContainerFactoryPl
     $build['content'] = [
       '#theme' => 'local44_user_directory_members',
       '#form' => $this->formBuilder->getForm(MemberDirectoryForm::class),
-    ] + $this->memberApi->getMemberList();
+    ] + $this->memberApi->getMemberList(\Drupal::request()->query->all());
 
     // Attach the library.
     $build['#attached']['library'][] = 'local44_user_directory/script';
