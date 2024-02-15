@@ -17,6 +17,7 @@ class MemberDirectoryForm extends FormBase {
 
   protected $memberApi;
   protected $alphabets;
+  protected $total;
 
   /**
    * {@inheritdoc}
@@ -48,6 +49,10 @@ class MemberDirectoryForm extends FormBase {
       '#value' => $this->t('Search'),
       '#ajax' => [
        'callback' => '::ajaxFormSubmit',
+       'progress' => [
+        'type' => 'throbber',
+        'message' => NULL,
+      ],
       ]
     ];
 
@@ -56,6 +61,10 @@ class MemberDirectoryForm extends FormBase {
       '#options' => $this->memberApi->getCrafts(),
       '#ajax' => [
        'callback' => '::ajaxFormSubmit',
+       'progress' => [
+        'type' => 'throbber',
+        'message' => NULL,
+      ],
       ]
     ];
     $form['alphabets'] = [
@@ -63,9 +72,13 @@ class MemberDirectoryForm extends FormBase {
      '#options' => array_combine(range('a', 'z'), range('A', 'Z')),
      '#ajax' => [
          'callback' => '::ajaxFormSubmit',
+         'progress' => [
+          'type' => 'throbber',
+          'message' => NULL,
+        ],
      ],
  ];
-
+  $form['#total'] = $this->memberApi->getTotal();
     return $form;
   }
 
@@ -82,9 +95,24 @@ public function ajaxFormSubmit(array &$form, FormStateInterface $form_state) {
  $response->addCommand(
    new HtmlCommand('.directory-list', $memberList['#members_list'])
  );
+
  $response->addCommand(
-  new InvokeCommand('.js-load-more', 'attr' , ['href', $memberList['#pager_url']])
+  new InvokeCommand('.member-record .number', 'text' , [$this->memberApi->getTotal()])
 );
+
+ if ($memberList['#pager_url']) {
+  $response->addCommand(
+   new InvokeCommand('.js-load-more', 'show' , [])
+ );
+  $response->addCommand(
+   new InvokeCommand('.js-load-more', 'attr' , ['href', $memberList['#pager_url']])
+ );
+ } else {
+  $response->addCommand(
+   new InvokeCommand('.js-load-more', 'hide' , [])
+ );
+ }
+
  return $response;
 }
 
@@ -116,6 +144,8 @@ public function ajaxFormSubmit(array &$form, FormStateInterface $form_state) {
   public static function create(ContainerInterface $container) {
     $static = parent::create($container);
     $static->setMemberApi($container->get('local44_user_directory.member_api'));
+    $static->memberApi->getMemberList([]);
+    $static->total = $static->memberApi->getTotal();
     return $static;
   }
 
