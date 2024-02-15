@@ -1,0 +1,13 @@
+uuid: 2a7ecff5-91e4-4d4d-b26d-950d6524d255
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - migrate_example_advanced_setup
+_core:
+  default_config_hash: pHHsU6-7K5JpjUbxrY9l0ELSq-U1NuymStyQyZ3tiRg
+name: 'Migrate Example Wine Varieties'
+vid: migrate_example_wine_varieties
+description: 'Wine varieties'
+weight: 0
