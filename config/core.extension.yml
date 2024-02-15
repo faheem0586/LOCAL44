@@ -83,6 +83,7 @@ module:
   path_alias: 0
   phone_number: 0
   redirect_after_login: 0
+  require_login: 0
   search: 0
   serialization: 0
   shortcut: 0
