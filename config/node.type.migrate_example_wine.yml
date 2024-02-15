@@ -1,0 +1,16 @@
+uuid: 6e2ee054-612f-417c-b7c0-6d0443d414d5
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - migrate_example_advanced_setup
+_core:
+  default_config_hash: _fAJi4WnQLemvvr4vNrqhgTwRP-ON-p_jaPX339eZpY
+name: Wine
+type: migrate_example_wine
+description: 'Wine is what we drink.'
+help: ''
+new_revision: false
+preview_mode: 1
+display_submitted: true

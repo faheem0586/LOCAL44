@@ -73,7 +73,7 @@
     <div class="container">
       <div class="holder">
         <div class="italic-text">
-          <p>
+          {# <p>
             With over 25 years of experience as a Production Designer,
                                 Gary Kordan has strengthened many television series through
                                 his distinct creative vision.
@@ -86,14 +86,15 @@
           <p>
             Gary is a member of the Television Academy Peer Group
                                 Executive Committee &amp; lives in Los Angeles.
-          </p>
+          </p> #}
         </div>
+      {% if member.resume is not empty %}
         <ul class="profile-info-list">
           <li>
             {{ member.resume|raw }}
           </li>
         </ul>
-      </div>
+      {% endif %}
     </div>
   </div>
 </div>
