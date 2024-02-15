@@ -438,14 +438,12 @@ content:
     settings: {  }
     third_party_settings: {  }
   field_name:
-    type: readonly_field_widget
+    type: string_textfield
     weight: 58
     region: content
     settings:
-      label: above
-      formatter_type: null
-      formatter_settings: {  }
-      show_description: false
+      size: 60
+      placeholder: ''
     third_party_settings: {  }
   field_nick_name:
     type: string_textfield

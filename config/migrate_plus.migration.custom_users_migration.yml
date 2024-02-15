@@ -58,6 +58,12 @@ process:
       0: 1
     fallback_strategy: set
     default_value: 1
+  roles:
+    plugin: default_value
+    default_value: member
+  field_domain_access:
+    plugin: default_value
+    default_value: my_local44
 destination:
   plugin: 'entity:user'
 migration_dependencies:
