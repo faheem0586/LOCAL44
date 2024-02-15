@@ -32,7 +32,32 @@ function local44_user_directory_theme($existing, $type, $theme, $path) {
 
     ],
     'local44_user_directory_member_edit_form' => [
-      'render element' => 'form',
+     'variables' => [
+      'my_info_form' => [],
+      'security_form' => [],
+      'union_card_form' => [],
+      'time_language_form' => [],
+      'resume_form' => [],
+      'work_experience_form' => [],
+     ],
     ],
+    'local44_user_directory_member_edit_my_info_form' => [
+     'render element' => 'form',
+    ],
+    'local44_user_directory_member_edit_security_form' => [
+     'render element' => 'form',
+    ],
+    'local44_user_directory_member_edit_union_card_form' => [
+     'render element' => 'form',
+    ],
+    'local44_user_directory_member_edit_time_language_form' => [
+     'render element' => 'form',
+    ],
+    'local44_user_directory_member_edit_resume_form' => [
+     'render element' => 'form',
+    ],
+    'local44_user_directory_member_edit_work_experience_form' => [
+     'render element' => 'form',
+    ]
   ];
 }

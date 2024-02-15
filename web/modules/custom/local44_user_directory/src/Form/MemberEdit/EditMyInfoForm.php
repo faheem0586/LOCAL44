@@ -1,0 +1,189 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Drupal\local44_user_directory\Form\MemberEdit;
+
+use Drupal\local44_user_directory\Form\MemberEditBaseForm;
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\local44_user_directory\Service\MemberApiInterface;
+use Symfony\Component\DependencyInjection\ContainerInterface;
+
+/**
+ * Provides a Local44 User Directory My Information form.
+ */
+final class EditMyInfoForm extends MemberEditBaseForm
+{
+ 
+  /**
+   * {@inheritdoc}
+   */
+  public function getFormId(): string
+  {
+    return 'local44_user_directory_edit_my_info';
+  }
+
+
+  /**
+   * {@inheritdoc}
+   */
+  public function buildForm(array $form, FormStateInterface $form_state, $member = NULL): array
+  { 
+     // Set the theme template.
+   $form['#theme'] = 'local44_user_directory_member_edit_my_info_form';
+
+   $form['my_information']['first_name'] = [
+      '#type' => 'textfield',
+      '#title' => $this->t('First Name'),
+      '#placeholder' => $this->t('John'),
+      '#required' => TRUE,
+      '#default_value' => $member ? $member->getFirstName() : '',
+    ];
+
+    $form['my_information']['last_name'] = [
+      '#type' => 'textfield',
+      '#title' => $this->t('Last Name'),
+      '#placeholder' => $this->t('Doe'),
+      '#required' => TRUE,
+      '#default_value' => $member ? $member->getLastName() : '',
+    ];
+
+    $form['my_information']['aka'] = [
+      '#type' => 'textfield',
+      '#title' => $this->t('AKA'),
+      '#required' => TRUE,
+      '#default_value' => $member ? $member->getAka() : '',
+    ];
+
+    $form['my_information']['primary_craft'] = [
+      '#type' => 'textfield',
+      '#title' => $this->t('Primary Craft'),
+      '#placeholder' => $this->t('Special Effects'),
+      '#default_value' => $member ? $member->getCraft() : '',
+    ];
+
+    $form['my_information']['email'] = [
+      '#type' => 'email',
+      '#title' => $this->t('Email'),
+      '#required' => TRUE,
+      '#placeholder' => $this->t('john@email.com'),
+      '#default_value' => $member ? $member->getEmail() : '',
+    ];
+
+    $form['my_information']['email_opt_in'] = [
+      '#type' => 'checkbox',
+      '#title' => $this->t('Email Opt-in'),
+      '#description' => $this->t('Receive Local 44 emails including dues reminders, event notifications, membership meeting information, and Newsreel.'),
+    ];
+
+    $form['my_information']['address'] = [
+      '#type' => 'textfield',
+      '#title' => $this->t('Address'),
+      '#placeholder' => $this->t('Enter your address'),
+      '#default_value' => $member ? $member->getAddress() : '',
+    ];
+
+    $form['my_information']['city'] = [
+     '#type' => 'textfield',
+     '#title' => $this->t('City'),
+     '#placeholder' => $this->t('Enter your city'),
+     '#default_value' => $member ? $member->getCity() : '',
+   ];
+
+   $form['my_information']['state'] = [
+     '#type' => 'textfield',
+     '#title' => $this->t('State'),
+     '#default_value' => $member ? $member->getState() : '',
+   ];
+
+   $form['my_information']['zip'] = [
+     '#type' => 'textfield',
+     '#title' => $this->t('Zip'),
+     '#default_value' => $member ? $member->getZip() : '',
+   ];
+
+   $form['my_information']['home_phone'] = [
+     '#type' => 'tel',
+     '#title' => $this->t('Home Phone'),
+     '#default_value' => $member ? $member->getHomePhone() : '',
+   ];
+
+   $form['my_information']['work_phone'] = [
+     '#type' => 'tel',
+     '#title' => $this->t('Work Phone'),
+     '#default_value' => $member ? $member->getWorkPhone() : '',
+   ];
+
+   $form['my_information']['cell_phone'] = [
+     '#type' => 'tel',
+     '#title' => $this->t('Cell Phone'),
+     '#default_value' => $member ? $member->getCellPhone() : '',
+   ];
+
+   $form['my_information']['emergency_phone'] = [
+     '#type' => 'tel',
+     '#title' => $this->t('Emergency Phone'),
+     '#default_value' => $member ? $member->getEmergencyPhone() : '',
+   ];
+
+   $form['my_information']['other_phone'] = [
+     '#type' => 'tel',
+     '#title' => $this->t('Other Phone'),
+     '#default_value' => $member ? $member->getOtherPhone() : '',
+   ];
+
+   $form['my_information']['fax'] = [
+     '#type' => 'tel',
+     '#title' => $this->t('Fax'),
+     '#default_value' => $member ? $member->getFax() : '',
+   ];
+
+   $form['my_information']['pager'] = [
+     '#type' => 'tel',
+     '#title' => $this->t('Pager'),
+     '#default_value' => $member ? $member->getPager() : '',
+   ];
+
+   $form['my_information']['website'] = [
+     '#type' => 'textfield',
+     '#title' => $this->t('Website'),
+     '#default_value' => $member ? $member->getWebsite() : '',
+   ];
+
+   $form['my_information']['submit'] = [
+     '#type' => 'submit',
+     '#value' => $this->t('Update'),
+   ]; 
+
+    return $form;
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function validateForm(array &$form, FormStateInterface $form_state): void
+  {
+    // Add validation logic if needed.
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function submitForm(array &$form, FormStateInterface $form_state): void
+  { 
+    $data = $this->getFormData($form_state);
+    $this->memberApi->updateProfile($data); 
+    $this->messenger()->addStatus($this->t('My Info Form submitted.'));
+    $form_state->setRedirect('<front>');
+  }
+
+  protected function getFormData(FormStateInterface $form_state) {
+    $data = [];
+    $values = $form_state->getValues();
+    foreach ($values['my_information'] as $field => $val) {
+      $data[$field] = $val;
+    } 
+    return $data;
+  }
+  
+}
