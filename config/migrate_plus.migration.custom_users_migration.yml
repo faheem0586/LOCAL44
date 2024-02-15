@@ -14,7 +14,7 @@ source:
   data_fetcher_plugin: http
   data_parser_plugin: json
   urls:
-    - 'https://local44-drupal.ddev.site/json/users.json'
+    - 'http://api.ddev.local44.org/api/users'
   item_selector: /data
   fields:
     -
@@ -45,8 +45,9 @@ source:
     uid:
       type: string
 process:
-  uid: uid
-  name: name
+  field_member_id: uid
+  field_name: name
+  name: username
   mail: mail
   pass: pass
   status:

@@ -23,8 +23,7 @@ dependencies:
     - field.field.user.user.field_member_id
     - field.field.user.user.field_membership_standing
     - field.field.user.user.field_membership_status
-    - field.field.user.user.field_migrate_example_favbeers
-    - field.field.user.user.field_migrate_example_gender
+    - field.field.user.user.field_name
     - field.field.user.user.field_nick_name
     - field.field.user.user.field_recognition
     - field.field.user.user.field_selected_portfolio
@@ -203,6 +202,14 @@ content:
     third_party_settings: {  }
     weight: 32
     region: content
+  field_name:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 43
+    region: content
   field_nick_name:
     type: string
     label: above
@@ -349,6 +356,4 @@ hidden:
   field_domain_access: true
   field_domain_admin: true
   field_domain_all_affiliates: true
-  field_migrate_example_favbeers: true
-  field_migrate_example_gender: true
   simplenews: true
