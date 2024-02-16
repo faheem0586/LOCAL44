@@ -191,3 +191,9 @@ function local44_preprocess_status_messages(&$variables) {
   $variables['#attached']['drupalSettings']['local44_notifyjs']['messages'] = $messages;
   unset($variables['message_list']);
 }
+
+
+function local44_preprocess_block__system_menu_block__account(&$variables) {
+  $domainNegotiator = \Drupal::service('domain.negotiator');
+  $variables['domain_id'] = $domainNegotiator->getActiveId();
+}

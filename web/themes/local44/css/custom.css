@@ -25,42 +25,44 @@ ul.tabs.primary li:last-child {
   display: none;
 }
 
-.page-node-type-landing-page .container-inline button, .page-node-type-landing-page .container-inline button {
+.page-node-type-landing-page .container-inline button,
+.page-node-type-landing-page .container-inline button {
   display: none !important;
 }
 
-.js-form-item-field-category-target-id, .page-node-type-landing-page .messages.messages--error {
+.js-form-item-field-category-target-id,
+.page-node-type-landing-page .messages.messages--error {
   display: none;
 }
 
 .directory-search-form input[type="text"] {
- width: 100%;
- height: 60px;
- text-transform: uppercase;
- color: var(--blue-primary);
- opacity: 0.25;
- font-size: 30px;
- font-weight: 500;
- line-height: 40px;
- padding: 10px 10px 10px 80px;
- border: none;
- background: none;
- outline: none;
- box-shadow: none;
+  width: 100%;
+  height: 60px;
+  text-transform: uppercase;
+  color: var(--blue-primary);
+  opacity: 0.25;
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 40px;
+  padding: 10px 10px 10px 80px;
+  border: none;
+  background: none;
+  outline: none;
+  box-shadow: none;
 }
 
 .directory-page .directory-search-form .letters .text {
- color: #967DAB;
- cursor: pointer;
+  color: #967dab;
+  cursor: pointer;
 }
 
 .directory-page .directory-search-form .letters .text:hover,
 .directory-page .directory-search-form .letters .text:active {
- color: #602d89;
+  color: #602d89;
 }
 
 .toolbar-fixed .toolbar-oriented .toolbar-bar {
- z-index: 100000;
+  z-index: 100000;
 }
 
 input#edit-name {
@@ -98,10 +100,29 @@ input#edit-name {
   z-index: 2;
 }
 
-.path-frontpage .messages.messages--status h2, .path-frontpage .messages.messages--error h2 {
+.path-frontpage .messages.messages--status h2,
+.path-frontpage .messages.messages--error h2 {
   display: none;
 }
 
 .path-user .messages.messages--error h2 {
   display: none;
+}
+
+ul.local44-menu {
+  list-style-type: none;
+}
+
+.local44-menu a {
+  text-decoration: none;
+  color: #15234a;
+  font-weight: bold;
+  margin-left: 8px;
+  vertical-align: middle;
+  position: relative;
+  right: 33px;
+}
+
+.local44-menu a:hover {
+  color: #e8ad0b;
 }
