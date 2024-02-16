@@ -105,7 +105,7 @@ class MemberApi  implements  MemberApiInterface {
   }
 
   public function updateProfile($member) {
-    $response = $this->callServer('members/' . $member .'/profile',[],'POST');
+    $response = $this->callServer('members/' . $member['user_id'] .'/profile',$member,'POST');
   }
 
   public function getTotal() {
