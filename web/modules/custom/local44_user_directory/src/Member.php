@@ -2,6 +2,7 @@
 namespace Drupal\local44_user_directory;
 
 class Member {
+    protected $user_id;
     protected $member_id;
     protected $email;
     protected $alias;
@@ -40,6 +41,10 @@ class Member {
     }
 
     // Getter methods for each property
+    public function getUserId() {
+        return $this->user_id;
+    }
+
     public function getMemberId() {
         return $this->member_id;
     }
@@ -126,6 +131,11 @@ class Member {
     }
 
     // Setter methods for each property
+    public function setUserId($user_id) {
+        $this->user_id = $user_id;
+    }
+
+
     public function setMemberId($member_id) {
         $this->member_id = $member_id;
     }

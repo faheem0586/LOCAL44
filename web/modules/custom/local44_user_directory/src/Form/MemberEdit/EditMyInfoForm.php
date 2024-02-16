@@ -14,7 +14,7 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
  */
 final class EditMyInfoForm extends MemberEditBaseForm
 {
- 
+
   /**
    * {@inheritdoc}
    */
@@ -28,22 +28,25 @@ final class EditMyInfoForm extends MemberEditBaseForm
    * {@inheritdoc}
    */
   public function buildForm(array $form, FormStateInterface $form_state, $member = NULL): array
-  { 
+  {
      // Set the theme template.
    $form['#theme'] = 'local44_user_directory_member_edit_my_info_form';
 
    $form['my_information']['first_name'] = [
       '#type' => 'textfield',
       '#title' => $this->t('First Name'),
-      '#placeholder' => $this->t('John'),
       '#required' => TRUE,
       '#default_value' => $member ? $member->getFirstName() : '',
     ];
 
+    $form['my_information']['user_id'] = [
+      '#type' => 'hidden',
+      '#value' => $member ? $member->getUserId() : NULL,
+   ];
+
     $form['my_information']['last_name'] = [
       '#type' => 'textfield',
       '#title' => $this->t('Last Name'),
-      '#placeholder' => $this->t('Doe'),
       '#required' => TRUE,
       '#default_value' => $member ? $member->getLastName() : '',
     ];
@@ -58,7 +61,6 @@ final class EditMyInfoForm extends MemberEditBaseForm
     $form['my_information']['primary_craft'] = [
       '#type' => 'textfield',
       '#title' => $this->t('Primary Craft'),
-      '#placeholder' => $this->t('Special Effects'),
       '#default_value' => $member ? $member->getCraft() : '',
     ];
 
@@ -66,7 +68,6 @@ final class EditMyInfoForm extends MemberEditBaseForm
       '#type' => 'email',
       '#title' => $this->t('Email'),
       '#required' => TRUE,
-      '#placeholder' => $this->t('john@email.com'),
       '#default_value' => $member ? $member->getEmail() : '',
     ];
 
@@ -79,14 +80,12 @@ final class EditMyInfoForm extends MemberEditBaseForm
     $form['my_information']['address'] = [
       '#type' => 'textfield',
       '#title' => $this->t('Address'),
-      '#placeholder' => $this->t('Enter your address'),
       '#default_value' => $member ? $member->getAddress() : '',
     ];
 
     $form['my_information']['city'] = [
      '#type' => 'textfield',
      '#title' => $this->t('City'),
-     '#placeholder' => $this->t('Enter your city'),
      '#default_value' => $member ? $member->getCity() : '',
    ];
 
@@ -153,7 +152,7 @@ final class EditMyInfoForm extends MemberEditBaseForm
    $form['my_information']['submit'] = [
      '#type' => 'submit',
      '#value' => $this->t('Update'),
-   ]; 
+   ];
 
     return $form;
   }
@@ -170,20 +169,20 @@ final class EditMyInfoForm extends MemberEditBaseForm
    * {@inheritdoc}
    */
   public function submitForm(array &$form, FormStateInterface $form_state): void
-  { 
+  {
     $data = $this->getFormData($form_state);
-    $this->memberApi->updateProfile($data); 
-    $this->messenger()->addStatus($this->t('My Info Form submitted.'));
-    $form_state->setRedirect('<front>');
+    $this->memberApi->updateProfile($data);
+   // Add a status message.
+    $this->messenger()->addMessage($this->t('Form submitted successfully.'), 'status');
   }
 
   protected function getFormData(FormStateInterface $form_state) {
     $data = [];
     $values = $form_state->getValues();
-    foreach ($values['my_information'] as $field => $val) {
+    foreach ($values as $field => $val) {
       $data[$field] = $val;
-    } 
+    }
     return $data;
   }
-  
+
 }
