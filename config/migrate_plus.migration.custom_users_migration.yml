@@ -1,0 +1,70 @@
+uuid: c398d6e3-c5ce-4f3b-90a9-f451f2c68964
+langcode: en
+status: true
+dependencies: {  }
+id: custom_users_migration
+class: null
+field_plugin_method: null
+cck_plugin_method: null
+migration_tags: null
+migration_group: users
+label: 'Custom Users Migration'
+source:
+  plugin: url
+  data_fetcher_plugin: http
+  data_parser_plugin: json
+  urls:
+    - 'http://api.ddev.local44.org/api/users'
+  item_selector: /data
+  fields:
+    -
+      name: uid
+      label: 'User ID'
+      selector: user_id
+    -
+      name: name
+      label: Name
+      selector: name
+    -
+      name: username
+      label: Username
+      selector: username
+    -
+      name: mail
+      label: Email
+      selector: email
+    -
+      name: pass
+      label: Password
+      selector: password
+    -
+      name: status
+      label: Status
+      selector: blocked
+  ids:
+    uid:
+      type: string
+process:
+  field_member_id: uid
+  field_name: name
+  name: username
+  mail: mail
+  pass: pass
+  status:
+    plugin: static_map
+    source: status
+    map:
+      1: 0
+      0: 1
+    fallback_strategy: set
+    default_value: 1
+  roles:
+    plugin: default_value
+    default_value: member
+  field_domain_access:
+    plugin: default_value
+    default_value: my_local44
+destination:
+  plugin: 'entity:user'
+migration_dependencies:
+  required: {  }

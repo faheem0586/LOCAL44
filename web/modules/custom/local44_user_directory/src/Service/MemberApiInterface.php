@@ -12,4 +12,11 @@ interface MemberApiInterface {
    */
   public function callServer($relativeUrl, array $data = [], $method = 'GET');
 
+   /**
+   * @param $member
+   *
+   * @return mixed
+   */
+   public function updateProfile($member);
+
 }

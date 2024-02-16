@@ -16,6 +16,8 @@ use Drupal\local44_user_directory\Member;
 class MemberApi  implements  MemberApiInterface {
   const API_HOST = 'http://api.ddev.local44.org/api';
 
+  protected $total = 0;
+
   protected $logger;
 
   public function __construct(protected readonly ClientInterface $httpClient, LoggerChannelFactoryInterface $loggerFactory) {
@@ -57,7 +59,8 @@ class MemberApi  implements  MemberApiInterface {
   public function getMemberList($query = []) {
    $this->prepareQuery($query);
     $members = $this->getMembers($query);
-    $pager_url = $this->getPagerUrl($members);
+    $this->total = $members['data']['meta']['total'];
+    $pager_url = $this->getPagerUrl($members, $query);
     return [
       '#members_list' => [
         '#theme' => 'local44_user_directory_members_list',
@@ -75,6 +78,7 @@ class MemberApi  implements  MemberApiInterface {
 
   if (isset($query['crafts'])) {
     $query['c'] = implode(',', $query['crafts']);
+    unset($query['crafts']);
   }
 
   if (isset($query['alphabets'])) {
@@ -83,15 +87,28 @@ class MemberApi  implements  MemberApiInterface {
  }
 }
 
-  public function getPagerUrl($members) {
+  public function getPagerUrl($members, $query) {
     if ($members['data']['meta']['next_page_url']) {
       $parse = UrlHelper::parse($members['data']['meta']['next_page_url']);
-      return Url::fromRoute('local44_user_directory.member_directory', [], ['query' => $parse['query']])->toString();
+      return Url::fromRoute('local44_user_directory.member_directory', [], ['query' => ($parse['query'] + $query)])->toString();
     }
   }
 
   public function getMember($memberId) {
     $response = $this->callServer('members/' . $memberId);
     return new Member($response['data']);
+  }
+
+  public function getWorkHistory($memberId = NULL){
+    $response = $this->callServer('members/' . $memberId . '/work_history');
+    return $response['success'] ? $response['data'] : NULL;
+  }
+
+  public function updateProfile($member) {
+    $response = $this->callServer('members/' . $member['user_id'] .'/profile',$member,'POST');
+  }
+
+  public function getTotal() {
+   return $this->total;
   }
 }

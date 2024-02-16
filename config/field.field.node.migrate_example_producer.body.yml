@@ -1,0 +1,26 @@
+uuid: b743d57d-908b-444f-a9bd-3f7e938f433a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - node.type.migrate_example_producer
+  module:
+    - text
+_core:
+  default_config_hash: JgX7dNn2ZZjdq1XeVaoasaaWggHCSTw1B5UEy_B-_XU
+id: node.migrate_example_producer.body
+field_name: body
+entity_type: node
+bundle: migrate_example_producer
+label: Body
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: true
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

@@ -20,8 +20,10 @@ dependencies:
     - field.field.user.user.field_imdb_profile
     - field.field.user.user.field_last_name
     - field.field.user.user.field_location
+    - field.field.user.user.field_member_id
     - field.field.user.user.field_membership_standing
     - field.field.user.user.field_membership_status
+    - field.field.user.user.field_name
     - field.field.user.user.field_nick_name
     - field.field.user.user.field_recognition
     - field.field.user.user.field_selected_portfolio
@@ -47,6 +49,7 @@ dependencies:
     - paragraphs
     - path
     - phone_number
+    - readonly_field_widget
     - text
     - user
 third_party_settings:
@@ -412,6 +415,16 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
+  field_member_id:
+    type: readonly_field_widget
+    weight: 57
+    region: content
+    settings:
+      label: above
+      formatter_type: null
+      formatter_settings: {  }
+      show_description: false
+    third_party_settings: {  }
   field_membership_standing:
     type: options_select
     weight: 29
@@ -423,6 +436,14 @@ content:
     weight: 30
     region: content
     settings: {  }
+    third_party_settings: {  }
+  field_name:
+    type: string_textfield
+    weight: 58
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
     third_party_settings: {  }
   field_nick_name:
     type: string_textfield
