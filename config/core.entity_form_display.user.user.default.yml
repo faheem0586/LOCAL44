@@ -68,7 +68,7 @@ third_party_settings:
       label: Tabs
       region: content
       parent_name: ''
-      weight: 23
+      weight: 0
       format_type: tabs
       format_settings:
         classes: ''
@@ -261,7 +261,7 @@ bundle: user
 mode: default
 content:
   account:
-    weight: 24
+    weight: 3
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -326,7 +326,7 @@ content:
     third_party_settings: {  }
   field_craft:
     type: options_select
-    weight: 25
+    weight: 4
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -338,19 +338,19 @@ content:
     third_party_settings: {  }
   field_domain_access:
     type: options_buttons
-    weight: 40
+    weight: 1
     region: content
     settings: {  }
     third_party_settings: {  }
   field_domain_admin:
     type: options_buttons
-    weight: 50
+    weight: 3
     region: content
     settings: {  }
     third_party_settings: {  }
   field_domain_all_affiliates:
     type: boolean_checkbox
-    weight: 41
+    weight: 2
     region: content
     settings:
       display_label: true
@@ -375,7 +375,7 @@ content:
     third_party_settings: {  }
   field_first_name:
     type: string_textfield
-    weight: 21
+    weight: 0
     region: content
     settings:
       size: 60
@@ -401,7 +401,7 @@ content:
     third_party_settings: {  }
   field_last_name:
     type: string_textfield
-    weight: 22
+    weight: 1
     region: content
     settings:
       size: 60
@@ -417,7 +417,7 @@ content:
     third_party_settings: {  }
   field_member_id:
     type: readonly_field_widget
-    weight: 57
+    weight: 4
     region: content
     settings:
       label: above
@@ -427,19 +427,19 @@ content:
     third_party_settings: {  }
   field_membership_standing:
     type: options_select
-    weight: 29
+    weight: 7
     region: content
     settings: {  }
     third_party_settings: {  }
   field_membership_status:
     type: options_select
-    weight: 30
+    weight: 8
     region: content
     settings: {  }
     third_party_settings: {  }
   field_name:
     type: string_textfield
-    weight: 58
+    weight: 5
     region: content
     settings:
       size: 60
@@ -447,7 +447,7 @@ content:
     third_party_settings: {  }
   field_nick_name:
     type: string_textfield
-    weight: 23
+    weight: 2
     region: content
     settings:
       size: 60
@@ -481,7 +481,7 @@ content:
     third_party_settings: {  }
   field_ssn:
     type: number
-    weight: 28
+    weight: 6
     region: content
     settings:
       placeholder: ''
@@ -520,7 +520,7 @@ content:
     third_party_settings: {  }
   field_union_card_number:
     type: number
-    weight: 27
+    weight: 5
     region: content
     settings:
       placeholder: ''

@@ -1,0 +1,292 @@
+uuid: 4b909434-1c0e-42df-91dc-9fd790a596e9
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_form_mode.user.member_account
+    - field.field.user.user.field_about
+    - field.field.user.user.field_cell_phone
+    - field.field.user.user.field_certification
+    - field.field.user.user.field_city
+    - field.field.user.user.field_cover_image
+    - field.field.user.user.field_craft
+    - field.field.user.user.field_crafts_skills
+    - field.field.user.user.field_domain_access
+    - field.field.user.user.field_domain_admin
+    - field.field.user.user.field_domain_all_affiliates
+    - field.field.user.user.field_emergency_phone
+    - field.field.user.user.field_facebook
+    - field.field.user.user.field_first_name
+    - field.field.user.user.field_home_phone
+    - field.field.user.user.field_imdb_profile
+    - field.field.user.user.field_last_name
+    - field.field.user.user.field_location
+    - field.field.user.user.field_member_id
+    - field.field.user.user.field_membership_standing
+    - field.field.user.user.field_membership_status
+    - field.field.user.user.field_name
+    - field.field.user.user.field_nick_name
+    - field.field.user.user.field_recognition
+    - field.field.user.user.field_selected_portfolio
+    - field.field.user.user.field_ssn
+    - field.field.user.user.field_state
+    - field.field.user.user.field_street_address
+    - field.field.user.user.field_thread
+    - field.field.user.user.field_twitter
+    - field.field.user.user.field_union_card_number
+    - field.field.user.user.field_upload_resume
+    - field.field.user.user.field_website
+    - field.field.user.user.field_work_experience
+    - field.field.user.user.field_work_phone
+    - field.field.user.user.field_zip
+    - field.field.user.user.user_picture
+  module:
+    - field_group
+    - user
+third_party_settings:
+  field_group:
+    group_tabs:
+      children:
+        - account
+      label: Tabs
+      region: hidden
+      parent_name: ''
+      weight: 1
+      format_type: tabs
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        direction: horizontal
+        width_breakpoint: 640
+    group_profile:
+      children:
+        - field_about
+        - field_cover_image
+        - field_crafts_skills
+        - field_upload_resume
+        - user_picture
+      label: Profile
+      region: hidden
+      parent_name: ''
+      weight: 7
+      format_type: tab
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        formatter: closed
+        description: ''
+        required_fields: false
+    group_settings:
+      children:
+        - path
+        - field_location
+        - contact
+        - simplenews
+        - language
+        - timezone
+      label: Settings
+      region: hidden
+      parent_name: ''
+      weight: 13
+      format_type: tab
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        formatter: closed
+        description: ''
+        required_fields: false
+    group_social_links:
+      children:
+        - field_facebook
+        - field_imdb_profile
+        - field_thread
+        - field_twitter
+        - field_website
+      label: 'Social Links'
+      region: hidden
+      parent_name: ''
+      weight: 8
+      format_type: tab
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        formatter: closed
+        description: ''
+        required_fields: false
+    group_account:
+      children:
+        - field_craft
+        - field_domain_access
+        - field_first_name
+        - field_last_name
+        - field_membership_standing
+        - field_membership_status
+        - field_nick_name
+        - field_ssn
+        - field_union_card_number
+      label: Account
+      region: hidden
+      parent_name: ''
+      weight: 14
+      format_type: tab
+      format_settings:
+        classes: ''
+        show_empty_fields: true
+        id: ''
+        formatter: open
+        description: ''
+        required_fields: true
+    group_work_experience:
+      children:
+        - field_work_experience
+      label: 'Work Experiences'
+      region: hidden
+      parent_name: ''
+      weight: 9
+      format_type: tab
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        formatter: closed
+        description: ''
+        required_fields: false
+    group_recognitions:
+      children:
+        - field_recognition
+      label: Recognitions
+      region: hidden
+      parent_name: ''
+      weight: 10
+      format_type: tab
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        formatter: closed
+        description: ''
+        required_fields: false
+    group_certifications:
+      children:
+        - field_certification
+      label: Certifications
+      region: hidden
+      parent_name: ''
+      weight: 11
+      format_type: tab
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        formatter: closed
+        description: ''
+        required_fields: false
+    group_portfolio_gallery:
+      children:
+        - field_selected_portfolio
+      label: 'Portfolio Gallery'
+      region: hidden
+      parent_name: ''
+      weight: 12
+      format_type: tab
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        formatter: closed
+        description: ''
+        required_fields: false
+    group_contact_details:
+      children:
+        - field_cell_phone
+        - field_emergency_phone
+        - field_home_phone
+        - field_work_phone
+        - group_address
+      label: 'Contact Details'
+      region: hidden
+      parent_name: ''
+      weight: 6
+      format_type: tab
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        formatter: closed
+        description: ''
+        required_fields: false
+    group_address:
+      children:
+        - field_city
+        - field_state
+        - field_street_address
+        - field_zip
+      label: Address
+      region: hidden
+      parent_name: group_contact_details
+      weight: 20
+      format_type: fieldset
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        description: ''
+        required_fields: true
+_core:
+  default_config_hash: FaQ9Ptcpxpg30AtiqRDtl_8zbJArHP1LPfug_s59TOA
+id: user.user.member_account
+targetEntityType: user
+bundle: user
+mode: member_account
+content:
+  account:
+    weight: 0
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+hidden:
+  contact: true
+  field_about: true
+  field_cell_phone: true
+  field_certification: true
+  field_city: true
+  field_cover_image: true
+  field_craft: true
+  field_crafts_skills: true
+  field_domain_access: true
+  field_domain_admin: true
+  field_domain_all_affiliates: true
+  field_emergency_phone: true
+  field_facebook: true
+  field_first_name: true
+  field_home_phone: true
+  field_imdb_profile: true
+  field_last_name: true
+  field_location: true
+  field_member_id: true
+  field_membership_standing: true
+  field_membership_status: true
+  field_name: true
+  field_nick_name: true
+  field_recognition: true
+  field_selected_portfolio: true
+  field_ssn: true
+  field_state: true
+  field_street_address: true
+  field_thread: true
+  field_twitter: true
+  field_union_card_number: true
+  field_upload_resume: true
+  field_website: true
+  field_work_experience: true
+  field_work_phone: true
+  field_zip: true
+  language: true
+  path: true
+  simplenews: true
+  timezone: true
+  user_picture: true
