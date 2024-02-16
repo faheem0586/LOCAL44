@@ -1,0 +1,9 @@
+uuid: ec7ecbf4-489d-40e2-8b87-c6e1b316b7fa
+langcode: en
+status: true
+dependencies: {  }
+id: my_local44_localhost
+domain_id: my_local44
+pattern: my.local44.localhost
+redirect: 0
+environment: default
