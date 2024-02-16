@@ -92,9 +92,9 @@ module:
   phone_number: 0
   phpass: 0
   readonly_field_widget: 0
-  redirect_after_login: 0 
-  require_login: 0 
-  rest: 0 
+  redirect_after_login: 0
+  require_login: 0
+  rest: 0
   search: 0
   serialization: 0
   shortcut: 0
