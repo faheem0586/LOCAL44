@@ -61,3 +61,10 @@ function local44_user_directory_theme($existing, $type, $theme, $path) {
     ]
   ];
 }
+
+/**
+ * Implements hook_entity_type_build().
+ */
+function local44_user_directory_entity_type_build(array &$entity_types) {
+  $entity_types['user']->setFormClass('member_account', 'Drupal\user\ProfileForm');
+}

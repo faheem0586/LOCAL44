@@ -24,6 +24,7 @@ local44_user_directory.member_edit:
     _title: 'Member Edit'
     _controller: 'Drupal\local44_user_directory\Controller\MemberEditController:edit'
   requirements:
+    _role: 'authenticated'
     _permission: 'access content'
   options:
     parameters:
