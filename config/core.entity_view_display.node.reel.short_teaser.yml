@@ -11,6 +11,7 @@ dependencies:
     - field.field.node.reel.field_issue_date
     - field.field.node.reel.field_reel_image
     - field.field.node.reel.field_reel_link
+    - field.field.node.reel.field_reel_pdf
     - node.type.reel
   module:
     - datetime
@@ -47,4 +48,5 @@ hidden:
   field_domain_all_affiliates: true
   field_domain_source: true
   field_reel_link: true
+  field_reel_pdf: true
   links: true
