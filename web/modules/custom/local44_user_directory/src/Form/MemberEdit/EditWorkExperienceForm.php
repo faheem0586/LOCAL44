@@ -15,7 +15,7 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 final class EditWorkExperienceForm extends MemberEditBaseForm
 {
 
- protected $response;
+ protected $member;
 
   /**
    * {@inheritdoc}
@@ -32,19 +32,6 @@ final class EditWorkExperienceForm extends MemberEditBaseForm
   { 
         // Set the theme template.
    $form['#theme'] = 'local44_user_directory_member_edit_work_experience_form';
-
-
-   $form['work_experience']['start_date'] = [
-    '#type' => 'date',
-    '#title' => $this->t('Start Date'),
-    '#date_format' => 'm/d/Y',
-  ];
-
-  $form['work_experience']['end_date'] = [
-    '#type' => 'date',
-    '#title' => $this->t('End Date'),
-    '#date_format' => 'm/d/Y',
-  ];
 
   $form['work_experience'] = [
     '#type' => 'fieldset',
@@ -78,6 +65,7 @@ final class EditWorkExperienceForm extends MemberEditBaseForm
   $work_history = is_null($member) ? NULL : $this->memberApi->getWorkHistory($member->getMemberId());
   $form['work_history'] = $work_history;
 
+    $this->member = $member;
     return $form;
   }
 
@@ -96,7 +84,7 @@ final class EditWorkExperienceForm extends MemberEditBaseForm
   public function submitForm(array &$form, FormStateInterface $form_state): void
   { 
     $data = $this->getFormData($form_state);
-    $this->memberApi->updateProfile($data); 
+    // $response = $this->memberApi->updateWorkExperience($this->member);
     $this->messenger()->addStatus($this->t('My union_card Form submitted.'));
     $form_state->setRedirect('<front>');
   }
