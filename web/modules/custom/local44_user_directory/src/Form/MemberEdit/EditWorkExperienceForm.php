@@ -75,6 +75,9 @@ final class EditWorkExperienceForm extends MemberEditBaseForm
     '#value' => $this->t('Save'),
   ];
   
+  $work_history = is_null($member) ? NULL : $this->memberApi->getWorkHistory($member->getMemberId());
+  $form['work_history'] = $work_history;
+
     return $form;
   }
 
@@ -101,7 +104,7 @@ final class EditWorkExperienceForm extends MemberEditBaseForm
   protected function getFormData(FormStateInterface $form_state) {
     $data = [];
     $values = $form_state->getValues();
-    foreach ($values['union_card'] as $field => $val) {
+    foreach ($values['work_experience'] as $field => $val) {
       $data[$field] = $val;
     } 
     return $data;

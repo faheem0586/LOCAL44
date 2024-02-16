@@ -99,6 +99,10 @@ class MemberApi  implements  MemberApiInterface {
     return new Member($response['data']);
   }
 
+  public function getWorkHistory($memberId = NULL){
+    $response = $this->callServer('members/' . $memberId . '/work_history');
+    return $response['success'] ? $response['data'] : NULL;
+  }
 
   public function updateProfile($member) {
     $response = $this->callServer('members/' . $member .'/profile',[],'POST');

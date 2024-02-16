@@ -100,7 +100,7 @@ final class EditSecurityForm extends MemberEditBaseForm
   protected function getFormData(FormStateInterface $form_state) {
     $data = [];
     $values = $form_state->getValues();
-    foreach ($values['my_information'] as $field => $val) {
+    foreach ($values['security'] as $field => $val) {
       $data[$field] = $val;
     } 
     return $data;

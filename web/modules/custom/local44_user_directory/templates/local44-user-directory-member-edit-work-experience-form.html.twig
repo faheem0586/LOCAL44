@@ -73,8 +73,11 @@
  </div>
  <div class="work-history">
   <h2>Local 44 Work History</h2>
+
+  {% for item in form.work_history %}
+  {% if item.project_id is defined %}
   <div class="heading-holder">
-   <h3>T REX RANCH</h3>
+   <h3>{{item.project_name}}</h3>
    <span class="disapproved">
     <span class="icon" data-bs-toggle="tooltip" data-bs-title="Due to conflicting documentation, the Local 44 Callboard has disapproved this project submission. Please contact the Callboard directly for further assistance with this submission.">
      <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewbox="0 0 32 32" fill="none">
@@ -88,42 +91,45 @@
   </div>
   <div class="row">
    <div class="col-lg-6">
-    <dl>
+  <dl>
      <dt>Payroll Company:</dt>
-     <dd>Cast &amp; Crew</dd>
+     <dd>{{item.payroll_company}}</dd>
      <dt>Project Type:</dt>
-     <dd>Film</dd>
+     <dd>{{item.project_type}}</dd>
     </dl>
    </div>
    <div class="col-lg-6 text-lg-end">
     <dl>
+
+{% set startDateUnix = item.start_date|date('U') %}
+{% set endDateUnix = item.end_date|date('U') %}
+
+{% if startDateUnix is not null and endDateUnix is not null %}
+ {% set dateDiff = endDateUnix - startDateUnix %}
+
+ {% set years = (dateDiff / (365.25 * 24 * 60 * 60)) | round %}
+ {% set months = ((dateDiff % (365.25 * 24 * 60 * 60)) / (30.44 * 24 * 60 * 60)) | round %}
+
+ {% set year_text = (years > 1) ? 'yrs' : 'yr' %}
+ {% set month_text = (months > 1) ? 'mons' : 'mon' %}
+
+ {% set Date_diff = years ~ ' ' ~ year_text ~ ' ' ~ months ~ ' ' ~ month_text  %}
+
+{% endif %}
+
+{% set startDate = item.start_date %}
+{% set endDate = item.end_date %}
+{% set formattedStartDate = startDate|date('j M Y') %}
+{% set formattedEndDate = endDate|date('j M Y') %}
+
      <dt>Duration:</dt>
-     <dd>10 Nov 2012 - 12 Dec 2020 (8 yrs 2 mos)</dd>
+     <dd>{{formattedStartDate}} - {{formattedEndDate}} ({{ Date_diff }}) </dd>
     </dl>
    </div>
   </div>
   <p>
-  Maecenas pretium duis nibh mi magnis dui eget diam. In
-  tristique posuere rhoncus integer id. Mauris elit dui ac
-  amet etiam donec. Viverra eu lectus facilisis odio
-  nullam varius feugiat massa. Pellentesque lacus diam
-  cursus cras non facilisis nec. Ullamcorper et ut ut in.
+ 
   </p>
-  <h3>DEAN SLATER: RESIDENT ADVISOR</h3>
-  <div class="row">
-   <div class="col-lg-6">
-    <dl>
-     <dt>Payroll Company:</dt>
-     <dd>Cast &amp; Crew</dd>
-     <dt>Project Type:</dt>
-     <dd>Film</dd>
-    </dl>
-   </div>
-   <div class="col-lg-6 text-lg-end">
-    <dl>
-     <dt>Duration:</dt>
-     <dd>10 Nov 2012 - 12 Dec 2020 (8 yrs 2 mos)</dd>
-    </dl>
-   </div>
-  </div>
+  {% endif %}
+{% endfor %}
  </div> 
