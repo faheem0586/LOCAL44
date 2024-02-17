@@ -22,4 +22,5 @@ deploy-prod:
   stage: deploy
   script:
     - echo "This job deploys something from the $CI_COMMIT_BRANCH branch."
+    - cd /var/www/html/local44.tagpy.com && pwd
   environment: production
