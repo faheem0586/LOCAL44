@@ -71,7 +71,7 @@ class Local44User extends UserBase implements Local44UserInterface
   public function loadMember(): MemberInterface
   {
     if ($this->hasMemberUid()) {
-      return \Drupal::service('local44_user_directory.member_api')->getMember($this->getMemberId());
+      return \Drupal::service('local44_user_directory.member_api')->getMember($this->getMemberUid());
     }
   }
 }

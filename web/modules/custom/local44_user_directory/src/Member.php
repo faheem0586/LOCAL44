@@ -1,6 +1,8 @@
 <?php
 namespace Drupal\local44_user_directory;
 
+use Drupal\local44_bundle\Entity\User\Local44User;
+
 class Member {
     protected $user_id;
     protected $member_id;
@@ -218,5 +220,17 @@ class Member {
 
      public function setFax($fax) {
         $this->fax = $fax;
+    }
+
+    public function loadDrupalUser() {
+        if($this->getUserId()) {
+    $query = \Drupal::entityQuery('user');
+    $query->condition(Local44User::FIELD_MEMBER_UID, $this->getUserId(), '=');
+    $query->accessCheck(FALSE);
+    $result = $query->execute();
+    $id = array_shift($result);
+    return empty($id) ? null : Local44User::load($id);
+        }
+
     }
 }

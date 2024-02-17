@@ -1,0 +1,127 @@
+{{ form }}
+<div action="#" class="security-form">
+	<div class="fieldset">
+		<div class="row">
+			<div class="col-md-6">
+<label for="username">{{form.account.name['#title']}}</label>
+				<div class="input-holder">
+<input type="text" value="{{ form.account.name['#default_value']}}" readonly>
+					<span class="icon" data-bs-toggle="tooltip" data-bs-title="Field is visible on profile">
+						<svg xmlns="http://www.w3.org/2000/svg" width="20" height="18" viewbox="0 0 20 18" fill="none">
+							<path d="M7.76094 11.3667C7.18594 10.7927 6.83594 10.0127 6.83594 9.13768C6.83594 7.38468 8.24794 5.97168 9.99994 5.97168C10.8669 5.97168 11.6649 6.32268 12.2299 6.89668" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+							<path d="M13.1034 9.69873C12.8714 10.9887 11.8554 12.0067 10.5664 12.2407" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+							<path d="M4.655 14.472C3.068 13.226 1.724 11.406 0.75 9.13698C1.734 6.85798 3.087 5.02798 4.684 3.77198C6.271 2.51598 8.102 1.83398 10 1.83398C11.909 1.83398 13.739 2.52598 15.336 3.79098" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+							<path d="M17.4487 5.99072C18.1367 6.90472 18.7417 7.95972 19.2507 9.13672C17.2837 13.6937 13.8077 16.4387 10.0008 16.4387C9.13775 16.4387 8.28675 16.2987 7.46875 16.0257" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+							<path d="M17.8873 1.24951L2.11328 17.0235" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+						</svg>
+					</span>
+				</div>
+			</div>
+<div class="col-md-6">
+<label for="username">{{form.user_picture.widget[0]['#title']}}</label>
+
+
+	<div class="input-holder">
+{{form.user_picture.widget[0]|without('#title', '#theme_wrappers')}}
+
+		<span class="icon" data-bs-toggle="tooltip" data-bs-title="Field is visible on profile">
+			<svg xmlns="http://www.w3.org/2000/svg" width="20" height="18" viewbox="0 0 20 18" fill="none">
+				<path d="M7.76094 11.3667C7.18594 10.7927 6.83594 10.0127 6.83594 9.13768C6.83594 7.38468 8.24794 5.97168 9.99994 5.97168C10.8669 5.97168 11.6649 6.32268 12.2299 6.89668" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+				<path d="M13.1034 9.69873C12.8714 10.9887 11.8554 12.0067 10.5664 12.2407" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+				<path d="M4.655 14.472C3.068 13.226 1.724 11.406 0.75 9.13698C1.734 6.85798 3.087 5.02798 4.684 3.77198C6.271 2.51598 8.102 1.83398 10 1.83398C11.909 1.83398 13.739 2.52598 15.336 3.79098" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+				<path d="M17.4487 5.99072C18.1367 6.90472 18.7417 7.95972 19.2507 9.13672C17.2837 13.6937 13.8077 16.4387 10.0008 16.4387C9.13775 16.4387 8.28675 16.2987 7.46875 16.0257" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+				<path d="M17.8873 1.24951L2.11328 17.0235" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+			</svg>
+		</span>
+	</div>
+</div>
+
+
+			<div class="col-md-6">
+ <label for="current-password">{{form.account.current_pass['#title']}}</label>
+
+				<div class="input-holder">
+					<div class="lock-icon">
+						<svg xmlns="http://www.w3.org/2000/svg" width="18" height="20" viewbox="0 0 18 20" fill="none">
+							<path d="M13.4237 7.44756V5.30056C13.4237 2.78756 11.3857 0.749556 8.87273 0.749556C6.35973 0.738556 4.31373 2.76656 4.30273 5.28056V5.30056V7.44756" stroke="#5E6366" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+							<path fill-rule="evenodd" clip-rule="evenodd" d="M12.683 19.2495H5.042C2.948 19.2495 1.25 17.5525 1.25 15.4575V11.1685C1.25 9.07346 2.948 7.37646 5.042 7.37646H12.683C14.777 7.37646 16.475 9.07346 16.475 11.1685V15.4575C16.475 17.5525 14.777 19.2495 12.683 19.2495Z" stroke="#5E6366" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+							<path d="M8.86328 12.2026V14.4236" stroke="#130F26" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+						</svg>
+					</div>
+					{{form.account.current_pass|without('#title', '#theme_wrappers')}}
+					<span class="icon" data-bs-toggle="tooltip" data-bs-title="Field is visible on profile">
+						<svg xmlns="http://www.w3.org/2000/svg" width="20" height="18" viewbox="0 0 20 18" fill="none">
+							<path d="M7.76094 11.3667C7.18594 10.7927 6.83594 10.0127 6.83594 9.13768C6.83594 7.38468 8.24794 5.97168 9.99994 5.97168C10.8669 5.97168 11.6649 6.32268 12.2299 6.89668" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+							<path d="M13.1034 9.69873C12.8714 10.9887 11.8554 12.0067 10.5664 12.2407" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+							<path d="M4.655 14.472C3.068 13.226 1.724 11.406 0.75 9.13698C1.734 6.85798 3.087 5.02798 4.684 3.77198C6.271 2.51598 8.102 1.83398 10 1.83398C11.909 1.83398 13.739 2.52598 15.336 3.79098" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+							<path d="M17.4487 5.99072C18.1367 6.90472 18.7417 7.95972 19.2507 9.13672C17.2837 13.6937 13.8077 16.4387 10.0008 16.4387C9.13775 16.4387 8.28675 16.2987 7.46875 16.0257" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+							<path d="M17.8873 1.24951L2.11328 17.0235" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+						</svg>
+					</span>
+				</div>
+			</div>
+			<div class="col-md-6">
+<label for="new-password">{{form.account.pass.pass1['#title']}}</label>
+
+				<div class="input-holder">
+					<div class="lock-icon">
+						<svg xmlns="http://www.w3.org/2000/svg" width="18" height="20" viewbox="0 0 18 20" fill="none">
+							<path d="M13.4237 7.44756V5.30056C13.4237 2.78756 11.3857 0.749556 8.87273 0.749556C6.35973 0.738556 4.31373 2.76656 4.30273 5.28056V5.30056V7.44756" stroke="#5E6366" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+							<path fill-rule="evenodd" clip-rule="evenodd" d="M12.683 19.2495H5.042C2.948 19.2495 1.25 17.5525 1.25 15.4575V11.1685C1.25 9.07346 2.948 7.37646 5.042 7.37646H12.683C14.777 7.37646 16.475 9.07346 16.475 11.1685V15.4575C16.475 17.5525 14.777 19.2495 12.683 19.2495Z" stroke="#5E6366" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+							<path d="M8.86328 12.2026V14.4236" stroke="#130F26" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+						</svg>
+					</div>
+					{{form.account.pass.pass1|without('#title', '#theme_wrappers', '#description')}}
+					<span class="icon" data-bs-toggle="tooltip" data-bs-title="Field is visible on profile">
+						<svg xmlns="http://www.w3.org/2000/svg" width="20" height="18" viewbox="0 0 20 18" fill="none">
+							<path d="M7.76094 11.3667C7.18594 10.7927 6.83594 10.0127 6.83594 9.13768C6.83594 7.38468 8.24794 5.97168 9.99994 5.97168C10.8669 5.97168 11.6649 6.32268 12.2299 6.89668" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+							<path d="M13.1034 9.69873C12.8714 10.9887 11.8554 12.0067 10.5664 12.2407" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+							<path d="M4.655 14.472C3.068 13.226 1.724 11.406 0.75 9.13698C1.734 6.85798 3.087 5.02798 4.684 3.77198C6.271 2.51598 8.102 1.83398 10 1.83398C11.909 1.83398 13.739 2.52598 15.336 3.79098" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+							<path d="M17.4487 5.99072C18.1367 6.90472 18.7417 7.95972 19.2507 9.13672C17.2837 13.6937 13.8077 16.4387 10.0008 16.4387C9.13775 16.4387 8.28675 16.2987 7.46875 16.0257" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+							<path d="M17.8873 1.24951L2.11328 17.0235" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+						</svg>
+					</span>
+				</div>
+				<div class="new-password-instruction">
+					<p>
+{{form.account.pass['#description']}}
+
+					</p>
+				</div>
+			</div>
+			<div class="col-md-6">
+<label for="retype-new-password">{{form.account.pass.pass2['#title']}}</label>
+
+				<div class="input-holder">
+					<div class="lock-icon">
+						<svg xmlns="http://www.w3.org/2000/svg" width="18" height="20" viewbox="0 0 18 20" fill="none">
+							<path d="M13.4237 7.44756V5.30056C13.4237 2.78756 11.3857 0.749556 8.87273 0.749556C6.35973 0.738556 4.31373 2.76656 4.30273 5.28056V5.30056V7.44756" stroke="#5E6366" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+							<path fill-rule="evenodd" clip-rule="evenodd" d="M12.683 19.2495H5.042C2.948 19.2495 1.25 17.5525 1.25 15.4575V11.1685C1.25 9.07346 2.948 7.37646 5.042 7.37646H12.683C14.777 7.37646 16.475 9.07346 16.475 11.1685V15.4575C16.475 17.5525 14.777 19.2495 12.683 19.2495Z" stroke="#5E6366" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+							<path d="M8.86328 12.2026V14.4236" stroke="#130F26" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+						</svg>
+					</div>
+{{form.account.pass.pass2|without('#title', '#theme_wrappers')}}
+
+					<span class="icon" data-bs-toggle="tooltip" data-bs-title="Field is visible on profile">
+						<svg xmlns="http://www.w3.org/2000/svg" width="20" height="18" viewbox="0 0 20 18" fill="none">
+							<path d="M7.76094 11.3667C7.18594 10.7927 6.83594 10.0127 6.83594 9.13768C6.83594 7.38468 8.24794 5.97168 9.99994 5.97168C10.8669 5.97168 11.6649 6.32268 12.2299 6.89668" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+							<path d="M13.1034 9.69873C12.8714 10.9887 11.8554 12.0067 10.5664 12.2407" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+							<path d="M4.655 14.472C3.068 13.226 1.724 11.406 0.75 9.13698C1.734 6.85798 3.087 5.02798 4.684 3.77198C6.271 2.51598 8.102 1.83398 10 1.83398C11.909 1.83398 13.739 2.52598 15.336 3.79098" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+							<path d="M17.4487 5.99072C18.1367 6.90472 18.7417 7.95972 19.2507 9.13672C17.2837 13.6937 13.8077 16.4387 10.0008 16.4387C9.13775 16.4387 8.28675 16.2987 7.46875 16.0257" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+							<path d="M17.8873 1.24951L2.11328 17.0235" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+						</svg>
+					</span>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="btns">
+		<button type="button" class="button">
+			{{form.actions.delete['#title']}}
+		</button>
+		<button type="submit" class="button">
+			{{form.actions.submit['#value']}}</button>
+	</div>
+</div>
+
+
