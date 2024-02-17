@@ -21,8 +21,10 @@ dependencies:
     - field.field.user.user.field_imdb_profile
     - field.field.user.user.field_last_name
     - field.field.user.user.field_location
+    - field.field.user.user.field_member_id
     - field.field.user.user.field_membership_standing
     - field.field.user.user.field_membership_status
+    - field.field.user.user.field_name
     - field.field.user.user.field_nick_name
     - field.field.user.user.field_recognition
     - field.field.user.user.field_selected_portfolio
@@ -248,8 +250,10 @@ hidden:
   field_domain_all_affiliates: true
   field_emergency_phone: true
   field_home_phone: true
+  field_member_id: true
   field_membership_standing: true
   field_membership_status: true
+  field_name: true
   field_nick_name: true
   field_ssn: true
   field_state: true

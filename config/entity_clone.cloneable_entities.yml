@@ -50,3 +50,6 @@ cloneable_entities:
   - domain_alias
   - page
   - page_variant
+  - migration_group
+  - migration
+  - rest_resource_config

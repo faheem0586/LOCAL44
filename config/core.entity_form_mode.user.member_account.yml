@@ -1,0 +1,10 @@
+uuid: 338c89bd-6c9e-4e9d-a26a-72bc070bec94
+langcode: en
+status: true
+dependencies:
+  module:
+    - user
+id: user.member_account
+label: 'Member Account'
+targetEntityType: user
+cache: true

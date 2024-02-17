@@ -2,17 +2,28 @@
 namespace Drupal\local44_user_directory;
 
 class Member {
-    private $member_id;
-    private $email;
-    private $alias;
-    private $first_name;
-    private $avatar;
-    private $resume;
-    private $craft;
-    private $cell_phone;
-    private $website;
-    private $address;
-    private $moduleBasePath;
+    protected $user_id;
+    protected $member_id;
+    protected $email;
+    protected $alias;
+    protected $first_name;
+    protected $avatar;
+    protected $resume;
+    protected $craft;
+    protected $cell_phone;
+    protected $website;
+    protected $address;
+    protected $last_name;
+    protected $aka;
+    protected $city;
+    protected $state;
+    protected $zip;
+    protected $home_phone;
+    protected $work_phone;
+    protected $emergency_phone;
+    protected $other_phone;
+    protected $pager;
+    protected $fax;
 
 
     // Constructor
@@ -30,6 +41,10 @@ class Member {
     }
 
     // Getter methods for each property
+    public function getUserId() {
+        return $this->user_id;
+    }
+
     public function getMemberId() {
         return $this->member_id;
     }
@@ -71,7 +86,56 @@ class Member {
         return $this->address;
     }
 
+    public function getLastName() {
+        return $this->last_name;
+    }
+
+    public function getAka() {
+        return $this->aka;
+    }
+
+    public function getCity() {
+        return $this->city;
+    }
+
+    public function getState() {
+        return $this->state;
+    }
+
+    public function getZip() {
+        return $this->zip;
+    }
+
+    public function getHomePhone() {
+        return $this->home_phone;
+    }
+
+    public function getWorkPhone() {
+        return $this->work_phone;
+    }
+
+    public function getEmergencyPhone() {
+        return $this->emergency_phone;
+    }
+
+    public function getOtherPhone() {
+        return $this->other_phone;
+    }
+
+    public function getPager() {
+        return $this->pager;
+    }
+
+    public function getFax() {
+        return $this->fax;
+    }
+
     // Setter methods for each property
+    public function setUserId($user_id) {
+        $this->user_id = $user_id;
+    }
+
+
     public function setMemberId($member_id) {
         $this->member_id = $member_id;
     }
@@ -110,5 +174,49 @@ class Member {
 
     public function setAddress($address) {
         $this->address = $address;
+    }
+
+    public function setLastName($last_name) {
+        $this->last_name = $last_name;
+    }
+
+    public function setAka($aka) {
+        $this->aka = $aka;
+    }
+
+    public function setCity($city) {
+        $this->city = $city;
+    }
+
+     public function setState($state) {
+        $this->state = $state;
+    }
+
+    public function setZip($zip) {
+        $this->zip = $zip;
+    }
+
+    public function setHomePhone($home_phone) {
+        $this->home_phone = $home_phone;
+    }
+
+    public function setWorkPhone($work_phone) {
+        $this->work_phone = $work_phone;
+    }
+
+    public function setEmergencyPhone($emergency_phone) {
+        $this->emergency_phone = $emergency_phone;
+    }
+
+    public function setOtherPhone($other_phone) {
+        $this->other_phone = $other_phone;
+    }
+
+    public function setPager($pager) {
+        $this->pager = $pager;
+    }
+
+     public function setFax($fax) {
+        $this->fax = $fax;
     }
 }

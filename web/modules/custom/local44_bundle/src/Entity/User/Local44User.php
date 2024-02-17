@@ -1,23 +1,77 @@
-<?php declare(strict_types = 1);
+<?php
+
+declare(strict_types=1);
 
 namespace Drupal\local44_bundle\Entity\User;
 
 use Drupal\local44_bundle\Local44UserInterface;
+use Drupal\local44_user_directory\MemberInterface;
 use Drupal\user\Entity\User as UserBase;
 
 /**
  * A bundle class for user entities.
  */
-class Local44User extends UserBase  implements Local44UserInterface {
+class Local44User extends UserBase implements Local44UserInterface
+{
 
   /**
    *{@inheritDoc}
    */
-  public function isMember(): bool {
-   if ($this->hasRole(Local44UserInterface::ROLE_MEMBER)) {
-    return TRUE;
-   }
-   return FALSE;
+  public function isMember(): bool
+  {
+    if ($this->hasRole(Local44UserInterface::ROLE_MEMBER)) {
+      return true;
+    }
+    return false;
   }
 
+  /**
+   * @inheritdoc
+   */
+  public function hasMemberId(): bool
+  {
+    // For Future Use.
+    return false;
+  }
+
+  /**
+   * @inheritdoc
+   */
+  public function getMemberId(): int
+  {
+    // For Future Use.
+   return 0;
+  }
+
+
+    /**
+   * @inheritdoc
+   */
+  public function hasMemberUid(): bool
+  {
+    if (!empty($this->get(Local44UserInterface::FIELD_MEMBER_UID)->getValue())) {
+      return true;
+    }
+    return false;
+  }
+
+  /**
+   * @inheritdoc
+   */
+  public function getMemberUid(): int
+  {
+    if ($this->hasMemberUid()) {
+      return (int) $this->get(Local44UserInterface::FIELD_MEMBER_UID)->getString();
+    }
+  }
+
+  /**
+   * @inheritdoc
+   */
+  public function loadMember(): MemberInterface
+  {
+    if ($this->hasMemberUid()) {
+      return \Drupal::service('local44_user_directory.member_api')->getMember($this->getMemberId());
+    }
+  }
 }

@@ -2,6 +2,8 @@
 
 namespace Drupal\local44_bundle;
 
+use Drupal\local44_user_directory\MemberInterface;
+
 Interface Local44UserInterface {
  /**
    * Field constants.
@@ -11,6 +13,7 @@ Interface Local44UserInterface {
   const FIELD_UNION_CARD_NUMBER = 'field_union_card_number';
   const FIELD_MEMBERSHIP_STANDING = 'field_membership_standing';
   const FIELD_MEMBERSHIP_STATUS = 'field_membership_status';
+  const FIELD_MEMBER_UID = 'field_member_id';
 
   // Roles.
   const ROLE_MEMBER = 'member';
@@ -23,4 +26,39 @@ Interface Local44UserInterface {
    *  True if user is member otherwise false.
    */
   public function isMember(): bool;
+
+  /**
+ * Check if the user has a member ID.
+   *
+   * @return boolean
+   */
+  public function hasMemberId(): bool;
+
+    /**
+ * Check if the user has a member ID.
+   *
+   * @return boolean
+   */
+  public function hasMemberUid(): bool;
+
+ /**
+ * Get the member ID.
+ *
+ * @return int|null
+ */
+ public function getMemberId(): ?int;
+
+  /**
+ * Get the member ID.
+ *
+ * @return int|null
+ */
+ public function getMemberUid(): ?int;
+
+  /**
+ * Load the associated member.
+ *
+ * @return MemberInterface|null
+ */
+ public function loadMember(): ?MemberInterface;
 }

@@ -5,6 +5,7 @@ module:
   admin_toolbar_links_access_filter: 0
   admin_toolbar_tools: 0
   advanced_text_formatter: 0
+  ajax_loader: 0
   automated_cron: 0
   backup_migrate: 0
   better_exposed_filters: 0
@@ -71,6 +72,13 @@ module:
   menu_link_content: 0
   menu_ui: 0
   menus_attribute: 0
+  migrate: 0
+  migrate_drupal: 0
+  migrate_drupal_ui: 0
+  migrate_example_advanced_setup: 0
+  migrate_plus: 0
+  migrate_source_csv: 0
+  migrate_tools: 0
   mysql: 0
   node: 0
   options: 0
@@ -82,8 +90,11 @@ module:
   path: 0
   path_alias: 0
   phone_number: 0
-  redirect_after_login: 0
-  require_login: 0
+  phpass: 0
+  readonly_field_widget: 0
+  redirect_after_login: 0 
+  require_login: 0 
+  rest: 0 
   search: 0
   serialization: 0
   shortcut: 0
