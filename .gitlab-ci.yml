@@ -1,9 +1,13 @@
-deploy_staging:
-  type: deploy
-  environment:
-    name: staging
-    url: local44.tagpy.com
+stages:
+  - deploy
+
+deploy-jobs:
+  stage: deploy
+
+  before_script:
+    - mkdir -p ~/.ssh
+    - echo "$DEV_PRIVATE_KEY" > ~/.ssh/id_rsa
+    - chmod 600 ~/.ssh/id_rsa
   script:
-    - ssh tagpy@182.180.50.234 "cd /var/www/html/local44.tagpy.com && git checkout test && git pull origin test && exit"
-  only:
-    - test
+     - ssh $DEV_USER@$DEV_SERVER" cd /var/www/html/local44.tagpy.com && git checkout test && git pull origin test && exit"
+  
