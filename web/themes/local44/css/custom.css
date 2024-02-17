@@ -126,3 +126,14 @@ ul.local44-menu {
 .local44-menu a:hover {
   color: #e8ad0b;
 }
+
+.my-domain-page #main{
+ padding-top : 0px !important
+}
+
+.my-domain-page .login-page .login-form-area .logo{
+ position: relative !important;
+ display: block !important;
+ margin-bottom: 50px;
+ padding-top: 0px!important;
+}
