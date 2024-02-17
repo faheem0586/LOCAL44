@@ -8,6 +8,7 @@ dependencies:
     - field.field.node.event.field_domain_access
     - field.field.node.event.field_domain_all_affiliates
     - field.field.node.event.field_domain_source
+    - field.field.node.event.field_event_category
     - field.field.node.event.field_event_end_date
     - field.field.node.event.field_event_location
     - field.field.node.event.field_event_start_date
@@ -52,5 +53,6 @@ hidden:
   field_domain_access: true
   field_domain_all_affiliates: true
   field_domain_source: true
+  field_event_category: true
   field_media_image: true
   links: true
