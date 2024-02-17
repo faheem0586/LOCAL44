@@ -13,6 +13,15 @@ function initSlickCarousel() {
     nextArrow: '<span class="icon-arrow-right"></span>',
   });
 
+  jQuery(".slick-slider-fade").slick({
+    slidesToScroll: 1,
+    rows: 0,
+    slidesToShow: 1,
+    prevArrow: '<span class="left icon-arrow_left"></span>',
+    nextArrow: '<span class="right icon-arrow_right"></span>',
+    fade: true,
+  });
+
   jQuery(".gallery-slider").slick({
     slidesToShow: 1,
     slidesToScroll: 1,
@@ -67,8 +76,8 @@ function initSlickCarousel() {
   "function" == typeof define && define.amd
     ? define(["jquery"], i)
     : "undefined" != typeof exports
-      ? (module.exports = i(require("jquery")))
-      : i(jQuery);
+    ? (module.exports = i(require("jquery")))
+    : i(jQuery);
 })(function (i) {
   "use strict";
   var e = window.Slick || {};
@@ -189,7 +198,7 @@ function initSlickCarousel() {
           ? ((n.hidden = "mozHidden"),
             (n.visibilityChange = "mozvisibilitychange"))
           : "undefined" != typeof document.webkitHidden &&
-          ((n.hidden = "webkitHidden"),
+            ((n.hidden = "webkitHidden"),
             (n.visibilityChange = "webkitvisibilitychange")),
         (n.autoPlay = i.proxy(n.autoPlay, n)),
         (n.autoPlayClear = i.proxy(n.autoPlayClear, n)),
@@ -227,11 +236,11 @@ function initSlickCarousel() {
             ? 0 === t && 0 === s.$slides.length
               ? i(e).appendTo(s.$slideTrack)
               : o
-                ? i(e).insertBefore(s.$slides.eq(t))
-                : i(e).insertAfter(s.$slides.eq(t))
+              ? i(e).insertBefore(s.$slides.eq(t))
+              : i(e).insertAfter(s.$slides.eq(t))
             : o === !0
-              ? i(e).prependTo(s.$slideTrack)
-              : i(e).appendTo(s.$slideTrack),
+            ? i(e).prependTo(s.$slideTrack)
+            : i(e).appendTo(s.$slideTrack),
           (s.$slides = s.$slideTrack.children(this.options.slide)),
           s.$slideTrack.children(this.options.slide).detach(),
           s.$slideTrack.append(s.$slides),
@@ -260,44 +269,44 @@ function initSlickCarousel() {
         s.transformsEnabled === !1
           ? s.options.vertical === !1
             ? s.$slideTrack.animate(
-              { left: e },
-              s.options.speed,
-              s.options.easing,
-              t
-            )
+                { left: e },
+                s.options.speed,
+                s.options.easing,
+                t
+              )
             : s.$slideTrack.animate(
-              { top: e },
-              s.options.speed,
-              s.options.easing,
-              t
-            )
+                { top: e },
+                s.options.speed,
+                s.options.easing,
+                t
+              )
           : s.cssTransitions === !1
-            ? (s.options.rtl === !0 && (s.currentLeft = -s.currentLeft),
-              i({ animStart: s.currentLeft }).animate(
-                { animStart: e },
-                {
-                  duration: s.options.speed,
-                  easing: s.options.easing,
-                  step: function (i) {
-                    (i = Math.ceil(i)),
-                      s.options.vertical === !1
-                        ? ((o[s.animType] = "translate(" + i + "px, 0px)"),
-                          s.$slideTrack.css(o))
-                        : ((o[s.animType] = "translate(0px," + i + "px)"),
-                          s.$slideTrack.css(o));
-                  },
-                  complete: function () {
-                    t && t.call();
-                  },
-                }
-              ))
-            : (s.applyTransition(),
-              (e = Math.ceil(e)),
-              s.options.vertical === !1
-                ? (o[s.animType] = "translate3d(" + e + "px, 0px, 0px)")
-                : (o[s.animType] = "translate3d(0px," + e + "px, 0px)"),
-              s.$slideTrack.css(o),
-              t &&
+          ? (s.options.rtl === !0 && (s.currentLeft = -s.currentLeft),
+            i({ animStart: s.currentLeft }).animate(
+              { animStart: e },
+              {
+                duration: s.options.speed,
+                easing: s.options.easing,
+                step: function (i) {
+                  (i = Math.ceil(i)),
+                    s.options.vertical === !1
+                      ? ((o[s.animType] = "translate(" + i + "px, 0px)"),
+                        s.$slideTrack.css(o))
+                      : ((o[s.animType] = "translate(0px," + i + "px)"),
+                        s.$slideTrack.css(o));
+                },
+                complete: function () {
+                  t && t.call();
+                },
+              }
+            ))
+          : (s.applyTransition(),
+            (e = Math.ceil(e)),
+            s.options.vertical === !1
+              ? (o[s.animType] = "translate3d(" + e + "px, 0px, 0px)")
+              : (o[s.animType] = "translate3d(0px," + e + "px, 0px)"),
+            s.$slideTrack.css(o),
+            t &&
               setTimeout(function () {
                 s.disableTransition(), t.call();
               }, s.options.speed));
@@ -322,19 +331,19 @@ function initSlickCarousel() {
         t = {};
       e.options.fade === !1
         ? (t[e.transitionType] =
-          e.transformType + " " + e.options.speed + "ms " + e.options.cssEase)
+            e.transformType + " " + e.options.speed + "ms " + e.options.cssEase)
         : (t[e.transitionType] =
-          "opacity " + e.options.speed + "ms " + e.options.cssEase),
+            "opacity " + e.options.speed + "ms " + e.options.cssEase),
         e.options.fade === !1 ? e.$slideTrack.css(t) : e.$slides.eq(i).css(t);
     }),
     (e.prototype.autoPlay = function () {
       var i = this;
       i.autoPlayClear(),
         i.slideCount > i.options.slidesToShow &&
-        (i.autoPlayTimer = setInterval(
-          i.autoPlayIterator,
-          i.options.autoplaySpeed
-        ));
+          (i.autoPlayTimer = setInterval(
+            i.autoPlayIterator,
+            i.options.autoplaySpeed
+          ));
     }),
     (e.prototype.autoPlayClear = function () {
       var i = this;
@@ -350,31 +359,31 @@ function initSlickCarousel() {
           (1 === i.direction && i.currentSlide + 1 === i.slideCount - 1
             ? (i.direction = 0)
             : 0 === i.direction &&
-            ((e = i.currentSlide - i.options.slidesToScroll),
+              ((e = i.currentSlide - i.options.slidesToScroll),
               i.currentSlide - 1 === 0 && (i.direction = 1))),
-          i.slideHandler(e));
+        i.slideHandler(e));
     }),
     (e.prototype.buildArrows = function () {
       var e = this;
       e.options.arrows === !0 &&
         ((e.$prevArrow = i(e.options.prevArrow).addClass("slick-arrow")),
-          (e.$nextArrow = i(e.options.nextArrow).addClass("slick-arrow")),
-          e.slideCount > e.options.slidesToShow
-            ? (e.$prevArrow
+        (e.$nextArrow = i(e.options.nextArrow).addClass("slick-arrow")),
+        e.slideCount > e.options.slidesToShow
+          ? (e.$prevArrow
               .removeClass("slick-hidden")
               .removeAttr("aria-hidden tabindex"),
-              e.$nextArrow
-                .removeClass("slick-hidden")
-                .removeAttr("aria-hidden tabindex"),
-              e.htmlExpr.test(e.options.prevArrow) &&
+            e.$nextArrow
+              .removeClass("slick-hidden")
+              .removeAttr("aria-hidden tabindex"),
+            e.htmlExpr.test(e.options.prevArrow) &&
               e.$prevArrow.prependTo(e.options.appendArrows),
-              e.htmlExpr.test(e.options.nextArrow) &&
+            e.htmlExpr.test(e.options.nextArrow) &&
               e.$nextArrow.appendTo(e.options.appendArrows),
-              e.options.infinite !== !0 &&
+            e.options.infinite !== !0 &&
               e.$prevArrow
                 .addClass("slick-disabled")
                 .attr("aria-disabled", "true"))
-            : e.$prevArrow
+          : e.$prevArrow
               .add(e.$nextArrow)
               .addClass("slick-hidden")
               .attr({ "aria-disabled": "true", tabindex: "-1" }));
@@ -386,8 +395,8 @@ function initSlickCarousel() {
       if (o.options.dots === !0 && o.slideCount > o.options.slidesToShow) {
         for (
           o.$slider.addClass("slick-dotted"),
-          t = i("<ul />").addClass(o.options.dotsClass),
-          e = 0;
+            t = i("<ul />").addClass(o.options.dotsClass),
+            e = 0;
           e <= o.getDotCount();
           e += 1
         )
@@ -415,7 +424,7 @@ function initSlickCarousel() {
         (e.$list = e.$slideTrack.wrap('<div class="slick-list"/>').parent()),
         e.$slideTrack.css("opacity", 0),
         (e.options.centerMode !== !0 && e.options.swipeToSlide !== !0) ||
-        (e.options.slidesToScroll = 1),
+          (e.options.slidesToScroll = 1),
         i("img[data-lazy]", e.$slider).not("[src]").addClass("slick-loading"),
         e.setupInfinite(),
         e.buildArrows(),
@@ -437,13 +446,13 @@ function initSlickCarousel() {
         l = this;
       if (
         ((o = document.createDocumentFragment()),
-          (n = l.$slider.children()),
-          l.options.rows > 0)
+        (n = l.$slider.children()),
+        l.options.rows > 0)
       ) {
         for (
           r = l.options.slidesPerRow * l.options.rows,
-          s = Math.ceil(n.length / r),
-          i = 0;
+            s = Math.ceil(n.length / r),
+            i = 0;
           i < s;
           i++
         ) {
@@ -481,9 +490,9 @@ function initSlickCarousel() {
         ("window" === r.respondTo
           ? (n = a)
           : "slider" === r.respondTo
-            ? (n = d)
-            : "min" === r.respondTo && (n = Math.min(a, d)),
-          r.options.responsive &&
+          ? (n = d)
+          : "min" === r.respondTo && (n = Math.min(a, d)),
+        r.options.responsive &&
           r.options.responsive.length &&
           null !== r.options.responsive)
       ) {
@@ -496,14 +505,14 @@ function initSlickCarousel() {
         null !== s
           ? null !== r.activeBreakpoint
             ? (s !== r.activeBreakpoint || t) &&
-            ((r.activeBreakpoint = s),
+              ((r.activeBreakpoint = s),
               "unslick" === r.breakpointSettings[s]
                 ? r.unslick(s)
                 : ((r.options = i.extend(
-                  {},
-                  r.originalSettings,
-                  r.breakpointSettings[s]
-                )),
+                    {},
+                    r.originalSettings,
+                    r.breakpointSettings[s]
+                  )),
                   e === !0 && (r.currentSlide = r.options.initialSlide),
                   r.refresh(e)),
               (l = s))
@@ -511,15 +520,15 @@ function initSlickCarousel() {
               "unslick" === r.breakpointSettings[s]
                 ? r.unslick(s)
                 : ((r.options = i.extend(
-                  {},
-                  r.originalSettings,
-                  r.breakpointSettings[s]
-                )),
+                    {},
+                    r.originalSettings,
+                    r.breakpointSettings[s]
+                  )),
                   e === !0 && (r.currentSlide = r.options.initialSlide),
                   r.refresh(e)),
               (l = s))
           : null !== r.activeBreakpoint &&
-          ((r.activeBreakpoint = null),
+            ((r.activeBreakpoint = null),
             (r.options = r.originalSettings),
             e === !0 && (r.currentSlide = r.options.initialSlide),
             r.refresh(e),
@@ -534,7 +543,7 @@ function initSlickCarousel() {
         r = this,
         l = i(e.currentTarget);
       switch (
-      (l.is("a") && e.preventDefault(),
+        (l.is("a") && e.preventDefault(),
         l.is("li") || (l = l.closest("li")),
         (n = r.slideCount % r.options.slidesToScroll !== 0),
         (o = n
@@ -545,12 +554,12 @@ function initSlickCarousel() {
         case "previous":
           (s = 0 === o ? r.options.slidesToScroll : r.options.slidesToShow - o),
             r.slideCount > r.options.slidesToShow &&
-            r.slideHandler(r.currentSlide - s, !1, t);
+              r.slideHandler(r.currentSlide - s, !1, t);
           break;
         case "next":
           (s = 0 === o ? r.options.slidesToScroll : o),
             r.slideCount > r.options.slidesToShow &&
-            r.slideHandler(r.currentSlide + s, !1, t);
+              r.slideHandler(r.currentSlide + s, !1, t);
           break;
         case "index":
           var d =
@@ -588,15 +597,15 @@ function initSlickCarousel() {
           .off("click.slick", e.changeSlide)
           .off("mouseenter.slick", i.proxy(e.interrupt, e, !0))
           .off("mouseleave.slick", i.proxy(e.interrupt, e, !1)),
-          e.options.accessibility === !0 &&
+        e.options.accessibility === !0 &&
           e.$dots.off("keydown.slick", e.keyHandler)),
         e.$slider.off("focus.slick blur.slick"),
         e.options.arrows === !0 &&
-        e.slideCount > e.options.slidesToShow &&
-        (e.$prevArrow && e.$prevArrow.off("click.slick", e.changeSlide),
+          e.slideCount > e.options.slidesToShow &&
+          (e.$prevArrow && e.$prevArrow.off("click.slick", e.changeSlide),
           e.$nextArrow && e.$nextArrow.off("click.slick", e.changeSlide),
           e.options.accessibility === !0 &&
-          (e.$prevArrow && e.$prevArrow.off("keydown.slick", e.keyHandler),
+            (e.$prevArrow && e.$prevArrow.off("keydown.slick", e.keyHandler),
             e.$nextArrow && e.$nextArrow.off("keydown.slick", e.keyHandler))),
         e.$list.off("touchstart.slick mousedown.slick", e.swipeHandler),
         e.$list.off("touchmove.slick mousemove.slick", e.swipeHandler),
@@ -606,9 +615,9 @@ function initSlickCarousel() {
         i(document).off(e.visibilityChange, e.visibility),
         e.cleanUpSlideEvents(),
         e.options.accessibility === !0 &&
-        e.$list.off("keydown.slick", e.keyHandler),
+          e.$list.off("keydown.slick", e.keyHandler),
         e.options.focusOnSelect === !0 &&
-        i(e.$slideTrack).children().off("click.slick", e.selectHandler),
+          i(e.$slideTrack).children().off("click.slick", e.selectHandler),
         i(window).off(
           "orientationchange.slick.slick-" + e.instanceUid,
           e.orientationChange
@@ -630,8 +639,8 @@ function initSlickCarousel() {
         e = this;
       e.options.rows > 0 &&
         ((i = e.$slides.children().children()),
-          i.removeAttr("style"),
-          e.$slider.empty().append(i));
+        i.removeAttr("style"),
+        e.$slider.empty().append(i));
     }),
     (e.prototype.clickHandler = function (i) {
       var e = this;
@@ -646,29 +655,29 @@ function initSlickCarousel() {
         i(".slick-cloned", t.$slider).detach(),
         t.$dots && t.$dots.remove(),
         t.$prevArrow &&
-        t.$prevArrow.length &&
-        (t.$prevArrow
-          .removeClass("slick-disabled slick-arrow slick-hidden")
-          .removeAttr("aria-hidden aria-disabled tabindex")
-          .css("display", ""),
+          t.$prevArrow.length &&
+          (t.$prevArrow
+            .removeClass("slick-disabled slick-arrow slick-hidden")
+            .removeAttr("aria-hidden aria-disabled tabindex")
+            .css("display", ""),
           t.htmlExpr.test(t.options.prevArrow) && t.$prevArrow.remove()),
         t.$nextArrow &&
-        t.$nextArrow.length &&
-        (t.$nextArrow
-          .removeClass("slick-disabled slick-arrow slick-hidden")
-          .removeAttr("aria-hidden aria-disabled tabindex")
-          .css("display", ""),
+          t.$nextArrow.length &&
+          (t.$nextArrow
+            .removeClass("slick-disabled slick-arrow slick-hidden")
+            .removeAttr("aria-hidden aria-disabled tabindex")
+            .css("display", ""),
           t.htmlExpr.test(t.options.nextArrow) && t.$nextArrow.remove()),
         t.$slides &&
-        (t.$slides
-          .removeClass(
-            "slick-slide slick-active slick-center slick-visible slick-current"
-          )
-          .removeAttr("aria-hidden")
-          .removeAttr("data-slick-index")
-          .each(function () {
-            i(this).attr("style", i(this).data("originalStyling"));
-          }),
+          (t.$slides
+            .removeClass(
+              "slick-slide slick-active slick-center slick-visible slick-current"
+            )
+            .removeAttr("aria-hidden")
+            .removeAttr("data-slick-index")
+            .each(function () {
+              i(this).attr("style", i(this).data("originalStyling"));
+            }),
           t.$slideTrack.children(this.options.slide).detach(),
           t.$slideTrack.detach(),
           t.$list.detach(),
@@ -696,20 +705,20 @@ function initSlickCarousel() {
         : (t.applyTransition(i),
           t.$slides.eq(i).css({ opacity: 1, zIndex: t.options.zIndex }),
           e &&
-          setTimeout(function () {
-            t.disableTransition(i), e.call();
-          }, t.options.speed));
+            setTimeout(function () {
+              t.disableTransition(i), e.call();
+            }, t.options.speed));
     }),
     (e.prototype.fadeSlideOut = function (i) {
       var e = this;
       e.cssTransitions === !1
         ? e.$slides
-          .eq(i)
-          .animate(
-            { opacity: 0, zIndex: e.options.zIndex - 2 },
-            e.options.speed,
-            e.options.easing
-          )
+            .eq(i)
+            .animate(
+              { opacity: 0, zIndex: e.options.zIndex - 2 },
+              e.options.speed,
+              e.options.easing
+            )
         : (e.applyTransition(i),
           e.$slides.eq(i).css({ opacity: 0, zIndex: e.options.zIndex - 2 }));
     }),
@@ -718,10 +727,10 @@ function initSlickCarousel() {
         var e = this;
         null !== i &&
           ((e.$slidesCache = e.$slides),
-            e.unload(),
-            e.$slideTrack.children(this.options.slide).detach(),
-            e.$slidesCache.filter(i).appendTo(e.$slideTrack),
-            e.reinit());
+          e.unload(),
+          e.$slideTrack.children(this.options.slide).detach(),
+          e.$slidesCache.filter(i).appendTo(e.$slideTrack),
+          e.reinit());
       }),
     (e.prototype.focusHandler = function () {
       var e = this;
@@ -753,7 +762,7 @@ function initSlickCarousel() {
       if (i.options.infinite === !0)
         if (i.slideCount <= i.options.slidesToShow) ++o;
         else
-          for (; e < i.slideCount;)
+          for (; e < i.slideCount; )
             ++o,
               (e = t + i.options.slidesToScroll),
               (t +=
@@ -762,7 +771,7 @@ function initSlickCarousel() {
                   : i.options.slidesToShow);
       else if (i.options.centerMode === !0) o = i.slideCount;
       else if (i.options.asNavFor)
-        for (; e < i.slideCount;)
+        for (; e < i.slideCount; )
           ++o,
             (e = t + i.options.slidesToScroll),
             (t +=
@@ -789,81 +798,81 @@ function initSlickCarousel() {
         (t = n.$slides.first().outerHeight(!0)),
         n.options.infinite === !0
           ? (n.slideCount > n.options.slidesToShow &&
-            ((n.slideOffset = n.slideWidth * n.options.slidesToShow * -1),
+              ((n.slideOffset = n.slideWidth * n.options.slidesToShow * -1),
               (s = -1),
               n.options.vertical === !0 &&
-              n.options.centerMode === !0 &&
-              (2 === n.options.slidesToShow
-                ? (s = -1.5)
-                : 1 === n.options.slidesToShow && (s = -2)),
+                n.options.centerMode === !0 &&
+                (2 === n.options.slidesToShow
+                  ? (s = -1.5)
+                  : 1 === n.options.slidesToShow && (s = -2)),
               (r = t * n.options.slidesToShow * s)),
             n.slideCount % n.options.slidesToScroll !== 0 &&
-            i + n.options.slidesToScroll > n.slideCount &&
-            n.slideCount > n.options.slidesToShow &&
-            (i > n.slideCount
-              ? ((n.slideOffset =
-                (n.options.slidesToShow - (i - n.slideCount)) *
-                n.slideWidth *
-                -1),
-                (r = (n.options.slidesToShow - (i - n.slideCount)) * t * -1))
-              : ((n.slideOffset =
-                (n.slideCount % n.options.slidesToScroll) *
-                n.slideWidth *
-                -1),
-                (r = (n.slideCount % n.options.slidesToScroll) * t * -1))))
+              i + n.options.slidesToScroll > n.slideCount &&
+              n.slideCount > n.options.slidesToShow &&
+              (i > n.slideCount
+                ? ((n.slideOffset =
+                    (n.options.slidesToShow - (i - n.slideCount)) *
+                    n.slideWidth *
+                    -1),
+                  (r = (n.options.slidesToShow - (i - n.slideCount)) * t * -1))
+                : ((n.slideOffset =
+                    (n.slideCount % n.options.slidesToScroll) *
+                    n.slideWidth *
+                    -1),
+                  (r = (n.slideCount % n.options.slidesToScroll) * t * -1))))
           : i + n.options.slidesToShow > n.slideCount &&
-          ((n.slideOffset =
-            (i + n.options.slidesToShow - n.slideCount) * n.slideWidth),
+            ((n.slideOffset =
+              (i + n.options.slidesToShow - n.slideCount) * n.slideWidth),
             (r = (i + n.options.slidesToShow - n.slideCount) * t)),
         n.slideCount <= n.options.slidesToShow &&
-        ((n.slideOffset = 0), (r = 0)),
+          ((n.slideOffset = 0), (r = 0)),
         n.options.centerMode === !0 && n.slideCount <= n.options.slidesToShow
           ? (n.slideOffset =
-            (n.slideWidth * Math.floor(n.options.slidesToShow)) / 2 -
-            (n.slideWidth * n.slideCount) / 2)
+              (n.slideWidth * Math.floor(n.options.slidesToShow)) / 2 -
+              (n.slideWidth * n.slideCount) / 2)
           : n.options.centerMode === !0 && n.options.infinite === !0
-            ? (n.slideOffset +=
+          ? (n.slideOffset +=
               n.slideWidth * Math.floor(n.options.slidesToShow / 2) -
               n.slideWidth)
-            : n.options.centerMode === !0 &&
+          : n.options.centerMode === !0 &&
             ((n.slideOffset = 0),
-              (n.slideOffset +=
-                n.slideWidth * Math.floor(n.options.slidesToShow / 2))),
+            (n.slideOffset +=
+              n.slideWidth * Math.floor(n.options.slidesToShow / 2))),
         (e =
           n.options.vertical === !1
             ? i * n.slideWidth * -1 + n.slideOffset
             : i * t * -1 + r),
         n.options.variableWidth === !0 &&
-        ((o =
-          n.slideCount <= n.options.slidesToShow || n.options.infinite === !1
-            ? n.$slideTrack.children(".slick-slide").eq(i)
-            : n.$slideTrack
-              .children(".slick-slide")
-              .eq(i + n.options.slidesToShow)),
+          ((o =
+            n.slideCount <= n.options.slidesToShow || n.options.infinite === !1
+              ? n.$slideTrack.children(".slick-slide").eq(i)
+              : n.$slideTrack
+                  .children(".slick-slide")
+                  .eq(i + n.options.slidesToShow)),
           (e =
             n.options.rtl === !0
               ? o[0]
                 ? (n.$slideTrack.width() - o[0].offsetLeft - o.width()) * -1
                 : 0
               : o[0]
-                ? o[0].offsetLeft * -1
-                : 0),
+              ? o[0].offsetLeft * -1
+              : 0),
           n.options.centerMode === !0 &&
-          ((o =
-            n.slideCount <= n.options.slidesToShow ||
+            ((o =
+              n.slideCount <= n.options.slidesToShow ||
               n.options.infinite === !1
-              ? n.$slideTrack.children(".slick-slide").eq(i)
-              : n.$slideTrack
-                .children(".slick-slide")
-                .eq(i + n.options.slidesToShow + 1)),
+                ? n.$slideTrack.children(".slick-slide").eq(i)
+                : n.$slideTrack
+                    .children(".slick-slide")
+                    .eq(i + n.options.slidesToShow + 1)),
             (e =
               n.options.rtl === !0
                 ? o[0]
                   ? (n.$slideTrack.width() - o[0].offsetLeft - o.width()) * -1
                   : 0
                 : o[0]
-                  ? o[0].offsetLeft * -1
-                  : 0),
+                ? o[0].offsetLeft * -1
+                : 0),
             (e += (n.$list.width() - o.outerWidth()) / 2))),
         e
       );
@@ -910,16 +919,16 @@ function initSlickCarousel() {
         (o = n.swipeLeft * -1 + s),
         n.options.swipeToSlide === !0
           ? (n.$slideTrack.find(".slick-slide").each(function (e, s) {
-            var r, l, d;
-            if (
-              ((r = i(s).outerWidth()),
+              var r, l, d;
+              if (
+                ((r = i(s).outerWidth()),
                 (l = s.offsetLeft),
                 n.options.centerMode !== !0 && (l += r / 2),
                 (d = l + r),
                 o < d)
-            )
-              return (t = s), !1;
-          }),
+              )
+                return (t = s), !1;
+            }),
             (e = Math.abs(i(t).attr("data-slick-index") - n.currentSlide) || 1))
           : n.options.slidesToScroll
       );
@@ -933,16 +942,16 @@ function initSlickCarousel() {
       var t = this;
       i(t.$slider).hasClass("slick-initialized") ||
         (i(t.$slider).addClass("slick-initialized"),
-          t.buildRows(),
-          t.buildOut(),
-          t.setProps(),
-          t.startLoad(),
-          t.loadSlider(),
-          t.initializeEvents(),
-          t.updateArrows(),
-          t.updateDots(),
-          t.checkResponsive(!0),
-          t.focusHandler()),
+        t.buildRows(),
+        t.buildOut(),
+        t.setProps(),
+        t.startLoad(),
+        t.loadSlider(),
+        t.initializeEvents(),
+        t.updateArrows(),
+        t.updateDots(),
+        t.checkResponsive(!0),
+        t.focusHandler()),
         e && t.$slider.trigger("init", [t]),
         t.options.accessibility === !0 && t.initADA(),
         t.options.autoplay && ((t.paused = !1), t.autoPlay());
@@ -959,22 +968,22 @@ function initSlickCarousel() {
         .find("a, input, button, select")
         .attr({ tabindex: "-1" }),
         null !== e.$dots &&
-        (e.$slides
-          .not(e.$slideTrack.find(".slick-cloned"))
-          .each(function (t) {
-            var s = o.indexOf(t);
-            if (
-              (i(this).attr({
-                role: "tabpanel",
-                id: "slick-slide" + e.instanceUid + t,
-                tabindex: -1,
-              }),
+          (e.$slides
+            .not(e.$slideTrack.find(".slick-cloned"))
+            .each(function (t) {
+              var s = o.indexOf(t);
+              if (
+                (i(this).attr({
+                  role: "tabpanel",
+                  id: "slick-slide" + e.instanceUid + t,
+                  tabindex: -1,
+                }),
                 s !== -1)
-            ) {
-              var n = "slick-slide-control" + e.instanceUid + s;
-              i("#" + n).length && i(this).attr({ "aria-describedby": n });
-            }
-          }),
+              ) {
+                var n = "slick-slide-control" + e.instanceUid + s;
+                i("#" + n).length && i(this).attr({ "aria-describedby": n });
+              }
+            }),
           e.$dots
             .attr("role", "tablist")
             .find("li")
@@ -1010,12 +1019,12 @@ function initSlickCarousel() {
         (i.$prevArrow
           .off("click.slick")
           .on("click.slick", { message: "previous" }, i.changeSlide),
-          i.$nextArrow
-            .off("click.slick")
-            .on("click.slick", { message: "next" }, i.changeSlide),
-          i.options.accessibility === !0 &&
+        i.$nextArrow
+          .off("click.slick")
+          .on("click.slick", { message: "next" }, i.changeSlide),
+        i.options.accessibility === !0 &&
           (i.$prevArrow.on("keydown.slick", i.keyHandler),
-            i.$nextArrow.on("keydown.slick", i.keyHandler)));
+          i.$nextArrow.on("keydown.slick", i.keyHandler)));
     }),
     (e.prototype.initDotEvents = function () {
       var e = this;
@@ -1026,20 +1035,20 @@ function initSlickCarousel() {
           { message: "index" },
           e.changeSlide
         ),
-          e.options.accessibility === !0 &&
+        e.options.accessibility === !0 &&
           e.$dots.on("keydown.slick", e.keyHandler)),
         e.options.dots === !0 &&
-        e.options.pauseOnDotsHover === !0 &&
-        e.slideCount > e.options.slidesToShow &&
-        i("li", e.$dots)
-          .on("mouseenter.slick", i.proxy(e.interrupt, e, !0))
-          .on("mouseleave.slick", i.proxy(e.interrupt, e, !1));
+          e.options.pauseOnDotsHover === !0 &&
+          e.slideCount > e.options.slidesToShow &&
+          i("li", e.$dots)
+            .on("mouseenter.slick", i.proxy(e.interrupt, e, !0))
+            .on("mouseleave.slick", i.proxy(e.interrupt, e, !1));
     }),
     (e.prototype.initSlideEvents = function () {
       var e = this;
       e.options.pauseOnHover &&
         (e.$list.on("mouseenter.slick", i.proxy(e.interrupt, e, !0)),
-          e.$list.on("mouseleave.slick", i.proxy(e.interrupt, e, !1)));
+        e.$list.on("mouseleave.slick", i.proxy(e.interrupt, e, !1)));
     }),
     (e.prototype.initializeEvents = function () {
       var e = this;
@@ -1069,9 +1078,9 @@ function initSlickCarousel() {
         e.$list.on("click.slick", e.clickHandler),
         i(document).on(e.visibilityChange, i.proxy(e.visibility, e)),
         e.options.accessibility === !0 &&
-        e.$list.on("keydown.slick", e.keyHandler),
+          e.$list.on("keydown.slick", e.keyHandler),
         e.options.focusOnSelect === !0 &&
-        i(e.$slideTrack).children().on("click.slick", e.selectHandler),
+          i(e.$slideTrack).children().on("click.slick", e.selectHandler),
         i(window).on(
           "orientationchange.slick.slick-" + e.instanceUid,
           i.proxy(e.orientationChange, e)
@@ -1090,21 +1099,21 @@ function initSlickCarousel() {
         i.slideCount > i.options.slidesToShow &&
         (i.$prevArrow.show(), i.$nextArrow.show()),
         i.options.dots === !0 &&
-        i.slideCount > i.options.slidesToShow &&
-        i.$dots.show();
+          i.slideCount > i.options.slidesToShow &&
+          i.$dots.show();
     }),
     (e.prototype.keyHandler = function (i) {
       var e = this;
       i.target.tagName.match("TEXTAREA|INPUT|SELECT") ||
         (37 === i.keyCode && e.options.accessibility === !0
           ? e.changeSlide({
-            data: { message: e.options.rtl === !0 ? "next" : "previous" },
-          })
+              data: { message: e.options.rtl === !0 ? "next" : "previous" },
+            })
           : 39 === i.keyCode &&
-          e.options.accessibility === !0 &&
-          e.changeSlide({
-            data: { message: e.options.rtl === !0 ? "previous" : "next" },
-          }));
+            e.options.accessibility === !0 &&
+            e.changeSlide({
+              data: { message: e.options.rtl === !0 ? "previous" : "next" },
+            }));
     }),
     (e.prototype.lazyLoad = function () {
       function e(e) {
@@ -1146,17 +1155,17 @@ function initSlickCarousel() {
             ? ((s = r.currentSlide + (r.options.slidesToShow / 2 + 1)),
               (n = s + r.options.slidesToShow + 2))
             : ((s = Math.max(
-              0,
-              r.currentSlide - (r.options.slidesToShow / 2 + 1)
-            )),
+                0,
+                r.currentSlide - (r.options.slidesToShow / 2 + 1)
+              )),
               (n = 2 + (r.options.slidesToShow / 2 + 1) + r.currentSlide))
           : ((s = r.options.infinite
-            ? r.options.slidesToShow + r.currentSlide
-            : r.currentSlide),
+              ? r.options.slidesToShow + r.currentSlide
+              : r.currentSlide),
             (n = Math.ceil(s + r.options.slidesToShow)),
             r.options.fade === !0 && (s > 0 && s--, n <= r.slideCount && n++)),
-          (t = r.$slider.find(".slick-slide").slice(s, n)),
-          "anticipated" === r.options.lazyLoad)
+        (t = r.$slider.find(".slick-slide").slice(s, n)),
+        "anticipated" === r.options.lazyLoad)
       )
         for (
           var l = s - 1, d = n, a = r.$slider.find(".slick-slide"), c = 0;
@@ -1172,15 +1181,15 @@ function initSlickCarousel() {
         r.slideCount <= r.options.slidesToShow
           ? ((o = r.$slider.find(".slick-slide")), e(o))
           : r.currentSlide >= r.slideCount - r.options.slidesToShow
-            ? ((o = r.$slider
+          ? ((o = r.$slider
               .find(".slick-cloned")
               .slice(0, r.options.slidesToShow)),
-              e(o))
-            : 0 === r.currentSlide &&
+            e(o))
+          : 0 === r.currentSlide &&
             ((o = r.$slider
               .find(".slick-cloned")
               .slice(r.options.slidesToShow * -1)),
-              e(o));
+            e(o));
     }),
     (e.prototype.loadSlider = function () {
       var i = this;
@@ -1218,11 +1227,11 @@ function initSlickCarousel() {
       if (
         !t.unslicked &&
         (t.$slider.trigger("afterChange", [t, e]),
-          (t.animating = !1),
-          t.slideCount > t.options.slidesToShow && t.setPosition(),
-          (t.swipeLeft = null),
-          t.options.autoplay && t.autoPlay(),
-          t.options.accessibility === !0 &&
+        (t.animating = !1),
+        t.slideCount > t.options.slidesToShow && t.setPosition(),
+        (t.swipeLeft = null),
+        t.options.autoplay && t.autoPlay(),
+        t.options.accessibility === !0 &&
           (t.initADA(), t.options.focusOnChange))
       ) {
         var o = i(t.$slides.get(t.currentSlide));
@@ -1265,12 +1274,12 @@ function initSlickCarousel() {
           (r.onerror = function () {
             e < 3
               ? setTimeout(function () {
-                l.progressiveLazyLoad(e + 1);
-              }, 500)
+                  l.progressiveLazyLoad(e + 1);
+                }, 500)
               : (t
-                .removeAttr("data-lazy")
-                .removeClass("slick-loading")
-                .addClass("slick-lazyload-error"),
+                  .removeAttr("data-lazy")
+                  .removeClass("slick-loading")
+                  .addClass("slick-lazyload-error"),
                 l.$slider.trigger("lazyLoadError", [l, t, o]),
                 l.progressiveLazyLoad());
           }),
@@ -1300,7 +1309,7 @@ function initSlickCarousel() {
         s.respondTo = s.options.respondTo || "window";
         for (e in n)
           if (((o = s.breakpoints.length - 1), n.hasOwnProperty(e))) {
-            for (t = n[e].breakpoint; o >= 0;)
+            for (t = n[e].breakpoint; o >= 0; )
               s.breakpoints[o] &&
                 s.breakpoints[o] === t &&
                 s.breakpoints.splice(o, 1),
@@ -1319,8 +1328,8 @@ function initSlickCarousel() {
         .addClass("slick-slide")),
         (e.slideCount = e.$slides.length),
         e.currentSlide >= e.slideCount &&
-        0 !== e.currentSlide &&
-        (e.currentSlide = e.currentSlide - e.options.slidesToScroll),
+          0 !== e.currentSlide &&
+          (e.currentSlide = e.currentSlide - e.options.slidesToScroll),
         e.slideCount <= e.options.slidesToShow && (e.currentSlide = 0),
         e.registerBreakpoints(),
         e.setProps(),
@@ -1335,7 +1344,7 @@ function initSlickCarousel() {
         e.initSlideEvents(),
         e.checkResponsive(!1, !0),
         e.options.focusOnSelect === !0 &&
-        i(e.$slideTrack).children().on("click.slick", e.selectHandler),
+          i(e.$slideTrack).children().on("click.slick", e.selectHandler),
         e.setSlideClasses(
           "number" == typeof e.currentSlide ? e.currentSlide : 0
         ),
@@ -1349,11 +1358,11 @@ function initSlickCarousel() {
       var e = this;
       i(window).width() !== e.windowWidth &&
         (clearTimeout(e.windowDelay),
-          (e.windowDelay = window.setTimeout(function () {
-            (e.windowWidth = i(window).width()),
-              e.checkResponsive(),
-              e.unslicked || e.setPosition();
-          }, 50)));
+        (e.windowDelay = window.setTimeout(function () {
+          (e.windowWidth = i(window).width()),
+            e.checkResponsive(),
+            e.unslicked || e.setPosition();
+        }, 50)));
     }),
     (e.prototype.removeSlide = e.prototype.slickRemove =
       function (i, e, t) {
@@ -1363,7 +1372,7 @@ function initSlickCarousel() {
             ? ((e = i), (i = e === !0 ? 0 : o.slideCount - 1))
             : (i = e === !0 ? --i : i),
           !(o.slideCount < 1 || i < 0 || i > o.slideCount - 1) &&
-          (o.unload(),
+            (o.unload(),
             t === !0
               ? o.$slideTrack.children().remove()
               : o.$slideTrack.children(this.options.slide).eq(i).remove(),
@@ -1396,12 +1405,12 @@ function initSlickCarousel() {
       var i = this;
       i.options.vertical === !1
         ? i.options.centerMode === !0 &&
-        i.$list.css({ padding: "0px " + i.options.centerPadding })
+          i.$list.css({ padding: "0px " + i.options.centerPadding })
         : (i.$list.height(
-          i.$slides.first().outerHeight(!0) * i.options.slidesToShow
-        ),
+            i.$slides.first().outerHeight(!0) * i.options.slidesToShow
+          ),
           i.options.centerMode === !0 &&
-          i.$list.css({ padding: i.options.centerPadding + " 0px" })),
+            i.$list.css({ padding: i.options.centerPadding + " 0px" })),
         (i.listWidth = i.$list.width()),
         (i.listHeight = i.$list.height()),
         i.options.vertical === !1 && i.options.variableWidth === !1
@@ -1412,14 +1421,14 @@ function initSlickCarousel() {
               )
             ))
           : i.options.variableWidth === !0
-            ? i.$slideTrack.width(5e3 * i.slideCount)
-            : ((i.slideWidth = Math.ceil(i.listWidth)),
-              i.$slideTrack.height(
-                Math.ceil(
-                  i.$slides.first().outerHeight(!0) *
+          ? i.$slideTrack.width(5e3 * i.slideCount)
+          : ((i.slideWidth = Math.ceil(i.listWidth)),
+            i.$slideTrack.height(
+              Math.ceil(
+                i.$slides.first().outerHeight(!0) *
                   i.$slideTrack.children(".slick-slide").length
-                )
-              ));
+              )
+            ));
       var e = i.$slides.first().outerWidth(!0) - i.$slides.first().width();
       i.options.variableWidth === !1 &&
         i.$slideTrack.children(".slick-slide").width(i.slideWidth - e);
@@ -1431,19 +1440,19 @@ function initSlickCarousel() {
         (e = t.slideWidth * o * -1),
           t.options.rtl === !0
             ? i(s).css({
-              position: "relative",
-              right: e,
-              top: 0,
-              zIndex: t.options.zIndex - 2,
-              opacity: 0,
-            })
+                position: "relative",
+                right: e,
+                top: 0,
+                zIndex: t.options.zIndex - 2,
+                opacity: 0,
+              })
             : i(s).css({
-              position: "relative",
-              left: e,
-              top: 0,
-              zIndex: t.options.zIndex - 2,
-              opacity: 0,
-            });
+                position: "relative",
+                left: e,
+                top: 0,
+                zIndex: t.options.zIndex - 2,
+                opacity: 0,
+              });
       }),
         t.$slides
           .eq(t.currentSlide)
@@ -1473,13 +1482,13 @@ function initSlickCarousel() {
           ("object" === i.type(arguments[0])
             ? ((o = arguments[0]), (l = arguments[1]), (n = "multiple"))
             : "string" === i.type(arguments[0]) &&
-            ((o = arguments[0]),
+              ((o = arguments[0]),
               (s = arguments[1]),
               (l = arguments[2]),
               "responsive" === arguments[0] && "array" === i.type(arguments[1])
                 ? (n = "responsive")
                 : "undefined" != typeof arguments[1] && (n = "single")),
-            "single" === n)
+          "single" === n)
         )
           r.options[o] = s;
         else if ("multiple" === n)
@@ -1491,7 +1500,7 @@ function initSlickCarousel() {
             if ("array" !== i.type(r.options.responsive))
               r.options.responsive = [s[t]];
             else {
-              for (e = r.options.responsive.length - 1; e >= 0;)
+              for (e = r.options.responsive.length - 1; e >= 0; )
                 r.options.responsive[e].breakpoint === s[t].breakpoint &&
                   r.options.responsive.splice(e, 1),
                   e--;
@@ -1518,40 +1527,40 @@ function initSlickCarousel() {
         (void 0 === e.WebkitTransition &&
           void 0 === e.MozTransition &&
           void 0 === e.msTransition) ||
-        (i.options.useCSS === !0 && (i.cssTransitions = !0)),
+          (i.options.useCSS === !0 && (i.cssTransitions = !0)),
         i.options.fade &&
-        ("number" == typeof i.options.zIndex
-          ? i.options.zIndex < 3 && (i.options.zIndex = 3)
-          : (i.options.zIndex = i.defaults.zIndex)),
+          ("number" == typeof i.options.zIndex
+            ? i.options.zIndex < 3 && (i.options.zIndex = 3)
+            : (i.options.zIndex = i.defaults.zIndex)),
         void 0 !== e.OTransform &&
-        ((i.animType = "OTransform"),
+          ((i.animType = "OTransform"),
           (i.transformType = "-o-transform"),
           (i.transitionType = "OTransition"),
           void 0 === e.perspectiveProperty &&
-          void 0 === e.webkitPerspective &&
-          (i.animType = !1)),
+            void 0 === e.webkitPerspective &&
+            (i.animType = !1)),
         void 0 !== e.MozTransform &&
-        ((i.animType = "MozTransform"),
+          ((i.animType = "MozTransform"),
           (i.transformType = "-moz-transform"),
           (i.transitionType = "MozTransition"),
           void 0 === e.perspectiveProperty &&
-          void 0 === e.MozPerspective &&
-          (i.animType = !1)),
+            void 0 === e.MozPerspective &&
+            (i.animType = !1)),
         void 0 !== e.webkitTransform &&
-        ((i.animType = "webkitTransform"),
+          ((i.animType = "webkitTransform"),
           (i.transformType = "-webkit-transform"),
           (i.transitionType = "webkitTransition"),
           void 0 === e.perspectiveProperty &&
-          void 0 === e.webkitPerspective &&
-          (i.animType = !1)),
+            void 0 === e.webkitPerspective &&
+            (i.animType = !1)),
         void 0 !== e.msTransform &&
-        ((i.animType = "msTransform"),
+          ((i.animType = "msTransform"),
           (i.transformType = "-ms-transform"),
           (i.transitionType = "msTransition"),
           void 0 === e.msTransform && (i.animType = !1)),
         void 0 !== e.transform &&
-        i.animType !== !1 &&
-        ((i.animType = "transform"),
+          i.animType !== !1 &&
+          ((i.animType = "transform"),
           (i.transformType = "transform"),
           (i.transitionType = "transition")),
         (i.transformsEnabled =
@@ -1568,46 +1577,46 @@ function initSlickCarousel() {
           .find(".slick-slide")
           .removeClass("slick-active slick-center slick-current")
           .attr("aria-hidden", "true")),
-          n.$slides.eq(i).addClass("slick-current"),
-          n.options.centerMode === !0)
+        n.$slides.eq(i).addClass("slick-current"),
+        n.options.centerMode === !0)
       ) {
         var r = n.options.slidesToShow % 2 === 0 ? 1 : 0;
         (e = Math.floor(n.options.slidesToShow / 2)),
           n.options.infinite === !0 &&
-          (i >= e && i <= n.slideCount - 1 - e
-            ? n.$slides
-              .slice(i - e + r, i + e + 1)
-              .addClass("slick-active")
-              .attr("aria-hidden", "false")
-            : ((o = n.options.slidesToShow + i),
-              t
-                .slice(o - e + 1 + r, o + e + 2)
-                .addClass("slick-active")
-                .attr("aria-hidden", "false")),
+            (i >= e && i <= n.slideCount - 1 - e
+              ? n.$slides
+                  .slice(i - e + r, i + e + 1)
+                  .addClass("slick-active")
+                  .attr("aria-hidden", "false")
+              : ((o = n.options.slidesToShow + i),
+                t
+                  .slice(o - e + 1 + r, o + e + 2)
+                  .addClass("slick-active")
+                  .attr("aria-hidden", "false")),
             0 === i
               ? t
-                .eq(t.length - 1 - n.options.slidesToShow)
-                .addClass("slick-center")
+                  .eq(t.length - 1 - n.options.slidesToShow)
+                  .addClass("slick-center")
               : i === n.slideCount - 1 &&
-              t.eq(n.options.slidesToShow).addClass("slick-center")),
+                t.eq(n.options.slidesToShow).addClass("slick-center")),
           n.$slides.eq(i).addClass("slick-center");
       } else
         i >= 0 && i <= n.slideCount - n.options.slidesToShow
           ? n.$slides
-            .slice(i, i + n.options.slidesToShow)
-            .addClass("slick-active")
-            .attr("aria-hidden", "false")
+              .slice(i, i + n.options.slidesToShow)
+              .addClass("slick-active")
+              .attr("aria-hidden", "false")
           : t.length <= n.options.slidesToShow
-            ? t.addClass("slick-active").attr("aria-hidden", "false")
-            : ((s = n.slideCount % n.options.slidesToShow),
-              (o = n.options.infinite === !0 ? n.options.slidesToShow + i : i),
-              n.options.slidesToShow == n.options.slidesToScroll &&
-                n.slideCount - i < n.options.slidesToShow
-                ? t
+          ? t.addClass("slick-active").attr("aria-hidden", "false")
+          : ((s = n.slideCount % n.options.slidesToShow),
+            (o = n.options.infinite === !0 ? n.options.slidesToShow + i : i),
+            n.options.slidesToShow == n.options.slidesToScroll &&
+            n.slideCount - i < n.options.slidesToShow
+              ? t
                   .slice(o - (n.options.slidesToShow - s), o + s)
                   .addClass("slick-active")
                   .attr("aria-hidden", "false")
-                : t
+              : t
                   .slice(o, o + n.options.slidesToShow)
                   .addClass("slick-active")
                   .attr("aria-hidden", "false"));
@@ -1622,16 +1631,16 @@ function initSlickCarousel() {
         s = this;
       if (
         (s.options.fade === !0 && (s.options.centerMode = !1),
-          s.options.infinite === !0 &&
+        s.options.infinite === !0 &&
           s.options.fade === !1 &&
           ((t = null), s.slideCount > s.options.slidesToShow))
       ) {
         for (
           o =
-          s.options.centerMode === !0
-            ? s.options.slidesToShow + 1
-            : s.options.slidesToShow,
-          e = s.slideCount;
+            s.options.centerMode === !0
+              ? s.options.slidesToShow + 1
+              : s.options.slidesToShow,
+            e = s.slideCount;
           e > s.slideCount - o;
           e -= 1
         )
@@ -1685,10 +1694,10 @@ function initSlickCarousel() {
         a = this;
       if (
         ((e = e || !1),
-          !(
-            (a.animating === !0 && a.options.waitForAnimate === !0) ||
-            (a.options.fade === !0 && a.currentSlide === i)
-          ))
+        !(
+          (a.animating === !0 && a.options.waitForAnimate === !0) ||
+          (a.options.fade === !0 && a.currentSlide === i)
+        ))
       )
         return (
           e === !1 && a.asNavFor(i),
@@ -1697,64 +1706,64 @@ function initSlickCarousel() {
           (r = a.getLeft(a.currentSlide)),
           (a.currentLeft = null === a.swipeLeft ? r : a.swipeLeft),
           a.options.infinite === !1 &&
-            a.options.centerMode === !1 &&
-            (i < 0 || i > a.getDotCount() * a.options.slidesToScroll)
+          a.options.centerMode === !1 &&
+          (i < 0 || i > a.getDotCount() * a.options.slidesToScroll)
             ? void (
-              a.options.fade === !1 &&
-              ((o = a.currentSlide),
+                a.options.fade === !1 &&
+                ((o = a.currentSlide),
                 t !== !0 && a.slideCount > a.options.slidesToShow
                   ? a.animateSlide(r, function () {
-                    a.postSlide(o);
-                  })
+                      a.postSlide(o);
+                    })
                   : a.postSlide(o))
-            )
+              )
             : a.options.infinite === !1 &&
               a.options.centerMode === !0 &&
               (i < 0 || i > a.slideCount - a.options.slidesToScroll)
-              ? void (
+            ? void (
                 a.options.fade === !1 &&
                 ((o = a.currentSlide),
-                  t !== !0 && a.slideCount > a.options.slidesToShow
-                    ? a.animateSlide(r, function () {
+                t !== !0 && a.slideCount > a.options.slidesToShow
+                  ? a.animateSlide(r, function () {
                       a.postSlide(o);
                     })
-                    : a.postSlide(o))
+                  : a.postSlide(o))
               )
-              : (a.options.autoplay && clearInterval(a.autoPlayTimer),
-                (s =
-                  o < 0
-                    ? a.slideCount % a.options.slidesToScroll !== 0
-                      ? a.slideCount - (a.slideCount % a.options.slidesToScroll)
-                      : a.slideCount + o
-                    : o >= a.slideCount
-                      ? a.slideCount % a.options.slidesToScroll !== 0
-                        ? 0
-                        : o - a.slideCount
-                      : o),
-                (a.animating = !0),
-                a.$slider.trigger("beforeChange", [a, a.currentSlide, s]),
-                (n = a.currentSlide),
-                (a.currentSlide = s),
-                a.setSlideClasses(a.currentSlide),
-                a.options.asNavFor &&
+            : (a.options.autoplay && clearInterval(a.autoPlayTimer),
+              (s =
+                o < 0
+                  ? a.slideCount % a.options.slidesToScroll !== 0
+                    ? a.slideCount - (a.slideCount % a.options.slidesToScroll)
+                    : a.slideCount + o
+                  : o >= a.slideCount
+                  ? a.slideCount % a.options.slidesToScroll !== 0
+                    ? 0
+                    : o - a.slideCount
+                  : o),
+              (a.animating = !0),
+              a.$slider.trigger("beforeChange", [a, a.currentSlide, s]),
+              (n = a.currentSlide),
+              (a.currentSlide = s),
+              a.setSlideClasses(a.currentSlide),
+              a.options.asNavFor &&
                 ((l = a.getNavTarget()),
-                  (l = l.slick("getSlick")),
-                  l.slideCount <= l.options.slidesToShow &&
+                (l = l.slick("getSlick")),
+                l.slideCount <= l.options.slidesToShow &&
                   l.setSlideClasses(a.currentSlide)),
-                a.updateDots(),
-                a.updateArrows(),
-                a.options.fade === !0
-                  ? (t !== !0
+              a.updateDots(),
+              a.updateArrows(),
+              a.options.fade === !0
+                ? (t !== !0
                     ? (a.fadeSlideOut(n),
                       a.fadeSlide(s, function () {
                         a.postSlide(s);
                       }))
                     : a.postSlide(s),
-                    void a.animateHeight())
-                  : void (t !== !0 && a.slideCount > a.options.slidesToShow
+                  void a.animateHeight())
+                : void (t !== !0 && a.slideCount > a.options.slidesToShow
                     ? a.animateSlide(d, function () {
-                      a.postSlide(s);
-                    })
+                        a.postSlide(s);
+                      })
                     : a.postSlide(s)))
         );
     }),
@@ -1764,8 +1773,8 @@ function initSlickCarousel() {
         i.slideCount > i.options.slidesToShow &&
         (i.$prevArrow.hide(), i.$nextArrow.hide()),
         i.options.dots === !0 &&
-        i.slideCount > i.options.slidesToShow &&
-        i.$dots.hide(),
+          i.slideCount > i.options.slidesToShow &&
+          i.$dots.hide(),
         i.$slider.addClass("slick-loading");
     }),
     (e.prototype.swipeDirection = function () {
@@ -1785,18 +1794,18 @@ function initSlickCarousel() {
             ? "left"
             : "right"
           : o <= 360 && o >= 315
-            ? s.options.rtl === !1
-              ? "left"
-              : "right"
-            : o >= 135 && o <= 225
-              ? s.options.rtl === !1
-                ? "right"
-                : "left"
-              : s.options.verticalSwiping === !0
-                ? o >= 35 && o <= 135
-                  ? "down"
-                  : "up"
-                : "vertical"
+          ? s.options.rtl === !1
+            ? "left"
+            : "right"
+          : o >= 135 && o <= 225
+          ? s.options.rtl === !1
+            ? "right"
+            : "left"
+          : s.options.verticalSwiping === !0
+          ? o >= 35 && o <= 135
+            ? "down"
+            : "up"
+          : "vertical"
       );
     }),
     (e.prototype.swipeEnd = function (i) {
@@ -1807,14 +1816,14 @@ function initSlickCarousel() {
         return (o.scrolling = !1), !1;
       if (
         ((o.interrupted = !1),
-          (o.shouldClick = !(o.touchObject.swipeLength > 10)),
-          void 0 === o.touchObject.curX)
+        (o.shouldClick = !(o.touchObject.swipeLength > 10)),
+        void 0 === o.touchObject.curX)
       )
         return !1;
       if (
         (o.touchObject.edgeHit === !0 &&
           o.$slider.trigger("edge", [o, o.swipeDirection()]),
-          o.touchObject.swipeLength >= o.touchObject.minSwipe)
+        o.touchObject.swipeLength >= o.touchObject.minSwipe)
       ) {
         switch ((t = o.swipeDirection())) {
           case "left":
@@ -1833,8 +1842,8 @@ function initSlickCarousel() {
         }
         "vertical" != t &&
           (o.slideHandler(e),
-            (o.touchObject = {}),
-            o.$slider.trigger("swipe", [o, t]));
+          (o.touchObject = {}),
+          o.$slider.trigger("swipe", [o, t]));
       } else
         o.touchObject.startX !== o.touchObject.curX &&
           (o.slideHandler(o.currentSlide), (o.touchObject = {}));
@@ -1849,13 +1858,13 @@ function initSlickCarousel() {
         )
       )
         switch (
-        ((e.touchObject.fingerCount =
-          i.originalEvent && void 0 !== i.originalEvent.touches
-            ? i.originalEvent.touches.length
-            : 1),
+          ((e.touchObject.fingerCount =
+            i.originalEvent && void 0 !== i.originalEvent.touches
+              ? i.originalEvent.touches.length
+              : 1),
           (e.touchObject.minSwipe = e.listWidth / e.options.touchThreshold),
           e.options.verticalSwiping === !0 &&
-          (e.touchObject.minSwipe = e.listHeight / e.options.touchThreshold),
+            (e.touchObject.minSwipe = e.listHeight / e.options.touchThreshold),
           i.data.action)
         ) {
           case "start":
@@ -1879,7 +1888,7 @@ function initSlickCarousel() {
       return (
         (n = void 0 !== i.originalEvent ? i.originalEvent.touches : null),
         !(!l.dragging || l.scrolling || (n && 1 !== n.length)) &&
-        ((e = l.getLeft(l.currentSlide)),
+          ((e = l.getLeft(l.currentSlide)),
           (l.touchObject.curX = void 0 !== n ? n[0].pageX : i.clientX),
           (l.touchObject.curY = void 0 !== n ? n[0].pageY : i.clientY),
           (l.touchObject.swipeLength = Math.round(
@@ -1891,32 +1900,32 @@ function initSlickCarousel() {
           !l.options.verticalSwiping && !l.swiping && r > 4
             ? ((l.scrolling = !0), !1)
             : (l.options.verticalSwiping === !0 &&
-              (l.touchObject.swipeLength = r),
+                (l.touchObject.swipeLength = r),
               (t = l.swipeDirection()),
               void 0 !== i.originalEvent &&
-              l.touchObject.swipeLength > 4 &&
-              ((l.swiping = !0), i.preventDefault()),
+                l.touchObject.swipeLength > 4 &&
+                ((l.swiping = !0), i.preventDefault()),
               (s =
                 (l.options.rtl === !1 ? 1 : -1) *
                 (l.touchObject.curX > l.touchObject.startX ? 1 : -1)),
               l.options.verticalSwiping === !0 &&
-              (s = l.touchObject.curY > l.touchObject.startY ? 1 : -1),
+                (s = l.touchObject.curY > l.touchObject.startY ? 1 : -1),
               (o = l.touchObject.swipeLength),
               (l.touchObject.edgeHit = !1),
               l.options.infinite === !1 &&
-              ((0 === l.currentSlide && "right" === t) ||
-                (l.currentSlide >= l.getDotCount() && "left" === t)) &&
-              ((o = l.touchObject.swipeLength * l.options.edgeFriction),
+                ((0 === l.currentSlide && "right" === t) ||
+                  (l.currentSlide >= l.getDotCount() && "left" === t)) &&
+                ((o = l.touchObject.swipeLength * l.options.edgeFriction),
                 (l.touchObject.edgeHit = !0)),
               l.options.vertical === !1
                 ? (l.swipeLeft = e + o * s)
                 : (l.swipeLeft = e + o * (l.$list.height() / l.listWidth) * s),
               l.options.verticalSwiping === !0 && (l.swipeLeft = e + o * s),
               l.options.fade !== !0 &&
-              l.options.touchMove !== !1 &&
-              (l.animating === !0
-                ? ((l.swipeLeft = null), !1)
-                : void l.setCSS(l.swipeLeft))))
+                l.options.touchMove !== !1 &&
+                (l.animating === !0
+                  ? ((l.swipeLeft = null), !1)
+                  : void l.setCSS(l.swipeLeft))))
       );
     }),
     (e.prototype.swipeStart = function (i) {
@@ -1925,11 +1934,11 @@ function initSlickCarousel() {
       return (
         (t.interrupted = !0),
         1 !== t.touchObject.fingerCount ||
-          t.slideCount <= t.options.slidesToShow
+        t.slideCount <= t.options.slidesToShow
           ? ((t.touchObject = {}), !1)
           : (void 0 !== i.originalEvent &&
-            void 0 !== i.originalEvent.touches &&
-            (e = i.originalEvent.touches[0]),
+              void 0 !== i.originalEvent.touches &&
+              (e = i.originalEvent.touches[0]),
             (t.touchObject.startX = t.touchObject.curX =
               void 0 !== e ? e.pageX : i.clientX),
             (t.touchObject.startY = t.touchObject.curY =
@@ -1942,20 +1951,20 @@ function initSlickCarousel() {
         var i = this;
         null !== i.$slidesCache &&
           (i.unload(),
-            i.$slideTrack.children(this.options.slide).detach(),
-            i.$slidesCache.appendTo(i.$slideTrack),
-            i.reinit());
+          i.$slideTrack.children(this.options.slide).detach(),
+          i.$slidesCache.appendTo(i.$slideTrack),
+          i.reinit());
       }),
     (e.prototype.unload = function () {
       var e = this;
       i(".slick-cloned", e.$slider).remove(),
         e.$dots && e.$dots.remove(),
         e.$prevArrow &&
-        e.htmlExpr.test(e.options.prevArrow) &&
-        e.$prevArrow.remove(),
+          e.htmlExpr.test(e.options.prevArrow) &&
+          e.$prevArrow.remove(),
         e.$nextArrow &&
-        e.htmlExpr.test(e.options.nextArrow) &&
-        e.$nextArrow.remove(),
+          e.htmlExpr.test(e.options.nextArrow) &&
+          e.$nextArrow.remove(),
         e.$slides
           .removeClass("slick-slide slick-active slick-visible slick-current")
           .attr("aria-hidden", "true")
@@ -1970,46 +1979,46 @@ function initSlickCarousel() {
         e = this;
       (i = Math.floor(e.options.slidesToShow / 2)),
         e.options.arrows === !0 &&
-        e.slideCount > e.options.slidesToShow &&
-        !e.options.infinite &&
-        (e.$prevArrow
-          .removeClass("slick-disabled")
-          .attr("aria-disabled", "false"),
+          e.slideCount > e.options.slidesToShow &&
+          !e.options.infinite &&
+          (e.$prevArrow
+            .removeClass("slick-disabled")
+            .attr("aria-disabled", "false"),
           e.$nextArrow
             .removeClass("slick-disabled")
             .attr("aria-disabled", "false"),
           0 === e.currentSlide
             ? (e.$prevArrow
-              .addClass("slick-disabled")
-              .attr("aria-disabled", "true"),
+                .addClass("slick-disabled")
+                .attr("aria-disabled", "true"),
               e.$nextArrow
                 .removeClass("slick-disabled")
                 .attr("aria-disabled", "false"))
             : e.currentSlide >= e.slideCount - e.options.slidesToShow &&
               e.options.centerMode === !1
-              ? (e.$nextArrow
+            ? (e.$nextArrow
                 .addClass("slick-disabled")
                 .attr("aria-disabled", "true"),
-                e.$prevArrow
-                  .removeClass("slick-disabled")
-                  .attr("aria-disabled", "false"))
-              : e.currentSlide >= e.slideCount - 1 &&
+              e.$prevArrow
+                .removeClass("slick-disabled")
+                .attr("aria-disabled", "false"))
+            : e.currentSlide >= e.slideCount - 1 &&
               e.options.centerMode === !0 &&
               (e.$nextArrow
                 .addClass("slick-disabled")
                 .attr("aria-disabled", "true"),
-                e.$prevArrow
-                  .removeClass("slick-disabled")
-                  .attr("aria-disabled", "false")));
+              e.$prevArrow
+                .removeClass("slick-disabled")
+                .attr("aria-disabled", "false")));
     }),
     (e.prototype.updateDots = function () {
       var i = this;
       null !== i.$dots &&
         (i.$dots.find("li").removeClass("slick-active").end(),
-          i.$dots
-            .find("li")
-            .eq(Math.floor(i.currentSlide / i.options.slidesToScroll))
-            .addClass("slick-active"));
+        i.$dots
+          .find("li")
+          .eq(Math.floor(i.currentSlide / i.options.slidesToScroll))
+          .addClass("slick-active"));
     }),
     (e.prototype.visibility = function () {
       var i = this;
@@ -2028,7 +2037,7 @@ function initSlickCarousel() {
           ("object" == typeof s || "undefined" == typeof s
             ? (o[i].slick = new e(o[i], s))
             : (t = o[i].slick[s].apply(o[i].slick, n)),
-            "undefined" != typeof t)
+          "undefined" != typeof t)
         )
           return t;
       return o;
@@ -2143,3 +2152,10 @@ window.ResponsiveHelper = (function ($) {
     },
   };
 })(jQuery);
+
+const tooltipTriggerList = document.querySelectorAll(
+  '[data-bs-toggle="tooltip"]'
+);
+const tooltipList = [...tooltipTriggerList].map(
+  (tooltipTriggerEl) => new bootstrap.Tooltip(tooltipTriggerEl)
+);

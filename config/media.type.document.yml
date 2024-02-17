@@ -14,3 +14,4 @@ source_configuration:
   source_field: field_media_document
 field_map:
   name: name
+  mimetype: field_media_document

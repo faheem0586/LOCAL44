@@ -45,6 +45,9 @@
       <div class="container">
         <div class="holder">
           <div class="text">{{ content.body }}</div>
+          {% if content.field_pdf_document %}
+          <div class="pdf">{{content.field_pdf_document}}</div>
+          {% endif %}
           <div class="tags">
             <div class="tags">
               <h3>{{ content.field_tags['#title'] }}</h3>

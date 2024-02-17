@@ -67,17 +67,25 @@
     </div>
    </div>
    <div class="text-end">
-    <button type="button" class="button">{{form.work_experience.save['#value']}}</button>
+    <button type="submit" class="button">{{form.work_experience.save['#value']}}</button>
    </div>
   </div>
  </div>
+
+ {{ form.form_build_id }}
+{{ form.form_token }}
+{{ form.form_id }}
+
  <div class="work-history">
   <h2>Local 44 Work History</h2>
 
   {% for item in form.work_history %}
+  {# {{kint(item)}} #}
   {% if item.project_id is defined %}
   <div class="heading-holder">
    <h3>{{item.project_name}}</h3>
+
+{% if item.state != TRUE %}
    <span class="disapproved">
     <span class="icon" data-bs-toggle="tooltip" data-bs-title="Due to conflicting documentation, the Local 44 Callboard has disapproved this project submission. Please contact the Callboard directly for further assistance with this submission.">
      <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewbox="0 0 32 32" fill="none">
@@ -88,6 +96,8 @@
     </span>
     <span>Disapproved</span>
    </span>
+{% endif %}
+
   </div>
   <div class="row">
    <div class="col-lg-6">

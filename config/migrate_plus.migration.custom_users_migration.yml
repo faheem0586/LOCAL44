@@ -49,7 +49,9 @@ process:
   field_name: name
   name: username
   mail: mail
-  pass: pass
+  pass:
+    plugin: local44_user_directory_user_pass_encypt
+    source: pass
   status:
     plugin: static_map
     source: status

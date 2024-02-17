@@ -56,6 +56,15 @@ content:
     third_party_settings: {  }
     weight: 0
     region: content
+  field_pdf_document:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: media_library
+      link: false
+    third_party_settings: {  }
+    weight: 6
+    region: content
   field_tags:
     type: entity_reference_label
     label: hidden
@@ -73,4 +82,3 @@ hidden:
   field_domain_access: true
   field_domain_all_affiliates: true
   field_domain_source: true
-  field_pdf_document: true
