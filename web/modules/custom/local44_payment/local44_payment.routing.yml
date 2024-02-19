@@ -5,3 +5,11 @@ local44_payment.example:
     _controller: '\Drupal\local44_payment\Controller\Local44PaymentController'
   requirements:
     _permission: 'access content'
+
+local44_payment.pay_bill:
+  path: '/pay-bill'
+  defaults:
+    _controller: '\Drupal\local44_payment\Controller\Local44PaymentController::payBill'
+    _title: 'Pay Bill'
+  requirements:
+    _permission: 'access content'
