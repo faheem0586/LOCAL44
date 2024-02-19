@@ -5,6 +5,8 @@ deploy-prod:
   stage: deploy
   script:
     - echo "$USER"
+    - sudo su tagpy
+    - echo "$USER"
     - git config --global --add safe.directory /var/www/html/local44.tagpy.com
     - cd /var/www/html/local44.tagpy.com && git fetch origin && git checkout test && git pull  && ddev composer install && ddev drush deploy
 
