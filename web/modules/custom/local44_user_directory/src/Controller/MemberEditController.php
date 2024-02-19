@@ -14,8 +14,9 @@ class MemberEditController extends ControllerBase {
   $timeLanguageForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\EditTimeLanguageForm', $member);
   $resumeForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\EditResumeForm', $member);
   $workExperienceForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\EditWorkExperienceForm', $member);
- // $user = Local44User::load($this->currentUser()->id());
-  //$securityForm = $this->entityFormBuilder()->getForm($user,'member_account');
+  $route_match = \Drupal::routeMatch();
+  $memberId = $route_match->getParameter('member')->loadDrupalUser();
+  $securityForm = $this->entityFormBuilder()->getForm($memberId,'member_account');
 
 
       return [

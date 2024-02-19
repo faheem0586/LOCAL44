@@ -12,6 +12,18 @@
         {
             "type": "composer",
             "url": "https://packages.drupal.org/8"
+        },
+        {
+          "type": "package",
+          "package": {
+            "name": "mozilla/pdf.js",
+            "version": "4.0.379",
+            "type": "drupal-library",
+            "dist": {
+              "url": "https://github.com/mozilla/pdf.js/releases/download/v2.6.347/pdfjs-2.6.347-dist.zip",
+              "type": "zip"
+            }
+          }
         }
     ],
     "require": {
@@ -51,6 +63,7 @@
         "drupal/panels": "^4.7",
         "drupal/paragraphs": "^1.16",
         "drupal/pathauto": "^1.12",
+        "drupal/pdf": "^1.2",
         "drupal/phone_number": "^2.0@alpha",
         "drupal/readonly_field_widget": "^1.5",
         "drupal/redirect_after_login": "^3.0",
@@ -59,7 +72,8 @@
         "drupal/twig_tweak": "^3.2",
         "drupal/views_infinite_scroll": "^2.0",
         "drupal/webprofiler": "^10.1",
-        "drush/drush": "^12.4"
+        "drush/drush": "^12.4",
+        "mozilla/pdf.js": "^4.0"
     },
     "conflict": {
         "drupal/drupal": "*"

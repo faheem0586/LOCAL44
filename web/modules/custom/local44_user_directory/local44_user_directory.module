@@ -1,5 +1,5 @@
 <?php
-
+use Drupal\Core\Form\FormStateInterface;
 /**
  * @file
  * Primary module hooks for Local44 User Directory module.
@@ -58,6 +58,9 @@ function local44_user_directory_theme($existing, $type, $theme, $path) {
     ],
     'local44_user_directory_member_edit_work_experience_form' => [
      'render element' => 'form',
+    ],
+    'local44_user_directory_edit_member_account_form' => [
+     'render element' => 'form',
     ]
   ];
 }
@@ -67,4 +70,14 @@ function local44_user_directory_theme($existing, $type, $theme, $path) {
  */
 function local44_user_directory_entity_type_build(array &$entity_types) {
   $entity_types['user']->setFormClass('member_account', 'Drupal\user\ProfileForm');
+}
+
+/**
+ * Implements hook_form_alter().
+ */
+function local44_user_directory_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+ if ($form_id == 'user_member_account_form') {
+ $form['#theme'] = 'local44_user_directory_edit_member_account_form';
+
+ }
 }
