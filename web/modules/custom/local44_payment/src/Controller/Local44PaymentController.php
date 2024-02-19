@@ -10,16 +10,14 @@ use Drupal\Core\Controller\ControllerBase;
 final class Local44PaymentController extends ControllerBase {
 
   /**
-   * Builds the response.
+   * Pay bill controller.
+   *
+   * @return []
    */
-  public function __invoke(): array {
-
-    $build['content'] = [
-      '#type' => 'item',
-      '#markup' => $this->t('It works!'),
-    ];
-
-    return $build;
-  }
-
+  public function payBill() {
+   return [
+     '#theme' => 'pay_bill'
+   ];
+ }
+  
 }
