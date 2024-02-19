@@ -10,6 +10,7 @@ dependencies:
     - field.field.node.reel.field_issue_date
     - field.field.node.reel.field_reel_image
     - field.field.node.reel.field_reel_link
+    - field.field.node.reel.field_reel_pdf
     - node.type.reel
   module:
     - datetime
@@ -77,6 +78,13 @@ content:
     settings:
       placeholder_url: ''
       placeholder_title: ''
+    third_party_settings: {  }
+  field_reel_pdf:
+    type: media_library_widget
+    weight: 125
+    region: content
+    settings:
+      media_types: {  }
     third_party_settings: {  }
   path:
     type: path
