@@ -4,8 +4,6 @@ variables:
 deploy-prod:
   stage: deploy
   script:
-    - whoami
-    - sudo su - tagpy
     - echo "$USER"
     - cd /var/www/html/local44.tagpy.com && git fetch origin && git checkout test && git pull  && ddev composer install && ddev drush deploy
 
