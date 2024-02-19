@@ -103,7 +103,7 @@
   </div>
 
 </article> #}
-
+{# Added Pdf file url to on image field #}
 <div class="img">
   {% set media_entity = content.field_reel_pdf .0['#media'] %}
   {% set pdf_url = file_url(media_entity.field_media_document.entity.fileuri) %}
