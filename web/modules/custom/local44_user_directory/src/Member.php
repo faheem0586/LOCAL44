@@ -60,8 +60,12 @@ class Member {
     }
 
     public function getAvatar() {
+      $user = $this->loadDrupalUser();
+      if($user && $user->getUserPicture()){
+        return $user->getUserPicture();
+      }
       $moduleBasePath = \Drupal::service('extension.list.module')->getPath('local44_user_directory');
-        return $this->avatar ? $this->avatar : '/' . $moduleBasePath . '/assets/img/member-default-pic.jpg';
+        return '/' . $moduleBasePath . '/assets/img/member-default-pic.jpg';
     }
 
     public function getFirstName() {

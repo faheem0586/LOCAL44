@@ -14,6 +14,7 @@ Interface Local44UserInterface {
   const FIELD_MEMBERSHIP_STANDING = 'field_membership_standing';
   const FIELD_MEMBERSHIP_STATUS = 'field_membership_status';
   const FIELD_MEMBER_UID = 'field_member_id';
+  const USER_PICTURE = 'user_picture';
 
   // Roles.
   const ROLE_MEMBER = 'member';
@@ -61,4 +62,11 @@ Interface Local44UserInterface {
  * @return MemberInterface|null
  */
  public function loadMember(): ?MemberInterface;
+
+   /**
+ * Get the user picture.
+ *
+ * @return string|null
+ */
+ public function getUserPicture(): ?string;
 }
