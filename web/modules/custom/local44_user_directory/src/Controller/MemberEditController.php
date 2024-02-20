@@ -9,14 +9,14 @@ class MemberEditController extends ControllerBase {
 
  public function edit($member) {
   $myInfoForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\EditMyInfoForm', $member);
-  $securityForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\EditSecurityForm', $member);
+//   $securityForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\EditSecurityForm', $member);
   $unionCardForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\EditUnionCardForm', $member);
   $timeLanguageForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\EditTimeLanguageForm', $member);
   $resumeForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\EditResumeForm', $member);
   $workExperienceForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\EditWorkExperienceForm', $member);
-  $route_match = \Drupal::routeMatch();
-  $memberId = $route_match->getParameter('member')->loadDrupalUser();
-  $securityForm = $this->entityFormBuilder()->getForm($memberId,'member_account');
+$route_match = \Drupal::routeMatch();
+  $memberEntity = $route_match->getParameter('member')->loadDrupalUser();
+  $securityForm = $this->entityFormBuilder()->getForm($memberEntity,'member_account');
 
 
       return [
