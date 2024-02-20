@@ -6,6 +6,7 @@
  */
 
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\local44_domain\Utility\Local44Helper;
 use Drupal\Core\Messenger\MessengerInterface;
 use Drupal\Core\Url;
 
@@ -16,6 +17,10 @@ function local44_preprocess_html(array &$variables) {
   $user_edit = \Drupal::routeMatch()->getParameter('member');
   if ($user_edit){
   $variables['attributes']['class'][]  = 'edit-profile-page';
+  }
+
+  if(Local44Helper::isMyDomain()) {
+    $variables['attributes']['class'][]  = 'my-domain-page';
   }
 }
 
@@ -37,6 +42,15 @@ function local44_preprocess_page(array &$variables)
   $request = \Drupal::request();
   $route_match = \Drupal::routeMatch();
   $variables['title'] = \Drupal::service('title_resolver')->getTitle($request, $route_match->getRouteObject());
+}
+
+/**
+ * Implements hook_theme_suggestions_page().
+ */
+function local44_theme_suggestions_page_alter(array &$suggestions, array $variables) {
+ if (Local44Helper::isMyDomain() && Drupal::currentUser()->isAnonymous() && Drupal::routeMatch()->getRouteName() == 'user.login') {
+  $suggestions[] = 'page__my__user__login';
+ }
 }
 
 /**
