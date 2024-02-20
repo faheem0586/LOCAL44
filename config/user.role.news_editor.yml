@@ -7,6 +7,7 @@ dependencies:
     - media.type.document
     - media.type.image
     - node.type.news
+    - node.type.reel
   module:
     - content_access
     - filter
@@ -28,21 +29,29 @@ permissions:
   - 'create image media'
   - 'create media'
   - 'create news content'
+  - 'create reel content'
   - 'delete any news content'
+  - 'delete any reel content'
   - 'delete news revisions'
   - 'delete own document media'
   - 'delete own image media'
   - 'delete own news content'
+  - 'delete own reel content'
+  - 'delete reel revisions'
   - 'edit any news content'
+  - 'edit any reel content'
   - 'edit own document media'
   - 'edit own image media'
   - 'edit own news content'
+  - 'edit own reel content'
   - 'grant content access'
   - 'grant own content access'
   - 'revert all revisions'
   - 'revert news revisions'
+  - 'revert reel revisions'
   - 'use text format full_html_news_editors'
   - 'view all revisions'
   - 'view news revisions'
   - 'view own unpublished content'
+  - 'view reel revisions'
   - 'view the administration theme'

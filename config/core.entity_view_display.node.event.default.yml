@@ -7,6 +7,7 @@ dependencies:
     - field.field.node.event.field_domain_access
     - field.field.node.event.field_domain_all_affiliates
     - field.field.node.event.field_domain_source
+    - field.field.node.event.field_event_category
     - field.field.node.event.field_event_end_date
     - field.field.node.event.field_event_location
     - field.field.node.event.field_event_start_date
@@ -27,6 +28,14 @@ content:
     settings: {  }
     third_party_settings: {  }
     weight: 2
+    region: content
+  field_event_category:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 6
     region: content
   field_event_end_date:
     type: datetime_default

@@ -1,0 +1,8 @@
+uuid: 21568132-42bb-4c54-8ea0-9daf57c7215f
+langcode: en
+status: true
+dependencies: {  }
+name: 'Event Category'
+vid: event_category
+description: ''
+weight: 0

@@ -10,6 +10,7 @@ dependencies:
     - field.field.node.reel.field_issue_date
     - field.field.node.reel.field_reel_image
     - field.field.node.reel.field_reel_link
+    - field.field.node.reel.field_reel_pdf
     - node.type.reel
   module:
     - datetime
@@ -57,6 +58,15 @@ content:
       target: ''
     third_party_settings: {  }
     weight: 103
+    region: content
+  field_reel_pdf:
+    type: entity_reference_entity_view
+    label: above
+    settings:
+      view_mode: default
+      link: false
+    third_party_settings: {  }
+    weight: 105
     region: content
   links:
     settings: {  }

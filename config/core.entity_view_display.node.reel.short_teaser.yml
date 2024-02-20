@@ -11,6 +11,7 @@ dependencies:
     - field.field.node.reel.field_issue_date
     - field.field.node.reel.field_reel_image
     - field.field.node.reel.field_reel_link
+    - field.field.node.reel.field_reel_pdf
     - node.type.reel
   module:
     - datetime
@@ -40,6 +41,15 @@ content:
         attribute: lazy
     third_party_settings: {  }
     weight: 0
+    region: content
+  field_reel_pdf:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: false
+    third_party_settings: {  }
+    weight: 2
     region: content
 hidden:
   body: true
