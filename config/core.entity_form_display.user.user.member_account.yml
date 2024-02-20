@@ -40,18 +40,21 @@ dependencies:
     - field.field.user.user.field_work_phone
     - field.field.user.user.field_zip
     - field.field.user.user.user_picture
+    - image.style.thumbnail
   module:
     - field_group
+    - image
     - user
 third_party_settings:
   field_group:
     group_tabs:
       children:
         - account
+        - user_picture
       label: Tabs
       region: hidden
       parent_name: ''
-      weight: 1
+      weight: 5
       format_type: tabs
       format_settings:
         classes: ''
@@ -65,7 +68,6 @@ third_party_settings:
         - field_cover_image
         - field_crafts_skills
         - field_upload_resume
-        - user_picture
       label: Profile
       region: hidden
       parent_name: ''
@@ -248,6 +250,14 @@ content:
     region: content
     settings: {  }
     third_party_settings: {  }
+  user_picture:
+    type: image_image
+    weight: 1
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    third_party_settings: {  }
 hidden:
   contact: true
   field_about: true
@@ -289,4 +299,3 @@ hidden:
   path: true
   simplenews: true
   timezone: true
-  user_picture: true
