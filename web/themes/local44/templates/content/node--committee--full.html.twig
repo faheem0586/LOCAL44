@@ -86,11 +86,11 @@
 		</div>
 		<div class="container">
 			<div class="container-holder">
-				{% if content.field_members is not empty  %}
+				{% if node.field_members is not empty  %}
 					<h3>{{'Committee Members'|t}}</h3>
 					{{content.field_members}}
 				{% endif %}
-				{% if content.body is not empty  %}
+				{% if node.body is not empty  %}
 					<h3>{{'Introduction'|t}}</h3>
 					{{content.body}}
 				{% endif %}

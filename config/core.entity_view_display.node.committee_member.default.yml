@@ -28,7 +28,7 @@ content:
     region: content
   field_craft:
     type: string
-    label: above
+    label: hidden
     settings:
       link_to_entity: false
     third_party_settings: {  }
@@ -36,7 +36,7 @@ content:
     region: content
   field_designation:
     type: string
-    label: above
+    label: hidden
     settings:
       link_to_entity: false
     third_party_settings: {  }
@@ -44,14 +44,14 @@ content:
     region: content
   field_email:
     type: basic_string
-    label: above
+    label: hidden
     settings: {  }
     third_party_settings: {  }
     weight: 104
     region: content
   field_phone_number:
     type: phone_number_international
-    label: above
+    label: hidden
     settings:
       as_link: false
     third_party_settings: {  }
@@ -59,7 +59,7 @@ content:
     region: content
   field_thumbnail:
     type: entity_reference_entity_view
-    label: above
+    label: hidden
     settings:
       view_mode: default
       link: false
