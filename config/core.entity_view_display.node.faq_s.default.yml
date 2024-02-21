@@ -1,0 +1,34 @@
+uuid: 8245df85-1fb1-41a3-8f37-b8a71950e25f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.faq_s.body
+    - field.field.node.faq_s.field_domain_access
+    - field.field.node.faq_s.field_domain_all_affiliates
+    - field.field.node.faq_s.field_domain_source
+    - node.type.faq_s
+  module:
+    - text
+    - user
+id: node.faq_s.default
+targetEntityType: node
+bundle: faq_s
+mode: default
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 101
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_domain_access: true
+  field_domain_all_affiliates: true
+  field_domain_source: true
