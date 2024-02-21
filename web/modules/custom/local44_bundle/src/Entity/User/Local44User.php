@@ -58,11 +58,12 @@ class Local44User extends UserBase implements Local44UserInterface
   /**
    * @inheritdoc
    */
-  public function getMemberUid(): int
+  public function getMemberUid(): ?int
   {
     if ($this->hasMemberUid()) {
       return (int) $this->get(Local44UserInterface::FIELD_MEMBER_UID)->getString();
     }
+    return NULL;
   }
 
   /**
