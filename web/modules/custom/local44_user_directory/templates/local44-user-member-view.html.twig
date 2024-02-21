@@ -18,6 +18,7 @@
 
           <span class="designation">{{ member.craft }}</span>
           <ul class="contact-list">
+               {% if member.email %}
             <li>
 <a href="mailto:{{ member.email }}">
 
@@ -27,6 +28,8 @@
          {{ member.email }}</a>
 
             </li>
+          {% endif %}
+            {% if member.cellPhone %}
             <li>
     <a href="tel:{{ member.cellPhone }}">
 
@@ -36,6 +39,8 @@
                 {{ member.cellPhone }}</a>
 
             </li>
+          {% endif %}
+            {% if member.city %}
             <li>
               <a href="#">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none">
@@ -44,10 +49,13 @@
            {{ member.city }}</a>
 
             </li>
+          {% endif %}
+          {% if member.website %}
             <li>
 <a href="#">{{ member.website }}</a>
 
             </li>
+            {% endif %}
             {# <li>
               <a href="#">oliviatodd.bryanlanger.com</a>
             </li> #}
@@ -55,11 +63,13 @@
         </div>
       </div>
       <div class="info-right">
+      {% if member.resume %}
         <ul class="profile-list">
           <li>
             <a href="#">PDF Resume</a>
           </li>
         </ul>
+      {% endif %}}
       </div>
     </div>
   </section>
