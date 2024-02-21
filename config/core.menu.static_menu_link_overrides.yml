@@ -24,8 +24,8 @@ definitions:
     expanded: false
     enabled: true
   local44_domain__front_page:
-    enabled: false
     menu_name: my-main
     parent: ''
-    expanded: false
     weight: 0
+    expanded: false
+    enabled: false
