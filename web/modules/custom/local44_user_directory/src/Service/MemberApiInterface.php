@@ -3,20 +3,121 @@ namespace Drupal\local44_user_directory\Service;
 
 interface MemberApiInterface {
 
-  /**
-   * @param $relativeUrl
-   * @param array $data
-   * @param $method
+ /**
+   * Retrieves the API host from the configuration.
    *
-   * @return mixed
+   * @return string
+   *   The API host URL.
+   */
+  public function getApiHost();
+
+  /**
+   * Retrieves a list of members.
+   *
+   * @param array $query
+   *   An array of query parameters.
+   *
+   * @return array
+   *   An array of members.
+   */
+  public function getMembers($query = []);
+
+  /**
+   * Retrieves a list of crafts.
+   *
+   * @return array
+   *   An array of crafts.
+   */
+  public function getCrafts();
+
+ /**
+   * Calls the server API.
+   *
+   * @param string $relativeUrl
+   *   The relative URL for the API endpoint.
+   * @param array $data
+   *   An array of data to send with the request.
+   * @param string $method
+   *   The HTTP method for the request (GET by default).
+   *
+   * @return array|null
+   *   The API response.
    */
   public function callServer($relativeUrl, array $data = [], $method = 'GET');
 
-   /**
-   * @param $member
+  /**
+   * Retrieves a list of members and prepares a formatted list.
    *
-   * @return mixed
+   * @param array $query
+   *   An array of query parameters.
+   *
+   * @return array
+   *   An array containing the formatted list of members and pager URL.
    */
-   public function updateProfile($member);
+  public function getMemberList($query = []);
 
+  /**
+   * Constructs the pager URL based on the API response and provided query.
+   *
+   * @param array $members
+   *   The API response containing member data.
+   * @param array $query
+   *   The original query parameters.
+   *
+   * @return string|null
+   *   The constructed pager URL.
+   */
+  public function getPagerUrl($members, $query);
+
+  /**
+   * Retrieves information about a specific member.
+   *
+   * @param int $memberId
+   *   The ID of the member.
+   *
+   * @return Member
+   *   An object representing the member.
+   */
+  public function getMember($memberId);
+
+  /**
+   * Retrieves the work history of a specific member.
+   *
+   * @param int|null $memberId
+   *   The ID of the member. Defaults to NULL.
+   *
+   * @return array|null
+   *   An array representing the work history, or NULL if not available.
+   */
+  public function getWorkHistory($memberId = NULL);
+
+  /**
+   * Retrieves the balance information of a specific member.
+   *
+   * @param int|null $memberId
+   *   The ID of the member. Defaults to NULL.
+   *
+   * @return array|null
+   *   An array representing the balance information, or NULL if not available.
+   */
+  public function getBalance($memberId = NULL);
+
+  /**
+   * Updates the profile information of a member.
+   *
+   * @param array $member
+   *   An array containing the member data to be updated.
+   *
+   * @return array
+   *   The API response for the update operation.
+   */
+  public function updateProfile($member);
+
+  /**
+   * Retrieves the total number of members from the last request.
+   *
+   * @return int
+   *   The total number of members.
+   */
+  public function getTotal();
 }
