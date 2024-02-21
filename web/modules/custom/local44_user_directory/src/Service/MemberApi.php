@@ -125,4 +125,21 @@ class MemberApi  implements  MemberApiInterface {
   public function getTotal() {
    return $this->total;
   }
+
+  public function getFutureProjects() {
+    $response = $this->callServer('future_projects');
+    if (isset($response['success']) && $response['success'] == true) {
+      return $response['data'];
+    }
+    return [];
+  }
+    
+
+  public function getCurrentProjects() {
+    $response = $this->callServer('current_projects');
+    if (isset($response['success']) && $response['success'] == true) {
+      return $response['data'];
+    }
+    return [];
+  }
 }
