@@ -6,6 +6,7 @@ use Drupal\Component\Utility\UrlHelper;
 use Drupal\Core\Logger\LoggerChannelFactoryInterface;
 use Drupal\Core\Url;
 use GuzzleHttp\ClientInterface;
+use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\local44_user_directory\Member;
 
 /**
@@ -14,15 +15,23 @@ use Drupal\local44_user_directory\Member;
  * @see https://www.drupal.org/node/2026959
  */
 class MemberApi  implements  MemberApiInterface {
-  const API_HOST = 'http://api.ddev.local44.org/api';
-
   protected $total = 0;
-
   protected $logger;
+  protected $configFactory;
+  protected $apiHost;
 
-  public function __construct(protected readonly ClientInterface $httpClient, LoggerChannelFactoryInterface $loggerFactory) {
+  public function __construct(protected readonly ClientInterface $httpClient, LoggerChannelFactoryInterface $loggerFactory,
+  ConfigFactoryInterface $configFactory) {
     $this->logger = $loggerFactory->get('local44_user_directory');
+    $this->configFactory = $configFactory;
+    // Set the API Host URL
+    $this->apiHost = $this->getApiHost();
   }
+
+  public function getApiHost() {
+   return $this->configFactory->get('local44_user_directory.local44_api')->get('api_host');
+ }
+
   public function getMembers($query = []) {
     return $this->callServer('members', $query);
   }
@@ -37,8 +46,7 @@ class MemberApi  implements  MemberApiInterface {
   }
 
   public function callServer($relativeUrl, array $data = [], $method = 'GET') {
-    $clientHost = self::API_HOST;
-    $endpoint = $clientHost . '/' . $relativeUrl;
+    $endpoint = $this->apiHost . '/' . $relativeUrl;
     try {
       $request = $this->httpClient->request($method, $endpoint, [
         'json' => $data,
@@ -104,8 +112,13 @@ class MemberApi  implements  MemberApiInterface {
     return $response['success'] ? $response['data'] : NULL;
   }
 
+  public function getBalance($memberId = NULL){
+   $response = $this->callServer('members/' . $memberId . '/balance');
+   return $response['success'] ? $response['data'] : NULL;
+ }
+
   public function updateProfile($member) {
-    $response = $this->callServer('members/' . $member['user_id'] .'/profile',$member,'POST');
+   return $this->callServer('members/' . $member['user_id'] .'/profile',$member,'POST');
   }
 
  // public function updateWorkExperience($member) {
