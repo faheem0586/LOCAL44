@@ -5,19 +5,6 @@ local44_user_directory.member_directory:
   requirements:
     _permission: 'access content'
 
-# local44_user_directory.member_edit:
-#   path: '/member/{member}/edit'
-#   defaults:
-#     _title: 'Member Edit'
-#     _form: 'Drupal\local44_user_directory\Form\MemberEditForm'
-#   requirements:
-#     _permission: 'access content'
-#   options:
-#     parameters:
-#       member:
-#         type: member
-
-
 local44_user_directory.member_edit:
   path: '/member/{member}/edit'
   defaults:
@@ -42,3 +29,12 @@ local44_user_directory.member_view:
     parameters:
       member:
         type: member
+
+local44_user_directory.local44_api:
+  path: '/admin/config/local44/api'
+  defaults:
+    _form: '\Drupal\local44_user_directory\Form\Local44ApiConfigForm'
+    _title: 'Local44 API Configuration'
+  requirements:
+    _permission: 'administer site configuration'
+  _menu: 'system.admin_config'

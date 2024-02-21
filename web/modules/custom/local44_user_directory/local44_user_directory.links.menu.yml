@@ -1,0 +1,6 @@
+local44_user_directory.local44_api_config:
+  title: 'Local44 API Settings'
+  description: 'Configure Local44 API settings'
+  parent: system.admin_config_services
+  route_name: local44_user_directory.local44_api
+  weight: 100
