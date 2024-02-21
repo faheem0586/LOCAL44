@@ -61,7 +61,17 @@ function local44_user_directory_theme($existing, $type, $theme, $path) {
     ],
     'local44_user_directory_edit_member_account_form' => [
      'render element' => 'form',
-    ]
+    ],
+    'local44_user_directory_future_projects' => [
+      'variables' => [
+        'items' => [],
+      ],
+    ],
+    'local44_user_directory_current_projects' => [
+      'variables' => [
+        'items' => [],
+      ],
+    ],
   ];
 }
 
