@@ -22,6 +22,7 @@ settings:
   selection_settings:
     plugin_ids:
       local44_user_directory_member_directory: local44_user_directory_member_directory
+      'views_block:committees-block_1': 'views_block:committees-block_1'
       'views_block:directory-directory_block': 'views_block:directory-directory_block'
       'views_block:events-block_1': 'views_block:events-block_1'
       'views_block:reels-block_list_reels': 'views_block:reels-block_list_reels'
