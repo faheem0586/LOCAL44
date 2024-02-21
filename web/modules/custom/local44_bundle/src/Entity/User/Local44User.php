@@ -58,11 +58,12 @@ class Local44User extends UserBase implements Local44UserInterface
   /**
    * @inheritdoc
    */
-  public function getMemberUid(): int
+  public function getMemberUid(): ?int
   {
     if ($this->hasMemberUid()) {
       return (int) $this->get(Local44UserInterface::FIELD_MEMBER_UID)->getString();
     }
+    return NULL;
   }
 
   /**
@@ -74,4 +75,25 @@ class Local44User extends UserBase implements Local44UserInterface
       return \Drupal::service('local44_user_directory.member_api')->getMember($this->getMemberUid());
     }
   }
+
+   /**
+   * @inheritdoc
+   */
+  public function getUserPicture(): string | NULL
+  {
+     // Get the user picture field value.
+ $userPicture = $this->get(Local44UserInterface::USER_PICTURE)->getValue();
+
+   if ($userPicture) {
+    $fileEntity = \Drupal\file\Entity\File::load($userPicture[0]['target_id']);
+     if ($fileEntity) {
+    $absolutePath = $fileEntity->createFileUrl(FALSE);
+    return $absolutePath;
+  }
+}
+  return NULL;
+
+  }
+
+
 }

@@ -65,7 +65,7 @@ function local44_is_general_page() {
 
  // Return false if it's the user page.
  $route_name = \Drupal::routeMatch()->getRouteName();
- if (in_array($route_name, ['entity.user.canonical', 'local44_domain.my', 'local44_user_directory.member_edit', 'local44_user_directory.member_view'])) {
+ if (in_array($route_name, ['entity.user.canonical', 'local44_domain.my', 'local44_user_directory.member_edit', 'local44_user_directory.member_view', 'local44_payment.pay_bill'])) {
   return FALSE;
  }
 

@@ -23,3 +23,9 @@ definitions:
     weight: 10
     expanded: false
     enabled: true
+  local44_domain__front_page:
+    menu_name: my-main
+    parent: ''
+    weight: 0
+    expanded: false
+    enabled: false

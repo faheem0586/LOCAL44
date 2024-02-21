@@ -42,11 +42,19 @@ content:
     third_party_settings: {  }
     weight: 0
     region: content
+  field_reel_pdf:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: false
+    third_party_settings: {  }
+    weight: 2
+    region: content
 hidden:
   body: true
   field_domain_access: true
   field_domain_all_affiliates: true
   field_domain_source: true
   field_reel_link: true
-  field_reel_pdf: true
   links: true

@@ -1,0 +1,249 @@
+<main id="main" style="padding-top:0!important">
+ <div class="bill-page">
+  <section class="section banner" style="background: url('../themes/local44/images/bg-bill-banner.jpg') center bottom/cover no-repeat var(--blue-primary)">
+   <h1 class="section-heading">
+    Pay My Bill
+    <svg xmlns="http://www.w3.org/2000/svg" width="88" height="87" viewbox="0 0 88 87" fill="none">
+     <path d="M38.5789 11.8608L38.5813 11.8584L42.3502 8.08949C43.6928 6.74687 45.8586 6.75044 47.181 8.08702L47.1836 8.08961L80.1866 41.0757C81.5292 42.4183 81.5256 44.5841 80.1891 45.9064L80.1866 45.9089L47.1834 78.9121C45.8408 80.2547 43.675 80.2511 42.3527 78.9145L42.3502 78.9121L38.5813 75.1432C37.2283 73.7902 37.2551 71.5793 38.6391 70.252C38.6392 70.2519 38.6393 70.2518 38.6394 70.2516L59.0951 50.7636L60.2749 49.6396H58.6455H9.85376C7.95587 49.6396 6.43121 48.115 6.43121 46.2171V40.7845C6.43121 38.8866 7.95587 37.3619 9.85376 37.3619H58.6455H60.2749L59.0951 36.238L38.6379 16.7485L38.637 16.7476C37.2388 15.4208 37.2121 13.2133 38.5789 11.8608Z" stroke="#E8AD0B" stroke-width="1.30383"/>
+    </svg>
+   </h1>
+  </section>
+  <div class="page-holder">
+   <div class="icon-left">
+    <img src="{{ drupal_url(active_theme_path() ~ '/images/img10.png', {absolute: true}) }}" alt=""/>
+   </div>
+   <div class="icon-right-bottom">
+    <img src="{{ drupal_url(active_theme_path() ~ '/images/img3.png', {absolute: true}) }}" alt=""/>
+   </div>
+   <div class="container" >
+    <div class="container-holder">
+     <div class="alert alert-warning alert-dismissible fade show" role="alert">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" class="bi bi-exclamation-triangle-fill flex-shrink-0 me-2" viewbox="0 0 16 16" role="img" aria-label="Warning:">
+       <path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
+      </svg>
+      Your standing is currently.
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+       <span class="icon-cross"></span>
+      </button>
+     </div>
+     <div class="paid-through">
+      <p>
+       You are paid through the
+       <strong>
+        {% set quarter = balance.paid_through_quarter %}
+
+        {% if quarter == 1 %}{{quarter}}st
+         {% elseif quarter == 2 %}{{quarter}}nd
+         {% elseif quarter == 3 %}{{quarter}}rd
+         {% else %}{{quarter}}th
+        {% endif %}
+
+        Quarter of
+        <strong>{{balance.paid_through_year}}.</strong>
+       </p>
+      </p>
+     </div>
+     <form class="billing-form">
+      <div class="row">
+       <div class="col-md-7">
+        <div class="billing-summary">
+         <h2>Billing Summary</h2>
+         <table class="billing-summary-table">
+          <tbody>
+           <tr>
+            <td>Reinstatement Fees</td>
+            <td class="medium">${{balance.reinstfees_bal}}</td>
+           </tr>
+           <tr>
+            <td>Membership Dues Q4 2022</td>
+            <td class="medium">${{balance.next_dues4_quarters}}</td>
+            {# <td class="medium">$243.00</td> #}
+           </tr>
+           <tr>
+            <td>Membership Dues Q1 2023</td>
+            <td class="medium">${{balance.next_dues1_quarter}}</td>
+            {# <td class="medium">$248.00</td> #}
+           </tr>
+           <tr>
+            <td>Declined Payment Fees</td>
+            <td class="medium">${{balance.reinstfees_bal}}</td>
+            {# <td class="medium">$15.00</td> #}
+           </tr>
+           <tr>
+            <td>Day Fines ({{balance.day_fine_days}}
+             days)</td>
+            <td class="medium">${{balance.day_fine_amount}}</td>
+           </tr>
+           <tr>
+            <td>CREDIT: Deposit Balance</td>
+            <td class="medium">${{balance.deposits_bal}}</td>
+           </tr>
+           <tr>
+            <td>CREDIT: Holding Funds</td>
+            <td class="medium">${{balance.holdingfund_bal}}</td>
+           </tr>
+           <tr>
+            <td>
+             PENDING DUES
+             <div class="radio-holder">
+              <input type="radio" name="billing-summary" id="none"/>
+              <label for="none">None</label>
+             </div>
+            </td>
+            <td class="medium">${{balance.reinstfees_bal}}</td>
+            {# <td class="medium">$0.00</td> #}
+           </tr>
+          </tbody>
+          <tfoot>
+           <tr>
+            <td>
+             <strong>Sub Total</strong>
+            </td>
+            <td>
+             <strong>${{balance.deferral_total}}</strong>
+             {# <strong>$559.25</strong> #}
+            </td>
+           </tr>
+           <tr>
+            <td>Processing Fee</td>
+            <td>Enter payment method to calculate</td>
+           </tr>
+           <tr>
+            <td>
+             <strong>Total Payment</strong>
+            </td>
+            <td>
+             <strong>Enter payment method to calculate</strong>
+            </td>
+           </tr>
+          </tfoot>
+         </table>
+         <div class="text">
+          <p>
+           <strong>Payment Processing:</strong>
+           Total payment
+                                                                        include $1.95 debit card fee or 2.90% for credit
+                                                                        card payments. Payments received after 5:00PM
+                                                                        processed on the next business day.
+          </p>
+         </div>
+        </div>
+       </div>
+       <div class="col-md-5">
+        <div class="form-area">
+         <fieldset>
+          <h3>Payment Card</h3>
+          <div class="row">
+           <div class="col-12">
+            <div class="field">
+             <input type="text" placeholder="Card Number"/>
+             <svg class="credit-card" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none">
+              <path d="M3 10H21M7 15H7.01M11 15H13M3 8C3 7.20435 3.31607 6.44129 3.87868 5.87868C4.44129 5.31607 5.20435 5 6 5H18C18.7956 5 19.5587 5.31607 20.1213 5.87868C20.6839 6.44129 21 7.20435 21 8V16C21 16.7956 20.6839 17.5587 20.1213 18.1213C19.5587 18.6839 18.7956 19 18 19H6C5.20435 19 4.44129 18.6839 3.87868 18.1213C3.31607 17.5587 3 16.7956 3 16V8Z" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+             </svg>
+             <div class="invalid">
+              Not a valid card number
+             </div>
+            </div>
+           </div>
+          </div>
+          <div class="row justify-content-between">
+           <div class="col-4 col-xl-3">
+            <div class="field">
+             <input type="text" placeholder="MM"/>
+             <div class="invalid">Not a valid MM</div>
+            </div>
+           </div>
+           <div class="col-4 col-xl-3">
+            <div class="field">
+             <input type="text" placeholder="YY"/>
+             <div class="invalid">Not a valid YY</div>
+            </div>
+           </div>
+           <div class="col-4 col-xl-5">
+            <div class="field">
+             <input type="text" placeholder="CVV"/>
+             <div class="invalid">Not a valid CVV</div>
+            </div>
+           </div>
+          </div>
+          <div class="row">
+           <div class="col-12">
+            <div class="field">
+             <input type="text" placeholder="Name on Card"/>
+             <div class="invalid">Not a valid Name</div>
+            </div>
+           </div>
+          </div>
+         </fieldset>
+         <fieldset>
+          <h3>Billing Address</h3>
+          <div class="row">
+           <div class="col-12">
+            <div class="field">
+             <input type="text" placeholder="Address Line 1"/>
+            </div>
+           </div>
+          </div>
+          <div class="row">
+           <div class="col-12">
+            <div class="field">
+             <input type="text" placeholder="Address Line 2"/>
+            </div>
+           </div>
+          </div>
+          <div class="row justify-content-between">
+           <div class="col-5">
+            <div class="field">
+             <input type="text" placeholder="City"/>
+            </div>
+           </div>
+           <div class="col-4">
+            <div class="field">
+             <input type="text" placeholder="State"/>
+            </div>
+           </div>
+           <div class="col-3">
+            <div class="field">
+             <input type="text" placeholder="Zip"/>
+            </div>
+           </div>
+          </div>
+          <div class="row">
+           <div class="col-12">
+            <div class="field">
+             <input type="text" placeholder="Country"/>
+            </div>
+           </div>
+          </div>
+         </fieldset>
+         <fieldset>
+          <h3>Contact Information</h3>
+          <div class="row">
+           <div class="col-12">
+            <div class="field">
+             <input type="email" placeholder="Email"/>
+            </div>
+           </div>
+          </div>
+          <div class="row">
+           <div class="col-12">
+            <div class="field">
+             <input type="tel" placeholder="Phone Number"/>
+            </div>
+           </div>
+          </div>
+         </fieldset>
+         <div class="text-end">
+          <button class="button" type="submit">
+           Submit payment
+          </button>
+         </div>
+        </div>
+       </div>
+      </div>
+     </form>
+    </div>
+   </div>
+  </div>
+ </div>
+</main>
