@@ -15,9 +15,10 @@ bundle: document
 mode: default
 content:
   field_media_document:
-    type: file_url_plain
+    type: file_default
     label: hidden
-    settings: {  }
+    settings:
+      use_description_as_link_text: true
     third_party_settings: {  }
     weight: 1
     region: content

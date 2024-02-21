@@ -7,3 +7,8 @@ services:
     arguments: ['@local44_user_directory.member_api']
     tags:
       - { name: paramconverter }
+
+  local44_user_directory.twig_extension:
+    class: Drupal\local44_user_directory\Local44UserDirectoryTwigExtension
+    tags:
+      - { name: twig.extension }
