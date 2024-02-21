@@ -105,12 +105,17 @@
 </article> #}
 
 <div class="img">
-  {{ content.field_reel_image}}
-
+  {% set media_entity = content.field_reel_pdf .0['#media'] %}
+  {% set pdf_url = file_url(media_entity.field_media_document.entity.fileuri) %}
+  {% if pdf_url %}
+    <a href="{{ pdf_url }}" target="_blank">
+      {{ content.field_reel_image }}
+    </a>
+  {% else %}
+    {{ content.field_reel_image }}
+  {% endif %}
 </div>
-<h2>{{ label}}</h2>
-
-
+<h2>{{ label }}</h2>
 
 
 

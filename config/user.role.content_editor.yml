@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - node.type.article
+    - node.type.event
     - node.type.news
     - node.type.page
     - taxonomy.vocabulary.tags
@@ -32,19 +33,25 @@ permissions:
   - 'access tour'
   - 'administer url aliases'
   - 'create article content'
+  - 'create event content'
   - 'create page content'
   - 'create terms in tags'
   - 'create url aliases'
+  - 'delete any event content'
   - 'delete any news content'
   - 'delete article revisions'
+  - 'delete event revisions'
   - 'delete own article content'
+  - 'delete own event content'
   - 'delete own files'
   - 'delete own news content'
   - 'delete own page content'
   - 'delete page revisions'
+  - 'edit any event content'
   - 'edit any news content'
   - 'edit own article content'
   - 'edit own comments'
+  - 'edit own event content'
   - 'edit own news content'
   - 'edit own page content'
   - 'edit terms in tags'
