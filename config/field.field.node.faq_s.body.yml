@@ -1,0 +1,24 @@
+uuid: e50560a6-d103-4647-a23a-b49608723bde
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - node.type.faq_s
+  module:
+    - text
+id: node.faq_s.body
+field_name: body
+entity_type: node
+bundle: faq_s
+label: Body
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: true
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary
