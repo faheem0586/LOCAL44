@@ -227,15 +227,21 @@ function local44_preprocess_node(&$variables){
  switch($node->getType()) {
   case 'committee':
     $name = 'views_block:committees-block_1';
-   break;
-  case 'faq_s':
-       $name = 'views_block:faq_s-block_1';
     break;
-    case 'in_memory_of' :
-      $name = 'views_block:in_memory_of-block_1' ;
-
+  case 'faq_s':
+    $name = 'views_block:faq_s-block_1';
+    break;
+  case 'in_memory_of' :
+    $name = 'views_block:in_memory_of-block_1' ;
+    break;
   case 'jurisdictional':
-       $name = 'views_block:jurisdictional-block_1';
+    $name = 'views_block:jurisdictional-block_1';
+    break;
+  case 'news':
+    $name = 'views_block:news-block_1';
+    break;
+  case 'event':
+    $name = 'views_block:events-block_1';
     break;
  }
  if ($name) {
