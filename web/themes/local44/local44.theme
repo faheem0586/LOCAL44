@@ -86,8 +86,8 @@ function local44_is_general_page() {
       'craft',
       'committee',
       'faq_s',
-      'jurisdictional',
       'in_memory_of',
+      'jurisdictional',
     ])) {
       return FALSE;
     }
@@ -258,18 +258,15 @@ function local44_preprocess_node(&$variables) {
       $name = 'views_block:events-block_1';
       break;
   }
-
   if ($name) {
     $paragraph_ids = \Drupal::entityQuery('paragraph')
       ->condition('type', 'pull_content')
       ->condition('field_block', $name)
       ->accessCheck(FALSE)
       ->execute();
-
     if (empty($paragraph_ids)) {
       return;
     }
-
     $node_ids = \Drupal::entityQuery('node')
       ->condition('type', 'landing_page')
       ->condition('field_section', $paragraph_ids, 'IN')
@@ -289,8 +286,10 @@ function local44_preprocess_node(&$variables) {
             $variables['landing_page_title'] = $landing_node->label();
             break;
           }
+
         }
       }
+
     }
   }
 }
