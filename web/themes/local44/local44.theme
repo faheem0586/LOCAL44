@@ -72,7 +72,7 @@ function local44_is_general_page() {
  // Return false if it's "landing_page", "news", or "event" page.
  if ($node = \Drupal::routeMatch()->getParameter('node')) {
    $node_type = $node->getType();
-   if (in_array($node_type, ['news', 'event', 'landing_page', 'craft', 'committee', 'faq_s', 'in_memory_of' ,'jurisdictional'])) {
+   if (in_array($node_type, ['news', 'event', 'landing_page', 'craft', 'committee', 'faq_s' , 'jurisdictional', 'in_memory_of'])) {
      return FALSE;
    }
  }
@@ -220,55 +220,59 @@ function local44_preprocess_block__system_menu_block__account(&$variables) {
  */
 function local44_preprocess_node(&$variables){
   if ($variables['view_mode'] != 'full') {
-    return ;
+    return;
   }
+
   $name = NULL;
- $node = $variables['node'];
- switch($node->getType()) {
-  case 'committee':
-    $name = 'views_block:committees-block_1';
-   break;
-  case 'faq_s':
-       $name = 'views_block:faq_s-block_1';
-    break;
-    case 'in_memory_of' :
-      $name = 'views_block:in_memory_of-block_1' ;
+  $node = $variables['node'];
 
-  case 'jurisdictional':
-       $name = 'views_block:jurisdictional-block_1';
-    break;
- }
- if ($name) {
-     $paragraph_ids = \Drupal::entityQuery('paragraph')
-  ->condition('type', 'pull_content')
-  ->condition('field_block', $name)
-  ->accessCheck(FALSE)
-  ->execute();
-  if (empty($paragraph_ids)) {
-    return ;
+  switch($node->getType()) {
+    case 'committee':
+      $name = 'views_block:committees-block_1';
+      break;
+    case 'faq_s':
+      $name = 'views_block:faq_s-block_1';
+      break;
+    case 'jurisdictional':
+      $name = 'views_block:jurisdictional-block_1';
+      break;
+    case 'in_memory_of':
+      $name = 'views_block:in_memory_of-block_1';
+      break;
   }
+
+  if ($name) {
+    $paragraph_ids = \Drupal::entityQuery('paragraph')
+      ->condition('type', 'pull_content')
+      ->condition('field_block', $name)
+      ->accessCheck(FALSE)
+      ->execute();
+
+    if (empty($paragraph_ids)) {
+      return;
+    }
+
     $node_ids = \Drupal::entityQuery('node')
-  ->condition('type', 'landing_page')
-  ->condition('field_section', $paragraph_ids, 'IN')
-  ->accessCheck(FALSE)
-  ->execute();
+      ->condition('type', 'landing_page')
+      ->condition('field_section', $paragraph_ids, 'IN')
+      ->accessCheck(FALSE)
+      ->execute();
 
-  if (!empty($node_ids)) {
-    $landing_nodes = Node::loadMultiple($node_ids);
-     if ($landing_node = reset($landing_nodes)) {
-         $field_sections = $landing_node->get('field_section')->referencedEntities();
-         foreach($field_sections as $field_section) {
+    if (!empty($node_ids)) {
+      $landing_nodes = Node::loadMultiple($node_ids);
+      if ($landing_node = reset($landing_nodes)) {
+        $field_sections = $landing_node->get('field_section')->referencedEntities();
+        foreach ($field_sections as $field_section) {
           if ($field_section->getType() == 'hero') {
-             $hero_image = $field_section->get('field_image');
-             $variables['hero_image_url'] = $hero_image->entity->field_media_image->entity->createFileUrl(FALSE);
-             $variables['landing_page_url'] = $landing_node->toUrl()->toString();
-             $variables['landing_page_title'] = $landing_node->label();
-             break ;
+            $hero_image = $field_section->get('field_image');
+            $variables['hero_image_url'] = $hero_image->entity->field_media_image->entity->createFileUrl(FALSE);
+            $variables['landing_page_url'] = $landing_node->toUrl()->toString();
+            $variables['landing_page_title'] = $landing_node->label();
+            break;
           }
-
-         }
-     }
-
+        }
+      }
+    }
   }
- }
 }
+
