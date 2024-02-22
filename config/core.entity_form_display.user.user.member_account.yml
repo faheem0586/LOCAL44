@@ -51,8 +51,7 @@ third_party_settings:
       children: 
         - field_member_id
         - account 
-        - user_picture
-        - field_member_id
+        - user_picture 
         - account
       label: Tabs
       region: hidden
