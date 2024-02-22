@@ -1,86 +1,114 @@
-<section class="section banner" style="background: url('../assets/img/bg-edit-profile-banner.jpg') center bottom/cover no-repeat var(--blue-primary)">
- <h1 class="section-heading">
-  My Profile
-  <svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewbox="0 0 200 200" fill="none">
-   <path d="M87.9692 27.199L87.9747 27.1935L96.6466 18.5216C99.7358 15.4324 104.719 15.4406 107.762 18.5159L107.768 18.5219L183.705 94.42C183.705 94.4201 183.705 94.4202 183.705 94.4203C186.794 97.5096 186.786 102.493 183.711 105.535L183.705 105.541L107.767 181.478C104.678 184.568 99.6949 184.559 96.6523 181.484L96.6466 181.478L87.9747 172.807C84.8615 169.693 84.9231 164.606 88.108 161.552C88.1081 161.552 88.1083 161.552 88.1084 161.552L135.175 116.711L137.89 114.125H134.141H21.875C17.5081 114.125 14 110.617 14 106.25V93.75C14 89.3831 17.5081 85.875 21.875 85.875H134.141H137.89L135.175 83.289L88.105 38.4452L88.1029 38.4432C84.8857 35.3902 84.8243 30.3111 87.9692 27.199Z" stroke="#E8AD0B" stroke-width="3"></path>
-  </svg>
- </h1>
-</section>
-<div class="page-holder">
- <div class="icon-left">
-  <img src="images/img10.png" alt="">
- </div>
- <div class="container">
-<div class="container-holder">
-<div class = "personal-info">
+<div class="edit-profile-page">
+ <section class="section banner" style="background: url('{{ file_url('modules/custom/local44_user_directory/assets/img/bg-edit-profile-banner.jpg') }}') center bottom/cover no-repeat var(--blue-primary)">
+  <h1 class="section-heading">
+   My Profile
+   <svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewbox="0 0 200 200" fill="none">
+    <path d="M87.9692 27.199L87.9747 27.1935L96.6466 18.5216C99.7358 15.4324 104.719 15.4406 107.762 18.5159L107.768 18.5219L183.705 94.42C183.705 94.4201 183.705 94.4202 183.705 94.4203C186.794 97.5096 186.786 102.493 183.711 105.535L183.705 105.541L107.767 181.478C104.678 184.568 99.6949 184.559 96.6523 181.484L96.6466 181.478L87.9747 172.807C84.8615 169.693 84.9231 164.606 88.108 161.552C88.1081 161.552 88.1083 161.552 88.1084 161.552L135.175 116.711L137.89 114.125H134.141H21.875C17.5081 114.125 14 110.617 14 106.25V93.75C14 89.3831 17.5081 85.875 21.875 85.875H134.141H137.89L135.175 83.289L88.105 38.4452L88.1029 38.4432C84.8857 35.3902 84.8243 30.3111 87.9692 27.199Z" stroke="#E8AD0B" stroke-width="3"></path>
+   </svg>
+  </h1>
+ </section>
+ <div class="page-holder">
+  <div class="icon-left">
+   <img src="{{ drupal_url(active_theme_path() ~ '/images/img10.png', {absolute: true}) }}" alt="">
+  </div>
+  <div class="container">
+   <div class="container-holder">
+    <div class="personal-info">
 
-   <div class="note-text">
-    <p>
-     <strong>Please Note:</strong>
-     some fields are read-only --
-                                                                                                         you cannot change them. If one of these fields is incorrect,
-                                                                                                         please contact the local office at (818) 769-2500 to have
-                                                                                                         the information corrected.
-    </p>
-   </div>
-   <ul class="nav nav-tabs" id="myTab" role="tablist">
-    <li class="nav-item" role="presentation">
-     <button class="nav-link active" id="information-tab" data-bs-toggle="tab" data-bs-target="#information-tab-pane" type="button" role="tab" aria-controls="information-tab-pane" aria-selected="false" tabindex="-1">
-      My Information
-     </button>
-    </li>
-    <li class="nav-item" role="presentation">
-     <button class="nav-link " id="security-tab" data-bs-toggle="tab" data-bs-target="#security-tab-pane" type="button" role="tab" aria-controls="security-tab-pane" aria-selected="true">
-      Security
-     </button>
-    </li>
-    <li class="nav-item" role="presentation">
-     <button class="nav-link" id="union-card-tab" data-bs-toggle="tab" data-bs-target="#union-card-tab-pane" type="button" role="tab" aria-controls="union-card-tab-pane" aria-selected="false" tabindex="-1">
-      Union Card
-     </button>
-    </li>
-    <li class="nav-item" role="presentation">
-     <button class="nav-link" id="time-language-tab" data-bs-toggle="tab" data-bs-target="#time-language-tab-pane" type="button" role="tab" aria-controls="time-language-tab-pane" aria-selected="false" tabindex="-1">
-      Time zone &amp; Language
-     </button>
-    </li>
-    <li class="nav-item" role="presentation">
-     <button class="nav-link" id="resume-tab" data-bs-toggle="tab" data-bs-target="#resume-tab-pane" type="button" role="tab" aria-controls="resume-tab-pane" aria-selected="false" tabindex="-1">
-      Resume
-     </button>
-    </li>
-    <li class="nav-item" role="presentation">
-     <button class="nav-link" id="work-experience-tab" data-bs-toggle="tab" data-bs-target="#work-experience-tab-pane" type="button" role="tab" aria-controls="work-experience-tab-pane" aria-selected="false" tabindex="-1">
-      Work Experience
-     </button>
-    </li>
-   </ul>
-   <div class="tab-content" id="myTabContent">
+     <div class="note-text">
+      <p>
+       <strong>Please Note:</strong>
+       some fields are read-only -- you cannot change them. If one of these fields is incorrect, please contact the local office at (818) 769-2500 to have the information corrected.
+      </p>
 
-   <div class="tab-pane active show fade" id="information-tab-pane" role="tabpanel" aria-labelledby="information-tab" tabindex="0">
-     {{ my_info_form }}
+      <ul class="list">
+
+       <li>
+        <strong>{{'First Name'}}:</strong>
+        {{ member.getFirstName ?? 'NA'}}
+
+        {# {{kint(member)}} #}
+       </li>
+
+       <li>
+        <strong>{{'Middle Name'}}:</strong>
+        {{ member.middle_name ?? 'NA'}}
+       </li>
+
+       <li>
+        <strong>{{'Last Name'}}:</strong>
+        {{ member.getLastName ?? 'NA'}}
+       </li>
+
+       <li>
+        <strong>{{'Primary Craft'}}:</strong>
+        {{ member.getCraft ?? 'NA'}}
+       </li>
+
+       <li>
+        <strong>{{'Union Card Number'}}:</strong>
+        {{ member.getUnionCardNumber ?? 'NA'}}
+       </li>
+
+       <li>
+        <strong>{{'Membership Standing'}}
+        </strong>
+        {{ member.getMembershipStanding ?? 'NA'}}
+       </li>
+
+       <li>
+        <strong>{{'Last 4 SSN Digits'}}:</strong>
+        {{ member.getLast4ssnDigits ?? 'NA'}}
+       </li>
+
+       <li>
+        <strong>{{'Membership Type'}}:</strong>
+        {{ member.getMembershipType ?? 'NA'}}
+       </li>
+
+      </ul>
+     </div>
+     <ul class="nav nav-tabs" id="myTab" role="tablist">
+      <li class="nav-item" role="presentation">
+       <button class="nav-link active" id="information-tab" data-bs-toggle="tab" data-bs-target="#information-tab-pane" type="button" role="tab" aria-controls="information-tab-pane" aria-selected="false" tabindex="-1">
+        My Information
+       </button>
+      </li>
+      <li class="nav-item" role="presentation">
+       <button class="nav-link " id="security-tab" data-bs-toggle="tab" data-bs-target="#security-tab-pane" type="button" role="tab" aria-controls="security-tab-pane" aria-selected="true">
+        Settings
+       </button>
+      </li>
+      <li class="nav-item" role="presentation">
+       <button class="nav-link" id="resume-tab" data-bs-toggle="tab" data-bs-target="#resume-tab-pane" type="button" role="tab" aria-controls="resume-tab-pane" aria-selected="false" tabindex="-1">
+        Resume
+       </button>
+      </li>
+      <li class="nav-item" role="presentation">
+       <button class="nav-link" id="work-experience-tab" data-bs-toggle="tab" data-bs-target="#work-experience-tab-pane" type="button" role="tab" aria-controls="work-experience-tab-pane" aria-selected="false" tabindex="-1">
+        Work Experience
+       </button>
+      </li>
+     </ul>
+     <div class="tab-content" id="myTabContent">
+
+      <div class="tab-pane active show fade" id="information-tab-pane" role="tabpanel" aria-labelledby="information-tab" tabindex="0">
+       {{ my_info_form }}
+      </div>
+
+      <div class="tab-pane fade " id="security-tab-pane" role="tabpanel" aria-labelledby="security-tab" tabindex="0">
+       {{ security_form }}
+      </div>
+
+      <div class="tab-pane fade" id="resume-tab-pane" role="tabpanel" aria-labelledby="resume-tab" tabindex="0">
+       {{ resume_form }}
+      </div>
+
+      <div class="tab-pane fade" id="work-experience-tab-pane" role="tabpanel" aria-labelledby="work-experience-tab" tabindex="0">
+       {{ work_experience_form }}
+      </div>
+     </div>
     </div>
-
-    <div class="tab-pane fade " id="security-tab-pane" role="tabpanel" aria-labelledby="security-tab" tabindex="0">
-     {{ security_form }}
-    </div>
-
-    <div class="tab-pane fade" id="union-card-tab-pane" role="tabpanel" aria-labelledby="union-card-tab" tabindex="0">
-     {{ union_card_form }}
-    </div>
-
-    <div class="tab-pane fade" id="time-language-tab-pane" role="tabpanel" aria-labelledby="time-language-tab" tabindex="0">
-     {{ time_language_form }}
-    </div>
-
-    <div class="tab-pane fade" id="resume-tab-pane" role="tabpanel" aria-labelledby="resume-tab" tabindex="0">
-     {{ resume_form }}
-    </div>
-
-    <div class="tab-pane fade" id="work-experience-tab-pane" role="tabpanel" aria-labelledby="work-experience-tab" tabindex="0">
-     {{ work_experience_form }}
-    </div>
-</div>
    </div>
   </div>
 
