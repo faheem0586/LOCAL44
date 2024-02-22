@@ -5,8 +5,8 @@ dependencies:
   config:
     - core.entity_view_mode.node.short_teaser
     - node.type.committee
-    - system.menu.main
     - user.role.administrator
+    - user.role.anonymous
     - user.role.authenticated
     - user.role.content_editor
     - user.role.member
@@ -126,6 +126,7 @@ display:
         options:
           role:
             member: member
+            anonymous: anonymous
             authenticated: authenticated
             content_editor: content_editor
             administrator: administrator
@@ -228,7 +229,7 @@ display:
       display_extenders: {  }
       path: committees
       menu:
-        type: normal
+        type: none
         title: Committees
         description: ''
         weight: 0
