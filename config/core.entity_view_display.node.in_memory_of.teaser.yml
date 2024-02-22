@@ -1,0 +1,36 @@
+uuid: 2036bb84-0b61-4199-8e59-558403ec995a
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.in_memory_of.body
+    - field.field.node.in_memory_of.field_domain_access
+    - field.field.node.in_memory_of.field_domain_all_affiliates
+    - field.field.node.in_memory_of.field_domain_source
+    - node.type.in_memory_of
+  module:
+    - text
+    - user
+id: node.in_memory_of.teaser
+targetEntityType: node
+bundle: in_memory_of
+mode: teaser
+content:
+  body:
+    type: text_summary_or_trimmed
+    label: hidden
+    settings:
+      trim_length: 600
+    third_party_settings: {  }
+    weight: 101
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_domain_access: true
+  field_domain_all_affiliates: true
+  field_domain_source: true

@@ -1,0 +1,18 @@
+uuid: 43d5e3c1-87a8-4666-8d54-7772efe8cbea
+langcode: en
+status: true
+dependencies:
+  module:
+    - menu_ui
+third_party_settings:
+  menu_ui:
+    available_menus:
+      - main
+    parent: 'main:'
+name: "FAQ's"
+type: faq_s
+description: ''
+help: ''
+new_revision: true
+preview_mode: 1
+display_submitted: true
