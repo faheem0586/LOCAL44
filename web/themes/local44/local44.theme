@@ -72,7 +72,7 @@ function local44_is_general_page() {
  // Return false if it's "landing_page", "news", or "event" page.
  if ($node = \Drupal::routeMatch()->getParameter('node')) {
    $node_type = $node->getType();
-   if (in_array($node_type, ['news', 'event', 'landing_page', 'craft', 'committee', 'faq_s', 'in_memory_of'])) {
+   if (in_array($node_type, ['news', 'event', 'landing_page', 'craft', 'committee', 'faq_s', 'in_memory_of' ,'jurisdictional'])) {
      return FALSE;
    }
  }
@@ -228,11 +228,14 @@ function local44_preprocess_node(&$variables){
   case 'committee':
     $name = 'views_block:committees-block_1';
    break;
-   case 'faq_s':
+  case 'faq_s':
        $name = 'views_block:faq_s-block_1';
     break;
     case 'in_memory_of' :
       $name = 'views_block:in_memory_of-block_1' ;
+
+  case 'jurisdictional':
+       $name = 'views_block:jurisdictional-block_1';
     break;
  }
  if ($name) {
@@ -241,6 +244,9 @@ function local44_preprocess_node(&$variables){
   ->condition('field_block', $name)
   ->accessCheck(FALSE)
   ->execute();
+  if (empty($paragraph_ids)) {
+    return ;
+  }
     $node_ids = \Drupal::entityQuery('node')
   ->condition('type', 'landing_page')
   ->condition('field_section', $paragraph_ids, 'IN')

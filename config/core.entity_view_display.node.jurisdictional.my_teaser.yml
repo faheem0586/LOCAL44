@@ -1,0 +1,38 @@
+uuid: 2aa19dd1-1afa-4d49-aa12-4b2aa3e688a5
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.my_teaser
+    - field.field.node.jurisdictional.body
+    - field.field.node.jurisdictional.field_domain_access
+    - field.field.node.jurisdictional.field_domain_all_affiliates
+    - field.field.node.jurisdictional.field_domain_source
+    - field.field.node.jurisdictional.field_pdf_document
+    - node.type.jurisdictional
+  module:
+    - user
+id: node.jurisdictional.my_teaser
+targetEntityType: node
+bundle: jurisdictional
+mode: my_teaser
+content:
+  field_pdf_document:
+    type: entity_reference_entity_view
+    label: above
+    settings:
+      view_mode: default
+      link: false
+    third_party_settings: {  }
+    weight: 12
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  body: true
+  field_domain_access: true
+  field_domain_all_affiliates: true
+  field_domain_source: true
