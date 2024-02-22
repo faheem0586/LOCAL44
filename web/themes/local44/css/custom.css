@@ -137,3 +137,8 @@ ul.local44-menu {
  margin-bottom: 50px;
  padding-top: 0px!important;
 }
+
+.user-logged-in #main {
+padding: 0px 0px !important;
+background: none !important;
+}

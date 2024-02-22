@@ -27,6 +27,7 @@ $route_match = \Drupal::routeMatch();
          '#time_language_form' => $timeLanguageForm,
          '#resume_form' => $resumeForm,
          '#work_experience_form' => $workExperienceForm,
+         '#member' => $member,
       ];
    }
 

@@ -39,6 +39,7 @@ function local44_user_directory_theme($existing, $type, $theme, $path) {
       'time_language_form' => [],
       'resume_form' => [],
       'work_experience_form' => [],
+      'member' => NULL,
      ],
     ],
     'local44_user_directory_member_edit_my_info_form' => [
