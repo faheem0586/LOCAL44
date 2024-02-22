@@ -72,7 +72,7 @@ function local44_is_general_page() {
  // Return false if it's "landing_page", "news", or "event" page.
  if ($node = \Drupal::routeMatch()->getParameter('node')) {
    $node_type = $node->getType();
-   if (in_array($node_type, ['news', 'event', 'landing_page', 'craft', 'committee', 'faq_s'])) {
+   if (in_array($node_type, ['news', 'event', 'landing_page', 'craft', 'committee', 'faq_s' , 'jurisdictional'])) {
      return FALSE;
    }
  }
@@ -228,8 +228,11 @@ function local44_preprocess_node(&$variables){
   case 'committee':
     $name = 'views_block:committees-block_1';
    break;
-   case 'faq_s':
+  case 'faq_s':
        $name = 'views_block:faq_s-block_1';
+    break;
+  case 'jurisdictional':
+       $name = 'views_block:jurisdictional-block_1';
     break;
  }
  if ($name) {
