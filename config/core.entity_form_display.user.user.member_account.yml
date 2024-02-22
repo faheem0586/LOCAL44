@@ -48,10 +48,10 @@ dependencies:
 third_party_settings:
   field_group:
     group_tabs:
-      children: 
+      children:
         - field_member_id
-        - account 
-        - user_picture 
+        - account
+        - user_picture
         - account
       label: Tabs
       region: hidden
@@ -247,7 +247,7 @@ bundle: user
 mode: member_account
 content:
   account:
-    weight: 3 
+    weight: 3
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -260,7 +260,7 @@ content:
     third_party_settings: {  }
   field_name:
     type: string_textfield
-    weight: 0 
+    weight: 0
     region: content
     settings:
       size: 60
