@@ -1,0 +1,36 @@
+uuid: 096efb99-10ee-48df-84c2-4c6e0110a347
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.faq_s.body
+    - field.field.node.faq_s.field_domain_access
+    - field.field.node.faq_s.field_domain_all_affiliates
+    - field.field.node.faq_s.field_domain_source
+    - node.type.faq_s
+  module:
+    - text
+    - user
+id: node.faq_s.teaser
+targetEntityType: node
+bundle: faq_s
+mode: teaser
+content:
+  body:
+    type: text_summary_or_trimmed
+    label: hidden
+    settings:
+      trim_length: 600
+    third_party_settings: {  }
+    weight: 101
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_domain_access: true
+  field_domain_all_affiliates: true
+  field_domain_source: true

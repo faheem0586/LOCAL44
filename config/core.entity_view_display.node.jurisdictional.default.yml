@@ -1,0 +1,44 @@
+uuid: 12bfaec5-608c-4883-9daa-433b100787e6
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.jurisdictional.body
+    - field.field.node.jurisdictional.field_domain_access
+    - field.field.node.jurisdictional.field_domain_all_affiliates
+    - field.field.node.jurisdictional.field_domain_source
+    - field.field.node.jurisdictional.field_pdf_document
+    - node.type.jurisdictional
+  module:
+    - text
+    - user
+id: node.jurisdictional.default
+targetEntityType: node
+bundle: jurisdictional
+mode: default
+content:
+  body:
+    type: text_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_pdf_document:
+    type: entity_reference_entity_view
+    label: above
+    settings:
+      view_mode: default
+      link: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+hidden:
+  field_domain_access: true
+  field_domain_all_affiliates: true
+  field_domain_source: true
