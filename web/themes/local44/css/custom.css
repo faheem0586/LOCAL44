@@ -142,3 +142,15 @@ ul.local44-menu {
 padding: 0px 0px !important;
 background: none !important;
 }
+
+.committees-page:last-child {
+  padding-bottom: 100px !important;
+}
+
+.committees-list:last-child {
+  padding: 0px 0px !important;
+}
+
+.committees-page {
+  padding-bottom: 0px;
+}
