@@ -16,20 +16,19 @@ use Drupal\node\Entity\Node;
  */
 function local44_preprocess_html(array &$variables) {
   $user_edit = \Drupal::routeMatch()->getParameter('member');
-  if ($user_edit){
-  $variables['attributes']['class'][]  = 'edit-profile-page';
+  if ($user_edit) {
+    $variables['attributes']['class'][] = 'edit-profile-page';
   }
 
-  if(Local44Helper::isMyDomain()) {
-    $variables['attributes']['class'][]  = 'my-domain-page';
+  if (Local44Helper::isMyDomain()) {
+    $variables['attributes']['class'][] = 'my-domain-page';
   }
 }
 
 /**
  * Implements hook_preprocessor_page().
  */
-function local44_preprocess_page(array &$variables)
-{
+function local44_preprocess_page(array &$variables) {
   $variables['site_slogan'] = theme_get_setting('local44_site_slogan');
   $variables['company_address'] = theme_get_setting('local44_company_address');
   $variables['company_phone'] = theme_get_setting('local44_company_phone');
@@ -42,49 +41,65 @@ function local44_preprocess_page(array &$variables)
   // Add page title variable.
   $request = \Drupal::request();
   $route_match = \Drupal::routeMatch();
-  $variables['title'] = \Drupal::service('title_resolver')->getTitle($request, $route_match->getRouteObject());
+  $variables['title'] = \Drupal::service('title_resolver')
+    ->getTitle($request, $route_match->getRouteObject());
 }
 
 /**
  * Implements hook_theme_suggestions_page().
  */
 function local44_theme_suggestions_page_alter(array &$suggestions, array $variables) {
- if (Local44Helper::isMyDomain() && Drupal::currentUser()->isAnonymous() && Drupal::routeMatch()->getRouteName() == 'user.login') {
-  $suggestions[] = 'page__my__user__login';
- }
+  if (Local44Helper::isMyDomain() && Drupal::currentUser()
+      ->isAnonymous() && Drupal::routeMatch()->getRouteName() == 'user.login') {
+    $suggestions[] = 'page__my__user__login';
+  }
 }
 
 /**
  * Check if it's a general page or not.
  */
 function local44_is_general_page() {
- // Return false if it's the front page.
- if (\Drupal::service('path.matcher')->isFrontPage()) {
-  return FALSE;
- }
+  // Return false if it's the front page.
+  if (\Drupal::service('path.matcher')->isFrontPage()) {
+    return FALSE;
+  }
 
- // Return false if it's the user page.
- $route_name = \Drupal::routeMatch()->getRouteName();
- if (in_array($route_name, ['entity.user.canonical', 'local44_domain.my', 'local44_user_directory.member_edit', 'local44_user_directory.member_view', 'local44_payment.pay_bill'])) {
-  return FALSE;
- }
+  // Return false if it's the user page.
+  $route_name = \Drupal::routeMatch()->getRouteName();
+  if (in_array($route_name, [
+    'entity.user.canonical',
+    'local44_domain.my',
+    'local44_user_directory.member_edit',
+    'local44_user_directory.member_view',
+    'local44_payment.pay_bill',
+  ])) {
+    return FALSE;
+  }
 
- // Return false if it's "landing_page", "news", or "event" page.
- if ($node = \Drupal::routeMatch()->getParameter('node')) {
-   $node_type = $node->getType();
-   if (in_array($node_type, ['news', 'event', 'landing_page', 'craft', 'committee', 'faq_s', 'in_memory_of' ,'jurisdictional'])) {
-     return FALSE;
-   }
- }
- return TRUE;
+  // Return false if it's "landing_page", "news", or "event" page.
+  if ($node = \Drupal::routeMatch()->getParameter('node')) {
+    $node_type = $node->getType();
+    if (in_array($node_type, [
+      'news',
+      'event',
+      'landing_page',
+      'craft',
+      'committee',
+      'faq_s',
+      'in_memory_of',
+      'jurisdictional',
+    ])) {
+      return FALSE;
+    }
+  }
+  return TRUE;
 }
 
 
 /**
  * Implements hook_preprocess_image_widget().
  */
-function local44_preprocess_image_widget(array &$variables)
-{
+function local44_preprocess_image_widget(array &$variables) {
   $data = &$variables['data'];
 
   // This prevents image widget templates from rendering preview container HTML
@@ -99,27 +114,26 @@ function local44_preprocess_image_widget(array &$variables)
 /**
  *Implements hook_theme().
  */
-function local44_theme($existing, $type, $theme, $path)
-{
+function local44_theme($existing, $type, $theme, $path) {
   return [
     'local44_user_login_form' => [
       'render element' => 'form',
       'template' => 'local44-user-login-form',
-      'path' => $path . '/templates/form'
+      'path' => $path . '/templates/form',
     ],
     'local44_user_dropdown_login_form' => [
       'render element' => 'form',
       'template' => 'local44-user-dropdown-login-form',
-      'path' => $path . '/templates/form'
+      'path' => $path . '/templates/form',
     ],
     'local44_search_form' => [
       'render element' => 'form',
-      'template' => 'local44-search-form'
+      'template' => 'local44-search-form',
     ],
     'local44_directory_filter_form' => [
       'render element' => 'form',
       'template' => 'local44-directory-filter-form',
-      'path' => $path . '/templates/form'
+      'path' => $path . '/templates/form',
     ],
   ];
 }
@@ -127,8 +141,7 @@ function local44_theme($existing, $type, $theme, $path)
 /**
  * Implements hook_form_alter().
  */
-function local44_form_alter(&$form, FormStateInterface $form_state, $form_id)
-{
+function local44_form_alter(&$form, FormStateInterface $form_state, $form_id) {
   switch ($form_id) {
     case 'user_login_form':
       $form['#theme'] = 'local44_user_login_form';
@@ -186,7 +199,8 @@ function local44_user_login_form_validate(&$form, FormStateInterface $form_state
   $user = user_load_by_name($name);
 
   // Check if the user exists and the password is correct.
-  if ($user && \Drupal::service('password')->check($pass, $user->getPassword())) {
+  if ($user && \Drupal::service('password')
+      ->check($pass, $user->getPassword())) {
     // Successful login, display a success message.
     \Drupal::messenger()->addMessage(t('Login successful'), 'status');
   }
@@ -218,63 +232,64 @@ function local44_preprocess_block__system_menu_block__account(&$variables) {
 /**
  * Implements hook_preprocess_HOOK().
  */
-function local44_preprocess_node(&$variables){
+function local44_preprocess_node(&$variables) {
   if ($variables['view_mode'] != 'full') {
-    return ;
+    return;
   }
   $name = NULL;
- $node = $variables['node'];
- switch($node->getType()) {
-  case 'committee':
-    $name = 'views_block:committees-block_1';
-    break;
-  case 'faq_s':
-    $name = 'views_block:faq_s-block_1';
-    break;
-  case 'in_memory_of' :
-    $name = 'views_block:in_memory_of-block_1' ;
-    break;
-  case 'jurisdictional':
-    $name = 'views_block:jurisdictional-block_1';
-    break;
-  case 'news':
-    $name = 'views_block:news-block_1';
-    break;
-  case 'event':
-    $name = 'views_block:events-block_1';
-    break;
- }
- if ($name) {
-     $paragraph_ids = \Drupal::entityQuery('paragraph')
-  ->condition('type', 'pull_content')
-  ->condition('field_block', $name)
-  ->accessCheck(FALSE)
-  ->execute();
-  if (empty($paragraph_ids)) {
-    return ;
+  $node = $variables['node'];
+  switch ($node->getType()) {
+    case 'committee':
+      $name = 'views_block:committees-block_1';
+      break;
+    case 'faq_s':
+      $name = 'views_block:faq_s-block_1';
+      break;
+    case 'in_memory_of' :
+      $name = 'views_block:in_memory_of-block_1';
+      break;
+    case 'jurisdictional':
+      $name = 'views_block:jurisdictional-block_1';
+      break;
+    case 'news':
+      $name = 'views_block:news-block_1';
+      break;
+    case 'event':
+      $name = 'views_block:events-block_1';
+      break;
   }
+  if ($name) {
+    $paragraph_ids = \Drupal::entityQuery('paragraph')
+      ->condition('type', 'pull_content')
+      ->condition('field_block', $name)
+      ->accessCheck(FALSE)
+      ->execute();
+    if (empty($paragraph_ids)) {
+      return;
+    }
     $node_ids = \Drupal::entityQuery('node')
-  ->condition('type', 'landing_page')
-  ->condition('field_section', $paragraph_ids, 'IN')
-  ->accessCheck(FALSE)
-  ->execute();
+      ->condition('type', 'landing_page')
+      ->condition('field_section', $paragraph_ids, 'IN')
+      ->accessCheck(FALSE)
+      ->execute();
 
-  if (!empty($node_ids)) {
-    $landing_nodes = Node::loadMultiple($node_ids);
-     if ($landing_node = reset($landing_nodes)) {
-         $field_sections = $landing_node->get('field_section')->referencedEntities();
-         foreach($field_sections as $field_section) {
+    if (!empty($node_ids)) {
+      $landing_nodes = Node::loadMultiple($node_ids);
+      if ($landing_node = reset($landing_nodes)) {
+        $field_sections = $landing_node->get('field_section')
+          ->referencedEntities();
+        foreach ($field_sections as $field_section) {
           if ($field_section->getType() == 'hero') {
-             $hero_image = $field_section->get('field_image');
-             $variables['hero_image_url'] = $hero_image->entity->field_media_image->entity->createFileUrl(FALSE);
-             $variables['landing_page_url'] = $landing_node->toUrl()->toString();
-             $variables['landing_page_title'] = $landing_node->label();
-             break ;
+            $hero_image = $field_section->get('field_image');
+            $variables['hero_image_url'] = $hero_image->entity->field_media_image->entity->createFileUrl(FALSE);
+            $variables['landing_page_url'] = $landing_node->toUrl()->toString();
+            $variables['landing_page_title'] = $landing_node->label();
+            break;
           }
 
-         }
-     }
+        }
+      }
 
+    }
   }
- }
 }
