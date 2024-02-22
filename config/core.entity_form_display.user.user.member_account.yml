@@ -48,14 +48,16 @@ dependencies:
 third_party_settings:
   field_group:
     group_tabs:
-      children:
+      children: 
+        - field_member_id
+        - account 
+        - user_picture
         - field_member_id
         - account
-        - user_picture
       label: Tabs
       region: hidden
       parent_name: ''
-      weight: 5
+      weight: 4
       format_type: tabs
       format_settings:
         classes: ''
@@ -88,7 +90,6 @@ third_party_settings:
         - contact
         - simplenews
         - language
-        - timezone
       label: Settings
       region: hidden
       parent_name: ''
@@ -247,7 +248,27 @@ bundle: user
 mode: member_account
 content:
   account:
-    weight: 3
+    weight: 3 
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_member_id:
+    type: number
+    weight: 2
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_name:
+    type: string_textfield
+    weight: 0 
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  timezone:
+    weight: 1
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -312,4 +333,3 @@ hidden:
   language: true
   path: true
   simplenews: true
-  timezone: true
