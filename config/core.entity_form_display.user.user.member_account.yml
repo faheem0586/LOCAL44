@@ -52,10 +52,11 @@ third_party_settings:
         - field_member_id
         - account
         - user_picture
+        - account
       label: Tabs
       region: hidden
       parent_name: ''
-      weight: 5
+      weight: 4
       format_type: tabs
       format_settings:
         classes: ''
@@ -88,7 +89,6 @@ third_party_settings:
         - contact
         - simplenews
         - language
-        - timezone
       label: Settings
       region: hidden
       parent_name: ''
@@ -260,11 +260,16 @@ content:
     third_party_settings: {  }
   field_name:
     type: string_textfield
-    weight: 1
+    weight: 0
     region: content
     settings:
       size: 60
       placeholder: ''
+    third_party_settings: {  }
+  timezone:
+    weight: 1
+    region: content
+    settings: {  }
     third_party_settings: {  }
   user_picture:
     type: image_image
@@ -312,4 +317,3 @@ hidden:
   language: true
   path: true
   simplenews: true
-  timezone: true
