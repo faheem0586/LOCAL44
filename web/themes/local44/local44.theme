@@ -241,6 +241,9 @@ function local44_preprocess_node(&$variables){
   ->condition('field_block', $name)
   ->accessCheck(FALSE)
   ->execute();
+  if (empty($paragraph_ids)) {
+    return ;
+  }
     $node_ids = \Drupal::entityQuery('node')
   ->condition('type', 'landing_page')
   ->condition('field_section', $paragraph_ids, 'IN')
