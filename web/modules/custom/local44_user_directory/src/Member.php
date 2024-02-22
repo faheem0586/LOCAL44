@@ -26,7 +26,10 @@ class Member {
     protected $other_phone;
     protected $pager;
     protected $fax;
-
+    protected $union_card_number;
+    protected $membership_standing;
+    protected $membership_type;
+    protected $last_4ssn_digits;
 
     // Constructor
     public function __construct($data) {
@@ -136,6 +139,22 @@ class Member {
         return $this->fax;
     }
 
+    public function getUnionCardNumber() {
+        return $this->union_card_number;
+    }
+
+    public function getMembershipStanding() {
+        return $this->membership_standing;
+    }
+
+    public function getLast4ssnDigits() {
+     return $this->last_4ssn_digits;
+    }
+
+    public function getMembershipType() {
+        return $this->membership_type;
+    }
+
     // Setter methods for each property
     public function setUserId($user_id) {
         $this->user_id = $user_id;
@@ -224,6 +243,22 @@ class Member {
 
      public function setFax($fax) {
         $this->fax = $fax;
+    }
+
+    public function setUnionCardNumber($union_card_number) {
+        $this->union_card_number = $union_card_number;
+    }
+
+    public function setMembershipStanding($membership_standing) {
+        $this->membership_standing = $membership_standing;
+    }
+
+    public function setLast4ssnDigits($last_4ssn_digits) {
+     $this->last_4ssn_digits = $last_4ssn_digits;
+    }
+
+     public function setMembershipType($membership_type) {
+        $this->membership_type = $membership_type;
     }
 
     public function loadDrupalUser() {

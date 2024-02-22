@@ -35,10 +35,11 @@ function local44_user_directory_theme($existing, $type, $theme, $path) {
      'variables' => [
       'my_info_form' => [],
       'security_form' => [],
-      'union_card_form' => [],
-      'time_language_form' => [],
+      // 'union_card_form' => [],
+      // 'time_language_form' => [],
       'resume_form' => [],
       'work_experience_form' => [],
+      'member' => NULL,
      ],
     ],
     'local44_user_directory_member_edit_my_info_form' => [
@@ -47,12 +48,12 @@ function local44_user_directory_theme($existing, $type, $theme, $path) {
     'local44_user_directory_member_edit_security_form' => [
      'render element' => 'form',
     ],
-    'local44_user_directory_member_edit_union_card_form' => [
-     'render element' => 'form',
-    ],
-    'local44_user_directory_member_edit_time_language_form' => [
-     'render element' => 'form',
-    ],
+    // 'local44_user_directory_member_edit_union_card_form' => [
+    //  'render element' => 'form',
+    // ],
+    // 'local44_user_directory_member_edit_time_language_form' => [
+    //  'render element' => 'form',
+    // ],
     'local44_user_directory_member_edit_resume_form' => [
      'render element' => 'form',
     ],
@@ -61,7 +62,17 @@ function local44_user_directory_theme($existing, $type, $theme, $path) {
     ],
     'local44_user_directory_edit_member_account_form' => [
      'render element' => 'form',
-    ]
+    ],
+    'local44_user_directory_future_projects' => [
+      'variables' => [
+        'items' => [],
+      ],
+    ],
+    'local44_user_directory_current_projects' => [
+      'variables' => [
+        'items' => [],
+      ],
+    ],
   ];
 }
 
