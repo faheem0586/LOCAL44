@@ -3,3 +3,15 @@ local44_misc.user_edit_form:
   weight: -10
   class: Drupal\local44_misc\Plugin\Menu\Local44MiscMenuLink
   menu_name: account
+
+local44_misc.member_view:
+  title: 'View Profile'
+  weight: -10
+  class: Drupal\local44_misc\Plugin\Menu\Local44MiscProfileViewLink
+  menu_name: account
+
+local44_misc.user_update_profile:
+  title: 'Update Profile'
+  weight: -10
+  class: Drupal\local44_misc\Plugin\Menu\Local44MiscMenuLink
+  menu_name: my-quick-links
