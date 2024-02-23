@@ -1,14 +1,14 @@
-uuid: b74eb50f-2fd8-4845-a39b-bb87979579fc
+uuid: 3b13b8a1-63c3-42f6-b57f-0d7c3678ae2d
 langcode: en
 status: true
 dependencies:
   config:
     - field.storage.node.field_domain_access
-    - node.type.in_memory_of
-id: node.in_memory_of.field_domain_access
+    - node.type.memoriam
+id: node.memoriam.field_domain_access
 field_name: field_domain_access
 entity_type: node
-bundle: in_memory_of
+bundle: memoriam
 label: 'Domain Access'
 description: 'Select the affiliate domain(s) for this content'
 required: true

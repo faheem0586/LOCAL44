@@ -1,4 +1,4 @@
-uuid: d3c2db88-44ab-4174-a399-247188353385
+uuid: f4cd5931-d372-4ac6-a7c5-fa400c309417
 langcode: en
 status: true
 dependencies:
@@ -9,8 +9,8 @@ third_party_settings:
     available_menus:
       - main
     parent: 'main:'
-name: 'In Memory Of'
-type: in_memory_of
+name: Memoriam
+type: memoriam
 description: ''
 help: ''
 new_revision: true

@@ -1,19 +1,26 @@
-uuid: 4b20fc19-f450-453b-98aa-ba79db9a444a
+uuid: 532f9219-2fce-4a75-9436-04bea268b689
 langcode: en
 status: true
 dependencies:
   config:
-    - field.field.node.in_memory_of.body
-    - field.field.node.in_memory_of.field_domain_access
-    - field.field.node.in_memory_of.field_domain_all_affiliates
-    - field.field.node.in_memory_of.field_domain_source
-    - node.type.in_memory_of
+    - field.field.node.memoriam.body
+    - field.field.node.memoriam.field_born_date
+    - field.field.node.memoriam.field_classification
+    - field.field.node.memoriam.field_domain_access
+    - field.field.node.memoriam.field_domain_all_affiliates
+    - field.field.node.memoriam.field_domain_source
+    - field.field.node.memoriam.field_member_since_date
+    - field.field.node.memoriam.field_passed_away_date
+    - field.field.node.memoriam.field_thumbnail
+    - node.type.memoriam
   module:
+    - datetime
+    - media_library
     - path
     - text
-id: node.in_memory_of.default
+id: node.memoriam.default
 targetEntityType: node
-bundle: in_memory_of
+bundle: memoriam
 mode: default
 content:
   body:
@@ -31,6 +38,39 @@ content:
     weight: 10
     region: content
     settings: {  }
+    third_party_settings: {  }
+  field_born_date:
+    type: datetime_default
+    weight: 123
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_classification:
+    type: string_textfield
+    weight: 126
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_member_since_date:
+    type: datetime_default
+    weight: 125
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_passed_away_date:
+    type: datetime_default
+    weight: 124
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_thumbnail:
+    type: media_library_widget
+    weight: 122
+    region: content
+    settings:
+      media_types: {  }
     third_party_settings: {  }
   path:
     type: path
