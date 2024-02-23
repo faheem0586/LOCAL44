@@ -154,3 +154,15 @@ background: none !important;
 .committees-page {
   padding-bottom: 0px;
 }
+
+.field--type-entity-reference-revisions .field__item:last-child .representatives-page {
+  padding-bottom: 50px !important;
+}
+
+.page-node-type-landing-page .representatives-page {
+  padding-bottom: 0px !important;
+}
+
+.page-node-type-landing-page .representatives-page .page-holder {
+padding-top: 0px !important;
+}

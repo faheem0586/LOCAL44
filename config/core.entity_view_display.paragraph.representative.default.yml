@@ -1,0 +1,39 @@
+uuid: 2c5f453f-d4de-4660-b9b6-c0234def0306
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.representative.field_craft
+    - field.field.paragraph.representative.field_members
+    - field.field.paragraph.representative.field_title
+    - paragraphs.paragraphs_type.representative
+id: paragraph.representative.default
+targetEntityType: paragraph
+bundle: representative
+mode: default
+content:
+  field_craft:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_members:
+    type: entity_reference_label
+    label: hidden
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }
