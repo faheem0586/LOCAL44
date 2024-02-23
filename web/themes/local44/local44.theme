@@ -20,8 +20,8 @@ function local44_preprocess_html(array &$variables) {
   $variables['attributes']['class'][]  = 'edit-profile-page';
   }
 
-  if(Local44Helper::isMyDomain()) {
-    $variables['attributes']['class'][]  = 'my-domain-page';
+  if(Local44Helper::isMyDomain() && \Drupal::currentUser()->isAnonymous()) {
+    $variables['attributes']['class'][]  = 'my-domain-logged-out';
   }
 }
 
