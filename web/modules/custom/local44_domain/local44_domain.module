@@ -2,28 +2,14 @@
 
 use Drupal\user\UserInterface;
 use \Drupal\Core\Form\FormStateInterface;
+use Drupal\local44_domain\Utility\Local44Helper;
+
 /**
  * @file
  * Primary module hooks for local44_domain module.
  */
 
-/**
- * Implements hook_user_login().
- */
-function local44_domain_user_login(UserInterface $account) {
-  $domainNegotiator = \Drupal::service('domain.negotiator');
-  $current = $domainNegotiator->getActiveId();
 
-        if ($account->hasRole('member') && $current == 'local44' || $account->id() == 1) {
-    // If the user is an administrator and the current domain is 'local44'
-    // or the user id is 1, allow login.
-   user_logout();
-
-  \Drupal::messenger()->addError('You cannot access this domain.');
-
-  }
-
-}
 
 /**
  * Implements hook_form_alter()

@@ -38,3 +38,11 @@ local44_user_directory.local44_api:
   requirements:
     _permission: 'administer site configuration'
   _menu: 'system.admin_config'
+
+local44_user_directory.member_page:
+  path: '/member'
+  defaults:
+    _controller: '\Drupal\local44_user_directory\Controller\MemberViewController:memberPage'
+    _title: 'My account'
+  requirements:
+    _user_is_logged_in: 'TRUE'
