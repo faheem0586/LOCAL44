@@ -7,12 +7,12 @@ dependencies:
 id: landing_page_path
 label: 'Landing Page Path'
 type: 'canonical_entities:node'
-pattern: '/landing_page/[node:title]'
+pattern: '[node:title]'
 selection_criteria:
-  a55165b3-5dec-465b-8317-152a05251bb9:
+  ff553a9f-d7ea-4aac-b8b7-c736d492d137:
     id: 'entity_bundle:node'
     negate: false
-    uuid: a55165b3-5dec-465b-8317-152a05251bb9
+    uuid: ff553a9f-d7ea-4aac-b8b7-c736d492d137
     context_mapping:
       node: node
     bundles:

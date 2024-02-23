@@ -1,14 +1,14 @@
-uuid: d71649af-9701-4752-8201-2bd1c5b10158
+uuid: 3eac95c9-d694-4c18-9356-01946cea7339
 langcode: en
 status: true
 dependencies:
   config:
     - field.storage.node.field_domain_source
-    - node.type.in_memory_of
-id: node.in_memory_of.field_domain_source
+    - node.type.memoriam
+id: node.memoriam.field_domain_source
 field_name: field_domain_source
 entity_type: node
-bundle: in_memory_of
+bundle: memoriam
 label: 'Domain Source'
 description: 'Select the canonical domain for this content.'
 required: false

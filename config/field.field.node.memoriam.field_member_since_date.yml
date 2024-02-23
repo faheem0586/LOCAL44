@@ -1,0 +1,21 @@
+uuid: 9cf9b786-a99d-490c-a119-a70d4b31fab4
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_member_since_date
+    - node.type.memoriam
+  module:
+    - datetime
+id: node.memoriam.field_member_since_date
+field_name: field_member_since_date
+entity_type: node
+bundle: memoriam
+label: 'Member Since'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

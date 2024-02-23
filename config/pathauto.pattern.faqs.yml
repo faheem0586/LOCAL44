@@ -1,0 +1,22 @@
+uuid: 758bb2f1-66d6-4a53-8f93-42eeb2375c3c
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: faqs
+label: FAQs
+type: 'canonical_entities:node'
+pattern: '/the-answer-corner/[node:title]'
+selection_criteria:
+  002e8dd7-bafa-4e11-97f5-1d1623792ee5:
+    id: 'entity_bundle:node'
+    negate: false
+    uuid: 002e8dd7-bafa-4e11-97f5-1d1623792ee5
+    context_mapping:
+      node: node
+    bundles:
+      faq_s: faq_s
+selection_logic: and
+weight: -5
+relationships: {  }

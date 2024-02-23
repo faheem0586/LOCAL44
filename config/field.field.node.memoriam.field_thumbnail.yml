@@ -1,0 +1,34 @@
+uuid: c434ab67-e794-493a-a733-1b2b0a678d9f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_thumbnail
+    - media.type.image
+    - node.type.memoriam
+  content:
+    - 'media:image:58b781e2-7e25-4ab9-9b9c-7a6a8295e7b2'
+id: node.memoriam.field_thumbnail
+field_name: field_thumbnail
+entity_type: node
+bundle: memoriam
+label: Thumbnail
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    target_uuid: 58b781e2-7e25-4ab9-9b9c-7a6a8295e7b2
+    weight: 0
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference
