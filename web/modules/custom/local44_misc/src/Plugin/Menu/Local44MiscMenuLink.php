@@ -39,10 +39,12 @@ final class Local44MiscMenuLink extends LoginLogoutMenuLink {
    * {@inheritdoc}
    */
   public function getTitle() {
-    if ($this->currentUser->isAuthenticated()) {
-      return $this->t('Edit Profile');
+    if ($this->pluginDefinition['menu_name'] == 'my-quick-links') {
+      return $this->t('Update Profile');
     }
+    return $this->t('Edit Profile');
   }
+
   /**
    * {@inheritdoc}
    */
