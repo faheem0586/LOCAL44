@@ -71,6 +71,7 @@
         "drupal/redirect_after_login": "^3.0",
         "drupal/require_login": "^3.0",
         "drupal/simplenews": "^4.0@beta",
+        "drupal/smtp": "^1.2",
         "drupal/twig_tweak": "^3.2",
         "drupal/views_infinite_scroll": "^2.0",
         "drupal/webprofiler": "^10.1",

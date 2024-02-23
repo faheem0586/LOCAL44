@@ -72,6 +72,7 @@ function local44_is_general_page() {
     'local44_user_directory.member_edit',
     'local44_user_directory.member_view',
     'local44_payment.pay_bill',
+    'local44_user_directory.member_page'
   ])) {
     return FALSE;
   }

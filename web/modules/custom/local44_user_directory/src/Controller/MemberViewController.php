@@ -3,6 +3,9 @@
 namespace Drupal\local44_user_directory\Controller;
 
 use Drupal\Core\Controller\ControllerBase;
+use Drupal\Core\Url;
+use Drupal\local44_bundle\Entity\User\Local44User;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 
 /**
  * Returns responses for Local44 User Directory routes.
@@ -28,6 +31,41 @@ final class MemberViewController extends ControllerBase {
     '#theme' => 'local44_user_member_view',
     '#member' => $member,
    ];
+  }
+
+/**
+ * Get the current member view page.
+ */
+  public function memberPage() {
+    $member = Local44User::load($this->currentUser()->id())->loadMember();
+    if (!$member) {
+      return $this->redirect('entity.user.canonical', ['user' => $this->currentUser()->id()]);
+    }
+
+    return [
+     '#theme' => 'local44_user_member_view',
+     '#member' => $member,
+    ];
+   }
+  /**
+   * Returns a redirect response object for the specified route.
+   *
+   * @param string $route_name
+   *   The name of the route to which to redirect.
+   * @param array $route_parameters
+   *   (optional) Parameters for the route.
+   * @param array $options
+   *   (optional) An associative array of additional options.
+   * @param int $status
+   *   (optional) The HTTP redirect status code for the redirect. The default is
+   *   302 Found.
+   *
+   * @return \Symfony\Component\HttpFoundation\RedirectResponse
+   *   A redirect response object that may be returned by the controller.
+   */
+  protected function redirect($route_name, array $route_parameters = [], array $options = [], $status = 302) {
+    $options['absolute'] = TRUE;
+    return new RedirectResponse(Url::fromRoute($route_name, $route_parameters, $options)->toString(), $status);
   }
 
 }

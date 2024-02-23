@@ -3,7 +3,7 @@ namespace Drupal\local44_user_directory;
 
 use Drupal\local44_bundle\Entity\User\Local44User;
 
-class Member {
+class Member implements MemberInterface {
     protected $user_id;
     protected $member_id;
     protected $email;
