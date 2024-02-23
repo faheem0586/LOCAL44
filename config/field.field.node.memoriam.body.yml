@@ -1,16 +1,16 @@
-uuid: 47f43a5c-d120-4d3b-9e93-3a3b96fd64fd
+uuid: 42961cbc-59eb-405e-b429-103ac3fe985e
 langcode: en
 status: true
 dependencies:
   config:
     - field.storage.node.body
-    - node.type.in_memory_of
+    - node.type.memoriam
   module:
     - text
-id: node.in_memory_of.body
+id: node.memoriam.body
 field_name: body
 entity_type: node
-bundle: in_memory_of
+bundle: memoriam
 label: Body
 description: ''
 required: false

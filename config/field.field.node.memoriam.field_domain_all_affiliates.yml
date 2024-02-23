@@ -1,14 +1,14 @@
-uuid: c2f3a111-65e1-438c-b319-a345d54db385
+uuid: 01dd2f7c-3df6-4a49-9364-072c2b529f91
 langcode: en
 status: true
 dependencies:
   config:
     - field.storage.node.field_domain_all_affiliates
-    - node.type.in_memory_of
-id: node.in_memory_of.field_domain_all_affiliates
+    - node.type.memoriam
+id: node.memoriam.field_domain_all_affiliates
 field_name: field_domain_all_affiliates
 entity_type: node
-bundle: in_memory_of
+bundle: memoriam
 label: 'Send to all affiliates'
 description: 'Make this content available on all domains.'
 required: false

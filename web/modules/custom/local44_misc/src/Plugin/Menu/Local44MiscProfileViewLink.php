@@ -1,0 +1,67 @@
+<?php declare(strict_types = 1);
+
+namespace Drupal\local44_misc\Plugin\Menu;
+
+use Drupal\local44_bundle\Entity\User\Local44User;
+use Drupal\user\Plugin\Menu\LoginLogoutMenuLink;
+
+
+
+/**
+ * @todo Provide description for this class.
+ *
+ * @DCG
+ * Typically a module-defined menu link relies on
+ * \Drupal\Core\Menu\MenuLinkDefault class that builds the link using plugin
+ * definitions located in YAML files (MODULE_NAME.links.menu.yml). The purpose
+ * of having custom menu link class is to make the link dynamic. Sometimes, the
+ * title and the URL of a link should vary based on some context, i.e. user
+ * being logged, current page URL, etc. Check out the parent classes for the
+ * methods you can override to make the link dynamic.
+ *
+ * @DCG It is important to supply the link with correct cache metadata.
+ * @see self::getCacheContexts()
+ * @see self::getCacheTags()
+ *
+ * @DCG
+ * You can apply the class to a link as follows.
+ * @code
+ * foo.example:
+ *   title: Example
+ *   route_name: foo.example
+ *   menu_name: main
+ *   class: \Drupal\foo\Plugin\Menu\FooMenuLink
+ * @endcode
+ */
+final class Local44MiscProfileViewLink extends LoginLogoutMenuLink {
+
+  /**
+   * {@inheritdoc}
+   */
+  public function getTitle() {
+    if ($this->currentUser->isAuthenticated()) {
+      return $this->t('View Profile');
+    }
+  }
+  /**
+   * {@inheritdoc}
+   */
+  public function getRouteName() {
+   $user = $this->getCurrentUser();
+    if ($user->isMember() && $user->hasMemberUid()) {
+    return 'local44_user_directory.member_page';
+    }
+    return 'user.page';
+  }
+
+  /**
+   * Load current user.
+   *
+   * @return Local44UserInterface
+   */
+  protected function getCurrentUser() {
+     $current_user = \Drupal::currentUser();
+    return Local44User::load($current_user->id());
+  }
+
+}
