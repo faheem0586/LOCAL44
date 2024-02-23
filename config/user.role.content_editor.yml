@@ -5,6 +5,9 @@ dependencies:
   config:
     - node.type.article
     - node.type.event
+    - node.type.faq_s
+    - node.type.jurisdictional
+    - node.type.memoriam
     - node.type.news
     - node.type.page
     - taxonomy.vocabulary.tags
@@ -34,24 +37,42 @@ permissions:
   - 'administer url aliases'
   - 'create article content'
   - 'create event content'
+  - 'create faq_s content'
+  - 'create jurisdictional content'
+  - 'create memoriam content'
   - 'create page content'
   - 'create terms in tags'
   - 'create url aliases'
   - 'delete any event content'
+  - 'delete any faq_s content'
+  - 'delete any jurisdictional content'
+  - 'delete any memoriam content'
   - 'delete any news content'
   - 'delete article revisions'
   - 'delete event revisions'
+  - 'delete faq_s revisions'
+  - 'delete jurisdictional revisions'
+  - 'delete memoriam revisions'
   - 'delete own article content'
   - 'delete own event content'
+  - 'delete own faq_s content'
   - 'delete own files'
+  - 'delete own jurisdictional content'
+  - 'delete own memoriam content'
   - 'delete own news content'
   - 'delete own page content'
   - 'delete page revisions'
   - 'edit any event content'
+  - 'edit any faq_s content'
+  - 'edit any jurisdictional content'
+  - 'edit any memoriam content'
   - 'edit any news content'
   - 'edit own article content'
   - 'edit own comments'
   - 'edit own event content'
+  - 'edit own faq_s content'
+  - 'edit own jurisdictional content'
+  - 'edit own memoriam content'
   - 'edit own news content'
   - 'edit own page content'
   - 'edit terms in tags'

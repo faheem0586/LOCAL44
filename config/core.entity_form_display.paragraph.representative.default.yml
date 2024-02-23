@@ -1,0 +1,43 @@
+uuid: 70e90060-78bd-483a-ad33-aa8ff9e4ef83
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.representative.field_craft
+    - field.field.paragraph.representative.field_members
+    - field.field.paragraph.representative.field_title
+    - paragraphs.paragraphs_type.representative
+id: paragraph.representative.default
+targetEntityType: paragraph
+bundle: representative
+mode: default
+content:
+  field_craft:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_members:
+    type: entity_reference_autocomplete
+    weight: 2
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_title:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true
