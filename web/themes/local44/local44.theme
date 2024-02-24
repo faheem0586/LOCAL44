@@ -89,6 +89,7 @@ function local44_is_general_page() {
       'faq_s',
       'in_memory_of',
       'jurisdictional',
+      'memoriam',
     ])) {
       return FALSE;
     }
@@ -257,6 +258,9 @@ function local44_preprocess_node(&$variables) {
       break;
     case 'event':
       $name = 'views_block:events-block_1';
+      break;
+      case 'memoriam':
+      $name = 'views_block:memoriam-block_1';
       break;
   }
   if ($name) {
