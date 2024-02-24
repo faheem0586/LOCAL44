@@ -13,11 +13,11 @@ definitions:
     weight: -50
     expanded: false
   user__page:
-    enabled: false
     menu_name: account
     parent: ''
-    expanded: false
     weight: -10
+    expanded: false
+    enabled: false
   user__logout:
     menu_name: account
     parent: ''

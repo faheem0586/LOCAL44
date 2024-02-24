@@ -121,19 +121,28 @@ class MemberApi  implements  MemberApiInterface {
    return $this->callServer('members/' . $member['user_id'] .'/profile',$member,'POST');
   }
 
- // public function updateWorkExperience($member) {
+  public function getProjectTypes(){
+    $response = $this->callServer('project_types');
+    if($response){
+    $options = $response['data'];
+      return $options;
+    }
+  return [];
 
-//  $data = [
-//  "start_date" => "2024-02-02",
-//  "end_date" => "2024-02-29",
-//  "short_description" => "dasfdsdf",
-//  "form_build_id" => "form-TP9e-kK-FtuWkVjuO4DUR7RDKF5hjNGZ1f6Stu3FWmo",
-//  "form_token" => "JkGRaxcVXPOUM9CcySD8L3V5gsblmlry5ueE6HSx4lk",
-//  "form_id" => "local44_user_directory_edit_work_experience_form"
-// ];
+  }
 
-  // return $this->callServer('members/' . $member['user_id'] .'/work_history',$data,'POST');
- // }
+  public function getPayrollCompanies(){
+    $response = $this->callServer('payroll_companies');
+    if ($response) {
+    $options = $response['data'];
+      return $options;
+    }
+  return [];
+  }
+
+  public function submitWorkExperience($member){
+     return $this->callServer('members/'. $member['user_id']. '/work_history', $member, 'POST');
+  }
 
   public function getTotal() {
    return $this->total;
@@ -146,7 +155,7 @@ class MemberApi  implements  MemberApiInterface {
     }
     return [];
   }
-    
+
 
   public function getCurrentProjects() {
     $response = $this->callServer('current_projects');

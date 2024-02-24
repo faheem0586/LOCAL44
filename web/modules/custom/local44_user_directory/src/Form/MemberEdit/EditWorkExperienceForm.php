@@ -29,13 +29,22 @@ final class EditWorkExperienceForm extends MemberEditBaseForm
    * {@inheritdoc}
    */
   public function buildForm(array $form, FormStateInterface $form_state, $member = NULL): array
-  { 
+  {
         // Set the theme template.
    $form['#theme'] = 'local44_user_directory_member_edit_work_experience_form';
 
   $form['work_experience'] = [
     '#type' => 'fieldset',
     '#title' => $this->t('Work Experience'),
+  ];
+  $form['work_experience']['user_id'] = [
+    '#type' => 'hidden',
+    '#value' => $member ? $member->getUserId() : null,
+  ];
+
+  $form['work_experience']['project_name'] = [
+    '#type' => 'textfield',
+    '#title' => $this->t('Project Name'),
   ];
 
   $form['work_experience']['start_date'] = [
@@ -57,11 +66,33 @@ final class EditWorkExperienceForm extends MemberEditBaseForm
     '#minlength' => 0,
   ];
 
+
+$form['work_experience']['project_type'] = [
+    '#type' => 'select',
+    '#title' => $this->t('Project Type'),
+    '#options' => $this->memberApi->getProjectTypes(),
+    '#empty_option' => $this->t('- Select -'),
+];
+
+
+
+$form['work_experience']['payroll_company'] = [
+    '#type' => 'select',
+    '#title' => $this->t('Payroll Company'),
+    '#options' => $this->memberApi->getPayrollCompanies(),
+    '#empty_option' => $this->t('- Select -'),
+];
+
+
+
+
+
+
   $form['work_experience']['save'] = [
     '#type' => 'submit',
     '#value' => $this->t('Save'),
   ];
-  
+
   $work_history = is_null($member) ? NULL : $this->memberApi->getWorkHistory($member->getMemberId());
   $form['work_history'] = $work_history;
 
@@ -69,7 +100,7 @@ final class EditWorkExperienceForm extends MemberEditBaseForm
     return $form;
   }
 
-  
+
   /**
    * {@inheritdoc}
    */
@@ -82,21 +113,20 @@ final class EditWorkExperienceForm extends MemberEditBaseForm
    * {@inheritdoc}
    */
   public function submitForm(array &$form, FormStateInterface $form_state): void
-  { 
+  {
     $data = $this->getFormData($form_state);
-    // $response = $this->memberApi->updateWorkExperience($this->member);
-    $this->messenger()->addStatus($this->t('My union_card Form submitted.'));
-    $form_state->setRedirect('<front>');
+    $this->memberApi->submitWorkExperience($data);
+    $this->messenger()->addStatus($this->t('Data submitted successfully.'));
   }
 
   protected function getFormData(FormStateInterface $form_state) {
     $data = [];
     $values = $form_state->getValues();
-    foreach ($values['work_experience'] as $field => $val) {
+    foreach ($values as $field => $val) {
       $data[$field] = $val;
-    } 
+    }
     return $data;
   }
- 
+
 
 }

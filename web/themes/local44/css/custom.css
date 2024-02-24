@@ -127,20 +127,15 @@ ul.local44-menu {
   color: #e8ad0b;
 }
 
-.my-domain-page #main{
+.my-domain-logged-out #main{
  padding-top : 0px !important
 }
 
-.my-domain-page .login-page .login-form-area .logo{
+.my-domain-logged-out .login-page .login-form-area .logo{
  position: relative !important;
  display: block !important;
  margin-bottom: 50px;
  padding-top: 0px!important;
-}
-
-.user-logged-in #main {
-padding: 0px 0px !important;
-background: none !important;
 }
 
 .committees-page:last-child {
@@ -175,3 +170,6 @@ padding-top: 0px !important;
   text-decoration: none;
   color: #15234a;
 } 
+.notifyjs-corner{
+  z-index: 9999999999 !important;
+}
