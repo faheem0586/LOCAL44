@@ -20,8 +20,8 @@ function local44_preprocess_html(array &$variables) {
     $variables['attributes']['class'][] = 'edit-profile-page';
   }
 
-  if(Local44Helper::isMyDomain() && \Drupal::currentUser()->isAnonymous()) {
-    $variables['attributes']['class'][]  = 'my-domain-logged-out';
+  if (Local44Helper::isMyDomain() && \Drupal::currentUser()->isAnonymous()) {
+    $variables['attributes']['class'][] = 'my-domain-logged-out';
   }
 }
 
@@ -72,7 +72,7 @@ function local44_is_general_page() {
     'local44_user_directory.member_edit',
     'local44_user_directory.member_view',
     'local44_payment.pay_bill',
-    'local44_user_directory.member_page'
+    'local44_user_directory.member_page',
   ])) {
     return FALSE;
   }
@@ -90,6 +90,7 @@ function local44_is_general_page() {
       'in_memory_of',
       'jurisdictional',
       'staff',
+      'memoriam',
     ])) {
       return FALSE;
     }
@@ -261,6 +262,9 @@ function local44_preprocess_node(&$variables) {
       break;
     case 'staff':
       $name = 'views_block:staff-block_1';
+      break;
+    case 'memoriam':
+      $name = 'views_block:memoriam-block_1';
       break;
   }
   if ($name) {
