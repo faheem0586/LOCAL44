@@ -166,3 +166,7 @@ background: none !important;
 .page-node-type-landing-page .representatives-page .page-holder {
 padding-top: 0px !important;
 }
+
+.notifyjs-corner{
+  z-index: 9999999999 !important;
+}
