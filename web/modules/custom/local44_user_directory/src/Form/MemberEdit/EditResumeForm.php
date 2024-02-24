@@ -16,14 +16,14 @@ final class EditResumeForm extends MemberEditBaseForm
 {
 
 
- protected $memberApi;
+ protected $member;
 
   /**
    * {@inheritdoc}
    */
   public function getFormId(): string
   {
-    return 'local44_user_directory_edit_my_info';
+    return 'local44_user_directory_edit_resume_form';
   }
 
 
@@ -56,6 +56,7 @@ final class EditResumeForm extends MemberEditBaseForm
      '#value' => $this->t('Update'),
    ];
 
+   $this->member = $member;
     return $form;
   }
 
@@ -71,20 +72,20 @@ final class EditResumeForm extends MemberEditBaseForm
    * {@inheritdoc}
    */
   public function submitForm(array &$form, FormStateInterface $form_state): void
-  { 
-    $data = $this->getFormData($form_state);
-    $this->memberApi->updateProfile($data); 
-    $this->messenger()->addStatus($this->t('Resume Form submitted.'));
-    $form_state->setRedirect('<front>');
+  {
+    $response = $this->memberApi->updateResume($this->member, $this->getFormData($form_state));
+    if ($response['success']) {
+      $this->messenger()->addMessage($this->t($response['message']));
+    }
+    else {
+      $this->messenger()->addError($this->t('Failed to update resume. Please check your input and try again..!'));
+    }
   }
 
   protected function getFormData(FormStateInterface $form_state) {
-    $data = [];
     $values = $form_state->getValues();
-    foreach ($values['resume'] as $field => $val) {
-      $data[$field] = $val;
-    } 
-    return $data;
+    $resumeData['resume'] = $values['resume_details'];
+    return $resumeData;
   }
  
 }

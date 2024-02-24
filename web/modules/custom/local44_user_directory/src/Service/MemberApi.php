@@ -121,6 +121,11 @@ class MemberApi  implements  MemberApiInterface {
    return $this->callServer('members/' . $member['user_id'] .'/profile',$member,'POST');
   }
 
+  public function updateResume($member, $resumeData) {
+    $response = $this->callServer('members/' . $member->getUserId() .'/resume', $resumeData,'POST');
+    return $response;
+   }
+
  // public function updateWorkExperience($member) {
 
 //  $data = [
