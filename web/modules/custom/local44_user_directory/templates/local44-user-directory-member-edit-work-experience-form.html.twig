@@ -21,13 +21,22 @@
     </div>
    </div>
    <div class="row">
-    <div class="col-md-6">
+<div class="col-md-4">
+<label for="project-name">{{form.work_experience.project_name['#title']}}</label>
+
+	<div class="input-holder">
+{{form.work_experience.project_name|without('#title', '#theme_wrappers')}}
+
+	</div>
+</div>
+
+    <div class="col-md-4">
      <label for="start-date">{{form.work_experience.start_date['#title']}}</label>
      <div class="input-holder">
       {{form.work_experience.start_date|without('#title', '#theme_wrappers')}}
      </div>
     </div>
-    <div class="col-md-6">
+    <div class="col-md-4">
      <label for="end-date">{{form.work_experience.end_date['#title']}}</label>
      <div class="input-holder">
       {{form.work_experience.end_date|without('#title', '#theme_wrappers')}}
@@ -42,6 +51,33 @@
       </span>
      </div>
     </div>
+   <div class="col-md-6">
+   <label for="project-type">{{ form.work_experience.project_type['#title'] }}</label>
+      <div class="input-holder">
+  <select name="{{ form.work_experience.project_type['#name'] }}" {{ form.work_experience.project_type['#attributes'] }}>
+
+            {% for key, label in form.work_experience.project_type['#options'] %}
+            <option value="{{ key }}" {{ form.work_experience.project_type['#value'] == key ? ' selected' : '' }}>{{ label }}</option>
+            {% endfor %}
+         </select>
+      </div>
+   </div>
+
+
+
+   <div class="col-md-6">
+    <label for="payroll-companies">{{ form.work_experience.payroll_company['#title'] }}</label>
+     <div class="input-holder">
+      <select name="{{ form.work_experience.payroll_company['#name'] }}" {{ form.work_experience.payroll_company['#attributes'] }}>
+       {% for key, label in form.work_experience.payroll_company['#options'] %}
+        <option value="{{ key }}" {{ form.work_experience.payroll_company['#value'] == key ? ' selected' : '' }}>{{ label }}</option>
+       {% endfor %}
+      </select>
+     </div>
+   </div>
+
+
+
     <div class="col-md-12">
      <div class="please-note">
       <p>
@@ -138,8 +174,8 @@
    </div>
   </div>
   <p>
- 
+
   </p>
   {% endif %}
 {% endfor %}
- </div> 
+ </div>

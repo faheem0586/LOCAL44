@@ -121,6 +121,29 @@ class MemberApi  implements  MemberApiInterface {
    return $this->callServer('members/' . $member['user_id'] .'/profile',$member,'POST');
   }
 
+  public function getProjectTypes(){
+    $response = $this->callServer('project_types');
+    if($response){
+    $options = $response['data'];
+      return $options;
+    }
+  return [];
+
+  }
+
+  public function getPayrollCompanies(){
+    $response = $this->callServer('payroll_companies');
+    if ($response) {
+    $options = $response['data'];
+      return $options;
+    }
+  return [];
+  }
+
+  public function submitWorkExperience($member){
+     return $this->callServer('members/'. $member['user_id']. '/work_history', $member, 'POST');
+  }
+
  // public function updateWorkExperience($member) {
 
 //  $data = [
@@ -146,7 +169,7 @@ class MemberApi  implements  MemberApiInterface {
     }
     return [];
   }
-    
+
 
   public function getCurrentProjects() {
     $response = $this->callServer('current_projects');
