@@ -32,16 +32,16 @@ content:
     region: content
   field_born_date:
     type: datetime_default
-    label: above
+    label: hidden
     settings:
       timezone_override: ''
-      format_type: medium
+      format_type: memorian
     third_party_settings: {  }
     weight: 104
     region: content
   field_classification:
     type: string
-    label: above
+    label: hidden
     settings:
       link_to_entity: false
     third_party_settings: {  }
@@ -49,19 +49,19 @@ content:
     region: content
   field_member_since_date:
     type: datetime_default
-    label: above
+    label: hidden
     settings:
       timezone_override: ''
-      format_type: medium
+      format_type: memorian
     third_party_settings: {  }
     weight: 106
     region: content
   field_passed_away_date:
     type: datetime_default
-    label: above
+    label: hidden
     settings:
       timezone_override: ''
-      format_type: medium
+      format_type: memorian
     third_party_settings: {  }
     weight: 105
     region: content

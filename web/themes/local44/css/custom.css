@@ -166,3 +166,12 @@ background: none !important;
 .page-node-type-landing-page .representatives-page .page-holder {
 padding-top: 0px !important;
 }
+
+.committees-page span.passed,.committees-page span.born,.committees-page span.member {
+  display: flex;
+}
+
+.committees-page .name a {
+  text-decoration: none;
+  color: #15234a;
+} 
