@@ -4,7 +4,7 @@ status: true
 dependencies:
   config:
     - field.storage.paragraph.field_members
-    - node.type.committee_member
+    - node.type.staff
     - paragraphs.paragraphs_type.representative
 id: paragraph.representative.field_members
 field_name: field_members
@@ -20,10 +20,10 @@ settings:
   handler: 'default:node'
   handler_settings:
     target_bundles:
-      committee_member: committee_member
+      staff: staff
     sort:
       field: _none
       direction: ASC
     auto_create: false
-    auto_create_bundle: ''
+    auto_create_bundle: committee_member
 field_type: entity_reference
