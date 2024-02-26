@@ -138,6 +138,11 @@ function local44_theme($existing, $type, $theme, $path) {
       'template' => 'local44-directory-filter-form',
       'path' => $path . '/templates/form',
     ],
+    'local44_contact_us_form' => [
+      'render element' => 'form',
+      'template' => 'local44-contact-us-form',
+      'path' => $path . '/templates/form',
+    ],
   ];
 }
 
@@ -187,6 +192,12 @@ function local44_form_alter(&$form, FormStateInterface $form_state, $form_id) {
       break;
     case 'user_form':
       $form['#attached']['library'][] = 'local44/editprofile';
+      break;
+    case 'contact_message_feedback_form':
+      $form['#theme'] = 'local44_contact_us_form';
+      if(isset($form['field_phone'])) {
+      $form['field_phone']['widget']['0']['value']['#type'] = 'tel';
+      }
       break;
   }
 }

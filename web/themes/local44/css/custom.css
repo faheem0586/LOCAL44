@@ -127,15 +127,15 @@ ul.local44-menu {
   color: #e8ad0b;
 }
 
-.my-domain-logged-out #main{
- padding-top : 0px !important
+.my-domain-logged-out #main {
+  padding-top: 0px !important
 }
 
-.my-domain-logged-out .login-page .login-form-area .logo{
- position: relative !important;
- display: block !important;
- margin-bottom: 50px;
- padding-top: 0px!important;
+.my-domain-logged-out .login-page .login-form-area .logo {
+  position: relative !important;
+  display: block !important;
+  margin-bottom: 50px;
+  padding-top: 0px !important;
 }
 
 .committees-page:last-child {
@@ -159,17 +159,31 @@ ul.local44-menu {
 }
 
 .page-node-type-landing-page .representatives-page .page-holder {
-padding-top: 0px !important;
+  padding-top: 0px !important;
 }
 
-.committees-page span.passed,.committees-page span.born,.committees-page span.member {
+.committees-page span.passed,
+.committees-page span.born,
+.committees-page span.member {
   display: flex;
 }
 
 .committees-page .name a {
   text-decoration: none;
   color: #15234a;
-} 
-.notifyjs-corner{
+}
+
+.notifyjs-corner {
   z-index: 9999999999 !important;
+}
+
+.contact-form-container .textfield_counter_counter {
+  padding-top: 10px;
+  color: var(--black-2);
+  font-size: 14px;
+  line-height: normal;
+}
+
+.contact-us-page .banner {
+  background: url(../images/bg-directory-banner.jpg) no-repeat var(--blue-primary) !important;
 }
