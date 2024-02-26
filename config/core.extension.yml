@@ -64,10 +64,12 @@ module:
   local44_bundle: 0
   local44_domain: 0
   local44_misc: 0
+  local44_payment: 0
   local44_user_directory: 0
   mail_login: 0
   media: 0
   media_library: 0
+  menu_export: 0
   menu_item_role_access: 0
   menu_link_attributes: 0
   menu_link_content: 0
@@ -101,6 +103,7 @@ module:
   serialization: 0
   shortcut: 0
   simplenews: 0
+  smtp: 0
   system: 0
   taxonomy: 0
   text: 0
