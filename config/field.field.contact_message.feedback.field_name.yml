@@ -1,0 +1,19 @@
+uuid: db379faf-267b-4cd3-b5dc-7c44c5387762
+langcode: en
+status: true
+dependencies:
+  config:
+    - contact.form.feedback
+    - field.storage.contact_message.field_name
+id: contact_message.feedback.field_name
+field_name: field_name
+entity_type: contact_message
+bundle: feedback
+label: Name
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string
