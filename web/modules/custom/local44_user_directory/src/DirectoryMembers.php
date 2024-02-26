@@ -1,6 +1,10 @@
 <?php
+
 namespace Drupal\local44_user_directory;
 
+/**
+ *
+ */
 class DirectoryMembers {
   public $total;
   public $per_page;
@@ -13,8 +17,7 @@ class DirectoryMembers {
   public $to;
   public $options;
 
-  public function __construct($metaData)
-  {
+  public function __construct($metaData) {
     $this->total = $metaData['total'];
     $this->per_page = $metaData['per_page'];
     $this->has_pages = $metaData['has_pages'];
@@ -26,4 +29,5 @@ class DirectoryMembers {
     $this->to = $metaData['to'];
     $this->options = $metaData['options'];
   }
+
 }

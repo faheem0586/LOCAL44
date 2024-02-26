@@ -5,6 +5,9 @@ namespace Drupal\local44_user_directory\Form;
 use Drupal\Core\Form\ConfigFormBase;
 use Drupal\Core\Form\FormStateInterface;
 
+/**
+ *
+ */
 class Local44ApiConfigForm extends ConfigFormBase {
 
   /**
@@ -47,4 +50,5 @@ class Local44ApiConfigForm extends ConfigFormBase {
 
     parent::submitForm($form, $form_state);
   }
+
 }

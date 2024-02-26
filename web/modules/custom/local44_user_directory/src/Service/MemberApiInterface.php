@@ -1,9 +1,13 @@
 <?php
+
 namespace Drupal\local44_user_directory\Service;
 
+/**
+ *
+ */
 interface MemberApiInterface {
 
- /**
+  /**
    * Retrieves the API host from the configuration.
    *
    * @return string
@@ -30,7 +34,7 @@ interface MemberApiInterface {
    */
   public function getCrafts();
 
- /**
+  /**
    * Calls the server API.
    *
    * @param string $relativeUrl
@@ -130,21 +134,22 @@ interface MemberApiInterface {
   public function getProjectTypes();
 
   /**
- * Get the total payroll companies.
- *
- * @return array
- *   The payroll companies.
- */
+   * Get the total payroll companies.
+   *
+   * @return array
+   *   The payroll companies.
+   */
   public function getPayrollCompanies();
 
   /**
- * Updates the work experience of a member.
- *
- * @param array $member
- *   An array containing the member data to be updated.
- *
- * @return array
- *   The API response for the update operation.
- */
+   * Updates the work experience of a member.
+   *
+   * @param array $member
+   *   An array containing the member data to be updated.
+   *
+   * @return array
+   *   The API response for the update operation.
+   */
   public function submitWorkExperience($member);
+
 }

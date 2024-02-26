@@ -1,4 +1,6 @@
-<?php declare(strict_types = 1);
+<?php
+
+declare(strict_types=1);
 
 namespace Drupal\local44_user_directory;
 
@@ -17,8 +19,8 @@ final class Local44UserDirectoryTwigExtension extends AbstractExtension {
    */
   public function getFunctions(): array {
     $functions[] = new TwigFunction(
-      'load_members',[
-        $this , 'loadMembers'
+      'load_members', [
+        $this, 'loadMembers',
       ]
 
     );
@@ -51,7 +53,7 @@ final class Local44UserDirectoryTwigExtension extends AbstractExtension {
     return $tests;
   }
 
-   /**
+  /**
    * Provides render array for block id.
    *
    * @param string $block_id
@@ -64,6 +66,5 @@ final class Local44UserDirectoryTwigExtension extends AbstractExtension {
     $member = new Member($data);
     return $member->getAvatar();
   }
-
 
 }

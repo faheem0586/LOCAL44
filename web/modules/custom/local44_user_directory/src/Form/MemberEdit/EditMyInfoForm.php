@@ -4,35 +4,29 @@ declare(strict_types=1);
 
 namespace Drupal\local44_user_directory\Form\MemberEdit;
 
-use Drupal\local44_user_directory\Form\MemberEditBaseForm;
 use Drupal\Core\Form\FormStateInterface;
-use Drupal\local44_user_directory\Service\MemberApiInterface;
-use Symfony\Component\DependencyInjection\ContainerInterface;
+use Drupal\local44_user_directory\Form\MemberEditBaseForm;
 
 /**
  * Provides a Local44 User Directory My Information form.
  */
-final class EditMyInfoForm extends MemberEditBaseForm
-{
+final class EditMyInfoForm extends MemberEditBaseForm {
 
   /**
    * {@inheritdoc}
    */
-  public function getFormId(): string
-  {
+  public function getFormId(): string {
     return 'local44_user_directory_edit_my_info';
   }
 
-
   /**
    * {@inheritdoc}
    */
-  public function buildForm(array $form, FormStateInterface $form_state, $member = NULL): array
-  {
-     // Set the theme template.
-   $form['#theme'] = 'local44_user_directory_member_edit_my_info_form';
+  public function buildForm(array $form, FormStateInterface $form_state, $member = NULL): array {
+    // Set the theme template.
+    $form['#theme'] = 'local44_user_directory_member_edit_my_info_form';
 
-   $form['my_information']['first_name'] = [
+    $form['my_information']['first_name'] = [
       '#type' => 'textfield',
       '#title' => $this->t('First Name'),
       '#default_value' => $member ? $member->getFirstName() : '',
@@ -41,7 +35,7 @@ final class EditMyInfoForm extends MemberEditBaseForm
     $form['my_information']['user_id'] = [
       '#type' => 'hidden',
       '#value' => $member ? $member->getUserId() : NULL,
-   ];
+    ];
 
     $form['my_information']['last_name'] = [
       '#type' => 'textfield',
@@ -83,75 +77,75 @@ final class EditMyInfoForm extends MemberEditBaseForm
     ];
 
     $form['my_information']['city'] = [
-     '#type' => 'textfield',
-     '#title' => $this->t('City'),
-     '#default_value' => $member ? $member->getCity() : '',
-   ];
+      '#type' => 'textfield',
+      '#title' => $this->t('City'),
+      '#default_value' => $member ? $member->getCity() : '',
+    ];
 
-   $form['my_information']['state'] = [
-     '#type' => 'textfield',
-     '#title' => $this->t('State'),
-     '#default_value' => $member ? $member->getState() : '',
-   ];
+    $form['my_information']['state'] = [
+      '#type' => 'textfield',
+      '#title' => $this->t('State'),
+      '#default_value' => $member ? $member->getState() : '',
+    ];
 
-   $form['my_information']['zip'] = [
-     '#type' => 'textfield',
-     '#title' => $this->t('Zip'),
-     '#default_value' => $member ? $member->getZip() : '',
-   ];
+    $form['my_information']['zip'] = [
+      '#type' => 'textfield',
+      '#title' => $this->t('Zip'),
+      '#default_value' => $member ? $member->getZip() : '',
+    ];
 
-   $form['my_information']['home_phone'] = [
-     '#type' => 'tel',
-     '#title' => $this->t('Home Phone'),
-     '#default_value' => $member ? $member->getHomePhone() : '',
-   ];
+    $form['my_information']['home_phone'] = [
+      '#type' => 'tel',
+      '#title' => $this->t('Home Phone'),
+      '#default_value' => $member ? $member->getHomePhone() : '',
+    ];
 
-   $form['my_information']['work_phone'] = [
-     '#type' => 'tel',
-     '#title' => $this->t('Work Phone'),
-     '#default_value' => $member ? $member->getWorkPhone() : '',
-   ];
+    $form['my_information']['work_phone'] = [
+      '#type' => 'tel',
+      '#title' => $this->t('Work Phone'),
+      '#default_value' => $member ? $member->getWorkPhone() : '',
+    ];
 
-   $form['my_information']['cell_phone'] = [
-     '#type' => 'tel',
-     '#title' => $this->t('Cell Phone'),
-     '#default_value' => $member ? $member->getCellPhone() : '',
-   ];
+    $form['my_information']['cell_phone'] = [
+      '#type' => 'tel',
+      '#title' => $this->t('Cell Phone'),
+      '#default_value' => $member ? $member->getCellPhone() : '',
+    ];
 
-   $form['my_information']['emergency_phone'] = [
-     '#type' => 'tel',
-     '#title' => $this->t('Emergency Phone'),
-     '#default_value' => $member ? $member->getEmergencyPhone() : '',
-   ];
+    $form['my_information']['emergency_phone'] = [
+      '#type' => 'tel',
+      '#title' => $this->t('Emergency Phone'),
+      '#default_value' => $member ? $member->getEmergencyPhone() : '',
+    ];
 
-   $form['my_information']['other_phone'] = [
-     '#type' => 'tel',
-     '#title' => $this->t('Other Phone'),
-     '#default_value' => $member ? $member->getOtherPhone() : '',
-   ];
+    $form['my_information']['other_phone'] = [
+      '#type' => 'tel',
+      '#title' => $this->t('Other Phone'),
+      '#default_value' => $member ? $member->getOtherPhone() : '',
+    ];
 
-   $form['my_information']['fax'] = [
-     '#type' => 'tel',
-     '#title' => $this->t('Fax'),
-     '#default_value' => $member ? $member->getFax() : '',
-   ];
+    $form['my_information']['fax'] = [
+      '#type' => 'tel',
+      '#title' => $this->t('Fax'),
+      '#default_value' => $member ? $member->getFax() : '',
+    ];
 
-   $form['my_information']['pager'] = [
-     '#type' => 'tel',
-     '#title' => $this->t('Pager'),
-     '#default_value' => $member ? $member->getPager() : '',
-   ];
+    $form['my_information']['pager'] = [
+      '#type' => 'tel',
+      '#title' => $this->t('Pager'),
+      '#default_value' => $member ? $member->getPager() : '',
+    ];
 
-   $form['my_information']['website'] = [
-     '#type' => 'textfield',
-     '#title' => $this->t('Website'),
-     '#default_value' => $member ? $member->getWebsite() : '',
-   ];
+    $form['my_information']['website'] = [
+      '#type' => 'textfield',
+      '#title' => $this->t('Website'),
+      '#default_value' => $member ? $member->getWebsite() : '',
+    ];
 
-   $form['my_information']['submit'] = [
-     '#type' => 'submit',
-     '#value' => $this->t('Update'),
-   ];
+    $form['my_information']['submit'] = [
+      '#type' => 'submit',
+      '#value' => $this->t('Update'),
+    ];
 
     return $form;
   }
@@ -159,22 +153,23 @@ final class EditMyInfoForm extends MemberEditBaseForm
   /**
    * {@inheritdoc}
    */
-  public function validateForm(array &$form, FormStateInterface $form_state): void
-  {
+  public function validateForm(array &$form, FormStateInterface $form_state): void {
     // Add validation logic if needed.
   }
 
   /**
    * {@inheritdoc}
    */
-  public function submitForm(array &$form, FormStateInterface $form_state): void
-  {
+  public function submitForm(array &$form, FormStateInterface $form_state): void {
     $data = $this->getFormData($form_state);
     $this->memberApi->updateProfile($data);
-   // Add a status message.
+    // Add a status message.
     $this->messenger()->addMessage($this->t('Form submitted successfully.'), 'status');
   }
 
+  /**
+   *
+   */
   protected function getFormData(FormStateInterface $form_state) {
     $data = [];
     $values = $form_state->getValues();

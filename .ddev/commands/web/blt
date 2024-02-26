@@ -1,0 +1,5 @@
+#!/bin/bash
+## Description: blt command for web container.
+## Usage: blt [flags] [args]
+## Example: "ddev blt"
+XDEBUG_MODE=off blt $@

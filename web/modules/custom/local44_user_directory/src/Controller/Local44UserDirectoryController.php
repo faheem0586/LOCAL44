@@ -1,11 +1,12 @@
-<?php declare(strict_types = 1);
+<?php
+
+declare(strict_types=1);
 
 namespace Drupal\local44_user_directory\Controller;
 
 use Drupal\Core\Controller\ControllerBase;
 use Drupal\Core\Render\RendererInterface;
 use Drupal\local44_user_directory\Service\MemberApiInterface;
-use Psr\Http\Client\ClientInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -13,14 +14,14 @@ use Symfony\Component\HttpFoundation\Request;
 /**
  * Returns responses for Local44 User Directory routes.
  */
- class Local44UserDirectoryController extends ControllerBase {
+class Local44UserDirectoryController extends ControllerBase {
 
   /**
    * The controller constructor.
    */
   public function __construct(
-    protected readonly MemberApiInterface $memberApi,
-    protected readonly RendererInterface $renderer
+   protected readonly MemberApiInterface $memberApi,
+   protected readonly RendererInterface $renderer
   ) {}
 
   /**
@@ -38,7 +39,6 @@ use Symfony\Component\HttpFoundation\Request;
    */
   public function members(): array {
 
-
     $build['content'] = [
       '#type' => 'item',
       '#markup' => $this->t('It works!'),
@@ -47,14 +47,17 @@ use Symfony\Component\HttpFoundation\Request;
     return $build;
   }
 
+  /**
+   *
+   */
   public function pager(Request $request) {
-   $query = $request->query->all();
-   $memberList = $this->memberApi->getMemberList($query);
+    $query = $request->query->all();
+    $memberList = $this->memberApi->getMemberList($query);
 
-   return new JsonResponse([
-     'members_list' => $this->renderer->render($memberList['#members_list']),
-     'pager_url' => $memberList['#pager_url']
-   ]);
+    return new JsonResponse([
+      'members_list' => $this->renderer->render($memberList['#members_list']),
+      'pager_url' => $memberList['#pager_url'],
+    ]);
   }
 
 }
