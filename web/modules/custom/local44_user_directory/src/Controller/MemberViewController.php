@@ -1,4 +1,6 @@
-<?php declare(strict_types = 1);
+<?php
+
+declare(strict_types=1);
 
 namespace Drupal\local44_user_directory\Controller;
 
@@ -25,17 +27,20 @@ final class MemberViewController extends ControllerBase {
     return $build;
   }
 
+  /**
+   *
+   */
   public function memberView($member) {
 
-   return [
-    '#theme' => 'local44_user_member_view',
-    '#member' => $member,
-   ];
+    return [
+      '#theme' => 'local44_user_member_view',
+      '#member' => $member,
+    ];
   }
 
-/**
- * Get the current member view page.
- */
+  /**
+   * Get the current member view page.
+   */
   public function memberPage() {
     $member = Local44User::load($this->currentUser()->id())->loadMember();
     if (!$member) {
@@ -43,10 +48,11 @@ final class MemberViewController extends ControllerBase {
     }
 
     return [
-     '#theme' => 'local44_user_member_view',
-     '#member' => $member,
+      '#theme' => 'local44_user_member_view',
+      '#member' => $member,
     ];
-   }
+  }
+
   /**
    * Returns a redirect response object for the specified route.
    *

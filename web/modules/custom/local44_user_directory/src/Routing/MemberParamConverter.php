@@ -1,10 +1,14 @@
 <?php
+
 namespace Drupal\local44_user_directory\Routing;
 
 use Drupal\Core\ParamConverter\ParamConverterInterface;
 use Drupal\local44_user_directory\Service\MemberApiInterface;
 use Symfony\Component\Routing\Route;
 
+/**
+ *
+ */
 class MemberParamConverter implements ParamConverterInterface {
 
   protected $memberApi;
@@ -36,4 +40,5 @@ class MemberParamConverter implements ParamConverterInterface {
   public function applies($definition, $name, Route $route) {
     return !empty($definition['type']) && $definition['type'] == 'member';
   }
+
 }

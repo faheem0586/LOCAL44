@@ -1,11 +1,11 @@
-<?php declare(strict_types = 1);
+<?php
+
+declare(strict_types=1);
 
 namespace Drupal\local44_misc\Plugin\Menu;
 
 use Drupal\local44_bundle\Entity\User\Local44User;
 use Drupal\user\Plugin\Menu\LoginLogoutMenuLink;
-
-
 
 /**
  * @todo Provide description for this class.
@@ -43,13 +43,14 @@ final class Local44MiscProfileViewLink extends LoginLogoutMenuLink {
       return $this->t('View Profile');
     }
   }
+
   /**
    * {@inheritdoc}
    */
   public function getRouteName() {
-   $user = $this->getCurrentUser();
+    $user = $this->getCurrentUser();
     if ($user->isMember() && $user->hasMemberUid()) {
-    return 'local44_user_directory.member_page';
+      return 'local44_user_directory.member_page';
     }
     return 'user.page';
   }
@@ -57,10 +58,10 @@ final class Local44MiscProfileViewLink extends LoginLogoutMenuLink {
   /**
    * Load current user.
    *
-   * @return Local44UserInterface
+   * @return \Drupal\local44_bundle\Entity\User\Local44UserInterface
    */
   protected function getCurrentUser() {
-     $current_user = \Drupal::currentUser();
+    $current_user = \Drupal::currentUser();
     return Local44User::load($current_user->id());
   }
 

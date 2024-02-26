@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @file
  * Primary module hooks for Local44 Payment module.
@@ -8,11 +9,11 @@
  * Implements hook_theme().
  */
 function local44_payment_theme($existing, $type, $theme, $path) {
-  return [ 
-   'pay_bill' => [
-    'variables' => [
-     'balance' => NULL,
+  return [
+    'pay_bill' => [
+      'variables' => [
+        'balance' => NULL,
+      ],
     ],
-   ], 
   ];
 }

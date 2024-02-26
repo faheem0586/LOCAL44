@@ -1,5 +1,6 @@
 <?php
-declare(strict_types = 1);
+
+declare(strict_types=1);
 
 namespace Drupal\local44_user_directory\Controller;
 
@@ -9,6 +10,9 @@ use Drupal\local44_bundle\Local44UserInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 
+/**
+ *
+ */
 class MemberEditController extends ControllerBase {
 
   protected $currentUser;
@@ -19,6 +23,9 @@ class MemberEditController extends ControllerBase {
     $this->currentMemberId = $this->getCurrentMemberId();
   }
 
+  /**
+   *
+   */
   public static function create(ContainerInterface $container) {
     return new static(
      $container->get('current_user')

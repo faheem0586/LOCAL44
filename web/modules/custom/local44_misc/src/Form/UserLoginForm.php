@@ -1,6 +1,5 @@
 <?php
 
-
 namespace Drupal\local44_misc\Form;
 
 use Drupal\user\Form\UserLoginForm as FormUserLoginForm;
