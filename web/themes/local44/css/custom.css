@@ -187,3 +187,7 @@ ul.local44-menu {
 .contact-us-page .banner {
   background: url(../images/bg-directory-banner.jpg) no-repeat var(--blue-primary) !important;
 }
+
+.edit-profile-page .resume-form #edit-resume-details-format-help-about{
+  display: none;
+}
