@@ -9,11 +9,12 @@ use Symfony\Component\Validator\ConstraintValidator;
 /**
  * Validates the MemberRequiredFieldsConstraint constraint.
  */
-class MemberRequiredFieldsConstraintValidator extends ConstraintValidator
-{
+class MemberRequiredFieldsConstraintValidator extends ConstraintValidator {
 
-  public function validate($entity, Constraint $constraint)
-  {
+  /**
+   *
+   */
+  public function validate($entity, Constraint $constraint) {
     // Get the role value from the entity.
     $roles = $entity->get('roles')->getValue();
     $is_member_checked = in_array('member', array_column($roles, 'target_id'));
@@ -42,4 +43,5 @@ class MemberRequiredFieldsConstraintValidator extends ConstraintValidator
       $this->context->addViolation($message, ['%field' => implode(', ', $empty_fields)]);
     }
   }
+
 }

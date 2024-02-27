@@ -72,6 +72,7 @@
         "drupal/require_login": "^3.0",
         "drupal/simplenews": "^4.0@beta",
         "drupal/smtp": "^1.2",
+        "drupal/textfield_counter": "^2.3",
         "drupal/twig_tweak": "^3.2",
         "drupal/views_infinite_scroll": "^2.0",
         "drupal/webprofiler": "^10.1",
@@ -152,5 +153,13 @@
                 "      composer remove drupal/core-project-message"
             ]
         }
+    },
+    "require-dev": {
+        "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+        "drupal/coder": "^8.3"
+    },
+    "scripts": {
+        "phpcs": "phpcs",
+        "phpcbf": "phpcbf"
     }
 }

@@ -1,0 +1,8 @@
+uuid: ed58ac3e-2e9d-40cf-a90b-3b7fca73f35e
+langcode: en
+status: true
+dependencies: {  }
+id: memorian
+label: Memorian
+locked: false
+pattern: 'M j, Y'

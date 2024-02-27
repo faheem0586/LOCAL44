@@ -20,8 +20,8 @@ function local44_preprocess_html(array &$variables) {
     $variables['attributes']['class'][] = 'edit-profile-page';
   }
 
-  if(Local44Helper::isMyDomain() && \Drupal::currentUser()->isAnonymous()) {
-    $variables['attributes']['class'][]  = 'my-domain-logged-out';
+  if (Local44Helper::isMyDomain() && \Drupal::currentUser()->isAnonymous()) {
+    $variables['attributes']['class'][] = 'my-domain-logged-out';
   }
 }
 
@@ -72,7 +72,7 @@ function local44_is_general_page() {
     'local44_user_directory.member_edit',
     'local44_user_directory.member_view',
     'local44_payment.pay_bill',
-    'local44_user_directory.member_page'
+    'local44_user_directory.member_page',
   ])) {
     return FALSE;
   }
@@ -89,6 +89,8 @@ function local44_is_general_page() {
       'faq_s',
       'in_memory_of',
       'jurisdictional',
+      'staff',
+      'memoriam',
     ])) {
       return FALSE;
     }
@@ -134,6 +136,11 @@ function local44_theme($existing, $type, $theme, $path) {
     'local44_directory_filter_form' => [
       'render element' => 'form',
       'template' => 'local44-directory-filter-form',
+      'path' => $path . '/templates/form',
+    ],
+    'local44_contact_us_form' => [
+      'render element' => 'form',
+      'template' => 'local44-contact-us-form',
       'path' => $path . '/templates/form',
     ],
   ];
@@ -185,6 +192,12 @@ function local44_form_alter(&$form, FormStateInterface $form_state, $form_id) {
       break;
     case 'user_form':
       $form['#attached']['library'][] = 'local44/editprofile';
+      break;
+    case 'contact_message_feedback_form':
+      $form['#theme'] = 'local44_contact_us_form';
+      if(isset($form['field_phone'])) {
+      $form['field_phone']['widget']['0']['value']['#type'] = 'tel';
+      }
       break;
   }
 }
@@ -257,6 +270,12 @@ function local44_preprocess_node(&$variables) {
       break;
     case 'event':
       $name = 'views_block:events-block_1';
+      break;
+    case 'staff':
+      $name = 'views_block:staff-block_1';
+      break;
+    case 'memoriam':
+      $name = 'views_block:memoriam-block_1';
       break;
   }
   if ($name) {

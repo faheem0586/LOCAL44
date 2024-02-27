@@ -1,0 +1,7 @@
+name: 'local44_member_login'
+type: module
+description: 'For login member'
+package: Custom
+core_version_requirement: ^10
+dependencies:
+  - no:no

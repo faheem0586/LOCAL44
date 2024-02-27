@@ -1,15 +1,15 @@
 <?php
 
-use Drupal\user\UserInterface;
-use \Drupal\Core\Form\FormStateInterface;
-use Drupal\local44_domain\Utility\Local44Helper;
+/**
+ * @file
+ */
+
+use Drupal\Core\Form\FormStateInterface;
 
 /**
  * @file
  * Primary module hooks for local44_domain module.
  */
-
-
 
 /**
  * Implements hook_form_alter()

@@ -4,10 +4,13 @@ namespace Drupal\local44_bundle;
 
 use Drupal\local44_user_directory\MemberInterface;
 
-Interface Local44UserInterface {
- /**
-   * Field constants.
-   */
+/**
+ *
+ */
+interface Local44UserInterface {
+  /**
+    * Field constants.
+    */
   const FIELD_CRAFT = 'field_craft';
   const FIELD_SSN = 'field_ssn';
   const FIELD_UNION_CARD_NUMBER = 'field_union_card_number';
@@ -23,50 +26,51 @@ Interface Local44UserInterface {
   /**
    * Check user is member user or not.
    *
-   * @return boolean
-   *  True if user is member otherwise false.
+   * @return bool
+   *   True if user is member otherwise false.
    */
   public function isMember(): bool;
 
   /**
- * Check if the user has a member ID.
+   * Check if the user has a member ID.
    *
-   * @return boolean
+   * @return bool
    */
   public function hasMemberId(): bool;
 
-    /**
- * Check if the user has a member ID.
+  /**
+   * Check if the user has a member ID.
    *
-   * @return boolean
+   * @return bool
    */
   public function hasMemberUid(): bool;
 
- /**
- * Get the member ID.
- *
- * @return int|null
- */
- public function getMemberId(): ?int;
+  /**
+   * Get the member ID.
+   *
+   * @return int|null
+   */
+  public function getMemberId(): ?int;
 
   /**
- * Get the member ID.
- *
- * @return int|null
- */
- public function getMemberUid(): ?int;
+   * Get the member ID.
+   *
+   * @return int|null
+   */
+  public function getMemberUid(): ?int;
 
   /**
- * Load the associated member.
- *
- * @return MemberInterface|null
- */
- public function loadMember(): ?MemberInterface;
+   * Load the associated member.
+   *
+   * @return \Drupal\local44_user_directory\MemberInterface|null
+   */
+  public function loadMember(): ?MemberInterface;
 
-   /**
- * Get the user picture.
- *
- * @return string|null
- */
- public function getUserPicture(): ?string;
+  /**
+   * Get the user picture.
+   *
+   * @return string|null
+   */
+  public function getUserPicture(): ?string;
+
 }
