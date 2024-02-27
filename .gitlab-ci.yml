@@ -5,7 +5,7 @@ deploy-prod:
   stage: deploy
   script:
     - echo "$USER"
-    - su tagpy -c "whoami"
+    - sudo su tagpy -c "whoami"
  #   - sudo su - tagpy && echo "$USER"
  #   - echo "$USER"
  #   - git config --global --add safe.directory /var/www/html/local44.tagpy.com
