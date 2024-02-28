@@ -938,10 +938,12 @@ display:
           separator: ''
           hide_empty: false
       defaults:
+        use_ajax: false
         pager: false
         style: false
         row: false
         fields: false
+      use_ajax: true
       display_extenders: {  }
       block_description: 'Latest Events'
     cache_metadata:
@@ -1245,6 +1247,7 @@ display:
           view_mode: my_teaser
       defaults:
         title: false
+        use_ajax: false
         pager: false
         use_more: false
         use_more_always: false
@@ -1254,6 +1257,7 @@ display:
         style: false
         row: false
         fields: false
+      use_ajax: true
       display_description: ''
       use_more: true
       use_more_always: true
