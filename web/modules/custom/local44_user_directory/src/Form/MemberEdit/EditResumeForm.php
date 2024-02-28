@@ -31,15 +31,15 @@ final class EditResumeForm extends MemberEditBaseForm {
     $form['#theme'] = 'local44_user_directory_member_edit_resume_form';
 
     // Fifth tab.Resume.
-    $form['resume']['resume_upload'] = [
-      '#type' => 'file',
-      '#title' => $this->t('Resume File Upload'),
-      '#description' => $this->t('Upload your resume file here. <span class="gray-2">Please Note:</span> Your file must be of docx, doc, pdf type. Your file should exceed 1 KB. Your file should not exceed 5 MBs. By uploading, you certify that you have the right to distribute this file.'),
-    ];
-    $form['resume']['display_resume'] = [
-      '#type' => 'checkbox',
-      '#title' => $this->t('Display Resume to Public'),
-    ];
+    // $form['resume']['resume_upload'] = [
+    //   '#type' => 'file',
+    //   '#title' => $this->t('Resume File Upload'),
+    //   '#description' => $this->t('Upload your resume file here. <span class="gray-2">Please Note:</span> Your file must be of docx, doc, pdf type. Your file should exceed 1 KB. Your file should not exceed 5 MBs. By uploading, you certify that you have the right to distribute this file.'),
+    // ];
+    // $form['resume']['display_resume'] = [
+    //   '#type' => 'checkbox',
+    //   '#title' => $this->t('Display Resume to Public'),
+    // ];
     $form['resume']['resume_details'] = [
       '#type' => 'text_format',
       '#title' => $this->t('Resume'),
@@ -48,6 +48,7 @@ final class EditResumeForm extends MemberEditBaseForm {
       '#format' => 'full_html',
       '#title_display' => 'invisible',
       '#allowed_formats' => ['full_html'],
+      '#required' => TRUE,
     ];
     $form['resume']['resume_update'] = [
       '#type' => 'submit',
@@ -83,7 +84,7 @@ final class EditResumeForm extends MemberEditBaseForm {
    */
   protected function getFormData(FormStateInterface $form_state) {
     $values = $form_state->getValues();
-    $resumeData['resume'] = $values['resume_details'];
+    $resumeData['resume'] = $values['resume_details']['value'];
     return $resumeData;
   }
 
