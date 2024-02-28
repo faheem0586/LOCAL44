@@ -6,6 +6,7 @@
 #}
 
 {% if items.next %}
+{% set option = items.next.href.options.query.page %}
   <div class="news-page">
   <div{{ attributes }}>
     <div class="pager__item load-more-area">
@@ -16,5 +17,7 @@
 {#  <div class="load-more-area">#}
 {#    <a class="btn-load-more show-more-list" href="{{ items.next.href }}" title="{{ 'Load more items'|t }}" rel="next">{{ options.button_text }}</a>#}
 {#  </div>#}
-
+{% if option == ",1" %}
+{{ drupal_block('simplenews_subscription_block', {'unique_id': 'news', 'id': 'news'}) }}
+{% endif %}
 {% endif %}

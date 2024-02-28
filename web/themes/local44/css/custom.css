@@ -191,3 +191,7 @@ ul.local44-menu {
 .edit-profile-page .resume-form #edit-resume-details-format-help-about{
   display: none;
 }
+
+.events-page .page-holder {
+  padding: 0px !important;
+}
