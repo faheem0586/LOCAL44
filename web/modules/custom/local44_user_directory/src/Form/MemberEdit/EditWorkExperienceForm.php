@@ -12,6 +12,11 @@ use Drupal\local44_user_directory\Form\MemberEditBaseForm;
  */
 final class EditWorkExperienceForm extends MemberEditBaseForm {
 
+  /**
+   * The member object.
+   *
+   * @var object
+   */
   protected $member;
 
   /**
@@ -25,6 +30,7 @@ final class EditWorkExperienceForm extends MemberEditBaseForm {
    * {@inheritdoc}
    */
   public function buildForm(array $form, FormStateInterface $form_state, $member = NULL): array {
+
     // Set the theme template.
     $form['#theme'] = 'local44_user_directory_member_edit_work_experience_form';
 
@@ -40,39 +46,44 @@ final class EditWorkExperienceForm extends MemberEditBaseForm {
     $form['work_experience']['project_name'] = [
       '#type' => 'textfield',
       '#title' => $this->t('Project Name'),
+      '#required' => TRUE,
     ];
 
     $form['work_experience']['start_date'] = [
       '#type' => 'date',
       '#title' => $this->t('Start Date'),
       '#date_format' => 'm/d/Y',
+      '#required' => TRUE,
     ];
 
     $form['work_experience']['end_date'] = [
       '#type' => 'date',
       '#title' => $this->t('End Date'),
       '#date_format' => 'm/d/Y',
+      '#required' => TRUE,
     ];
 
-    $form['work_experience']['short_description'] = [
-      '#type' => 'textarea',
-      '#title' => $this->t('Short Description'),
-      '#maxlength' => 200,
-      '#minlength' => 0,
-    ];
+    // $form['work_experience']['short_description'] = [
+    //   '#type' => 'textarea',
+    //   '#title' => $this->t('Short Description'),
+    //   '#maxlength' => 200,
+    //   '#minlength' => 0,
+    // ];
 
     $form['work_experience']['project_type'] = [
       '#type' => 'select',
       '#title' => $this->t('Project Type'),
       '#options' => $this->memberApi->getProjectTypes(),
-      '#empty_option' => $this->t('- Select -'),
+      '#empty_option' => $this->t('Please select'),
+      '#required' => TRUE,
     ];
 
     $form['work_experience']['payroll_company'] = [
       '#type' => 'select',
       '#title' => $this->t('Payroll Company'),
       '#options' => $this->memberApi->getPayrollCompanies(),
-      '#empty_option' => $this->t('- Select -'),
+      '#empty_option' => $this->t('Please select'),
+      '#required' => TRUE,
     ];
 
     $form['work_experience']['save'] = [
@@ -80,8 +91,8 @@ final class EditWorkExperienceForm extends MemberEditBaseForm {
       '#value' => $this->t('Save'),
     ];
 
-    $work_history = is_null($member) ? NULL : $this->memberApi->getWorkHistory($member->getMemberId());
-    $form['work_history'] = $work_history;
+    $work_history = $member ? $this->memberApi->getWorkHistory($member->getUserId()) : NULL;
+    $form['#work_history'] = $work_history;
 
     $this->member = $member;
     return $form;
@@ -99,12 +110,17 @@ final class EditWorkExperienceForm extends MemberEditBaseForm {
    */
   public function submitForm(array &$form, FormStateInterface $form_state): void {
     $data = $this->getFormData($form_state);
-    $this->memberApi->submitWorkExperience($data);
-    $this->messenger()->addStatus($this->t('Data submitted successfully.'));
+    $response = $this->memberApi->submitWorkExperience($data);
+    if ($response['success']) {
+      $this->messenger()->addMessage($this->t($response['message']));
+    }
+    else {
+      $this->messenger()->addError($this->t('Failed to update Work Experience. Please check your input and try again..!'));
+    }
   }
 
   /**
-   *
+   * Get the date from the Form inputs.
    */
   protected function getFormData(FormStateInterface $form_state) {
     $data = [];
