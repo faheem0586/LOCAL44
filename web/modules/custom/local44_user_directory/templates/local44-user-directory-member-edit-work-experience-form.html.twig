@@ -2,47 +2,47 @@
   <div class="fieldset">
    <div class="row">
     <div class="col-md-6">
-     <label for="project-name">{{form.project_name['#title']}}</label>
+     <label for="project-name">{{form.work_experience.project_name['#title']}}</label>
      <div class="input-holder">
-      {{form.project_name|without('#title', '#theme_wrappers')}}
+      {{form.work_experience.project_name|without('#title', '#theme_wrappers')}}
      </div>
     </div>
     <div class="col-md-6">
-     <label for="project-type">{{form.project_type['#title']}}</label>
+     <label for="project-type">{{ form.work_experience.project_type['#title'] }}</label>
      <div class="input-holder">
-      {{form.project_type|without('#title', '#theme_wrappers')}}
+  <select name="{{ form.work_experience.project_type['#name'] }}" >
+
+      {% for key, label in form.work_experience.project_type['#options'] %}
+         <option value="{{ key }}" {{ form.work_experience.project_type['#value'] == key ? ' selected' : '' }}>{{ label }}</option>
+      {% endfor %}
+   </select>
      </div>
     </div>
     <div class="col-md-6">
-     <label for="payroll-company">{{form.payroll_company['#title']}}</label>
+     <label for="payroll-companies">{{ form.work_experience.payroll_company['#title'] }}</label>
      <div class="input-holder">
-      {{form.payroll_company|without('#title', '#theme_wrappers')}}
+      <select name="{{ form.work_experience.payroll_company['#name'] }}" >
+      {% for key, label in form.work_experience.payroll_company['#options'] %}
+        <option value="{{ key }}" {{ form.work_experience.payroll_company['#value'] == key ? ' selected' : '' }}>{{ label }}</option>
+       {% endfor %}
+      </select>
      </div>
     </div>
    </div>
    <div class="row">
-<div class="col-md-4">
-<label for="project-name">{{form.work_experience.project_name['#title']}}</label>
-
-	<div class="input-holder">
-{{form.work_experience.project_name|without('#title', '#theme_wrappers')}}
-
-	</div>
-</div>
-
-    <div class="col-md-4">
+    <div class="col-md-6">
      <label for="start-date">{{form.work_experience.start_date['#title']}}</label>
      <div class="input-holder">
       {{form.work_experience.start_date|without('#title', '#theme_wrappers')}}
      </div>
     </div>
-    <div class="col-md-4">
+    <div class="col-md-6">
      <label for="end-date">{{form.work_experience.end_date['#title']}}</label>
      <div class="input-holder">
       {{form.work_experience.end_date|without('#title', '#theme_wrappers')}}
      </div>
     </div>
-    <div class="col-md-12">
+       {# <div class="col-md-12">
      <label for="short-description">{{form.work_experience.short_description['#title']}}</label>
      <div class="input-holder">
       {{form.work_experience.short_description|without('#title', '#theme_wrappers')}}
@@ -50,31 +50,7 @@
        <span class="word">{{form.work_experience.short_description['#minlength']}}</span>/<span class="total-words">{{form.work_experience.short_description['#maxlength']}}</span>
       </span>
      </div>
-    </div>
-   <div class="col-md-6">
-   <label for="project-type">{{ form.work_experience.project_type['#title'] }}</label>
-      <div class="input-holder">
-  <select name="{{ form.work_experience.project_type['#name'] }}" {{ form.work_experience.project_type['#attributes'] }}>
-
-            {% for key, label in form.work_experience.project_type['#options'] %}
-            <option value="{{ key }}" {{ form.work_experience.project_type['#value'] == key ? ' selected' : '' }}>{{ label }}</option>
-            {% endfor %}
-         </select>
-      </div>
-   </div>
-
-
-
-   <div class="col-md-6">
-    <label for="payroll-companies">{{ form.work_experience.payroll_company['#title'] }}</label>
-     <div class="input-holder">
-      <select name="{{ form.work_experience.payroll_company['#name'] }}" {{ form.work_experience.payroll_company['#attributes'] }}>
-       {% for key, label in form.work_experience.payroll_company['#options'] %}
-        <option value="{{ key }}" {{ form.work_experience.payroll_company['#value'] == key ? ' selected' : '' }}>{{ label }}</option>
-       {% endfor %}
-      </select>
-     </div>
-   </div>
+    </div> #}
 
 
 
@@ -115,9 +91,8 @@
  <div class="work-history">
   <h2>Local 44 Work History</h2>
 
-  {% for item in form.work_history %}
-  {# {{kint(item)}} #}
-  {% if item.project_id is defined %}
+{% for item in form['#work_history'] %}
+  {% if item.member_project_id %}
   <div class="heading-holder">
    <h3>{{item.project_name}}</h3>
 
