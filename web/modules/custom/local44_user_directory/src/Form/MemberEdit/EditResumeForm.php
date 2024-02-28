@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Drupal\local44_user_directory\Form\MemberEdit;
 
-use Drupal\Core\Form\FormStateInterface;
 use Drupal\local44_user_directory\Form\MemberEditBaseForm;
+use Drupal\Core\Form\FormStateInterface;
 
 /**
  * Provides a Local44 User Directory My Information form.
@@ -13,14 +13,15 @@ use Drupal\local44_user_directory\Form\MemberEditBaseForm;
 final class EditResumeForm extends MemberEditBaseForm {
 
 
-  protected $memberApi;
+  protected $member;
 
   /**
    * {@inheritdoc}
    */
   public function getFormId(): string {
-    return 'local44_user_directory_edit_my_info';
+    return 'local44_user_directory_edit_resume_form';
   }
+
 
   /**
    * {@inheritdoc}
@@ -40,16 +41,20 @@ final class EditResumeForm extends MemberEditBaseForm {
       '#title' => $this->t('Display Resume to Public'),
     ];
     $form['resume']['resume_details'] = [
-      '#type' => 'textarea',
+      '#type' => 'text_format',
       '#title' => $this->t('Resume'),
       '#maxlength' => 4000,
       '#minlength' => 0,
+      '#format' => 'full_html',
+      '#title_display' => 'invisible',
+      '#allowed_formats' => ['full_html'],
     ];
     $form['resume']['resume_update'] = [
       '#type' => 'submit',
       '#value' => $this->t('Update'),
     ];
 
+    $this->member = $member;
     return $form;
   }
 
@@ -64,22 +69,22 @@ final class EditResumeForm extends MemberEditBaseForm {
    * {@inheritdoc}
    */
   public function submitForm(array &$form, FormStateInterface $form_state): void {
-    $data = $this->getFormData($form_state);
-    $this->memberApi->updateProfile($data);
-    $this->messenger()->addStatus($this->t('Resume Form submitted.'));
-    $form_state->setRedirect('<front>');
+    $response = $this->memberApi->updateResume($this->member, $this->getFormData($form_state));
+    if ($response['success']) {
+      $this->messenger()->addMessage($this->t($response['message']));
+    }
+    else {
+      $this->messenger()->addError($this->t('Failed to update resume. Please check your input and try again..!'));
+    }
   }
 
   /**
-   *
+   * Get the form data.
    */
   protected function getFormData(FormStateInterface $form_state) {
-    $data = [];
     $values = $form_state->getValues();
-    foreach ($values['resume'] as $field => $val) {
-      $data[$field] = $val;
-    }
-    return $data;
+    $resumeData['resume'] = $values['resume_details'];
+    return $resumeData;
   }
 
 }

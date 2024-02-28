@@ -118,6 +118,20 @@ interface MemberApiInterface {
   public function updateProfile($member);
 
   /**
+   * Updates the resume information of a member.
+   *
+   * @param array $member
+   *   An array containing the member data to be updated.
+   *
+   * @param array $resumeData
+   *   An array containing the member data to be updated.
+   *
+   * @return array
+   *   The API response for the update operation.
+   */
+  public function updateResume($member, $resumeData);
+
+  /**
    * Retrieves the total number of members from the last request.
    *
    * @return int

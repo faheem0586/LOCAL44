@@ -20,6 +20,9 @@ class MemberApi implements MemberApiInterface {
   protected $configFactory;
   protected $apiHost;
 
+  /**
+   * Construct function.
+   */
   public function __construct(protected readonly ClientInterface $httpClient,
   LoggerChannelFactoryInterface $loggerFactory,
   ConfigFactoryInterface $configFactory) {
@@ -30,21 +33,21 @@ class MemberApi implements MemberApiInterface {
   }
 
   /**
-   *
+   * Get Api Host.
    */
   public function getApiHost() {
     return $this->configFactory->get('local44_user_directory.local44_api')->get('api_host');
   }
 
   /**
-   *
+   * Get Members.
    */
   public function getMembers($query = []) {
     return $this->callServer('members', $query);
   }
 
   /**
-   *
+   * Get Crafts.
    */
   public function getCrafts() {
     $response = $this->callServer('crafts');
@@ -55,7 +58,7 @@ class MemberApi implements MemberApiInterface {
   }
 
   /**
-   *
+   * Request the Server with suitable url and data to access API.
    */
   public function callServer($relativeUrl, array $data = [], $method = 'GET') {
     $endpoint = $this->apiHost . '/' . $relativeUrl;
@@ -77,7 +80,7 @@ class MemberApi implements MemberApiInterface {
   }
 
   /**
-   *
+   * Get Member List according to the input query.
    */
   public function getMemberList($query = []) {
     $this->prepareQuery($query);
@@ -94,7 +97,7 @@ class MemberApi implements MemberApiInterface {
   }
 
   /**
-   *
+   * Convert indexes according to the server.
    */
   protected function prepareQuery(&$query) {
     if (isset($query['keys'])) {
@@ -114,7 +117,7 @@ class MemberApi implements MemberApiInterface {
   }
 
   /**
-   *
+   * Get the Pager Url.
    */
   public function getPagerUrl($members, $query) {
     if ($members['data']['meta']['next_page_url']) {
@@ -124,7 +127,7 @@ class MemberApi implements MemberApiInterface {
   }
 
   /**
-   *
+   * Get Member data.
    */
   public function getMember($memberId) {
     $response = $this->callServer('members/' . $memberId);
@@ -132,7 +135,7 @@ class MemberApi implements MemberApiInterface {
   }
 
   /**
-   *
+   * Get Work History data.
    */
   public function getWorkHistory($memberId = NULL) {
     $response = $this->callServer('members/' . $memberId . '/work_history');
@@ -140,7 +143,7 @@ class MemberApi implements MemberApiInterface {
   }
 
   /**
-   *
+   * Get Balance data.
    */
   public function getBalance($memberId = NULL) {
     $response = $this->callServer('members/' . $memberId . '/balance');
@@ -148,14 +151,22 @@ class MemberApi implements MemberApiInterface {
   }
 
   /**
-   *
+   * Update user Profile.
    */
   public function updateProfile($member) {
     return $this->callServer('members/' . $member['user_id'] . '/profile', $member, 'POST');
   }
 
   /**
-   *
+   * Update the Resume.
+   */
+  public function updateResume($member, $resumeData) {
+    $response = $this->callServer('members/' . $member->getUserId() . '/resume', $resumeData, 'POST');
+    return $response;
+  }
+
+  /**
+   * Get Project Types.
    */
   public function getProjectTypes() {
     $response = $this->callServer('project_types');
@@ -164,11 +175,10 @@ class MemberApi implements MemberApiInterface {
       return $options;
     }
     return [];
-
   }
 
   /**
-   *
+   * Get Payroll Companies.
    */
   public function getPayrollCompanies() {
     $response = $this->callServer('payroll_companies');
@@ -180,21 +190,21 @@ class MemberApi implements MemberApiInterface {
   }
 
   /**
-   *
+   * Submit Work Experience.
    */
   public function submitWorkExperience($member) {
     return $this->callServer('members/' . $member['user_id'] . '/work_history', $member, 'POST');
   }
 
   /**
-   *
+   * Get Total.
    */
   public function getTotal() {
     return $this->total;
   }
 
   /**
-   *
+   * Get Future Projects.
    */
   public function getFutureProjects() {
     $response = $this->callServer('future_projects');
@@ -205,7 +215,7 @@ class MemberApi implements MemberApiInterface {
   }
 
   /**
-   *
+   * Get Current Projects.
    */
   public function getCurrentProjects() {
     $response = $this->callServer('current_projects');
