@@ -1,0 +1,71 @@
+uuid: ba1e56d5-e960-43e4-adba-ab79d8082f36
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.toolcrib.body
+    - field.field.node.toolcrib.field_category
+    - field.field.node.toolcrib.field_city
+    - field.field.node.toolcrib.field_domain_access
+    - field.field.node.toolcrib.field_domain_all_affiliates
+    - field.field.node.toolcrib.field_domain_source
+    - field.field.node.toolcrib.field_email
+    - field.field.node.toolcrib.field_name
+    - field.field.node.toolcrib.field_phone_number
+    - field.field.node.toolcrib.field_price
+    - field.field.node.toolcrib.field_zip_code
+    - node.type.toolcrib
+  module:
+    - phone_number
+    - text
+    - user
+id: node.toolcrib.teaser
+targetEntityType: node
+bundle: toolcrib
+mode: teaser
+content:
+  body:
+    type: text_summary_or_trimmed
+    label: hidden
+    settings:
+      trim_length: 600
+    third_party_settings: {  }
+    weight: 101
+    region: content
+  field_category:
+    type: entity_reference_label
+    label: hidden
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_email:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_phone_number:
+    type: phone_number_international
+    label: hidden
+    settings:
+      as_link: false
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_city: true
+  field_domain_access: true
+  field_domain_all_affiliates: true
+  field_domain_source: true
+  field_name: true
+  field_price: true
+  field_zip_code: true

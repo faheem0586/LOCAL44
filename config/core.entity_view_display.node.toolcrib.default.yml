@@ -1,0 +1,99 @@
+uuid: 56854b76-8c0a-4ee5-9ba2-bc80e9b1da01
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.toolcrib.body
+    - field.field.node.toolcrib.field_category
+    - field.field.node.toolcrib.field_city
+    - field.field.node.toolcrib.field_domain_access
+    - field.field.node.toolcrib.field_domain_all_affiliates
+    - field.field.node.toolcrib.field_domain_source
+    - field.field.node.toolcrib.field_email
+    - field.field.node.toolcrib.field_name
+    - field.field.node.toolcrib.field_phone_number
+    - field.field.node.toolcrib.field_price
+    - field.field.node.toolcrib.field_zip_code
+    - node.type.toolcrib
+  module:
+    - phone_number
+    - text
+    - user
+id: node.toolcrib.default
+targetEntityType: node
+bundle: toolcrib
+mode: default
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 101
+    region: content
+  field_category:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_city:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 107
+    region: content
+  field_email:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 104
+    region: content
+  field_name:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 102
+    region: content
+  field_phone_number:
+    type: phone_number_international
+    label: hidden
+    settings:
+      as_link: false
+    third_party_settings: {  }
+    weight: 105
+    region: content
+  field_price:
+    type: number_integer
+    label: above
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 108
+    region: content
+  field_zip_code:
+    type: number_integer
+    label: above
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 106
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_domain_access: true
+  field_domain_all_affiliates: true
+  field_domain_source: true

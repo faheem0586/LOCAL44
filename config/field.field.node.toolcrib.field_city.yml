@@ -1,0 +1,19 @@
+uuid: de5c78ec-8d1f-4db0-b79b-a36b288c7c5f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_city
+    - node.type.toolcrib
+id: node.toolcrib.field_city
+field_name: field_city
+entity_type: node
+bundle: toolcrib
+label: City
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string
