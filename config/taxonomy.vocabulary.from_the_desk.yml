@@ -1,0 +1,8 @@
+uuid: 915623ad-c9a3-4d2f-8e54-0d570b25f2b2
+langcode: en
+status: true
+dependencies: {  }
+name: 'From The Desk'
+vid: from_the_desk
+description: ''
+weight: 0

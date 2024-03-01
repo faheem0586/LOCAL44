@@ -9,6 +9,7 @@ dependencies:
     - field.field.node.the_desk.field_domain_access
     - field.field.node.the_desk.field_domain_all_affiliates
     - field.field.node.the_desk.field_domain_source
+    - field.field.node.the_desk.field_the_desk_from
     - node.type.the_desk
   module:
     - datetime
@@ -43,6 +44,14 @@ content:
       format_type: medium
     third_party_settings: {  }
     weight: 102
+    region: content
+  field_the_desk_from:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 104
     region: content
   links:
     settings: {  }
