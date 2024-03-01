@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.field.node.staff.body
+    - field.field.node.staff.field_classification
     - field.field.node.staff.field_designation
     - field.field.node.staff.field_domain_access
     - field.field.node.staff.field_domain_all_affiliates
@@ -28,6 +29,14 @@ content:
     settings: {  }
     third_party_settings: {  }
     weight: 101
+    region: content
+  field_classification:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 107
     region: content
   field_designation:
     type: string
