@@ -9,9 +9,11 @@ dependencies:
     - node.type.event
     - node.type.faq_s
     - node.type.jurisdictional
+    - node.type.landing_page
     - node.type.memoriam
     - node.type.news
     - node.type.page
+    - node.type.staff
     - node.type.the_desk
     - taxonomy.vocabulary.tags
   module:
@@ -46,6 +48,7 @@ permissions:
   - 'create jurisdictional content'
   - 'create memoriam content'
   - 'create page content'
+  - 'create staff content'
   - 'create terms in tags'
   - 'create the_desk content'
   - 'create url aliases'
@@ -54,6 +57,7 @@ permissions:
   - 'delete any jurisdictional content'
   - 'delete any memoriam content'
   - 'delete any news content'
+  - 'delete any staff content'
   - 'delete any the_desk content'
   - 'delete article revisions'
   - 'delete event revisions'
@@ -69,14 +73,18 @@ permissions:
   - 'delete own memoriam content'
   - 'delete own news content'
   - 'delete own page content'
+  - 'delete own staff content'
   - 'delete own the_desk content'
   - 'delete page revisions'
+  - 'delete staff revisions'
   - 'delete the_desk revisions'
   - 'edit any event content'
   - 'edit any faq_s content'
   - 'edit any jurisdictional content'
+  - 'edit any landing_page content'
   - 'edit any memoriam content'
   - 'edit any news content'
+  - 'edit any staff content'
   - 'edit any the_desk content'
   - 'edit own article content'
   - 'edit own comments'
@@ -84,9 +92,11 @@ permissions:
   - 'edit own event content'
   - 'edit own faq_s content'
   - 'edit own jurisdictional content'
+  - 'edit own landing_page content'
   - 'edit own memoriam content'
   - 'edit own news content'
   - 'edit own page content'
+  - 'edit own staff content'
   - 'edit own the_desk content'
   - 'edit terms in tags'
   - 'revert all revisions'

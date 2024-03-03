@@ -12,6 +12,7 @@ dependencies:
     - field.field.node.staff.field_email
     - field.field.node.staff.field_order
     - field.field.node.staff.field_phone_number
+    - field.field.node.staff.field_show_on_landing_page
     - field.field.node.staff.field_thumbnail
     - node.type.staff
   module:
@@ -99,6 +100,13 @@ content:
       placeholder: 'Phone number'
       phone_size: 60
       extension_size: 5
+    third_party_settings: {  }
+  field_show_on_landing_page:
+    type: boolean_checkbox
+    weight: 128
+    region: content
+    settings:
+      display_label: true
     third_party_settings: {  }
   field_thumbnail:
     type: media_library_widget

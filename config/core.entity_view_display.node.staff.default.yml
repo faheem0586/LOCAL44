@@ -12,6 +12,7 @@ dependencies:
     - field.field.node.staff.field_email
     - field.field.node.staff.field_order
     - field.field.node.staff.field_phone_number
+    - field.field.node.staff.field_show_on_landing_page
     - field.field.node.staff.field_thumbnail
     - node.type.staff
   module:
@@ -69,6 +70,16 @@ content:
       as_link: false
     third_party_settings: {  }
     weight: 105
+    region: content
+  field_show_on_landing_page:
+    type: boolean
+    label: above
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 108
     region: content
   field_thumbnail:
     type: entity_reference_entity_view
