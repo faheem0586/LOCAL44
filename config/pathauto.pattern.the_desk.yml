@@ -1,0 +1,22 @@
+uuid: 83986f36-6094-470d-8e91-3edf1c85dd75
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: the_desk
+label: 'The Desk'
+type: 'canonical_entities:node'
+pattern: '/the-desk/[node:title]'
+selection_criteria:
+  2b59d6c7-6de2-44b3-83a1-e0c103efa5a4:
+    id: 'entity_bundle:node'
+    negate: false
+    uuid: 2b59d6c7-6de2-44b3-83a1-e0c103efa5a4
+    context_mapping:
+      node: node
+    bundles:
+      the_desk: the_desk
+selection_logic: and
+weight: -5
+relationships: {  }
