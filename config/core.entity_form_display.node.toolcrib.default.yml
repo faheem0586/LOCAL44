@@ -13,9 +13,12 @@ dependencies:
     - field.field.node.toolcrib.field_name
     - field.field.node.toolcrib.field_phone_number
     - field.field.node.toolcrib.field_price
+    - field.field.node.toolcrib.field_upload
     - field.field.node.toolcrib.field_zip_code
+    - image.style.thumbnail
     - node.type.toolcrib
   module:
+    - image
     - path
     - phone_number
     - text
@@ -86,6 +89,14 @@ content:
     region: content
     settings:
       placeholder: ''
+    third_party_settings: {  }
+  field_upload:
+    type: image_image
+    weight: 129
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
     third_party_settings: {  }
   field_zip_code:
     type: number
