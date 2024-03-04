@@ -62,7 +62,11 @@
                   <li>
                     <div class="img-holder">
                       <div class="img">
+                      {% if member.field_thumbnail.entity.field_media_image.entity.uri.value  %}
                         <img src="{{ file_url(member.field_thumbnail.entity.field_media_image.entity.uri.value) }}" alt="Craft"/>
+                        {% else %}
+                       <img src="/{{ base_path ~ directory }}/images/default-user-icon-5.jpg" />
+                      {% endif %}
                       </div>
                     </div>
                     <div class="info">
