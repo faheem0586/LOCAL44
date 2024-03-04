@@ -150,6 +150,10 @@ ul.local44-menu {
   padding-bottom: 0px;
 }
 
+.set-image-with-cat-1 img {
+  height: 294px !important;
+
+}
 .field--type-entity-reference-revisions .field__item:last-child .representatives-page {
   padding-bottom: 50px !important;
 }
