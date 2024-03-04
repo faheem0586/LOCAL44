@@ -1,0 +1,19 @@
+uuid: 9f9db63d-0852-46fa-97da-a9264e13297b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_classification
+    - node.type.staff
+id: node.staff.field_classification
+field_name: field_classification
+entity_type: node
+bundle: staff
+label: Classification
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

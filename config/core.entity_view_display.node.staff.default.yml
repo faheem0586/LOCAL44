@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.field.node.staff.body
+    - field.field.node.staff.field_classification
     - field.field.node.staff.field_designation
     - field.field.node.staff.field_domain_access
     - field.field.node.staff.field_domain_all_affiliates
@@ -11,6 +12,7 @@ dependencies:
     - field.field.node.staff.field_email
     - field.field.node.staff.field_order
     - field.field.node.staff.field_phone_number
+    - field.field.node.staff.field_show_on_landing_page
     - field.field.node.staff.field_thumbnail
     - node.type.staff
   module:
@@ -28,6 +30,14 @@ content:
     settings: {  }
     third_party_settings: {  }
     weight: 101
+    region: content
+  field_classification:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 107
     region: content
   field_designation:
     type: string
@@ -60,6 +70,16 @@ content:
       as_link: false
     third_party_settings: {  }
     weight: 105
+    region: content
+  field_show_on_landing_page:
+    type: boolean
+    label: above
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 108
     region: content
   field_thumbnail:
     type: entity_reference_entity_view
