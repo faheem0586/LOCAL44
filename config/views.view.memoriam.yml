@@ -92,7 +92,7 @@ display:
         type: infinite_scroll
         options:
           offset: 0
-          items_per_page: 10
+          items_per_page: 24
           total_pages: null
           id: 0
           tags:
@@ -183,6 +183,7 @@ display:
           replica: false
           query_tags: {  }
       relationships: {  }
+      css_class: set-image-with-cat-1
       use_ajax: true
       header: {  }
       footer: {  }
