@@ -76,35 +76,35 @@ interface MemberApiInterface {
   /**
    * Retrieves information about a specific member.
    *
-   * @param int $memberId
+   * @param int $userId
    *   The ID of the member.
    *
    * @return Member
    *   An object representing the member.
    */
-  public function getMember($memberId);
+  public function getMember($userId);
 
   /**
    * Retrieves the work history of a specific member.
    *
-   * @param int|null $memberId
+   * @param int|null $userId
    *   The ID of the member. Defaults to NULL.
    *
    * @return array|null
    *   An array representing the work history, or NULL if not available.
    */
-  public function getWorkHistory($memberId = NULL);
+  public function getWorkHistory($userId = NULL);
 
   /**
    * Retrieves the balance information of a specific member.
    *
-   * @param int|null $memberId
+   * @param int|null $userId
    *   The ID of the member. Defaults to NULL.
    *
    * @return array|null
    *   An array representing the balance information, or NULL if not available.
    */
-  public function getBalance($memberId = NULL);
+  public function getBalance($userId = NULL);
 
   /**
    * Updates the profile information of a member.
