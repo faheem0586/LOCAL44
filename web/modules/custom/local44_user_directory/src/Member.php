@@ -34,6 +34,7 @@ class Member implements MemberInterface {
   protected $membership_standing;
   protected $membership_type;
   protected $last_4ssn_digits;
+  protected $projects;
 
   /**
    * Constructor.
@@ -241,6 +242,14 @@ class Member implements MemberInterface {
   }
 
   /**
+   *
+   */
+  public function getProjects() {
+    return $this->projects;
+  }
+
+
+  /**
    * Setter methods for each property.
    */
   public function setUserId($user_id) {
@@ -420,6 +429,13 @@ class Member implements MemberInterface {
    */
   public function setMembershipType($membership_type) {
     $this->membership_type = $membership_type;
+  }
+
+  /**
+   *
+   */
+  public function setProjects($projects) {
+    $this->projects = $projects;
   }
 
   /**

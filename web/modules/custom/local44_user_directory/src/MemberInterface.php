@@ -161,4 +161,11 @@ interface MemberInterface {
    */
   public function getFax();
 
+  /**
+   * Get the user's projects.
+   *
+   * @return mixed
+   */
+  public function getProjects();
+
 }
