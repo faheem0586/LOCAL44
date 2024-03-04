@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\local44_user_directory\Controller;
 
 use Drupal\Core\Controller\ControllerBase;
+use Drupal\Core\Url;
 use Drupal\local44_bundle\Entity\User\Local44User;
 use Drupal\local44_bundle\Local44UserInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
@@ -70,6 +71,16 @@ class MemberEditController extends ControllerBase {
     $route_match = \Drupal::routeMatch();
     $memberEntity = $route_match->getParameter('member')->loadDrupalUser();
     $securityForm = $this->entityFormBuilder()->getForm($memberEntity, 'member_account');
+
+    $options = [
+      'fragment' => 'security-tab',
+    ];
+
+    $url = Url::fromRoute('local44_user_directory.member_edit',
+        ['member' => $member->getUserId()],
+        $options
+     )->toString();
+    $securityForm['#action'] = $url;
 
     return [
       '#theme' => 'local44_user_directory_member_edit_form',
