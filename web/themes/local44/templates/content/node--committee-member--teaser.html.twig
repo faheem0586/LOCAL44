@@ -69,7 +69,12 @@
 #}
 <div class="img-holder">
 	<div class="img">
+
+	{% if content.field_thumbnail['#items']  %}
 	{{content.field_thumbnail}}
+	{% else %}
+ <img src="/{{ base_path ~ directory }}/images/default-user-icon-5.jpg" />
+{% endif %}
 	</div>
 </div>
 <div class="info">
@@ -79,4 +84,3 @@
    <a href="mailto:{{ content.field_email|render|striptags|trim }}">{{ content.field_email }}</a>
 	</span>
 </div>
-

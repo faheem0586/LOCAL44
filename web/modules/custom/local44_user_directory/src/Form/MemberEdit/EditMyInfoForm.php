@@ -162,9 +162,23 @@ final class EditMyInfoForm extends MemberEditBaseForm {
    */
   public function submitForm(array &$form, FormStateInterface $form_state): void {
     $data = $this->getFormData($form_state);
-    $this->memberApi->updateProfile($data);
-    // Add a status message.
-    $this->messenger()->addMessage($this->t('Form submitted successfully.'), 'status');
+    $response = $this->memberApi->updateProfile($data);
+    if ($response['success']) {
+      $this->messenger()->addMessage($this->t($response['message']));
+    }
+    else {
+      $this->messenger()->addError($this->t('Failed to update Information. Please check your input and try again..!'));
+    }
+
+    $options = [
+      'fragment' => 'information-tab',
+    ];
+
+    $form_state->setRedirect('local44_user_directory.member_edit',
+        ['member' => $data['user_id']],
+        $options
+    );
+
   }
 
   /**

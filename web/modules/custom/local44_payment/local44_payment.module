@@ -13,6 +13,10 @@ function local44_payment_theme($existing, $type, $theme, $path) {
     'pay_bill' => [
       'variables' => [
         'balance' => NULL,
+        'member' => NULL,
+        'standing' => NULL,
+        'show_payment_form' => TRUE,
+        'error' => NULL,
       ],
     ],
   ];
