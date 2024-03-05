@@ -1,0 +1,41 @@
+{# {{kint(form)}} #}
+<div class="row">
+  <div class="col-md-4 col-lg-3">
+    {{form.field_category}}
+  </div>
+  <div class="col-md-8 col-lg-9">
+   {{form.title}}
+  </div>
+  <div class="col-md-6">
+    {{form.field_name}}
+  </div>
+  <div class="col-md-6">
+    {{form.field_email}}
+  </div>
+  <div class="col-md-6">
+    {{form.field_phone_number}}
+  </div>
+  <div class="col-md-6">
+    {{form.field_zip_code}}
+  </div>
+  <div class="col-md-6">
+    {{form.field_city}}
+  </div>
+  <div class="col-md-6">
+    {{for}}
+  </div>
+  <div class="col-md-12">
+    {{form.field_ad_description}}
+    <span class="word-limit">
+      <span class="word">0</span>/<span class="total-words">500</span>
+    </span>
+  </div>
+  <div class="col-md-12">
+    {{form.field_upload}}
+  </div>
+  <div class="col-md-12 text-end btns">
+    <a href="#" class="button">Cancel</a>
+    <button type="submit" class="button">{{form.actions.submit}}</button>
+  </div>
+</div>
+{{ form|without('field_upload', 'actions', 'field_name', 'field_phone_number', 'field_city', 'field_email', 'field_ad_description','title', 'field_category', 'field_zip_code', 'field_price')}}
