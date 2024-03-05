@@ -4,3 +4,13 @@
  * @file
  * Primary module hooks for local44_misc module.
  */
+/**
+ * Implements hook_theme().
+ */
+function local44_misc_theme($existing, $type, $theme, $path) {
+  return [
+    'local44_misc_toolcrib_block' => [
+      'variables' => []
+    ]
+  ];
+}

@@ -1,0 +1,23 @@
+<?php
+
+/**
+ * @file
+ */
+
+/**
+ * Implements hook_preprocess_HOOK().
+ */
+function local44_notifyjs_preprocess_page(&$variables) {
+  $variables['#attached']['library'][] = 'local44_notifyjs/notifyjs';
+  \Drupal::messenger()->addError('This is error');
+  // \Drupal::messenger()->addStatus('This is status');
+  // \Drupal::messenger()->addWarning('This is Warning');
+}
+
+/**
+ * Implements hook_page_attachments_alter().
+ */
+function local44_notifyjs_page_attachments(array &$attachments) {
+  // $messages = \Drupal::messenger()->deleteAll();
+  // $attachments['#attached']['library'][] = 'local44_notifyjs/notifyjs';
+}
