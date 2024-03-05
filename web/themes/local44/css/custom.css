@@ -204,3 +204,11 @@ ul.local44-menu {
   background-color: #DCDCDB !important;
   cursor: none !important;
 }
+
+.section.banner.small-img {
+  max-height: 450px;
+}
+
+.section.banner.medium-img {
+  max-height: 800px;
+}
