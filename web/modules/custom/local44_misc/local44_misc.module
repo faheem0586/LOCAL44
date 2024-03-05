@@ -4,3 +4,23 @@
  * @file
  * Primary module hooks for local44_misc module.
  */
+
+/**
+ * Implements hook_mail_alter().
+ */
+function local44_misc_mail_alter(&$message) {
+  if ($message['id'] == 'contact_page_mail') {
+    $body = $message['body'];
+
+    // Remove extra spaces, leading, and trailing newlines.
+    $body = preg_replace('/^\s+|\s+$/m', '', $body);
+
+    // Extract relevant information and format it.
+    $body = preg_replace_callback('/<div class="field__label">([^<]*)<\/div>\s*<div class="field__item">([^<]*)<\/div>/',
+    function ($matches) {
+      return $matches[1] . ': ' . $matches[2];
+    }, $body);
+
+    $message['body'] = $body;
+  }
+}
