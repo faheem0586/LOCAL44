@@ -6,6 +6,7 @@ dependencies:
     - core.entity_view_mode.node.short_teaser
     - field.field.node.toolcrib.body
     - field.field.node.toolcrib.field_category
+    - field.field.node.toolcrib.field_category_list
     - field.field.node.toolcrib.field_city
     - field.field.node.toolcrib.field_domain_access
     - field.field.node.toolcrib.field_domain_all_affiliates
@@ -16,29 +17,40 @@ dependencies:
     - field.field.node.toolcrib.field_price
     - field.field.node.toolcrib.field_upload
     - field.field.node.toolcrib.field_zip_code
+    - image.style.media_library
     - node.type.toolcrib
   module:
+    - image
     - user
 id: node.toolcrib.short_teaser
 targetEntityType: node
 bundle: toolcrib
 mode: short_teaser
 content:
-  field_category:
-    type: entity_reference_label
+  field_price:
+    type: number_integer
     label: hidden
     settings:
-      link: true
+      thousand_separator: ','
+      prefix_suffix: true
     third_party_settings: {  }
     weight: 1
     region: content
-  links:
-    settings: {  }
+  field_upload:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: media_library
+      image_loading:
+        attribute: lazy
     third_party_settings: {  }
-    weight: 100
+    weight: 0
     region: content
 hidden:
   body: true
+  field_category: true
+  field_category_list: true
   field_city: true
   field_domain_access: true
   field_domain_all_affiliates: true
@@ -46,6 +58,5 @@ hidden:
   field_email: true
   field_name: true
   field_phone_number: true
-  field_price: true
-  field_upload: true
   field_zip_code: true
+  links: true

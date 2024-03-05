@@ -6,6 +6,7 @@ dependencies:
     - core.entity_form_mode.node.public
     - field.field.node.toolcrib.body
     - field.field.node.toolcrib.field_category
+    - field.field.node.toolcrib.field_category_list
     - field.field.node.toolcrib.field_city
     - field.field.node.toolcrib.field_domain_access
     - field.field.node.toolcrib.field_domain_all_affiliates
@@ -160,6 +161,7 @@ content:
       placeholder: ''
     third_party_settings: {  }
 hidden:
+  field_category_list: true
   field_domain_access: true
   field_domain_all_affiliates: true
   field_domain_source: true

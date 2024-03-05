@@ -5,6 +5,7 @@ dependencies:
   config:
     - field.field.node.toolcrib.body
     - field.field.node.toolcrib.field_category
+    - field.field.node.toolcrib.field_category_list
     - field.field.node.toolcrib.field_city
     - field.field.node.toolcrib.field_domain_access
     - field.field.node.toolcrib.field_domain_all_affiliates
@@ -29,7 +30,7 @@ mode: default
 content:
   body:
     type: text_textarea_with_summary
-    weight: 121
+    weight: 8
     region: content
     settings:
       rows: 9
@@ -39,19 +40,19 @@ content:
     third_party_settings: {  }
   created:
     type: datetime_timestamp
-    weight: 10
+    weight: 3
     region: content
     settings: {  }
     third_party_settings: {  }
-  field_category:
+  field_category_list:
     type: options_select
-    weight: 11
+    weight: 1
     region: content
     settings: {  }
     third_party_settings: {  }
   field_city:
     type: string_textfield
-    weight: 127
+    weight: 13
     region: content
     settings:
       size: 60
@@ -59,7 +60,7 @@ content:
     third_party_settings: {  }
   field_email:
     type: email_default
-    weight: 124
+    weight: 10
     region: content
     settings:
       placeholder: ''
@@ -67,7 +68,7 @@ content:
     third_party_settings: {  }
   field_name:
     type: string_textfield
-    weight: 122
+    weight: 9
     region: content
     settings:
       size: 60
@@ -75,7 +76,7 @@ content:
     third_party_settings: {  }
   field_phone_number:
     type: phone_number_default
-    weight: 125
+    weight: 11
     region: content
     settings:
       default_country: US
@@ -85,14 +86,14 @@ content:
     third_party_settings: {  }
   field_price:
     type: number
-    weight: 128
+    weight: 14
     region: content
     settings:
       placeholder: ''
     third_party_settings: {  }
   field_upload:
     type: image_image
-    weight: 129
+    weight: 15
     region: content
     settings:
       progress_indicator: throbber
@@ -100,41 +101,41 @@ content:
     third_party_settings: {  }
   field_zip_code:
     type: number
-    weight: 126
+    weight: 12
     region: content
     settings:
       placeholder: ''
     third_party_settings: {  }
   path:
     type: path
-    weight: 30
+    weight: 6
     region: content
     settings: {  }
     third_party_settings: {  }
   promote:
     type: boolean_checkbox
-    weight: 15
+    weight: 4
     region: content
     settings:
       display_label: true
     third_party_settings: {  }
   status:
     type: boolean_checkbox
-    weight: 120
+    weight: 7
     region: content
     settings:
       display_label: true
     third_party_settings: {  }
   sticky:
     type: boolean_checkbox
-    weight: 16
+    weight: 5
     region: content
     settings:
       display_label: true
     third_party_settings: {  }
   title:
     type: string_textfield
-    weight: -5
+    weight: 0
     region: content
     settings:
       size: 60
@@ -142,7 +143,7 @@ content:
     third_party_settings: {  }
   uid:
     type: entity_reference_autocomplete
-    weight: 5
+    weight: 2
     region: content
     settings:
       match_operator: CONTAINS
@@ -151,6 +152,7 @@ content:
       placeholder: ''
     third_party_settings: {  }
 hidden:
+  field_category: true
   field_domain_access: true
   field_domain_all_affiliates: true
   field_domain_source: true

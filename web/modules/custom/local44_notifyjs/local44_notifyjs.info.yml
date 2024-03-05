@@ -1,0 +1,5 @@
+name: 'Local44 notifyjs'
+type: module
+description: 'Replace Drupal messages with notifyjs.'
+package: 'custom'
+core_version_requirement: ^10

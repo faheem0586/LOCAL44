@@ -6,6 +6,7 @@ dependencies:
     - core.entity_view_mode.node.search_index
     - field.field.node.toolcrib.body
     - field.field.node.toolcrib.field_category
+    - field.field.node.toolcrib.field_category_list
     - field.field.node.toolcrib.field_city
     - field.field.node.toolcrib.field_domain_access
     - field.field.node.toolcrib.field_domain_all_affiliates
@@ -39,6 +40,7 @@ content:
     region: content
 hidden:
   body: true
+  field_category_list: true
   field_city: true
   field_domain_access: true
   field_domain_all_affiliates: true
