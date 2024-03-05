@@ -74,6 +74,9 @@ final class Local44PaymentController extends ControllerBase {
       '#standing' => $this->getStanding(),
       '#show_payment_form' => true, //$this->showPaymentForm(),
       '#error' => $this->error,
+      '#attached' => [
+        'library' => 'local44_payment/vue'
+      ]
     ];
   }
 
