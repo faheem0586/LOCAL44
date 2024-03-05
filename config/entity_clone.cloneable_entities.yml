@@ -53,3 +53,4 @@ cloneable_entities:
   - migration_group
   - migration
   - rest_resource_config
+  - file_resup
