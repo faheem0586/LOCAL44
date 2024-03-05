@@ -31,7 +31,7 @@ class Member implements MemberInterface {
   protected $pager;
   protected $fax;
   protected $union_card_number;
-  protected $membership_standing;
+  protected $standing;
   protected $membership_type;
   protected $last_4ssn_digits;
   protected $projects;
@@ -223,8 +223,8 @@ class Member implements MemberInterface {
   /**
    *
    */
-  public function getMembershipStanding() {
-    return $this->membership_standing;
+  public function getStanding() {
+    return $this->standing;
   }
 
   /**
@@ -413,8 +413,8 @@ class Member implements MemberInterface {
   /**
    *
    */
-  public function setMembershipStanding($membership_standing) {
-    $this->membership_standing = $membership_standing;
+  public function setStanding($standing) {
+    $this->standing = $standing;
   }
 
   /**

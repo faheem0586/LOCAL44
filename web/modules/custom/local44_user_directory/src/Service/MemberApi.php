@@ -129,24 +129,24 @@ class MemberApi implements MemberApiInterface {
   /**
    * Get Member data.
    */
-  public function getMember($memberId) {
-    $response = $this->callServer('members/' . $memberId);
+  public function getMember($userId) {
+    $response = $this->callServer('members/' . $userId);
     return new Member($response['data']);
   }
 
   /**
    * Get Work History data.
    */
-  public function getWorkHistory($memberId = NULL) {
-    $response = $this->callServer('members/' . $memberId . '/work_history');
+  public function getWorkHistory($userId = NULL) {
+    $response = $this->callServer('members/' . $userId . '/work_history');
     return $response['success'] ? $response['data'] : NULL;
   }
 
   /**
    * Get Balance data.
    */
-  public function getBalance($memberId = NULL) {
-    $response = $this->callServer('members/' . $memberId . '/balance');
+  public function getBalance($userId = NULL) {
+    $response = $this->callServer('members/' . $userId . '/balance');
     return $response['success'] ? $response['data'] : NULL;
   }
 
