@@ -12,7 +12,11 @@ use Drupal\Core\Form\FormStateInterface;
  */
 final class EditResumeForm extends MemberEditBaseForm {
 
-
+ /**
+   * The member object.
+   *
+   * @var object
+   */
   protected $member;
 
   /**
@@ -21,7 +25,6 @@ final class EditResumeForm extends MemberEditBaseForm {
   public function getFormId(): string {
     return 'local44_user_directory_edit_resume_form';
   }
-
 
   /**
    * {@inheritdoc}
@@ -40,6 +43,10 @@ final class EditResumeForm extends MemberEditBaseForm {
     //   '#type' => 'checkbox',
     //   '#title' => $this->t('Display Resume to Public'),
     // ];
+    $form['resume']['user_id'] = [
+      '#type' => 'hidden',
+      '#value' => $member ? $member->getUserId() : NULL,
+    ];
     $form['resume']['resume_details'] = [
       '#type' => 'text_format',
       '#title' => $this->t('Resume'),
@@ -70,22 +77,37 @@ final class EditResumeForm extends MemberEditBaseForm {
    * {@inheritdoc}
    */
   public function submitForm(array &$form, FormStateInterface $form_state): void {
-    $response = $this->memberApi->updateResume($this->member, $this->getFormData($form_state));
+    $data = $this->getFormData($form_state);
+    $resumeData['resume'] = $data['resume_details']['value'];
+    $response = $this->memberApi->updateResume($this->member, $resumeData);
     if ($response['success']) {
       $this->messenger()->addMessage($this->t($response['message']));
     }
     else {
       $this->messenger()->addError($this->t('Failed to update resume. Please check your input and try again..!'));
     }
+    $options = [
+      'fragment' => 'resume-tab',
+    ];
+
+    $form_state->setRedirect('local44_user_directory.member_edit',
+       ['member' => $data['user_id']],
+        $options
+    );
+
   }
 
   /**
    * Get the form data.
    */
   protected function getFormData(FormStateInterface $form_state) {
+    $data = [];
     $values = $form_state->getValues();
-    $resumeData['resume'] = $values['resume_details']['value'];
-    return $resumeData;
+    foreach ($values as $field => $val) {
+      $data[$field] = $val;
+    }
+    return $data;
+
   }
 
 }
