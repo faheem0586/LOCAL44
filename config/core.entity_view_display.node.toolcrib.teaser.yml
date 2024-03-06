@@ -65,6 +65,7 @@ content:
     weight: 100
     region: content
 hidden:
+  field_ad_description: true
   field_category_list: true
   field_city: true
   field_domain_access: true
