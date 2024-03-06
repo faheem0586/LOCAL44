@@ -49,9 +49,9 @@ content:
       count_html_characters: true
       textcount_status_message: '<span class="current_count word">@current_length</span>/<span class="maxlength_count total-words">@maxlength</span>'
     third_party_settings: {  }
-  field_category:
+  field_category_list:
     type: options_select
-    weight: 1
+    weight: 3
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -65,7 +65,7 @@ content:
     third_party_settings: {  }
   field_email:
     type: email_default
-    weight: 3
+    weight: 2
     region: content
     settings:
       placeholder: ''
@@ -73,7 +73,7 @@ content:
     third_party_settings: {  }
   field_name:
     type: string_textfield
-    weight: 2
+    weight: 1
     region: content
     settings:
       size: 60
@@ -121,7 +121,7 @@ content:
     third_party_settings: {  }
 hidden:
   body: true
-  field_category_list: true
+  field_category: true
   field_domain_access: true
   field_domain_all_affiliates: true
   field_domain_source: true
