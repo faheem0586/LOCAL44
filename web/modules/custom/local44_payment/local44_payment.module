@@ -14,9 +14,12 @@ function local44_payment_theme($existing, $type, $theme, $path) {
       'variables' => [
         'balance' => NULL,
         'member' => NULL,
+        'member_id' => NULL,
         'standing' => NULL,
+        'union_number' => NULL,
         'show_payment_form' => TRUE,
         'error' => NULL,
+        'payment_description' => NULL,
       ],
     ],
   ];

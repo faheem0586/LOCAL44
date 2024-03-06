@@ -17,6 +17,15 @@
    </div>
    <div class="container" >
     <div class="container-holder">
+
+
+      {% if error %}
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+          <p><b>{{ error.heading }}</b></p>
+          <p>{{ error.message }}</p>
+        </div>
+      {% endif %}
+
      <div class="alert alert-warning alert-dismissible fade show" role="alert">
       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" class="bi bi-exclamation-triangle-fill flex-shrink-0 me-2" viewbox="0 0 16 16" role="img" aria-label="Warning:">
        <path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
@@ -26,6 +35,8 @@
        <span class="icon-cross"></span>
       </button>
      </div>
+
+
      <div class="paid-through">
       <p>
        You are paid through the <strong>
@@ -42,18 +53,68 @@
        </p>
      </div>
 
+
       {% if show_payment_form == true %}
         <form class="billing-form">
+
+          <input type="hidden" name="payment_description" id="payment_description" value="">
+          <input type="hidden" name="payout_description" v-model="payoutDescription" id="payout_description" value="" />
+          <input type="hidden" name="description" id="description" value="{{ payment_description }}" />
+          <input type="hidden" name="union_card_num" value="{{ union_number }}" />
+          <input type="hidden" name="sub_total" v-model="subTotal" />
+          <input type="hidden" name="pay_total_amount" v-model="payTotalAmount" />
+          <input type="hidden" name="processing_fee" v-model="processingFee" />
+          <input type="hidden" name="batch_cutoff_time" v-model="batchCutoffTime" />
+          <input type="hidden" name="card_scheme" v-model="card.scheme" />
+          <input type="hidden" name="card_brand" v-model="card.brand" />
+          <input type="hidden" name="card_type" v-model="card.type" />
+          <input type="hidden" name="memberid" value="{{ member_id }}">
+          <input type="hidden" name="deferral_total" value="{{ balance.deferral_total }}"/>
+          <input type="hidden" name="deferral_pay_amount" v-model="deferralPayAmount" />
+
           <div class="row">
            <div class="col-md-7">
             <div class="billing-summary">
              <h2>Billing Summary</h2>
              <table class="billing-summary-table">
               <tbody>
+              {% if balance.initfees_bal != 0 %}
+                <tr>
+                  <td>Initiation Fees</td>
+                  <td class="medium">${{balance.initfees_bal}}</td>
+                </tr>
+              {% endif %}
+              {% if balance.reinstfees_bal != 0 %}
                <tr>
                 <td>Reinstatement Fees</td>
                 <td class="medium">${{balance.reinstfees_bal}}</td>
                </tr>
+              {% endif %}
+              {% if balance.prior_quarter_dues_amount != 0 %}
+                {%
+                  set priorQuarterdDuesLabel = (balance.prior_quarter_dues_description != "") ? balance.prior_quarter_dues_description : "Prior Quarter Dues"
+                %}
+                <tr>
+                  <td>{{ priorQuarterdDuesLabel }}</td>
+                  <td class="medium">${{balance.prior_quarter_dues_amount}}</td>
+                </tr>
+              {% endif %}
+              {% if balance.current_quarter_dues_amount != 0 %}
+                {%
+                  set currentQuarterdDuesLabel = (balance.current_quarter_dues_description != "") ? balance.current_quarter_dues_description : "Current Quarter Dues"
+                %}
+                <tr>
+                  <td>{{ currentQuarterdDuesLabel }}</td>
+                  <td class="medium">${{balance.current_quarter_dues_amount}}</td>
+                </tr>
+              {% endif %}
+              {% if balance.nsf_bal != 0 %}
+                <tr>
+                  <td>Declined Payment Fees</td>
+                  <td class="medium">${{balance.nsf_bal}}</td>
+                </tr>
+              {% endif %}
+
                <tr>
                 <td>Membership Dues Q4 2022</td>
                 <td class="medium">${{balance.next_dues4_quarters}}</td>

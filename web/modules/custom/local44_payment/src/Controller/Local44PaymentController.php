@@ -20,7 +20,6 @@ final class Local44PaymentController extends ControllerBase {
   protected $userId;
   protected $member;
   protected $balance;
-  protected $error;
   protected $officeEmail;
   protected $officePhone;
 
@@ -32,7 +31,6 @@ final class Local44PaymentController extends ControllerBase {
     $this->balance = $this->memberApi->getBalance($this->userId);
     $this->officePhone = '(818) 769-2500 ';
     $this->officeEmail = 'businessoffice@local44.org';
-    $this->error = $this->getError();
   }
 
   /**
@@ -71,9 +69,12 @@ final class Local44PaymentController extends ControllerBase {
       '#theme' => 'pay_bill',
       '#member' => $this->member,
       '#balance' => $this->balance,
+      '#member_id' => $this->getMemberId(),
       '#standing' => $this->getStanding(),
-      '#show_payment_form' => true, //$this->showPaymentForm(),
-      '#error' => $this->error,
+      '#union_number' => $this->getUnionNumber(),
+      '#show_payment_form' => $this->showPaymentForm(),
+      '#error' => $this->getError(),
+      '#payment_description' => $this->paymentDescription(),
       '#attached' => [
         'library' => 'local44_payment/vue'
       ]
@@ -104,9 +105,19 @@ final class Local44PaymentController extends ControllerBase {
     ];
   }
 
+  function getMemberId()
+  {
+    return $this->member->getMemberId();
+  }
+
   function getStanding()
   {
     return $this->member->getStanding();
+  }
+
+  function getUnionNumber()
+  {
+    return $this->member->getUnionNumber();
   }
 
   function hasViolated()
@@ -147,6 +158,13 @@ final class Local44PaymentController extends ControllerBase {
 
   function showPaymentForm()
   {
+//    $hasDues = !empty($this->balance->PriorQuarterDuesAmount) ||
+//      !empty($this->balance->CurrentQuarterDuesAmount) ||
+//      intval($this->balance->initfees_bal)      != 0 ||
+//      intval($this->balance->reinstfees_bal)    != 0 ||
+//      intval($this->balance->nsf_bal)           != 0 ||
+//      intval($this->balance->ViolationFine_Bal) != 0 ||
+//      floatval($this->balance->NextDues1) > 0;
     return !$this->hasViolated() && !$this->isDropped() && !$this->hasPendingPayment();
   }
 
@@ -175,7 +193,7 @@ final class Local44PaymentController extends ControllerBase {
     return $netTotal;
   }
 
-  function payoutDescription()
+  function paymentDescription()
   {
     $desc = "";
     $vTotalDuesPaid =  $this->subtotal();
