@@ -85,7 +85,7 @@ content:
     region: content
     settings:
       default_country: US
-      placeholder: 'Phone number'
+      placeholder: ''
       phone_size: 60
       extension_size: 5
     third_party_settings: {  }

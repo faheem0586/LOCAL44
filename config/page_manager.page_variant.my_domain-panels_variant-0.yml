@@ -7,6 +7,7 @@ dependencies:
     - system.menu.my-quick-links
     - views.view.events
     - views.view.latest_news
+    - views.view.local_44_minutes
   module:
     - panels
     - system
@@ -55,6 +56,17 @@ variant_settings:
       region: box3
       weight: -1
       uuid: fd12c128-fefc-4614-abaa-8eab882070a3
+    ed5ab5ad-d265-4415-b497-7baf38e168db:
+      id: 'views_block:local_44_minutes-block_1'
+      label: ''
+      label_display: visible
+      provider: views
+      context_mapping: {  }
+      views_label: ''
+      items_per_page: none
+      region: box4
+      weight: 0
+      uuid: ed5ab5ad-d265-4415-b497-7baf38e168db
   page_title: ''
   layout: my_home
   layout_settings: {  }

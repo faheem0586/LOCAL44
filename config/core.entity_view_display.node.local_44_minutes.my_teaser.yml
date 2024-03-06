@@ -1,0 +1,35 @@
+uuid: 136684da-3916-4524-a0c5-127305b46909
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.my_teaser
+    - field.field.node.local_44_minutes.body
+    - field.field.node.local_44_minutes.field_domain_access
+    - field.field.node.local_44_minutes.field_domain_all_affiliates
+    - field.field.node.local_44_minutes.field_domain_source
+    - node.type.local_44_minutes
+  module:
+    - text
+    - user
+id: node.local_44_minutes.my_teaser
+targetEntityType: node
+bundle: local_44_minutes
+mode: my_teaser
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 101
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_domain_access: true
+  field_domain_all_affiliates: true
+  field_domain_source: true

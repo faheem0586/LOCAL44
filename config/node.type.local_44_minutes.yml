@@ -1,0 +1,17 @@
+uuid: 9bf0534e-9ac3-4e2d-9426-712af4d9ceb0
+langcode: en
+status: true
+dependencies:
+  module:
+    - menu_ui
+third_party_settings:
+  menu_ui:
+    available_menus: {  }
+    parent: ''
+name: 'LOCAL 44 MINUTES'
+type: local_44_minutes
+description: ''
+help: ''
+new_revision: false
+preview_mode: 1
+display_submitted: false

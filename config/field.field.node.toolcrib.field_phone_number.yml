@@ -11,7 +11,7 @@ id: node.toolcrib.field_phone_number
 field_name: field_phone_number
 entity_type: node
 bundle: toolcrib
-label: 'Phone Number'
+label: Phone
 description: ''
 required: false
 translatable: false
