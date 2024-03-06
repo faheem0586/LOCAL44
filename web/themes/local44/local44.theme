@@ -196,7 +196,7 @@ function local44_form_alter(&$form, FormStateInterface $form_state, $form_id) {
         }
       }
 
-      if ($view->id() == 'toolcrib' && in_array( $view->current_display, ['page_1' ,'page_2'])){
+      if ($view->id() == 'toolcrib' && in_array( $view->current_display, ['page_1' ,'page_2', 'page_3'])){
         $form['#theme'] = 'local44_misc_toolcrib_view_filter_form';
       }
       break;
