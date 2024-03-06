@@ -6,6 +6,7 @@ dependencies:
     - field.field.node.toolcrib.body
     - field.field.node.toolcrib.field_ad_description
     - field.field.node.toolcrib.field_category
+    - field.field.node.toolcrib.field_category_list
     - field.field.node.toolcrib.field_city
     - field.field.node.toolcrib.field_domain_access
     - field.field.node.toolcrib.field_domain_all_affiliates
@@ -19,6 +20,7 @@ dependencies:
     - node.type.toolcrib
   module:
     - image
+    - options
     - phone_number
     - text
     - user
@@ -48,6 +50,13 @@ content:
       link: true
     third_party_settings: {  }
     weight: 1
+    region: content
+  field_category_list:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 110
     region: content
   field_city:
     type: string

@@ -7,6 +7,7 @@
       this.categoryFilter();
       this.changeDirectoryView();
       this.autoSubmit();
+      this.activeTab();
     },
 
     /*
@@ -70,6 +71,16 @@
           $(this).closest('form').find('[type="submit"]').click();
       })
 
+    },
+// active Tab after form submit.
+    activeTab: function(){
+      $('.nav-link').on('click', function () {
+        // Get the ID of the clicked tab.
+        var tabId = $(this).attr('id');
+        window.location.hash = tabId;
+      });
+
+      jQuery(window.location.hash).trigger('click');
     },
 
     /*

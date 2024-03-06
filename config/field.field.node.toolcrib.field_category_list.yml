@@ -1,0 +1,23 @@
+uuid: 1ba0ff82-dae2-4ff5-9e4d-399007493f2e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_category_list
+    - node.type.toolcrib
+  module:
+    - options
+id: node.toolcrib.field_category_list
+field_name: field_category_list
+entity_type: node
+bundle: toolcrib
+label: Category
+description: ''
+required: true
+translatable: false
+default_value:
+  -
+    value: '1'
+default_value_callback: ''
+settings: {  }
+field_type: list_string

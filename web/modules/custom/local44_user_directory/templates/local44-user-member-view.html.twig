@@ -56,9 +56,6 @@
 
             </li>
             {% endif %}
-            {# <li>
-              <a href="#">oliviatodd.bryanlanger.com</a>
-            </li> #}
           </ul>
         </div>
       </div>
@@ -69,7 +66,7 @@
             <a href="#">PDF Resume</a>
           </li>
         </ul>
-      {% endif %}}
+      {% endif %}
       </div>
     </div>
   </section>
@@ -81,30 +78,76 @@
       <img src="images/img35.png" alt="">
     </div>
     <div class="container">
-      <div class="holder">
+      <div class="container-holder">
         <div class="italic-text">
-          {# <p>
-            With over 25 years of experience as a Production Designer,
-                                Gary Kordan has strengthened many television series through
-                                his distinct creative vision.
-          </p>
-          <p>
-            Recent &amp; notable projects: Miracle Workers, The Prank Panel,
-                                Kenan, The Barbarian &amp; The Troll (Emmy Nom), Key &amp; Peele
-                                (ADG Award, Emmy Nom), @midnight and Workaholics.
-          </p>
-          <p>
-            Gary is a member of the Television Academy Peer Group
-                                Executive Committee &amp; lives in Los Angeles.
-          </p> #}
-        </div>
       {% if member.resume is not empty %}
-        <ul class="profile-info-list">
-          <li>
+          <p>
             {{ member.resume|raw }}
-          </li>
-        </ul>
+          <p>
       {% endif %}
-    </div>
   </div>
+<ul class="profile-info-list">
+
+<li>
+  <h2>Work Experience</h2>
+
+  {% for item in member.projects %}
+    {% if item.member_project_id %}
+        <h3>{{item.project_name}}</h3>
+
+        {% if item.state != TRUE %}
+          <span class="disapproved">
+            <span class="icon" data-bs-toggle="tooltip" data-bs-title="Due to conflicting documentation, the Local 44 Callboard has disapproved this project submission. Please contact the Callboard directly for further assistance with this submission.">
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewbox="0 0 32 32" fill="none">
+                <path d="M16 13V18" stroke="#FF0000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M14.2719 5.00032L3.27186 24.0003C3.09662 24.3038 3.00422 24.6481 3.00391 24.9986C3.0036 25.349 3.09539 25.6934 3.27009 25.9973C3.4448 26.3011 3.69627 26.5537 3.99933 26.7297C4.30239 26.9058 4.64639 26.9991 4.99686 27.0003H26.9969C27.3473 26.9991 27.6913 26.9058 27.9944 26.7297C28.2974 26.5537 28.5489 26.3011 28.7236 25.9973C28.8983 25.6934 28.9901 25.349 28.9898 24.9986C28.9895 24.6481 28.8971 24.3038 28.7219 24.0003L17.7219 5.00032C17.5479 4.6964 17.2968 4.44383 16.9939 4.26817C16.691 4.09251 16.347 4 15.9969 4C15.6467 4 15.3027 4.09251 14.9998 4.26817C14.6969 4.44383 14.4458 4.6964 14.2719 5.00032V5.00032Z" stroke="#FF0000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M16 24C16.8284 24 17.5 23.3284 17.5 22.5C17.5 21.6716 16.8284 21 16 21C15.1716 21 14.5 21.6716 14.5 22.5C14.5 23.3284 15.1716 24 16 24Z" fill="#FF0000"></path>
+                </svg>
+            </span>
+            <span>Disapproved</span>
+         </span>
+        {% endif %}
+      <div class="row">
+        <div class="col-lg-6">
+          <dl>
+            <dt>Payroll Company:</dt>
+            <dd>{{item.payroll_company}}</dd>
+            <dt>Project Type:</dt>
+            <dd>{{item.project_type}}</dd>
+          </dl>
+        </div>
+        <div class="col-lg-6 text-lg-end">
+          <dl>
+
+            {% set startDateUnix = item.start_date|date('U') %}
+            {% set endDateUnix = item.end_date|date('U') %}
+
+            {% if startDateUnix is not null and endDateUnix is not null %}
+              {% set dateDiff = endDateUnix - startDateUnix %}
+              {% set years = (dateDiff / (365.25 * 24 * 60 * 60)) | round %}
+              {% set months = ((dateDiff % (365.25 * 24 * 60 * 60)) / (30.44 * 24 * 60 * 60)) | round %}
+              {% set year_text = (years > 1) ? 'yrs' : 'yr' %}
+              {% set month_text = (months > 1) ? 'mons' : 'mon' %}
+              {% set Date_diff = years ~ ' ' ~ year_text ~ ' ' ~ months ~ ' ' ~ month_text  %}
+              {% endif %}
+
+            {% set startDate = item.start_date %}
+            {% set endDate = item.end_date %}
+            {% set formattedStartDate = startDate|date('j M Y') %}
+            {% set formattedEndDate = endDate|date('j M Y') %}
+
+            <dt>Duration:</dt>
+            <dd>{{formattedStartDate}}
+                  -
+              {{formattedEndDate}}
+              ({{ Date_diff }})
+            </dd>
+          </dl>
+        </div>
+      </div>
+    {% endif %}
+  {% endfor %}
+</li>
+</ul>
+</div>
 </div>

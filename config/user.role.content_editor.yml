@@ -3,18 +3,24 @@ langcode: en
 status: true
 dependencies:
   config:
+    - media.type.document
+    - media.type.image
     - node.type.article
     - node.type.event
     - node.type.faq_s
     - node.type.jurisdictional
+    - node.type.landing_page
     - node.type.memoriam
     - node.type.news
     - node.type.page
+    - node.type.staff
+    - node.type.the_desk
     - taxonomy.vocabulary.tags
   module:
     - comment
     - contextual
     - file
+    - media
     - node
     - path
     - system
@@ -38,16 +44,21 @@ permissions:
   - 'create article content'
   - 'create event content'
   - 'create faq_s content'
+  - 'create image media'
   - 'create jurisdictional content'
   - 'create memoriam content'
   - 'create page content'
+  - 'create staff content'
   - 'create terms in tags'
+  - 'create the_desk content'
   - 'create url aliases'
   - 'delete any event content'
   - 'delete any faq_s content'
   - 'delete any jurisdictional content'
   - 'delete any memoriam content'
   - 'delete any news content'
+  - 'delete any staff content'
+  - 'delete any the_desk content'
   - 'delete article revisions'
   - 'delete event revisions'
   - 'delete faq_s revisions'
@@ -57,24 +68,36 @@ permissions:
   - 'delete own event content'
   - 'delete own faq_s content'
   - 'delete own files'
+  - 'delete own image media'
   - 'delete own jurisdictional content'
   - 'delete own memoriam content'
   - 'delete own news content'
   - 'delete own page content'
+  - 'delete own staff content'
+  - 'delete own the_desk content'
   - 'delete page revisions'
+  - 'delete staff revisions'
+  - 'delete the_desk revisions'
   - 'edit any event content'
   - 'edit any faq_s content'
   - 'edit any jurisdictional content'
+  - 'edit any landing_page content'
   - 'edit any memoriam content'
   - 'edit any news content'
+  - 'edit any staff content'
+  - 'edit any the_desk content'
   - 'edit own article content'
   - 'edit own comments'
+  - 'edit own document media'
   - 'edit own event content'
   - 'edit own faq_s content'
   - 'edit own jurisdictional content'
+  - 'edit own landing_page content'
   - 'edit own memoriam content'
   - 'edit own news content'
   - 'edit own page content'
+  - 'edit own staff content'
+  - 'edit own the_desk content'
   - 'edit terms in tags'
   - 'revert all revisions'
   - 'view all revisions'

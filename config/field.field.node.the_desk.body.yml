@@ -1,0 +1,24 @@
+uuid: 5b72ccf0-617f-4402-b11b-0a93227b1a1f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - node.type.the_desk
+  module:
+    - text
+id: node.the_desk.body
+field_name: body
+entity_type: node
+bundle: the_desk
+label: Body
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: true
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

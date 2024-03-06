@@ -1,0 +1,22 @@
+uuid: 70fc27e0-fed6-4a6a-a774-d30946ec313e
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: staff
+label: Staff
+type: 'canonical_entities:node'
+pattern: '/staff/[node:title]'
+selection_criteria:
+  70c5272f-f47f-45bb-9675-ac2600e1dfd7:
+    id: 'entity_bundle:node'
+    negate: false
+    uuid: 70c5272f-f47f-45bb-9675-ac2600e1dfd7
+    context_mapping:
+      node: node
+    bundles:
+      staff: staff
+selection_logic: and
+weight: -5
+relationships: {  }
