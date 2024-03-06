@@ -1,0 +1,11 @@
+# Third-party library (CDN).
+vue:
+  remote: https://vuejs.org/
+  license:
+    name: MIT
+  js:
+   https://unpkg.com/vue@3.4.21/dist/vue.global.js: {type: external}
+   js/script.js: {}
+  dependencies:
+    - core/drupal
+

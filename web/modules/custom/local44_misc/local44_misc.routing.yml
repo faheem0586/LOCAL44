@@ -1,0 +1,7 @@
+local44_misc.public:
+  path: '/local44/public'
+  defaults:
+    _title: 'Public'
+    _controller: '\Drupal\local44_misc\Controller\Local44MiscController'
+  requirements:
+    _permission: 'access content'

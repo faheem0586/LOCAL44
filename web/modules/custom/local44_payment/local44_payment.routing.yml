@@ -5,3 +5,11 @@ local44_payment.pay_bill:
     _title: 'Pay Bill'
   requirements:
     _permission: 'access content'
+
+local44_payment.ajax:
+  path: '/local44-payment/ajax'
+  defaults:
+    _title: 'Ajax'
+    _controller: '\Drupal\local44_payment\Controller\Local44PaymentController'
+  requirements:
+    _permission: 'access content'

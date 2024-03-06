@@ -154,6 +154,7 @@ ul.local44-menu {
   height: 294px !important;
 
 }
+
 .field--type-entity-reference-revisions .field__item:last-child .representatives-page {
   padding-bottom: 50px !important;
 }
@@ -192,7 +193,7 @@ ul.local44-menu {
   background: url(../images/bg-directory-banner.jpg) no-repeat var(--blue-primary) !important;
 }
 
-.edit-profile-page .resume-form #edit-resume-details-format-help-about{
+.edit-profile-page .resume-form #edit-resume-details-format-help-about {
   display: none;
 }
 
@@ -203,4 +204,35 @@ ul.local44-menu {
 .placeholder {
   background-color: #DCDCDB !important;
   cursor: none !important;
+}
+
+.toolcrib-slider .product-img img {
+  height: 342.41px;
+}
+
+.no-bottom-padding {
+  padding-bottom: 0px;
+}
+
+
+.node-toolcrib-public-form #edit-body-0-format {
+  display: none;
+}
+
+.node-toolcrib-public-form input[type=number] {
+  background: none;
+  width: 100%;
+  height: 52px;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid var(--gray-2);
+  display: block;
+}
+
+.section.banner.small-img {
+  max-height: 450px;
+}
+
+.section.banner.medium-img {
+  max-height: 800px;
 }

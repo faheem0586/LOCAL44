@@ -1,0 +1,37 @@
+<div class="toolcrib-page">
+  <div class="toolcrib-holder">
+    <div class="left-icon">
+      <img src="{{ drupal_url(active_theme_path() ~ '/images/img10.png', {absolute: true}) }}" alt=""></div>
+  </div>
+  <div class="container">
+    <div class="container-holder">
+      <div class="toolcrib-top">
+        <div class="italic">
+          <p>Welcome to the Local 44 Toolcrib.</p>
+        </div>
+        <div class="btns">
+          <a href="#" class="button">My Ads</a>
+          <a href="{{ path('local44_misc.public') }}" class="button">Post ad</a>
+        </div>
+      </div>
+      <section class="toolcrib-slider-section">
+        <div class="heading-area">
+          <h2>For Sale
+            <span>(latest ads)</span>
+          </h2>
+          <a href="{{ path('view.toolcrib.page_1') }}" class="view-all">View all</a>
+        </div>
+        {{ drupal_view('toolcrib', 'for_sale') }}
+      </section>
+      <section class="toolcrib-slider-section">
+        <div class="heading-area">
+          <h2>Wanted
+            <span>(latest ads)</span>
+          </h2>
+          <a href="{{ path('view.toolcrib.page_2') }}" class="view-all">View all</a>
+        </div>
+        {{ drupal_view('toolcrib', 'wanted') }}
+      </section>
+    </div>
+  </div>
+</div>

@@ -30,7 +30,7 @@ class Member implements MemberInterface {
   protected $other_phone;
   protected $pager;
   protected $fax;
-  protected $union_card_number;
+  protected $union_number;
   protected $standing;
   protected $membership_type;
   protected $last_4ssn_digits;
@@ -216,8 +216,8 @@ class Member implements MemberInterface {
   /**
    *
    */
-  public function getUnionCardNumber() {
-    return $this->union_card_number;
+  public function getUnionNumber() {
+    return $this->union_number;
   }
 
   /**
@@ -406,8 +406,8 @@ class Member implements MemberInterface {
   /**
    *
    */
-  public function setUnionCardNumber($union_card_number) {
-    $this->union_card_number = $union_card_number;
+  public function setUnionNumber($union_number) {
+    $this->union_number = $union_number;
   }
 
   /**
