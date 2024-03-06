@@ -24,20 +24,16 @@
     {{form.field_price}}
   </div>
   <div class="col-md-12">
-    {{form.body}}
-    <span class="word-limit">
-      <span class="word">0</span>/<span class="total-words">500</span>
-    </span>
+    {{form.field_ad_description}}
   </div>
   <div class="col-md-12">
     {{form.field_upload.widget}}
-
   </div>
   <div class="col-md-12 text-end btns">
-    <a href="#" class="button">Cancel</a>
+    {# <a href="#" class="button">Cancel</a> #}
+    {{form.actions.cancel}}
     {# <button type="submit" class="button"></button> #}
     {{form.actions.submit}}
-
   </div>
 </div>
 {{ form|without('body', 'status' , 'advanced' ,'field_upload', 'actions', 'field_name', 'field_phone_number', 'field_city', 'field_email', 'field_ad_description','title', 'field_category', 'field_zip_code', 'field_price')}}
