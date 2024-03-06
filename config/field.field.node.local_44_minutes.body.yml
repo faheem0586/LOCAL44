@@ -1,0 +1,24 @@
+uuid: dc62cbc4-333b-49e9-b353-d033a93daec0
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - node.type.local_44_minutes
+  module:
+    - text
+id: node.local_44_minutes.body
+field_name: body
+entity_type: node
+bundle: local_44_minutes
+label: Body
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: true
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary
