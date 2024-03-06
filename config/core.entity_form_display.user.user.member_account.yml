@@ -40,18 +40,14 @@ dependencies:
     - field.field.user.user.field_work_phone
     - field.field.user.user.field_zip
     - field.field.user.user.user_picture
-    - image.style.thumbnail
   module:
     - field_group
-    - image
     - user
 third_party_settings:
   field_group:
     group_tabs:
       children:
         - field_member_id
-        - account
-        - user_picture
         - account
       label: Tabs
       region: hidden
@@ -130,6 +126,7 @@ third_party_settings:
         - field_membership_status
         - field_nick_name
         - field_ssn
+        - user_picture
         - field_union_card_number
       label: Account
       region: hidden
@@ -271,14 +268,6 @@ content:
     region: content
     settings: {  }
     third_party_settings: {  }
-  user_picture:
-    type: image_image
-    weight: 1
-    region: content
-    settings:
-      progress_indicator: throbber
-      preview_image_style: thumbnail
-    third_party_settings: {  }
 hidden:
   contact: true
   field_about: true
@@ -317,3 +306,4 @@ hidden:
   language: true
   path: true
   simplenews: true
+  user_picture: true

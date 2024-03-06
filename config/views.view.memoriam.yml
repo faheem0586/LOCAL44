@@ -6,6 +6,7 @@ dependencies:
     - core.entity_view_mode.node.short_teaser
     - node.type.memoriam
   module:
+    - datetime
     - node
     - user
     - views_infinite_scroll
@@ -129,6 +130,20 @@ display:
         options: {  }
       empty: {  }
       sorts:
+        field_passed_away_date_value:
+          id: field_passed_away_date_value
+          table: node__field_passed_away_date
+          field: field_passed_away_date_value
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: datetime
+          order: DESC
+          expose:
+            label: ''
+            field_identifier: ''
+          exposed: false
+          granularity: day
         created:
           id: created
           table: node_field_data
