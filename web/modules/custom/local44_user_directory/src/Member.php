@@ -13,13 +13,14 @@ class Member implements MemberInterface {
   protected $email;
   protected $alias;
   protected $first_name;
+  protected $middle_name;
+  protected $last_name;
   protected $avatar;
   protected $resume;
   protected $craft;
   protected $cell_phone;
   protected $website;
   protected $address;
-  protected $last_name;
   protected $aka;
   protected $city;
   protected $state;
@@ -35,6 +36,12 @@ class Member implements MemberInterface {
   protected $membership_type;
   protected $last_4ssn_digits;
   protected $projects;
+  protected $principal_craft_id;
+  protected $percapita_billing_flag;
+  protected $deferral_dues_offered;
+  protected $deferral_dues_optin;
+  protected $deferral_optin_source;
+  protected $deferral_not_interested;
 
   /**
    * Constructor.
@@ -134,6 +141,14 @@ class Member implements MemberInterface {
    */
   public function getAddress() {
     return $this->address;
+  }
+
+  /**
+   * @return mixed
+   */
+  public function getMiddleName()
+  {
+    return $this->middle_name;
   }
 
   /**
@@ -334,6 +349,14 @@ class Member implements MemberInterface {
   }
 
   /**
+   * @param mixed $middle_name
+   */
+  public function setMiddleName($middle_name): void
+  {
+    $this->middle_name = $middle_name;
+  }
+
+  /**
    *
    */
   public function setAka($aka) {
@@ -436,6 +459,102 @@ class Member implements MemberInterface {
    */
   public function setProjects($projects) {
     $this->projects = $projects;
+  }
+
+  /**
+   * @return mixed
+   */
+  public function getPrincipalCraftId()
+  {
+    return $this->principal_craft_id;
+  }
+
+  /**
+   * @param mixed $principal_craft_id
+   */
+  public function setPrincipalCraftId($principal_craft_id): void
+  {
+    $this->principal_craft_id = $principal_craft_id;
+  }
+
+  /**
+   * @return mixed
+   */
+  public function getPercapitaBillingFlag()
+  {
+    return $this->percapita_billing_flag;
+  }
+
+  /**
+   * @param mixed $percapita_billing_flag
+   */
+  public function setPercapitaBillingFlag($percapita_billing_flag): void
+  {
+    $this->percapita_billing_flag = $percapita_billing_flag;
+  }
+
+  /**
+   * @return mixed
+   */
+  public function getDeferralDuesOffered()
+  {
+    return $this->deferral_dues_offered;
+  }
+
+  /**
+   * @param mixed $deferral_dues_offered
+   */
+  public function setDeferralDuesOffered($deferral_dues_offered): void
+  {
+    $this->deferral_dues_offered = $deferral_dues_offered;
+  }
+
+  /**
+   * @return mixed
+   */
+  public function getDeferralDuesOptin()
+  {
+    return $this->deferral_dues_optin;
+  }
+
+  /**
+   * @param mixed $deferral_dues_optin
+   */
+  public function setDeferralDuesOptin($deferral_dues_optin): void
+  {
+    $this->deferral_dues_optin = $deferral_dues_optin;
+  }
+
+  /**
+   * @return mixed
+   */
+  public function getDeferralOptinSource()
+  {
+    return $this->deferral_optin_source;
+  }
+
+  /**
+   * @param mixed $deferral_optin_source
+   */
+  public function setDeferralOptinSource($deferral_optin_source): void
+  {
+    $this->deferral_optin_source = $deferral_optin_source;
+  }
+
+  /**
+   * @return mixed
+   */
+  public function getDeferralNotInterested()
+  {
+    return $this->deferral_not_interested;
+  }
+
+  /**
+   * @param mixed $deferral_not_interested
+   */
+  public function setDeferralNotInterested($deferral_not_interested): void
+  {
+    $this->deferral_not_interested = $deferral_not_interested;
   }
 
   /**

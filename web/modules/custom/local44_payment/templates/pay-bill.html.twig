@@ -1,8 +1,12 @@
+
+{{ attach_library('local44_payment/axios') }}
+
 <main id="main" style="padding-top:0!important">
  <div class="bill-page">
   <section class="section banner" style="background: url('../themes/local44/images/bg-bill-banner.jpg') center bottom/cover no-repeat var(--blue-primary)">
    <h1 class="section-heading">
     Pay My Bill
+     {{ dump(payment_processors) }}
     <svg xmlns="http://www.w3.org/2000/svg" width="88" height="87" viewbox="0 0 88 87" fill="none">
      <path d="M38.5789 11.8608L38.5813 11.8584L42.3502 8.08949C43.6928 6.74687 45.8586 6.75044 47.181 8.08702L47.1836 8.08961L80.1866 41.0757C81.5292 42.4183 81.5256 44.5841 80.1891 45.9064L80.1866 45.9089L47.1834 78.9121C45.8408 80.2547 43.675 80.2511 42.3527 78.9145L42.3502 78.9121L38.5813 75.1432C37.2283 73.7902 37.2551 71.5793 38.6391 70.252C38.6392 70.2519 38.6393 70.2518 38.6394 70.2516L59.0951 50.7636L60.2749 49.6396H58.6455H9.85376C7.95587 49.6396 6.43121 48.115 6.43121 46.2171V40.7845C6.43121 38.8866 7.95587 37.3619 9.85376 37.3619H58.6455H60.2749L59.0951 36.238L38.6379 16.7485L38.637 16.7476C37.2388 15.4208 37.2121 13.2133 38.5789 11.8608Z" stroke="#E8AD0B" stroke-width="1.30383"/>
     </svg>
@@ -55,6 +59,7 @@
 
 
       {% if show_payment_form == true %}
+
         <form class="billing-form">
 
           <input type="hidden" name="payment_description" id="payment_description" value="">
@@ -72,10 +77,11 @@
           <input type="hidden" name="deferral_total" value="{{ balance.deferral_total }}"/>
           <input type="hidden" name="deferral_pay_amount" v-model="deferralPayAmount" />
 
-          <div class="row">
+          <div class="row"  id="app">
            <div class="col-md-7">
-            <div class="billing-summary">
+            <div class="billing-summary"  >
              <h2>Billing Summary</h2>
+              <h3 >${ hello }$</h3>
              <table class="billing-summary-table">
               <tbody>
               {% if balance.initfees_bal != 0 %}
@@ -114,46 +120,41 @@
                   <td class="medium">${{balance.nsf_bal}}</td>
                 </tr>
               {% endif %}
+              {% if balance.day_fine_days != 0 %}
+                <tr>
+                  <td>Day Fines {{ balance.day_fine_days }} days</td>
+                  <td class="medium">${{balance.day_fine_amount}}</td>
+                </tr>
+              {% endif %}
+              {% if balance.ViolationFine_Bal != 0 %}
+                <tr>
+                  <td>Violation Fine</td>
+                  <td class="medium">${{balance.ViolationFine_Bal}}</td>
+                </tr>
+              {% endif %}
+              {% if balance.deposits_bal != 0 %}
+                <tr>
+                  <td>CREDIT : Deposit Balance</td>
+                  <td class="medium">${{balance.deposits_bal}}</td>
+                </tr>
+              {% endif %}
+              {% if balance.holdingfund_bal != 0 %}
+                <tr>
+                  <td>CREDIT : Holding Funds</td>
+                  <td class="medium">${{balance.holdingfund_bal}}</td>
+                </tr>
+              {% endif %}
 
-               <tr>
-                <td>Membership Dues Q4 2022</td>
-                <td class="medium">${{balance.next_dues4_quarters}}</td>
-                {# <td class="medium">$243.00</td> #}
-               </tr>
-               <tr>
-                <td>Membership Dues Q1 2023</td>
-                <td class="medium">${{balance.next_dues1_quarter}}</td>
-                {# <td class="medium">$248.00</td> #}
-               </tr>
-               <tr>
-                <td>Declined Payment Fees</td>
-                <td class="medium">${{balance.reinstfees_bal}}</td>
-                {# <td class="medium">$15.00</td> #}
-               </tr>
-               <tr>
-                <td>Day Fines ({{balance.day_fine_days}}
-                 days)</td>
-                <td class="medium">${{balance.day_fine_amount}}</td>
-               </tr>
-               <tr>
-                <td>CREDIT: Deposit Balance</td>
-                <td class="medium">${{balance.deposits_bal}}</td>
-               </tr>
-               <tr>
-                <td>CREDIT: Holding Funds</td>
-                <td class="medium">${{balance.holdingfund_bal}}</td>
-               </tr>
-               <tr>
+              <tr>
                 <td>
-                 PENDING DUES
-                 <div class="radio-holder">
-                  <input type="radio" name="billing-summary" id="none"/>
-                  <label for="none">None</label>
-                 </div>
+                  PENDING DUES
+                  <div class="radio-holder">
+                    <input type="radio" name="billing-summary" id="none"/>
+                    <label for="none">None</label>
+                  </div>
                 </td>
-                <td class="medium">${{balance.reinstfees_bal}}</td>
-                {# <td class="medium">$0.00</td> #}
-               </tr>
+                <td class="medium">$ TODO</td>
+              </tr>
               </tbody>
               <tfoot>
                <tr>
@@ -161,8 +162,7 @@
                  <strong>Sub Total</strong>
                 </td>
                 <td>
-                 <strong>${{balance.deferral_total}}</strong>
-                 {# <strong>$559.25</strong> #}
+                 <strong>$ TODO</strong>
                 </td>
                </tr>
                <tr>
@@ -310,3 +310,334 @@
   </div>
  </div>
 </main>
+
+<script>
+
+  function abc() {
+    // var iin = value.substring(0, 8);
+    var card = '42424242'
+    //var url = 'https://api.iinlist.com/cards?iin='+iin;
+    var url = '/local44-payment/card_info/' + card ;
+    axios.get(url)
+      .then(function(response) {
+        // handle success
+        console.log(response.data);
+        // this.setCardIdentitiersNeutrino(response.data);
+
+      }.bind(this))
+      .catch(function(error) {
+        // handle error
+        // this.clearCardIdentifiers();
+        console.log(error);
+      }.bind(this))
+      .finally(function() {
+        // always executed
+      });
+  }
+
+</script>
+
+<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+<script>
+  // const { createApp, ref } = Vue
+  //
+  // createApp({
+  //   delimiters : ["${", "}"],
+  //   setup() {
+  //     const hello = ref('Hello vue!')
+  //     return {
+  //       hello
+  //     }
+  //   }
+  // }).mount('#main')
+
+  var app = Vue.createApp({
+    delimiters: ["${", "}$"],
+    data() {
+      return {
+        testMode: false,
+        miscDues: {{ misc_dues }},
+        currentQuarterDues: {{ balance.prior_quarter_dues_amount }},
+        currentDues: {{ balance.prior_quarter_dues_amount }},
+        payoutDescription: 'Pay Current Dues',
+        prepaidBalance: {{ prepaid_balance }},
+        subTotal: {{ sub_total + deferral_min_payable_amount }},
+        optionalAmount: 0.00,
+        processingFeeValue: 0,
+        processingFeeType: '',
+        processingFee: 0,
+        payTotalAmount: 0,
+        batchCutoffTime: '',
+        paymentProcessors: {{ payment_processors|json_encode|raw }},
+        paymentDisclosure: '{{ payment_disclosure | raw }}',
+        deferralOptin: 0,
+        currentPendingQuarter : {{ pending_quarter }},
+        deferredAmount : 0,
+        canOfferDeferral : false,
+        isDeferralAccepted : false, //todo ,
+        isDirectlyEligible : false,
+        card: {
+          number: '',
+          month: '',
+          year: '',
+          cvv: '',
+          name_on_card: '',
+          identified: false,
+          icon_class: 'fa fa-credit-card fa-lg',
+          scheme: '',
+          type: '',
+          brand: '',
+          bank_name: '',
+          country: ''
+        },
+        billing_address: {
+          email: '',
+          phone: '',
+          country: 'US',
+          address_line1: '',
+          address_line2: '',
+          city: '',
+          zip: '',
+          state: ''
+        },
+        deferralMakePayment : true,
+        deferredBalance : {{ balance.deferral_balance * 1 }},
+        deferralPayAmount: {{ deferral_min_payable_amount }},
+        initialDeferralMinPayableAmount : {{ deferral_min_payable_amount }},
+        deferralMaxPayableAmount : {{ balance.deferral_balance * 1 }},
+        currentQuarter : {{ current_quarter }},
+        payQuarter : 1,
+      }
+    },
+    computed: {
+      totalDueToday() {
+        return this.subTotal + this.processingFee;
+      },
+      subTotalValue() {
+        var subTotal = (this.subTotal >= 0) ? this.subTotal.toFixed(2) : (this.subTotal * -1).toFixed(2) + " CREDIT";
+        return subTotal;
+      },
+      currentDuesValue() {
+        return parseFloat(this.currentDues).toFixed(2);
+      },
+      optionalAmountValue() {
+        return parseFloat(this.optionalAmount).toFixed(2);
+      },
+      payTotalAmountValue() {
+        return (this.payTotalAmount > 0) ? '<b>$' + parseFloat(this.payTotalAmount).toFixed(2) + "</b>" : "<small>Enter payment method to calculate</small>";
+      },
+      processingFeeLabel() {
+        return (this.processingFee == 0) ? "<small>Enter payment method to calculate</small>" : '$' + parseFloat(this.processingFee).toFixed(2);
+      },
+      validateBillingAddress() {
+        if (this.billing_address.country == 'US') {
+          return (this.billing_address.email.length > 1 && this.billing_address.country.length > 1 && this.billing_address.address_line1.length > 0 && this.billing_address.city.length > 1 && this.billing_address.zip.length > 1 && this.billing_address.state.length > 1);
+        } else {
+          return (this.billing_address.email.length > 1 && this.billing_address.country.length > 1 && this.billing_address.city.length > 1 && this.billing_address.zip.length > 1);
+        }
+      },
+      validateCardDetails() {
+        return (this.card.identified && this.card.name_on_card.length >= 1 && this.card.month >= 1 && this.card.month <= 12 && this.card.year > 2022 && this.card.cvv.length >= 3 && this.card.cvv.length <= 4)
+        //return (this.card.identified)
+      },
+      canSubmitPayment() {
+        return (this.subTotal > 0 && this.processingFee > 0 && this.validateCardDetails && this.validateBillingAddress && this.validateDeferralAmount);
+      },
+      isDeferralOptin() {
+        return this.deferralOptin == '1';
+      },
+      isDefferedApplicable() {
+        //2024 started, deferring no more applicable
+        return false;
+      },
+      canEnrollDeferralWithoutPayment() {
+        return (this.subTotal <=0 && this.deferralOptin == '1');
+      },
+      deferredLabel() {
+        //2024 year started, nothing deferred
+        return '';
+        //2023 deferral logic
+        if(this.isDeferralAccepted == '1') return ' - <b>deferred</b>';
+        if(!this.isDirectlyEligible && this.canOfferDeferral && this.deferralOptin == 1) return ' - <b style="color:yellow">deferred after payment</b>';
+        if(this.canOfferDeferral) return ' - <b>deferrable</b>';
+        return '';
+      },
+      currentDeferralAmountLabel() {
+        if(this.isDeferralAccepted == '1' || this.deferralOptin == 1) return " - $"+parseFloat(this.currentQuarterDues).toFixed(2);
+      },
+      pendingDuesWarning() {
+        return (this.deferralOptin == 1 && !this.isDirectlyEligible);
+      },
+      validateDeferralAmount() {
+        return (this.deferralPayAmount >= this.deferralMinPayableAmount && this.deferralPayAmount <= this.deferralMaxPayableAmount);
+      },
+      deferralMinPayableAmount() {
+        var currDuesMinDeferralPayment =  (this.deferredBalance > 0) ? (1/4) * this.deferredBalance * this.payQuarter : 0;
+        return (currDuesMinDeferralPayment <= this.deferredBalance) ? currDuesMinDeferralPayment : this.deferredBalance;
+        //Old buggy logic. Keep for now
+        var currDuesMinDeferralPayment = (this.deferredBalance > 0) ? (1/4) * this.deferredBalance : 0;
+        return (this.deferredBalance > 0)  ? ((1/4) * this.optionalAmount) +  currDuesMinDeferralPayment : currDuesMinDeferralPayment ;
+      },
+      nextQuarter1() {
+        return (this.currentQuarter >= 4) ? 1 : this.currentQuarter + 1;
+      }
+
+    },
+    methods: {
+      calculateProcessingFee() {
+        if (this.card.type == 'debit') {
+          this.processingFeeValue = parseFloat(this.paymentProcessors.debit.fee_factor).toFixed(2) * 1;
+          this.processingFeeType = this.paymentProcessors.debit.fee_method;
+          this.batchCutoffTime = this.paymentProcessors.debit.batch_cutoff_time;
+        } else if (this.card.type == 'credit') {
+          this.processingFeeValue = parseFloat(this.paymentProcessors.credit.fee_factor).toFixed(2) * 1;
+          this.processingFeeType = this.paymentProcessors.credit.fee_method;
+          this.batchCutoffTime = this.paymentProcessors.credit.batch_cutoff_time;
+        } else {
+          this.processingFeeValue = 0;
+          this.processingFeeType = '';
+          this.batchCutoffTime = '';
+          return 0;
+        }
+        if (this.processingFeeType == 'Percentage') {
+          //return parseFloat(((this.subTotal)/100 * this.processingFeeValue)).toFixed(2);
+          return parseFloat((((this.subTotal) / (1 - (this.processingFeeValue / 100))) - this.subTotal));
+        } else if (this.processingFeeType == 'Value') {
+          return parseFloat(this.processingFeeValue).toFixed(2) * 1;
+        } else return 0;
+
+      },
+      clearCardIdentifiers() {
+        this.card.identified = false;
+        this.card.icon_class = 'fa fa-credit-card fa-lg';
+        this.card.scheme = '';
+        this.card.type = '';
+        this.card.brand = '';
+        this.card.bank_name = '';
+        this.card.country = '';
+      },
+      setCardIdentitiers(card) {
+        var type = (this.testMode) ? 'debit' : card.type;
+        this.card.identified = true;
+        this.card.scheme = card.scheme;
+        this.card.type = type;
+        this.card.brand = card.brand;
+        this.card.bank_name = card.bank.name;
+        this.card.country = card.country.name;
+      },
+      setCardIinIdentitiers(card) {
+        this.card.identified = true;
+        this.card.scheme = card.scheme.name;
+        this.card.type = card.account.funding;
+        this.card.brand = card.product.name;
+        this.card.bank_name = card.issuer.name;
+        this.card.country = card.account.country.code;
+      },
+      setCardIdentitiersNeutrino(card) {
+        this.card.identified = true;
+        this.card.scheme = card.card_brand.toLowerCase();
+        this.card.type = card.card_type.toLowerCase();
+        this.card.brand = card.card_brand;
+        this.card.bank_name = card.issuer;
+        this.card.country = card.country;
+      },
+      formatYear()
+      {
+        if(this.card.year.length <= 2) {
+          this.card.year = parseInt("20"+this.card.year)
+        }
+      },
+      payToEnrollAlert()
+      {
+        this.payToEnrolAlertModal.show();
+        //this.showPayToEnrollAlertBox = true;
+        //jQuery('#payToEnrollAlertBox').modal('show');
+      },
+      closePayToEnrollAlert : function()
+      {
+        this.payToEnrolAlertModal.hide();
+        //this.showPayToEnrollAlertBox = false;
+        // console.log("closing mdoel");
+        // alert('closing');
+        j//Query('#payToEnrollAlertBox').modal('hide');
+      }
+    },
+    watch: {
+      'card.number'(value, oldValue) {
+        // if (oldValue.length < 8 && value.length >= 8) {
+        if (value.length >= 8) {
+          var iin = value.substring(0, 8);
+          //var url = 'https://api.iinlist.com/cards?iin='+iin;
+          var url = 'https://<?php echo $hostname; ?>/component/com_paydues/card_number,' + iin + '/task,getCardInfoNutrino/';
+          //axios.get('https://lookup.binlist.net/'+iin)
+          axios.get(url)
+            .then(function(response) {
+              // handle success
+              //console.log(response.data);
+              this.setCardIdentitiersNeutrino(response.data);
+
+            }.bind(this))
+            .catch(function(error) {
+              // handle error
+              this.clearCardIdentifiers();
+            }.bind(this))
+            .finally(function() {
+              // always executed
+            });
+        } else if (oldValue.length >= 8 && value.length < 8) {
+          this.clearCardIdentifiers();
+          //console.log(this.card);
+        }
+
+      },
+      'card.scheme'(value, oldValue) {
+        if (value == 'visa') this.card.icon_class = 'fa fa-cc-visa fa-lg';
+        else if (value == 'mastercard') this.card.icon_class = 'fa fa-cc-mastercard fa-lg';
+        else if (value == 'amex' || value == 'acme') this.card.icon_class = 'fa fa-cc-amex fa-lg';
+        else if (value == 'discover') this.card.icon_class = 'fab fa-cc-discover';
+        else this.card.icon_class = 'fa fa-credit-card fa-lg';
+      },
+      'card.type'(value, oldValue) {
+        this.processingFee = parseFloat(this.calculateProcessingFee()).toFixed(2) * 1;
+      },
+      optionalAmount(value, oldValue) {
+        var deferralPayAmount = isNaN(this.deferralPayAmount) ? 0 : parseFloat(this.deferralPayAmount);
+        var subTotal = parseFloat(this.miscDues) + parseFloat(this.currentDues) + parseFloat(value)
+          + deferralPayAmount  - parseFloat(this.prepaidBalance);
+
+        this.subTotal = parseFloat(subTotal).toFixed(2) * 1;
+      },
+      subTotal(value, oldValue) {
+        this.processingFee = parseFloat(this.calculateProcessingFee()).toFixed(2) * 1;
+        if (this.processingFee <= 0) this.payTotalAmount = 0;
+        else this.payTotalAmount = (parseFloat(value) + parseFloat(this.processingFee)).toFixed(2) * 1;
+      },
+      processingFee(value, oldValue) {
+        if (value <= 0) this.payTotalAmount = 0;
+        else this.payTotalAmount = (parseFloat(this.subTotal) + parseFloat(value)).toFixed(2) * 1;
+      },
+      deferralOptin(value) {
+        if(value == '1') {
+          this.optionalAmount = this.currentDues = 0;
+          this.deferredAmount = parseFloat(this.currentDues) + parseFloat(this.optionalAmount);
+          var subTotal = parseFloat(this.miscDues) + parseFloat(this.currentDues) + parseFloat(this.optionalAmount)  - parseFloat(this.prepaidBalance);
+          this.subTotal = subTotal - parseFloat(this.deferredAmount);
+        } else {
+          this.currentDues = parseFloat(this.currentQuarterDues);
+          this.deferredAmount =  parseFloat(this.optionalAmount);
+          var subTotal = parseFloat(this.miscDues) + parseFloat(this.currentDues) + parseFloat(this.optionalAmount)  - parseFloat(this.prepaidBalance);
+          this.subTotal = subTotal + parseFloat(this.deferredAmount);
+        }
+      },
+      deferralMakePayment(enabled) {
+        if(!enabled) this.deferralPayAmount = 0;
+      },
+      deferralPayAmount(value, oldValue) {
+        var deferralPayAmount = isNaN(value) ? 0 : parseFloat(value);
+        var subTotal = parseFloat(this.miscDues) + parseFloat(this.currentDues) + parseFloat(this.optionalAmount)
+          + deferralPayAmount  - parseFloat(this.prepaidBalance);
+        this.subTotal = parseFloat(subTotal).toFixed(2) * 1;
+      }
+    },
+  }).mount('#app');
+</script>
