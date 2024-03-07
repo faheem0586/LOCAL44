@@ -1,0 +1,48 @@
+uuid: 7d0d73fa-edb6-4b85-8574-2d4858d3afe4
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.full
+    - field.field.node.the_desk.body
+    - field.field.node.the_desk.field_desk_author_thumbnail
+    - field.field.node.the_desk.field_desk_date
+    - field.field.node.the_desk.field_domain_access
+    - field.field.node.the_desk.field_domain_all_affiliates
+    - field.field.node.the_desk.field_domain_source
+    - field.field.node.the_desk.field_the_desk_from
+    - node.type.the_desk
+  module:
+    - text
+    - user
+id: node.the_desk.full
+targetEntityType: node
+bundle: the_desk
+mode: full
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_desk_author_thumbnail:
+    type: entity_reference_label
+    label: hidden
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+hidden:
+  field_desk_date: true
+  field_domain_access: true
+  field_domain_all_affiliates: true
+  field_domain_source: true
+  field_the_desk_from: true

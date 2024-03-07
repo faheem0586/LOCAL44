@@ -128,7 +128,7 @@ ul.local44-menu {
 }
 
 .my-domain-logged-out #main {
-  padding-top: 0px !important
+  padding-top: 0px !important;
 }
 
 .my-domain-logged-out .login-page .login-form-area .logo {
@@ -152,10 +152,11 @@ ul.local44-menu {
 
 .set-image-with-cat-1 img {
   height: 294px !important;
-
 }
 
-.field--type-entity-reference-revisions .field__item:last-child .representatives-page {
+.field--type-entity-reference-revisions
+  .field__item:last-child
+  .representatives-page {
   padding-bottom: 50px !important;
 }
 
@@ -190,7 +191,8 @@ ul.local44-menu {
 }
 
 .contact-us-page .banner {
-  background: url(../images/bg-directory-banner.jpg) no-repeat var(--blue-primary) !important;
+  background: url(../images/bg-directory-banner.jpg) no-repeat
+    var(--blue-primary) !important;
 }
 
 .edit-profile-page .resume-form #edit-resume-details-format-help-about {
@@ -202,7 +204,7 @@ ul.local44-menu {
 }
 
 .placeholder {
-  background-color: #DCDCDB !important;
+  background-color: #dcdcdb !important;
   cursor: none !important;
 }
 
@@ -214,12 +216,11 @@ ul.local44-menu {
   padding-bottom: 0px;
 }
 
-
 .node-toolcrib-public-form #edit-body-0-format {
   display: none;
 }
 
-.node-toolcrib-public-form input[type=number] {
+.node-toolcrib-public-form input[type="number"] {
   background: none;
   width: 100%;
   height: 52px;
@@ -235,4 +236,15 @@ ul.local44-menu {
 
 .section.banner.medium-img {
   max-height: 800px;
+}
+
+.toolcrib-page .textfield_counter_counter {
+  color: var(--black-2);
+  font-size: 14px;
+  line-height: normal;
+  padding-top: 10px;
+}
+
+.toolcrib-page .country-select {
+  display: none;
 }
