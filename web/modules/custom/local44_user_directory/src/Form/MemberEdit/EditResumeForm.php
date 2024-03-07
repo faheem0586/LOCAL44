@@ -56,6 +56,7 @@ final class EditResumeForm extends MemberEditBaseForm {
       '#title_display' => 'invisible',
       '#allowed_formats' => ['full_html'],
       '#required' => TRUE,
+      '#default_value' => $member ? $member->getResume() : '',
     ];
     $form['resume']['resume_update'] = [
       '#type' => 'submit',

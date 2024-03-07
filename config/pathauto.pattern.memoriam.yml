@@ -1,0 +1,22 @@
+uuid: 0f833f78-7763-4116-ba66-dea38489b52a
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: memoriam
+label: Memoriam
+type: 'canonical_entities:node'
+pattern: '/memoriam/[node:title]'
+selection_criteria:
+  fd192b1f-00a1-4fbd-acef-a96b3982f6a5:
+    id: 'entity_bundle:node'
+    negate: false
+    uuid: fd192b1f-00a1-4fbd-acef-a96b3982f6a5
+    context_mapping:
+      node: node
+    bundles:
+      memoriam: memoriam
+selection_logic: and
+weight: -5
+relationships: {  }

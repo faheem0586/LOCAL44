@@ -9,6 +9,7 @@ dependencies:
     - views.view.latest_news
     - views.view.local_44_minutes
   module:
+    - local44_misc
     - panels
     - system
     - views
@@ -67,6 +68,15 @@ variant_settings:
       region: box4
       weight: 0
       uuid: ed5ab5ad-d265-4415-b497-7baf38e168db
+    96d14c72-35c0-4b05-b47e-e897102de30c:
+      id: local44_misc_latest_from_desk
+      label: 'Latest From Desk'
+      label_display: '0'
+      provider: local44_misc
+      context_mapping: {  }
+      region: box4
+      weight: 0
+      uuid: 96d14c72-35c0-4b05-b47e-e897102de30c
   page_title: ''
   layout: my_home
   layout_settings: {  }

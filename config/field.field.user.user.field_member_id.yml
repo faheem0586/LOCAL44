@@ -10,7 +10,7 @@ id: user.user.field_member_id
 field_name: field_member_id
 entity_type: user
 bundle: user
-label: 'Member ID'
+label: 'User ID'
 description: ''
 required: false
 translatable: false

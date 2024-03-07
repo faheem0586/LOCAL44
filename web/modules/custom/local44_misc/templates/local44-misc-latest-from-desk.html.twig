@@ -1,0 +1,20 @@
+<h2>From the desk</h2>
+<ul class="from-desk-list">
+ {% for item in items %}
+  <li>
+   <div class="info-holder">
+    <div class="img">
+     <img src="{{ item['#image'] }}" alt="">
+    </div>
+    <div class="info">
+     <h4 class="name">{{ item['#title'] }}</h4>
+     <span class="designation">President Local 44</span>
+    </div>
+   </div>
+   <p>
+    {{item['#body']|raw}}
+    <a href="{{ item['#url'] }}" class="read-more">Read More</a>
+   </p>
+  </li>
+ {% endfor %}
+</ul>
