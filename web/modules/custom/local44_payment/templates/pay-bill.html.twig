@@ -150,7 +150,7 @@
                   <div class="radio-holder">
                     <input type="radio" name="optionalAmount" selected v-model.number="optionalAmount"
                            :disabled="isDefferedApplicable && (this.deferralOptin == '1' || isDeferralAccepted)"
-                            value="{{ next_due_1 }}"
+                            value="{{ next_dues_1 }}"
                            @click="payoutDescription = '{{ balance.optional_payment_description1 }}'; payQuarter=nextQuarter1;"
                            id="pay_quater_1_dues"/>
                     <label for="pay_quater_1_dues">{{ next_dues_1 }} - {{ balance.optional_payment_description1 }}  <span v-html="deferredLabel"></span></label>
@@ -160,7 +160,7 @@
                     <div class="radio-holder">
                       <input type="radio" name="optionalAmount" v-model.number="optionalAmount"
                              :disabled="isDefferedApplicable && (this.deferralOptin == '1' || isDeferralAccepted)"
-                              value="{{ next_due_1 }}"
+                              value="{{ next_dues_2 }}"
                              @click="payoutDescription = '{{ balance.optional_payment_description2 }}'; payQuarter=nextQuarter1+1;"
                              id="pay_quater_2_dues"/>
                       <label for="pay_quater_2_dues">{{ next_dues_2 }} - {{ balance.optional_payment_description2 }}  <span v-html="deferredLabel"></span></label>
@@ -170,7 +170,7 @@
                     <div class="radio-holder">
                       <input type="radio" name="optionalAmount" v-model.number="optionalAmount"
                              :disabled="isDefferedApplicable && (this.deferralOptin == '1' || isDeferralAccepted)"
-                             value="{{ next_due_3 }}"
+                             value="{{ next_dues_3 }}"
                              @click="payoutDescription = '{{ balance.optional_payment_description3 }}'; payQuarter=nextQuarter1+2;"
                              id="pay_quater_3_dues"/>
                       <label for="pay_quater_3_dues">{{ next_dues_3 }} - {{ balance.optional_payment_description3 }}  <span v-html="deferredLabel"></span></label>
@@ -180,7 +180,7 @@
                     <div class="radio-holder">
                       <input type="radio" name="optionalAmount" v-model.number="optionalAmount"
                              :disabled="isDefferedApplicable && (this.deferralOptin == '1' || isDeferralAccepted)"
-                             value="{{ next_due_4 }}"
+                             value="{{ next_dues_4 }}"
                              @click="payoutDescription = '{{ balance.optional_payment_description4 }}'; payQuarter=nextQuarter1+3;"
                              id="pay_quater_4_dues"/>
                       <label for="pay_quater_4_dues">{{ next_dues_4 }} - {{ balance.optional_payment_description4 }}  <span v-html="deferredLabel"></span></label>
@@ -642,6 +642,7 @@
         this.processingFee = parseFloat(this.calculateProcessingFee()).toFixed(2) * 1;
       },
       optionalAmount(value, oldValue) {
+
         var deferralPayAmount = isNaN(this.deferralPayAmount) ? 0 : parseFloat(this.deferralPayAmount);
         var subTotal = parseFloat(this.miscDues) + parseFloat(this.currentDues) + parseFloat(value)
           + deferralPayAmount  - parseFloat(this.prepaidBalance);
