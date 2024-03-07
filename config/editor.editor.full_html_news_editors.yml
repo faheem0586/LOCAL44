@@ -55,7 +55,7 @@ settings:
     ckeditor5_sourceEditing:
       allowed_tags: {  }
 image_upload:
-  status: false
+  status: true
   scheme: public
   directory: inline-images
   max_size: ''
