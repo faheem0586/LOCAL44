@@ -6,7 +6,6 @@
   <section class="section banner" style="background: url('../themes/local44/images/bg-bill-banner.jpg') center bottom/cover no-repeat var(--blue-primary)">
    <h1 class="section-heading">
     Pay My Bill
-     {{ dump(payment_processors) }}
     <svg xmlns="http://www.w3.org/2000/svg" width="88" height="87" viewbox="0 0 88 87" fill="none">
      <path d="M38.5789 11.8608L38.5813 11.8584L42.3502 8.08949C43.6928 6.74687 45.8586 6.75044 47.181 8.08702L47.1836 8.08961L80.1866 41.0757C81.5292 42.4183 81.5256 44.5841 80.1891 45.9064L80.1866 45.9089L47.1834 78.9121C45.8408 80.2547 43.675 80.2511 42.3527 78.9145L42.3502 78.9121L38.5813 75.1432C37.2283 73.7902 37.2551 71.5793 38.6391 70.252C38.6392 70.2519 38.6393 70.2518 38.6394 70.2516L59.0951 50.7636L60.2749 49.6396H58.6455H9.85376C7.95587 49.6396 6.43121 48.115 6.43121 46.2171V40.7845C6.43121 38.8866 7.95587 37.3619 9.85376 37.3619H58.6455H60.2749L59.0951 36.238L38.6379 16.7485L38.637 16.7476C37.2388 15.4208 37.2121 13.2133 38.5789 11.8608Z" stroke="#E8AD0B" stroke-width="1.30383"/>
     </svg>
@@ -60,7 +59,7 @@
 
       {% if show_payment_form == true %}
 
-        <form class="billing-form">
+        <form class="billing-form" id="app">
 
           <input type="hidden" name="payment_description" id="payment_description" value="">
           <input type="hidden" name="payout_description" v-model="payoutDescription" id="payout_description" value="" />
@@ -77,11 +76,10 @@
           <input type="hidden" name="deferral_total" value="{{ balance.deferral_total }}"/>
           <input type="hidden" name="deferral_pay_amount" v-model="deferralPayAmount" />
 
-          <div class="row"  id="app">
+          <div class="row" >
            <div class="col-md-7">
             <div class="billing-summary"  >
              <h2>Billing Summary</h2>
-              <h3 >${ hello }$</h3>
              <table class="billing-summary-table">
               <tbody>
               {% if balance.initfees_bal != 0 %}
@@ -148,12 +146,55 @@
               <tr>
                 <td>
                   PENDING DUES
+                  {% if next_dues_1 != 0 %}
                   <div class="radio-holder">
-                    <input type="radio" name="billing-summary" id="none"/>
-                    <label for="none">None</label>
+                    <input type="radio" name="optionalAmount" selected v-model.number="optionalAmount"
+                           :disabled="isDefferedApplicable && (this.deferralOptin == '1' || isDeferralAccepted)"
+                            value="{{ next_due_1 }}"
+                           @click="payoutDescription = '{{ balance.optional_payment_description1 }}'; payQuarter=nextQuarter1;"
+                           id="pay_quater_1_dues"/>
+                    <label for="pay_quater_1_dues">{{ next_dues_1 }} - {{ balance.optional_payment_description1 }}  <span v-html="deferredLabel"></span></label>
+                  </div>
+                  {% endif %}
+                  {% if next_dues_2 != 0 %}
+                    <div class="radio-holder">
+                      <input type="radio" name="optionalAmount" v-model.number="optionalAmount"
+                             :disabled="isDefferedApplicable && (this.deferralOptin == '1' || isDeferralAccepted)"
+                              value="{{ next_due_1 }}"
+                             @click="payoutDescription = '{{ balance.optional_payment_description2 }}'; payQuarter=nextQuarter1+1;"
+                             id="pay_quater_2_dues"/>
+                      <label for="pay_quater_2_dues">{{ next_dues_2 }} - {{ balance.optional_payment_description2 }}  <span v-html="deferredLabel"></span></label>
+                    </div>
+                  {% endif %}
+                  {% if next_dues_3 != 0 %}
+                    <div class="radio-holder">
+                      <input type="radio" name="optionalAmount" v-model.number="optionalAmount"
+                             :disabled="isDefferedApplicable && (this.deferralOptin == '1' || isDeferralAccepted)"
+                             value="{{ next_due_3 }}"
+                             @click="payoutDescription = '{{ balance.optional_payment_description3 }}'; payQuarter=nextQuarter1+2;"
+                             id="pay_quater_3_dues"/>
+                      <label for="pay_quater_3_dues">{{ next_dues_3 }} - {{ balance.optional_payment_description3 }}  <span v-html="deferredLabel"></span></label>
+                    </div>
+                  {% endif %}
+                  {% if next_dues_4 != 0 %}
+                    <div class="radio-holder">
+                      <input type="radio" name="optionalAmount" v-model.number="optionalAmount"
+                             :disabled="isDefferedApplicable && (this.deferralOptin == '1' || isDeferralAccepted)"
+                             value="{{ next_due_4 }}"
+                             @click="payoutDescription = '{{ balance.optional_payment_description4 }}'; payQuarter=nextQuarter1+3;"
+                             id="pay_quater_4_dues"/>
+                      <label for="pay_quater_4_dues">{{ next_dues_4 }} - {{ balance.optional_payment_description4 }}  <span v-html="deferredLabel"></span></label>
+                    </div>
+                  {% endif %}
+                  <div class="radio-holder">
+                    <input type="radio" name="optionalAmount" v-model.number="optionalAmount" checked
+                           value="0"
+                           @click="payQuarter=currentQuarter;" onclick="setPayoutDescription('Pay Current Dues');"
+                           id="pay_quater_minimum_dues"/>
+                    <label for="pay_quater_minimum_dues"><b>None</b></label>
                   </div>
                 </td>
-                <td class="medium">$ TODO</td>
+                <td class="medium">$${ optionalAmountValue }$</td>
               </tr>
               </tbody>
               <tfoot>
@@ -162,7 +203,7 @@
                  <strong>Sub Total</strong>
                 </td>
                 <td>
-                 <strong>$ TODO</strong>
+                 <strong>$${ subTotalValue }$</strong>
                 </td>
                </tr>
                <tr>
