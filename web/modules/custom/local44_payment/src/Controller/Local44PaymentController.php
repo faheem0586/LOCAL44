@@ -75,8 +75,21 @@ final class Local44PaymentController extends ControllerBase {
       '#show_payment_form' => $this->showPaymentForm(),
       '#error' => $this->getError(),
       '#payment_description' => $this->paymentDescription(),
+      '#misc_dues' => $this->miscliniousDues(),
+      '#prepaid_balance' => $this->prepaidBalance(),
+      '#sub_total' => $this->subtotal(),
+      '#deferral_min_payable_amount' => $this->getDeferralMinPayableAmount(),
+      '#payment_processors' => $this->getPaymentProcessors(),
+      '#payment_disclosure' => $this->getPaymentDisclosure(),
+      '#pending_quarter' => $this->pendingQuarter(),
+      '#is_deferral_accepted' => $this->isDeferralAccepted(),
+      '#current_quarter' => $this->getCurrentQuarter(),
+      '#next_dues_1' => $this->nextDues1(),
+      '#next_dues_2' => $this->nextDues2(),
+      '#next_dues_3' => $this->nextDues3(),
+      '#next_dues_4' => $this->nextDues4(),
       '#attached' => [
-        'library' => 'local44_payment/vue'
+        'library' => ['local44_payment/vue','local44_payment/axios']
       ]
     ];
   }
@@ -122,7 +135,7 @@ final class Local44PaymentController extends ControllerBase {
 
   function hasViolated()
   {
-    return $this->balance->ViolationFine_Bal > 0;
+    return $this->balance['violation_fine_bal'] > 0;
   }
 
   function isDropped()
@@ -137,12 +150,49 @@ final class Local44PaymentController extends ControllerBase {
 
   function hasPendingPayment()
   {
-    return (int)$this->balance->payment_pending > 0;
+    return (int)$this->balance['payment_pending'] > 0;
   }
+
+  function getDeferralMinPayableAmount()
+  {
+    $deferralBalance = (float)$this->balance['deferral_balance'];
+    $deferralMinPayableAmount = (1/4) * $deferralBalance;
+    return $deferralMinPayableAmount;
+  }
+
+  public function getCurrentQuarter() {
+    $curMonth = date("m", time());
+    $curQuarter = ceil($curMonth/3);
+    return $curQuarter;
+  }
+
+  function nextDues1()
+  {
+    return (floatval($this->balance['next_dues1']) > 0) ? floatval($this->balance['next_dues1']) : 0;
+  }
+
+  function nextDues2()
+  {
+    return (floatval($this->balance['next_dues2']) > 0) ? floatval($this->balance['next_dues2']) + $this->nextDues1() : 0;
+  }
+
+
+  function nextDues3()
+  {
+    return (floatval($this->balance['next_dues3']) > 0) ? floatval($this->balance['next_dues3']) + $this->nextDues2() : 0;
+  }
+
+
+  function nextDues4()
+  {
+    return (floatval($this->balance['next_dues4']) > 0) ? floatval($this->balance['next_dues4']) + $this->nextDues3() : 0;
+  }
+
 
   function getError()
   {
     $errors = $this->errors();
+    $error = [];
     if($this->hasViolated()) $error = $errors['violation_error'];
     elseif($this->isDropped()) $error = $errors['dropped_error'];
     elseif($this->isSuspended()) $error = $errors['suspended_error'];
@@ -153,7 +203,7 @@ final class Local44PaymentController extends ControllerBase {
   function paidThroughQuarterLabel()
   {
     $suffixes = [0 => 'st', 1 => 'nd', 2 => 'rd', 3 => 'th'];
-    return $this->balance->PaidThroughQuarter . $suffixes[intval($this->balance->PaidThroughQuarter) - 1];
+    return $this->balance['paid_through_quarter'] . $suffixes[intval($this->balance['paid_through_quarter']) - 1];
   }
 
   function showPaymentForm()
@@ -170,18 +220,19 @@ final class Local44PaymentController extends ControllerBase {
 
   function miscliniousDues()
   {
-    return (float)$this->balance->PriorQuarterDuesAmount + (float)$this->balance->initfees_bal + (float)$this->balance->reinstfees_bal
-      + (float)$this->balance->nsf_bal + (float)$this->balance->day_fine_amount;
+    $miscDues =  (float)$this->balance['prior_quarter_dues_amount'] + (float)$this->balance['initfees_bal'] + (float)$this->balance['reinstfees_bal']
+      + (float)$this->balance['nsf_bal'] + (float)$this->balance['day_fine_amount'];
+    return $miscDues > 0 ? $miscDues : 0;
   }
 
   function prepaidBalance()
   {
-    return (float)$this->balance->deposits_bal + (float)$this->balance->holdingfund_bal;
+    return (float)$this->balance['deposits_bal'] + (float)$this->balance['holdingfund_bal'];
   }
 
   function currentQuarterDues()
   {
-    return (float)$this->balance->CurrentQuarterDuesAmount;
+    return (float)$this->balance["current_quarter_dues_amount"];
   }
 
   function subtotal()
@@ -197,22 +248,22 @@ final class Local44PaymentController extends ControllerBase {
   {
     $desc = "";
     $vTotalDuesPaid =  $this->subtotal();
-    $vFutureQuartersPaid = ((float)$this->balance->DuesRate > 0) ? ($vTotalDuesPaid - $this->currentQuarterDues($this->balance)
-        - (float)$this->balance->PriorQuarterDuesAmount) / (float)$this->balance->DuesRate : 0;
+    $vFutureQuartersPaid = ((float)$this->balance['dues_rate'] > 0) ? ($vTotalDuesPaid - $this->currentQuarterDues()
+        - (float)$this->balance['prior_quarter_dues_amount']) / (float)$this->balance['dues_rate'] : 0;
     $vFutureQuartersPaid = intval($vFutureQuartersPaid);
 
-    if ((float)$this->balance->initfees_bal > 0) $desc .= 'Initiation, ';
-    if ((float)$this->balance->reinstfees_bal > 0) $desc .= 'Reinstatement, ';
+    if ((float)$this->balance['initfees_bal'] > 0) $desc .= 'Initiation, ';
+    if ((float)$this->balance['reinstfees_bal'] > 0) $desc .= 'Reinstatement, ';
 
     if ($vTotalDuesPaid > 0) {
       $desc .= 'Dues ';
-      if ($this->balance->PaidThroughQuarter  == '4') {
-        $desc .= $this->balance->PaidThroughYear . 'Q1';
+      if ($this->balance['paid_through_quarter']  == '4') {
+        $desc .= $this->balance['paid_through_year'] . 'Q1';
       } else {
-        $desc .= $this->balance->PaidThroughYear . 'Q' . (int)$this->balance->PaidThroughQuarter + 1;
+        $desc .= $this->balance['paid_through_year'] . 'Q' . (int)$this->balance['paid_through_quarter'] + 1;
       }
       if ($vFutureQuartersPaid > 0) {
-        if ($this->balance->PaidThroughQuarter  == '4') {
+        if ($this->balance['paid_through_quarter']  == '4') {
           $nextYear = (int)date('Y') + 1;
           $desc .= ' - ' . $nextYear . 'Q' . $vFutureQuartersPaid;
         } else {
@@ -224,9 +275,76 @@ final class Local44PaymentController extends ControllerBase {
       }
     }
 
-    if ((float)$this->balance->nsf_bal > 0) $desc .= ', NSF';
-    if ((float)$this->balance->day_fine_amount > 0) $desc .= ', Late Fee ';
+    if ((float)$this->balance['nsf_bal'] > 0) $desc .= ', NSF';
+    if ((float)$this->balance['day_fine_amount'] > 0) $desc .= ', Late Fee ';
     return $desc;
+  }
+
+  function getPaymentProcessors()
+  {
+    return [
+      'credit' => [
+        'fee_method' => 'Percentage',
+        'fee_factor' => 0.029,
+        'batch_cutoff_time' => '17:50:00'
+      ],
+      'debit' => [
+        'fee_method' => 'Value',
+        'fee_factor' => 0.75,
+        'batch_cutoff_time' => '17:50:00'
+      ],
+    ];
+  }
+
+  function getPaymentDisclosure()
+  {
+    return "<b>Processing Fee</b><br>Your payment will include  $1.95 for debit card payments or 2.90% for credit card payments";
+  }
+
+  function pendingQuarter()
+  {
+    return $this->balance['paid_through_quarter'] + 1;
+  }
+
+  public function isDeferralAccepted() {
+    if($this->member->getDeferralDuesOptin() == '1') return true;
+    return false;
+  }
+
+  function getCardInfoNutrino($cardNumber)
+  {
+    $apiUrl = "https://neutrinoapi.net/bin-lookup";
+    $apiKey = 'PusKc8EmaVz3TIPRlsBuzAQhfSRTlNiDOqp89u5aZVRpBRUg';
+
+
+    $headers = array(
+      'User-ID: L44admin@local44.org',
+      'API-Key: ' . $apiKey,
+    );
+    $payLoad = array(
+      'bin-number' => $cardNumber,
+      'output-case' => 'snake',
+      'include-iso3' => false,
+      'include-8digit' => false
+    );
+    $ch = curl_init();
+    curl_setopt($ch, CURLOPT_URL, $apiUrl);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+    curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($payLoad));
+
+    $response = curl_exec($ch);
+
+    if (curl_errno($ch)) {
+      echo '[]';
+      //echo 'Error: ' . curl_error($ch);
+      exit;
+    }
+    curl_close($ch);
+
+    $data = json_decode($response);
+    echo  json_encode($data);
+    exit;
   }
 
 
