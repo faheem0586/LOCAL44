@@ -1,5 +1,6 @@
 # Third-party library (CDN).
 vue:
+  header: true
   remote: https://vuejs.org/
   license:
     name: MIT
@@ -10,6 +11,7 @@ vue:
     - core/drupal
 
 axios:
+  header: true
   remote: https://axios-http.com/
   license:
     name: MIT
