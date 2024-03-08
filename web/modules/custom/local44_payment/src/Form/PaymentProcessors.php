@@ -42,7 +42,6 @@ final class PaymentProcessors extends ConfigFormBase {
     // Initialize the number of rows
     $num_rows = 10;
 
-    // Check if the form_state has stored the number of rows
     if ($form_state->has('num_rows')) {
       $num_rows = $form_state->get('num_rows');
     }
@@ -53,11 +52,10 @@ final class PaymentProcessors extends ConfigFormBase {
       '#rows' => [],
     ];
 
-    // Populate the table with text fields and a checkbox for the 'Disabled' column
     for ($i = 0; $i < $num_rows; $i++) {
       $row = [];
       foreach ($header as $key => $label) {
-        if ($key === 'disabled') {
+        if ($key == 'disabled') {
           $row[$key] = [
             'data' => [
               '#type' => 'checkbox',
@@ -103,15 +101,12 @@ final class PaymentProcessors extends ConfigFormBase {
   public function submitForm(array &$form, FormStateInterface $form_state): void {
     $config = $this->config('local44_payment.settings');
 
-    // Define an array of field names
     $fieldNames = ['id', 'pos', 'disabled', 'processor_name', 'batch_cutoff_time', 'paid_by', 'fee_method', 'fee_factor'];
 
-    // Loop through each field name and set the corresponding configuration value
     foreach ($fieldNames as $fieldName) {
       $config->set($fieldName, $form_state->getValue($fieldName));
     }
 
-    // Save the configuration
     $config->save();
 
     parent::submitForm($form, $form_state);
