@@ -23,17 +23,6 @@ variant_settings:
   weight: 0
   uuid: 625a432c-aa09-4e94-98c8-d096234747ba
   blocks:
-    02a72e56-d8b6-4d4f-96f9-60ee84ef1d62:
-      id: 'views_block:latest_news-my_latest_news_block'
-      label: ''
-      label_display: '0'
-      provider: views
-      context_mapping: {  }
-      views_label: ''
-      items_per_page: none
-      region: box1
-      weight: -10
-      uuid: 02a72e56-d8b6-4d4f-96f9-60ee84ef1d62
     e6da7802-8d47-43db-a726-38fe166bb9b8:
       id: 'system_menu_block:my-quick-links'
       label: 'My Quick Links'
@@ -68,15 +57,26 @@ variant_settings:
       region: box4
       weight: 0
       uuid: ed5ab5ad-d265-4415-b497-7baf38e168db
-    96d14c72-35c0-4b05-b47e-e897102de30c:
+    6c141121-f74f-41ed-a388-788a7720d754:
       id: local44_misc_latest_from_desk
       label: 'Latest From Desk'
       label_display: '0'
       provider: local44_misc
       context_mapping: {  }
-      region: box4
+      region: box5
+      weight: -2
+      uuid: 6c141121-f74f-41ed-a388-788a7720d754
+    e99ab73f-86a5-4447-a8e0-e53dcd14c7c1:
+      id: 'views_block:latest_news-my_latest_news_block'
+      label: ''
+      label_display: '0'
+      provider: views
+      context_mapping: {  }
+      views_label: ''
+      items_per_page: none
+      region: box1
       weight: 0
-      uuid: 96d14c72-35c0-4b05-b47e-e897102de30c
+      uuid: e99ab73f-86a5-4447-a8e0-e53dcd14c7c1
   page_title: ''
   layout: my_home
   layout_settings: {  }
