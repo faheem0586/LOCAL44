@@ -59,14 +59,12 @@ final class PaymentProcessors extends ConfigFormBase {
           $row[$key] = [
             'data' => [
               '#type' => 'checkbox',
-              '#default_value' => isset($staticData[$i][$key]) ? $staticData[$i][$key] : 0,
             ],
           ];
         } else {
           $row[$key] = [
             'data' => [
               '#type' => 'textfield',
-              '#default_value' => isset($staticData[$i][$key]) ? $staticData[$i][$key] : '',
             ],
           ];
         }
