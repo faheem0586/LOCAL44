@@ -10811,8 +10811,9 @@ body.compensate-for-scrollbar {
   footer,
   aside,
   form,
-  .shows-list-area .btn-print {
-    display: none;
+  .shows-list-area .btn-print,
+  .banner img {
+    display: none !important;
   }
 
   #main {
