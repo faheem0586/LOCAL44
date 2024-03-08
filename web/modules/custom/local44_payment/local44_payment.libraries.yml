@@ -9,3 +9,11 @@ vue:
   dependencies:
     - core/drupal
 
+axios:
+  remote: https://axios-http.com/
+  license:
+    name: MIT
+  js:
+    https://unpkg.com/axios/dist/axios.min.js: { type: external }
+  dependencies:
+    - core/drupal
