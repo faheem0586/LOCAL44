@@ -1,6 +1,6 @@
 <h2>From the desk</h2>
 <ul class="from-desk-list">
- {% for item in items %}
+ {% for tid, item in items %}
   <li>
    <div class="info-holder">
     <div class="img">
@@ -13,7 +13,8 @@
    </div>
    <p>
     {{item['#body']|raw}}
-    <a href="{{ item['#url'] }}" class="read-more">Read More</a>
+    <a href="{{ path('view.the_desk_list.page_1', {'taxonomy_term': tid})}}" class="read-more">&nbsp;{{"View All"|t}}</a>
+    <a href="{{ item['#url'] }}" class="read-more">{{"Read More"|t}}&nbsp;|</a>
    </p>
   </li>
  {% endfor %}
