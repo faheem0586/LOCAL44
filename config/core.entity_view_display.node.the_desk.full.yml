@@ -11,8 +11,10 @@ dependencies:
     - field.field.node.the_desk.field_domain_all_affiliates
     - field.field.node.the_desk.field_domain_source
     - field.field.node.the_desk.field_the_desk_from
+    - image.style.the_desk_image
     - node.type.the_desk
   module:
+    - media
     - text
     - user
 id: node.the_desk.full
@@ -25,20 +27,23 @@ content:
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 1
+    weight: 0
     region: content
   field_desk_author_thumbnail:
-    type: entity_reference_label
-    label: hidden
+    type: media_thumbnail
+    label: visually_hidden
     settings:
-      link: true
+      image_link: ''
+      image_style: the_desk_image
+      image_loading:
+        attribute: lazy
     third_party_settings: {  }
-    weight: 0
+    weight: 2
     region: content
   links:
     settings: {  }
     third_party_settings: {  }
-    weight: 2
+    weight: 1
     region: content
 hidden:
   field_desk_date: true
