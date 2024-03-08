@@ -101,16 +101,18 @@ final class PaymentProcessors extends ConfigFormBase {
    * {@inheritdoc}
    */
   public function submitForm(array &$form, FormStateInterface $form_state): void {
-        $this->config('local44_payment.settings')
-          ->set('id', $form_state->getValue('id'))
-          ->set('pos', $form_state->getValue('pos'))
-          ->set('disabled', $form_state->getValue('disabled'))
-          ->set('processor_name', $form_state->getValue('processor_name'))
-          ->set('batch_cutoff_time', $form_state->getValue('batch_cutoff_time'))
-          ->set('paid_by', $form_state->getValue('paid_by'))
-          ->set('fee_method', $form_state->getValue('fee_method'))
-          ->set('fee_factor', $form_state->getValue('fee_factor'))
-          ->save();
+    $config = $this->config('local44_payment.settings');
+
+    // Define an array of field names
+    $fieldNames = ['id', 'pos', 'disabled', 'processor_name', 'batch_cutoff_time', 'paid_by', 'fee_method', 'fee_factor'];
+
+    // Loop through each field name and set the corresponding configuration value
+    foreach ($fieldNames as $fieldName) {
+      $config->set($fieldName, $form_state->getValue($fieldName));
+    }
+
+    // Save the configuration
+    $config->save();
 
     parent::submitForm($form, $form_state);
   }
