@@ -44,14 +44,14 @@ final class LatestFromDeskBlock extends BlockBase implements ContainerFactoryPlu
     }
 
     $items = [];
-    foreach ($final_nodes as $data_item) {
+    foreach ($final_nodes as $tid => $data_item) {
       $item['#title'] = $data_item->get('title')->value;
       $item['#body'] = $this->getBody($data_item);
       $item['#from'] = $data_item->get('field_the_desk_from')->entity->getName();
       $item['#image'] = $this->getImageUrl($data_item);
       $item['#url'] = $this->getNodeUrl($data_item);
 
-      $items[] = $item;
+      $items[$tid] = $item;
     }
 
     $build['content'] = [
