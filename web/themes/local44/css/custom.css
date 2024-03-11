@@ -265,3 +265,37 @@ ul.local44-menu {
   width: 85px;
   height: 85px;
 }
+@media screen and (max-width: 767px) {
+  .local44-menu .menu-item {
+    display: none;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .mobile-signin {
+    display: none;
+  }
+}
+
+.mobile-signin {
+  position: relative;
+}
+
+.mobile-signin::before {
+  content: "";
+  background-image: url(../images/sign-in.svg);
+  background-size: contain;
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  background-repeat: no-repeat;
+  background-position: center;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  margin: auto 0
+}
+
+.mobile-signin a {
+  padding-left: 25px !important;
+}
