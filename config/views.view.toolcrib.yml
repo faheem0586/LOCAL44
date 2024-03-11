@@ -276,6 +276,7 @@ display:
     display_plugin: page
     position: 1
     display_options:
+      title: 'For Sale'
       fields:
         title:
           id: title
@@ -924,6 +925,7 @@ display:
           separator: ''
           hide_empty: false
       defaults:
+        title: false
         css_class: false
         use_ajax: false
         pager: false
@@ -961,6 +963,7 @@ display:
     display_plugin: page
     position: 1
     display_options:
+      title: Wanted
       fields:
         title:
           id: title
@@ -1609,6 +1612,7 @@ display:
           separator: ''
           hide_empty: false
       defaults:
+        title: false
         css_class: false
         use_ajax: false
         pager: false
