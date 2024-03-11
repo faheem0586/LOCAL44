@@ -1,0 +1,11 @@
+local44_payment.payment_processors:
+  title: Payment Processors
+  parent: system.admin_config_services
+  route_name: local44_payment.payment_processors
+  weight: 100
+
+local44_payment.payment_settings:
+  title: Payment Settings
+  parent: system.admin_config_services
+  route_name: local44_payment.payment_settings
+  weight: 100
