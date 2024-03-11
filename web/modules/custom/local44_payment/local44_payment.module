@@ -33,6 +33,8 @@ function local44_payment_theme($existing, $type, $theme, $path) {
         'next_dues_2' => NULL,
         'next_dues_3' => NULL,
         'next_dues_4' => NULL,
+        '#payment_processor_config' => [],
+        '#payment_setting_config' => [],
       ],
     ],
   ];
