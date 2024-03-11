@@ -67,14 +67,16 @@ final class Local44PaymentController extends ControllerBase {
     //$balance = $this->memberApi->getBalance($this->memberId);
     return [
       '#theme' => 'pay_bill',
+      '#api_url' => $this->memberApi->getApiHost(),
       '#member' => $this->member,
       '#balance' => $this->balance,
+      '#user_id' => $this->getUserId(),
       '#member_id' => $this->getMemberId(),
       '#standing' => $this->getStanding(),
       '#union_number' => $this->getUnionNumber(),
       '#show_payment_form' => $this->showPaymentForm(),
       '#error' => $this->getError(),
-      '#payment_description' => $this->paymentDescription(),
+      '#description' => $this->paymentDescription(),
       '#misc_dues' => $this->miscliniousDues(),
       '#prepaid_balance' => $this->prepaidBalance(),
       '#sub_total' => $this->subtotal(),
@@ -116,6 +118,11 @@ final class Local44PaymentController extends ControllerBase {
                        <a href=\"mailto:{$this->officeEmail}?subject=Payment processing question\">{$this->officeEmail}</a> or call {$this->officePhone}."
       ]
     ];
+  }
+
+  function getUserId()
+  {
+    return $this->member->getUserId();
   }
 
   function getMemberId()

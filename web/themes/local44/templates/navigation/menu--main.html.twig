@@ -35,6 +35,7 @@
       <ul class="dropdown-menu">
     {% endif %}
     {% for item in items %}
+      {% set menu_attributes = menus_attribute(items|keys[loop.index0]) %}
       {%
         set classes = [
           'nav-item',
@@ -42,7 +43,8 @@
           not item.below and menu_level > 0 ? 'dropdown-item',
           item.is_expanded ? 'menu-item--expanded show',
           item.is_collapsed ? 'menu-item--collapsed',
-          item.in_active_trail ? 'menu-item--active-trail'
+          item.in_active_trail ? 'menu-item--active-trail',
+          menu_attributes.item.class ? menu_attributes.item.class
         ]
       %}
       {%
@@ -53,6 +55,7 @@
         ]
       %}
       <li{{ item.attributes.addClass(classes) }}>
+
         <a
           class="{{ link_classes|join(' ') }}"
           href="{{ item.url }}"
