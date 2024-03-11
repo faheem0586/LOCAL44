@@ -7,6 +7,8 @@ namespace Drupal\local44_payment\Controller;
 use Drupal\Core\Controller\ControllerBase;
 use Drupal\local44_bundle\Entity\User\Local44User;
 use Drupal\local44_bundle\Local44UserInterface;
+use Drupal\local44_payment\Form\PaymentProcessors;
+use Drupal\local44_payment\Form\PaymentSettings;
 use Drupal\local44_user_directory\Service\MemberApiInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
@@ -64,6 +66,8 @@ final class Local44PaymentController extends ControllerBase {
    * @return array
    */
   public function payBill() {
+    $payment_processor_config = $this->config(PaymentProcessors::CONFIG_NAME);
+    $payment_setting_config = $this->config(PaymentSettings::CONFIG_NAME);
     //$balance = $this->memberApi->getBalance($this->memberId);
     return [
       '#theme' => 'pay_bill',
@@ -90,6 +94,8 @@ final class Local44PaymentController extends ControllerBase {
       '#next_dues_2' => $this->nextDues2(),
       '#next_dues_3' => $this->nextDues3(),
       '#next_dues_4' => $this->nextDues4(),
+      '#payment_processor_config' => $payment_processor_config,
+      '#payment_setting_config' => $payment_setting_config,
       '#attached' => [
         'library' => ['local44_payment/vue','local44_payment/axios']
       ]
