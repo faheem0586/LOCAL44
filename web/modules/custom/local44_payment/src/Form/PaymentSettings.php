@@ -9,6 +9,7 @@ use Drupal\Core\Form\FormStateInterface;
  * Configure Local44 Payment settings for this site.
  */
 final class PaymentSettings extends ConfigFormBase {
+  const CONFIG_NAME = 'local44_payment.payment_settings.settings';
 
   /**
    * {@inheritdoc}
@@ -21,20 +22,21 @@ final class PaymentSettings extends ConfigFormBase {
    * {@inheritdoc}
    */
   protected function getEditableConfigNames(): array {
-    return ['local44_payment.settings'];
+    return [self::CONFIG_NAME];;
   }
 
   /**
    * {@inheritdoc}
    */
   public function buildForm(array $form, FormStateInterface $form_state): array {
+    $config = $this->config(self::CONFIG_NAME)->get('settings');
     $header = [
       'id' => $this->t('ID'),
       'name' => $this->t('Name'),
       'value' => $this->t('Value'),
     ];
     // Initialize the number of rows
-    $num_rows = 10;
+    $num_rows = 1;
 
     // Check if the form_state has stored the number of rows
     if ($form_state->has('num_rows')) {
@@ -51,12 +53,22 @@ final class PaymentSettings extends ConfigFormBase {
     for ($i = 0; $i < $num_rows; $i++) {
       $row = [];
       foreach ($header as $key => $label) {
+        if ($key == 'id') {
+          $row[$key] = [
+            'data' => [
+              '#markup' => $i + 1, // Display numeric value (assuming IDs start from 1)
+            ],
+          ];
+        } else {
           $row[$key] = [
             'data' => [
               '#type' => 'textfield',
               '#default_value' => isset($staticData[$i][$key]) ? $staticData[$i][$key] : '',
+              '#name' => "settings[$i][$key]",
+              '#value' => $config[$i][$key] ?? NULL
             ],
           ];
+        }
       }
       $form['table']['#rows'][] = $row;
     }
@@ -69,16 +81,6 @@ final class PaymentSettings extends ConfigFormBase {
    * {@inheritdoc}
    */
   public function validateForm(array &$form, FormStateInterface $form_state): void {
-    // @todo Validate the form here.
-    // Example:
-    // @code
-    //   if ($form_state->getValue('example') === 'wrong') {
-    //     $form_state->setErrorByName(
-    //       'message',
-    //       $this->t('The value is not correct.'),
-    //     );
-    //   }
-    // @endcode
     parent::validateForm($form, $form_state);
   }
 
@@ -86,12 +88,12 @@ final class PaymentSettings extends ConfigFormBase {
    * {@inheritdoc}
    */
   public function submitForm(array &$form, FormStateInterface $form_state): void {
-    $this->config('local44_payment.settings')
-    //  ->set('example', $form_state->getValue('example'))
-      ->set('id', $form_state->getValue('id'))
-      ->set('name', $form_state->getValue('name'))
-      ->set('value', $form_state->getValue('value'))
-      ->save();
+    $config = $this->config(self::CONFIG_NAME);
+    $userInputValues = $form_state->getUserInput();
+    if (isset($userInputValues['settings'])) {
+      $config->set('settings', $userInputValues['settings']);
+      $config->save();
+    }
     parent::submitForm($form, $form_state);
   }
 

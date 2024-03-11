@@ -9,7 +9,7 @@ use Drupal\Core\Form\FormStateInterface;
  * Configure Local44 Payment settings for this site.
  */
 final class PaymentProcessors extends ConfigFormBase {
-
+  const CONFIG_NAME = 'local44_payment.payment_processors.settings';
   /**
    * {@inheritdoc}
    */
@@ -21,13 +21,14 @@ final class PaymentProcessors extends ConfigFormBase {
    * {@inheritdoc}
    */
   protected function getEditableConfigNames(): array {
-    return ['local44_payment.settings'];
+    return [self::CONFIG_NAME];
   }
 
   /**
    * {@inheritdoc}
    */
   public function buildForm(array $form, FormStateInterface $form_state): array {
+    $config = $this->config(self::CONFIG_NAME)->get('processors');
     $header = [
       'id' => $this->t('ID'),
       'pos' => $this->t('POS'),
@@ -40,7 +41,7 @@ final class PaymentProcessors extends ConfigFormBase {
     ];
 
     // Initialize the number of rows
-    $num_rows = 10;
+    $num_rows = 7;
 
     if ($form_state->has('num_rows')) {
       $num_rows = $form_state->get('num_rows');
@@ -55,16 +56,26 @@ final class PaymentProcessors extends ConfigFormBase {
     for ($i = 0; $i < $num_rows; $i++) {
       $row = [];
       foreach ($header as $key => $label) {
-        if ($key == 'disabled') {
+        if ($key == 'id') {
+          $row[$key] = [
+            'data' => [
+              '#markup' => $i + 1, // Display numeric value (assuming IDs start from 1)
+            ],
+          ];
+        } elseif ($key == 'disabled') {
           $row[$key] = [
             'data' => [
               '#type' => 'checkbox',
+              '#name' => "processors[$i][$key]",
+              '#checked' => $config[$i][$key] ?? FALSE
             ],
           ];
         } else {
           $row[$key] = [
             'data' => [
               '#type' => 'textfield',
+              '#name' => "processors[$i][$key]",
+              '#value' => $config[$i][$key] ?? NULL
             ],
           ];
         }
@@ -80,16 +91,6 @@ final class PaymentProcessors extends ConfigFormBase {
    * {@inheritdoc}
    */
   public function validateForm(array &$form, FormStateInterface $form_state): void {
-    // @todo Validate the form here.
-    // Example:
-    // @code
-    //   if ($form_state->getValue('example') === 'wrong') {
-    //     $form_state->setErrorByName(
-    //       'message',
-    //       $this->t('The value is not correct.'),
-    //     );
-    //   }
-    // @endcode
     parent::validateForm($form, $form_state);
   }
 
@@ -97,16 +98,12 @@ final class PaymentProcessors extends ConfigFormBase {
    * {@inheritdoc}
    */
   public function submitForm(array &$form, FormStateInterface $form_state): void {
-    $config = $this->config('local44_payment.settings');
-
-    $fieldNames = ['id', 'pos', 'disabled', 'processor_name', 'batch_cutoff_time', 'paid_by', 'fee_method', 'fee_factor'];
-
-    foreach ($fieldNames as $fieldName) {
-      $config->set($fieldName, $form_state->getValue($fieldName));
+    $config = $this->config(self::CONFIG_NAME);
+    $userInputValues = $form_state->getUserInput();
+    if(isset($userInputValues['processors'])){
+      $config->set('processors', $userInputValues['processors']);
+      $config->save();
     }
-
-    $config->save();
-
     parent::submitForm($form, $form_state);
   }
 }
