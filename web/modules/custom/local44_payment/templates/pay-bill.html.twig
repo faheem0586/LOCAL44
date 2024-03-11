@@ -169,7 +169,7 @@
                   PENDING DUES
                   {% if next_dues_1 != 0 %}
                   <div class="radio-holder">
-                    <input type="radio" name="optionalAmount" selected v-model.number="optionalAmount"
+                    <input type="radio" name="optionalAmount" v-model.number="optionalAmount"
                            :disabled="isDefferedApplicable && (this.deferralOptin == '1' || isDeferralAccepted)"
                             value="{{ next_dues_1 }}"
                            @click="payoutDescription = '{{ balance.optional_payment_description1 }}'; payQuarter=nextQuarter1;"
@@ -472,6 +472,7 @@
         unionCardNumber: {{ union_number }},
         payoutDescription: 'Pay Current Dues',
         prepaidBalance: {{ prepaid_balance }},
+        initialTotal : {{ sub_total + deferral_min_payable_amount }},
         subTotal: {{ sub_total + deferral_min_payable_amount }},
         optionalAmount: 0.00,
         processingFeeValue: 0,
@@ -876,12 +877,14 @@
         this.processingFee = parseFloat(this.calculateProcessingFee()).toFixed(2) * 1;
       },
       optionalAmount(value, oldValue) {
-
+        this.subTotal = parseFloat(this.initialTotal) * 1 + parseFloat(value);
+        /**
         var deferralPayAmount = isNaN(this.deferralPayAmount) ? 0 : parseFloat(this.deferralPayAmount);
         var subTotal = parseFloat(this.miscDues) + parseFloat(this.currentDues) + parseFloat(value)
           + deferralPayAmount  - parseFloat(this.prepaidBalance);
 
         this.subTotal = parseFloat(subTotal).toFixed(2) * 1;
+         **/
       },
       subTotal(value, oldValue) {
         this.processingFee = parseFloat(this.calculateProcessingFee()).toFixed(2) * 1;
