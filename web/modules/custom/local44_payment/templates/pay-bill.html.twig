@@ -1,4 +1,5 @@
 
+{{ attach_library('local44_payment/vue') }}
 {{ attach_library('local44_payment/axios') }}
 
 <main id="main" style="padding-top:0!important">
@@ -208,26 +209,20 @@
                </tr>
                <tr>
                 <td>Processing Fee</td>
-                <td>Enter payment method to calculate</td>
+                <td v-html="processingFeeLabel"></td>
                </tr>
                <tr>
                 <td>
                  <strong>Total Payment</strong>
                 </td>
                 <td>
-                 <strong>Enter payment method to calculate</strong>
+                 <strong><span id="total_due_today" v-html="payTotalAmountValue"></span></strong>
                 </td>
                </tr>
               </tfoot>
              </table>
              <div class="text">
-              <p>
-               <strong>Payment Processing:</strong>
-               Total payment
-                include $1.95 debit card fee or 2.90% for credit
-                card payments. Payments received after 5:00PM
-                processed on the next business day.
-              </p>
+               <div class="feeNotice" v-html="paymentDisclosure"></div>
              </div>
             </div>
            </div>
@@ -238,10 +233,13 @@
               <div class="row">
                <div class="col-12">
                 <div class="field">
-                 <input type="text" placeholder="Card Number"/>
-                 <svg class="credit-card" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none">
-                  <path d="M3 10H21M7 15H7.01M11 15H13M3 8C3 7.20435 3.31607 6.44129 3.87868 5.87868C4.44129 5.31607 5.20435 5 6 5H18C18.7956 5 19.5587 5.31607 20.1213 5.87868C20.6839 6.44129 21 7.20435 21 8V16C21 16.7956 20.6839 17.5587 20.1213 18.1213C19.5587 18.6839 18.7956 19 18 19H6C5.20435 19 4.44129 18.6839 3.87868 18.1213C3.31607 17.5587 3 16.7956 3 16V8Z" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                 </svg>
+                  <div class="input-group">
+                   <input type="text" name="card_number" v-model="card.number" id="card_number" placeholder="Card Number"
+                          :disabled="subTotal <= 0" required  aria-describedby="basic-addon2">
+                    <div class="input-group-append">
+                      <span class="input-group-text h-100" id="basic-addon2"><i :class="card.icon_class" aria-hidden="true"></i></span>
+                    </div>
+                  </div>
                  <div class="invalid">
                   Not a valid card number
                  </div>
@@ -251,19 +249,22 @@
               <div class="row justify-content-between">
                <div class="col-4 col-xl-3">
                 <div class="field">
-                 <input type="text" placeholder="MM"/>
+                 <input type="text" name="card_month" id="card_month" v-model="card.month" placeholder="MM"
+                        :disabled="subTotal <= 0" required maxlength="2"/>
                  <div class="invalid">Not a valid MM</div>
                 </div>
                </div>
                <div class="col-4 col-xl-3">
                 <div class="field">
-                 <input type="text" placeholder="YY"/>
+                 <input type="text" name="card_year" id="card_year" v-model="card.year" placeholder="YY"
+                        @blur="formatYear" :disabled="subTotal <= 0" required maxlength="2"/>
                  <div class="invalid">Not a valid YY</div>
                 </div>
                </div>
                <div class="col-4 col-xl-5">
                 <div class="field">
-                 <input type="text" placeholder="CVV"/>
+                 <input type="text" name="card_cvv" v-model="card.cvv" size="3" placeholder="CVV"
+                        :disabled="subTotal <= 0" required maxlength="4"/>
                  <div class="invalid">Not a valid CVV</div>
                 </div>
                </div>
@@ -271,7 +272,8 @@
               <div class="row">
                <div class="col-12">
                 <div class="field">
-                 <input type="text" placeholder="Name on Card"/>
+                 <input type="text" name="name" v-model="card.name_on_card" placeholder="Name on Card"
+                        :disabled="subTotal <= 0" required />
                  <div class="invalid">Not a valid Name</div>
                 </div>
                </div>
@@ -282,38 +284,41 @@
               <div class="row">
                <div class="col-12">
                 <div class="field">
-                 <input type="text" placeholder="Address Line 1"/>
+                 <input type="text" name="billaddress" placeholder="Address Line 1" v-model="billing_address.address_line1"
+                        :disabled="subTotal <= 0" />
                 </div>
                </div>
               </div>
               <div class="row">
                <div class="col-12">
                 <div class="field">
-                 <input type="text" placeholder="Address Line 2"/>
+                 <input type="text" name="billaddress2" placeholder="Address Line 2 (optional)"
+                        v-model="billing_address.address_line2" :disabled="subTotal <= 0" />
                 </div>
                </div>
               </div>
               <div class="row justify-content-between">
                <div class="col-5">
                 <div class="field">
-                 <input type="text" placeholder="City"/>
+                 <input type="text" name="city" v-model="billing_address.city" placeholder="City" :disabled="subTotal <= 0" required />
                 </div>
                </div>
                <div class="col-4">
                 <div class="field">
-                 <input type="text" placeholder="State"/>
+                 <input type="text" name="state" v-model="billing_address.state" placeholder="State" :disabled="subTotal <= 0" />
                 </div>
                </div>
                <div class="col-3">
                 <div class="field">
-                 <input type="text" placeholder="Zip"/>
+                 <input type="text" type="text" name="zip" v-model="billing_address.zip" placeholder="Zip"
+                        :disabled="subTotal <= 0" required/>
                 </div>
                </div>
               </div>
               <div class="row">
                <div class="col-12">
                 <div class="field">
-                 <input type="text" placeholder="Country"/>
+                 <input type="text" name="country" id="country" v-model="billing_address.country" :disabled="subTotal <= 0" required/>
                 </div>
                </div>
               </div>
@@ -323,20 +328,20 @@
               <div class="row">
                <div class="col-12">
                 <div class="field">
-                 <input type="email" placeholder="Email"/>
+                 <input  type="email" name="email" v-model="billing_address.email" placeholder="Email" :disabled="subTotal <= 0" required />
                 </div>
                </div>
               </div>
               <div class="row">
                <div class="col-12">
                 <div class="field">
-                 <input type="tel" placeholder="Phone Number"/>
+                 <input type="tel" name="phone" v-model="billing_address.phone" placeholder="Phone Number (optional)" :disabled="subTotal <= 0" />
                 </div>
                </div>
               </div>
              </fieldset>
              <div class="text-end">
-              <button class="button" type="submit">
+              <button class="button btn" name="submit" type="submit" value="Submit Payment" onClick="return cardValidation();" :disabled="!canSubmitPayment">
                Submit payment
               </button>
              </div>
@@ -353,32 +358,106 @@
 </main>
 
 <script>
+  function cardValidation() {
+    var valid = true;
+    var cardNumber = jQuery('#card_number').val();
+    var month = jQuery('#card_month').val();
+    var year = jQuery('#card_year').val();
 
-  function abc() {
-    // var iin = value.substring(0, 8);
-    var card = '42424242'
-    //var url = 'https://api.iinlist.com/cards?iin='+iin;
-    var url = '/local44-payment/card_info/' + card ;
-    axios.get(url)
-      .then(function(response) {
-        // handle success
-        console.log(response.data);
-        // this.setCardIdentitiersNeutrino(response.data);
+    jQuery("#error-message").html("").hide();
 
-      }.bind(this))
-      .catch(function(error) {
-        // handle error
-        // this.clearCardIdentifiers();
-        console.log(error);
-      }.bind(this))
-      .finally(function() {
-        // always executed
-      });
+    if (cardNumber.trim() == "") {
+      valid = false;
+    }
+
+    if (month.trim() == "") {
+      valid = false;
+    }
+    if (year.trim() == "") {
+      valid = false;
+    }
+
+    if (valid == false) {
+      jQuery("#error-message").html("All Fields are required").show();
+    }
+    fillPayDescription();
+    return valid;
   }
 
+
+  function fillPayDescription() {
+    var payAmountId = jQuery('input[type=radio][name=pay_amount]:checked').attr('id');
+    var payAmountDescription = '';
+
+    if (payAmountId == "pay_quater_minimum_dues") {
+      payAmountDescription = '{{ balance.optional_payment_description1 }}';
+    }
+    if (payAmountId == "pay_quater_1_dues") {
+      payAmountDescription = '{{ balance.optional_payment_description2 }}';
+    }
+    if (payAmountId == "pay_quater_2_dues") {
+      payAmountDescription = '{{ balance.optional_payment_description3 }}';
+    }
+    if (payAmountId == "pay_quater_3_dues") {
+      payAmountDescription = '{{ balance.optional_payment_description4 }}';
+    }
+    jQuery("#payment_description").val(payAmountDescription);
+  }
+
+  function setPayoutDescription(description) {
+    document.getElementById('payout_description').value = description;
+  }
+
+
+  jQuery(document).ready(function() {
+    jQuery('input[type=radio][name=pay_amount]').change(function() {
+      var payAmount = parseFloat(this.value);
+      var total = payAmount + (payAmount / 100 * 0.5);
+      //alert(total);
+      jQuery('#total_payment').val(total + ' USD');
+    })
+
+    //currency field
+    var currencyInput = document.querySelector('input[type="currency"]')
+    var currency = 'USD' // https://www.currency-iso.org/dam/downloads/lists/list_one.xml
+
+    // format inital value
+    onBlur({target:currencyInput})
+
+    // bind event listeners
+    currencyInput.addEventListener('focus', onFocus)
+    currencyInput.addEventListener('blur', onBlur)
+
+
+    function localStringToNumber( s ){
+      return Number(String(s).replace(/[^0-9.,-]+/g,""))
+    }
+
+    function onFocus(e){
+      var value = e.target.value;
+      e.target.value = value ? localStringToNumber(value) : ''
+    }
+
+    function onBlur(e){
+      var value = e.target.value
+
+      var options = {
+        maximumFractionDigits : 2,
+        currency              : currency,
+        style                 : "currency",
+        currencyDisplay       : "symbol"
+      }
+
+      e.target.value = (value || value === 0)
+        ? localStringToNumber(value).toLocaleString(undefined, options)
+        : ''
+    }
+
+
+  });
 </script>
 
-<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+{#<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>#}
 <script>
   // const { createApp, ref } = Vue
   //
@@ -608,18 +687,15 @@
         // if (oldValue.length < 8 && value.length >= 8) {
         if (value.length >= 8) {
           var iin = value.substring(0, 8);
-          //var url = 'https://api.iinlist.com/cards?iin='+iin;
-          var url = 'https://<?php echo $hostname; ?>/component/com_paydues/card_number,' + iin + '/task,getCardInfoNutrino/';
-          //axios.get('https://lookup.binlist.net/'+iin)
+          //var url = 'https://<?php echo $hostname; ?>/component/com_paydues/card_number,' + iin + '/task,getCardInfoNutrino/';
+          var url = '/local44-payment/card_info/'+iin;
           axios.get(url)
             .then(function(response) {
-              // handle success
               //console.log(response.data);
               this.setCardIdentitiersNeutrino(response.data);
 
             }.bind(this))
             .catch(function(error) {
-              // handle error
               this.clearCardIdentifiers();
             }.bind(this))
             .finally(function() {
