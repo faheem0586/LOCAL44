@@ -389,7 +389,7 @@
              </fieldset>
              <div class="text-end">
               <button class="button btn" name="submit" type="submit" value="Submit Payment"
-                      :disabled="false && !canSubmitPayment" @click.prevent="submitPayment">
+                      :disabled="!canSubmitPayment" @click.prevent="submitPayment">
                Submit payment
               </button>
              </div>
