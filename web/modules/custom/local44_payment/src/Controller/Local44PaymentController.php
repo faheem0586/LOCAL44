@@ -163,7 +163,7 @@ final class Local44PaymentController extends ControllerBase {
 
   function hasPendingPayment()
   {
-    return (int)$this->balance['payment_pending'] > 0;
+    return trim($this->balance['payment_pending']) != '';
   }
 
   function getDeferralMinPayableAmount()
@@ -221,13 +221,6 @@ final class Local44PaymentController extends ControllerBase {
 
   function showPaymentForm()
   {
-//    $hasDues = !empty($this->balance->PriorQuarterDuesAmount) ||
-//      !empty($this->balance->CurrentQuarterDuesAmount) ||
-//      intval($this->balance->initfees_bal)      != 0 ||
-//      intval($this->balance->reinstfees_bal)    != 0 ||
-//      intval($this->balance->nsf_bal)           != 0 ||
-//      intval($this->balance->ViolationFine_Bal) != 0 ||
-//      floatval($this->balance->NextDues1) > 0;
     return !$this->hasViolated() && !$this->isDropped() && !$this->hasPendingPayment();
   }
 
