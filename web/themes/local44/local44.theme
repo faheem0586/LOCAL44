@@ -13,11 +13,6 @@ use Drupal\node\Entity\Node;
  * Implements hook_preprocessor_html().
  */
 function local44_preprocess_html(array &$variables) {
-  $user_edit = \Drupal::routeMatch()->getParameter('member');
-  if ($user_edit) {
-    $variables['attributes']['class'][] = 'edit-profile-page';
-  }
-
   if (Local44Helper::isMyDomain() && \Drupal::currentUser()->isAnonymous()) {
     $variables['attributes']['class'][] = 'my-domain-logged-out';
   }

@@ -7,6 +7,8 @@ namespace Drupal\local44_payment\Controller;
 use Drupal\Core\Controller\ControllerBase;
 use Drupal\local44_bundle\Entity\User\Local44User;
 use Drupal\local44_bundle\Local44UserInterface;
+use Drupal\local44_payment\Form\PaymentProcessors;
+use Drupal\local44_payment\Form\PaymentSettings;
 use Drupal\local44_user_directory\Service\MemberApiInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
@@ -64,17 +66,21 @@ final class Local44PaymentController extends ControllerBase {
    * @return array
    */
   public function payBill() {
+    $payment_processor_config = $this->config(PaymentProcessors::CONFIG_NAME);
+    $payment_setting_config = $this->config(PaymentSettings::CONFIG_NAME);
     //$balance = $this->memberApi->getBalance($this->memberId);
     return [
       '#theme' => 'pay_bill',
+      '#api_url' => $this->memberApi->getApiHost(),
       '#member' => $this->member,
       '#balance' => $this->balance,
+      '#user_id' => $this->getUserId(),
       '#member_id' => $this->getMemberId(),
       '#standing' => $this->getStanding(),
       '#union_number' => $this->getUnionNumber(),
       '#show_payment_form' => $this->showPaymentForm(),
       '#error' => $this->getError(),
-      '#payment_description' => $this->paymentDescription(),
+      '#description' => $this->paymentDescription(),
       '#misc_dues' => $this->miscliniousDues(),
       '#prepaid_balance' => $this->prepaidBalance(),
       '#sub_total' => $this->subtotal(),
@@ -88,6 +94,8 @@ final class Local44PaymentController extends ControllerBase {
       '#next_dues_2' => $this->nextDues2(),
       '#next_dues_3' => $this->nextDues3(),
       '#next_dues_4' => $this->nextDues4(),
+      '#payment_processor_config' => $payment_processor_config,
+      '#payment_setting_config' => $payment_setting_config,
       '#attached' => [
         'library' => ['local44_payment/vue','local44_payment/axios']
       ]
@@ -116,6 +124,11 @@ final class Local44PaymentController extends ControllerBase {
                        <a href=\"mailto:{$this->officeEmail}?subject=Payment processing question\">{$this->officeEmail}</a> or call {$this->officePhone}."
       ]
     ];
+  }
+
+  function getUserId()
+  {
+    return $this->member->getUserId();
   }
 
   function getMemberId()
@@ -150,7 +163,7 @@ final class Local44PaymentController extends ControllerBase {
 
   function hasPendingPayment()
   {
-    return (int)$this->balance['payment_pending'] > 0;
+    return trim($this->balance['payment_pending']) != '';
   }
 
   function getDeferralMinPayableAmount()
@@ -208,13 +221,6 @@ final class Local44PaymentController extends ControllerBase {
 
   function showPaymentForm()
   {
-//    $hasDues = !empty($this->balance->PriorQuarterDuesAmount) ||
-//      !empty($this->balance->CurrentQuarterDuesAmount) ||
-//      intval($this->balance->initfees_bal)      != 0 ||
-//      intval($this->balance->reinstfees_bal)    != 0 ||
-//      intval($this->balance->nsf_bal)           != 0 ||
-//      intval($this->balance->ViolationFine_Bal) != 0 ||
-//      floatval($this->balance->NextDues1) > 0;
     return !$this->hasViolated() && !$this->isDropped() && !$this->hasPendingPayment();
   }
 

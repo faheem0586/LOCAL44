@@ -651,12 +651,12 @@ img {
   width: 100%;
 }
 
-#search-block-form .form-type-search{
-    display: block;
-    width: 100%;
+#search-block-form .form-type-search {
+  display: block;
+  width: 100%;
 }
 
-#search-block-form .form-type-search input.form-search{
+#search-block-form .form-type-search input.form-search {
   display: block;
   width: 100%;
   font-weight: 400;
@@ -667,7 +667,7 @@ img {
   appearance: none;
   background-clip: padding-box;
   border-radius: var(--bs-border-radius);
-  transition: border-color .15s ease-in-out,box-shadow .15s ease-in-out;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
 }
 
 .newsreel h2 {
@@ -1637,6 +1637,7 @@ img {
   font-size: 22px;
   font-weight: 700;
   text-transform: uppercase;
+  margin: 0 0 10px;
 }
 
 .we-are .text .icons {
@@ -4506,6 +4507,7 @@ img {
   display: block;
 }
 
+.billing-form .form-area .field .input-group-append,
 .billing-form .form-area .field .credit-card {
   position: absolute;
   right: 14px;
@@ -4513,10 +4515,16 @@ img {
   pointer-events: none;
 }
 
+.billing-form .form-area .field .input-group-append .input-group-text {
+  background: none;
+  border: none;
+  padding: 0;
+}
+
 .billing-form .form-area input {
   width: 100%;
   height: 52px;
-  border-radius: 8px;
+  border-radius: 8px !important;
   border: 1px solid #cfd3d4;
   line-height: 26px;
   padding: 10px;
@@ -4526,7 +4534,6 @@ img {
   font-size: 12px;
   color: var(--danger);
   margin-top: 5px;
-  display: none;
 }
 
 .billing-form .form-area fieldset {
@@ -4535,6 +4542,7 @@ img {
 
 .billing-form .form-area .button {
   background-color: var(--white);
+  border-radius: 0;
 }
 
 .billing-form .form-area .button:hover {
@@ -9497,6 +9505,7 @@ body.compensate-for-scrollbar {
   .we-are .list li {
     width: 50%;
     padding: 10px;
+    margin: 0;
   }
 
   .we-are .text .icons {
@@ -10173,6 +10182,8 @@ body.compensate-for-scrollbar {
   .shows-list .img {
     float: none;
     margin-bottom: 20px;
+    width: 100px;
+    padding: 5px;
   }
 
   .shows-list .show-name {
@@ -10787,5 +10798,37 @@ body.compensate-for-scrollbar {
 @media (min-width: 992px) {
   .navbar-nav {
     max-width: none;
+  }
+}
+
+@media print {
+  svg,
+  .shows-list .img,
+  .shows-page .page-holder .icon-left,
+  .shows-page .page-holder .icon-right-center,
+  header,
+  footer,
+  aside,
+  form,
+  .shows-list-area .btn-print,
+  .banner img {
+    display: none !important;
+  }
+
+  #main {
+    padding-top: 0;
+  }
+
+  .shows-page .banner {
+    min-height: auto;
+    margin: 0;
+  }
+
+  .shows-page .banner h1 {
+    margin: 0;
+  }
+
+  .shows-list-area .text-area {
+    padding-bottom: 0;
   }
 }
