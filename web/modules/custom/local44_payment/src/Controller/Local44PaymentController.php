@@ -69,6 +69,7 @@ final class Local44PaymentController extends ControllerBase {
     $payment_processor_config = $this->config(PaymentProcessors::CONFIG_NAME);
     $payment_setting_config = $this->config(PaymentSettings::CONFIG_NAME);
     //$balance = $this->memberApi->getBalance($this->memberId);
+    $countries = $this->memberApi->getCountries();
     return [
       '#theme' => 'pay_bill',
       '#api_url' => $this->memberApi->getApiHost(),
@@ -96,6 +97,7 @@ final class Local44PaymentController extends ControllerBase {
       '#next_dues_4' => $this->nextDues4(),
       '#payment_processor_config' => $payment_processor_config,
       '#payment_setting_config' => $payment_setting_config,
+      '#countries' => $countries,
       '#attached' => [
         'library' => ['local44_payment/vue','local44_payment/axios']
       ]
