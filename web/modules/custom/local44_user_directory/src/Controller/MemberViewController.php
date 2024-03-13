@@ -31,10 +31,12 @@ final class MemberViewController extends ControllerBase {
    *
    */
   public function memberView($member) {
-
+    $id  = \Drupal\user\Entity\User::load(\Drupal::currentUser()->id());
+    $current_mid = $id->field_member_id->getValue();
     return [
       '#theme' => 'local44_user_member_view',
       '#member' => $member,
+      '#current_mid' => $current_mid,
     ];
   }
 
@@ -73,5 +75,4 @@ final class MemberViewController extends ControllerBase {
     $options['absolute'] = TRUE;
     return new RedirectResponse(Url::fromRoute($route_name, $route_parameters, $options)->toString(), $status);
   }
-
 }
