@@ -1,5 +1,5 @@
 <div class="news-detail-page">
-
+{# {{kint(content)}} #}
   {% if content.field_media_image %}
     {% set media_entity = content.field_media_image.0['#media'] %}
 
@@ -26,13 +26,13 @@
         </h2>
         <ul class="social-network">
           <li>
-            <a href="#" class="icon-facebook"></a>
+             <a href="https://facebook.com/sharer/sharer.php?u={{ url('<current>') }}" target="_blank" class="icon-facebook"></a>
           </li>
           <li>
-            <a href="#" class="icon-x"></a>
+             <a href="https://twitter.com/intent/tweet?url={{ url('<current>') }}" target="_blank" class="icon-x"></a>
           </li>
           <li>
-            <a href="#" class="icon-threads"></a>
+            <a href="https://www.threads.net/intent/post?text={{ url('<current>')|render|url_encode }}" target="_blank" class="icon-threads"></a>
           </li>
         </ul>
       </div>

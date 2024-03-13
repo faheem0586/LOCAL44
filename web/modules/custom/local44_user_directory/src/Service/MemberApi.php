@@ -225,4 +225,17 @@ class MemberApi implements MemberApiInterface {
     return [];
   }
 
+  /**
+   * Get list of countries
+   * @return array|mixed
+   */
+  public function getCountries()
+  {
+    $response = $this->callServer('countries');
+    if (isset($response['success']) && $response['success'] == TRUE) {
+      return $response['data'];
+    }
+    return [];
+  }
+
 }

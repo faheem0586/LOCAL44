@@ -166,4 +166,12 @@ interface MemberApiInterface {
    */
   public function submitWorkExperience($member);
 
+  /**
+   * Get the list of countries.
+   *
+   * @return array
+   *   The countries list.
+   */
+  public function getCountries();
+
 }

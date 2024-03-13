@@ -358,9 +358,16 @@
               <div class="row">
                <div class="col-12">
                 <div class="field">
-                 <input type="text" name="country" id="country" v-model="billing_address.country"
-                        @input="dirty.billing_address.country = true"
-                        :disabled="subTotal <= 0" required/>
+{#                 <input type="text" name="country" id="country" v-model="billing_address.country"#}
+{#                        @input="dirty.billing_address.country = true"#}
+{#                        :disabled="subTotal <= 0" required/>#}
+                  <select name="country" id="country" v-model="billing_address.country"
+                          @input="dirty.billing_address.country = true"
+                          :disabled="subTotal <= 0" required>
+                    {% for value,name in countries %}
+                      <option value="{{ value }}">{{ name }}</option>
+                    {% endfor %}
+                  </select>
                   <div class="invalid"  v-show="!validBillingCountry">Not a valid billing country</div>
                 </div>
                </div>
@@ -407,56 +414,6 @@
  </div>
 </main>
 
-<script>
-
-
-  jQuery(document).ready(function() {
-    jQuery('input[type=radio][name=pay_amount]').change(function() {
-      var payAmount = parseFloat(this.value);
-      var total = payAmount + (payAmount / 100 * 0.5);
-      //alert(total);
-      jQuery('#total_payment').val(total + ' USD');
-    })
-
-    //currency field
-    var currencyInput = document.querySelector('input[type="currency"]')
-    var currency = 'USD' // https://www.currency-iso.org/dam/downloads/lists/list_one.xml
-
-    // format inital value
-    onBlur({target:currencyInput})
-
-    // bind event listeners
-    currencyInput.addEventListener('focus', onFocus)
-    currencyInput.addEventListener('blur', onBlur)
-
-
-    function localStringToNumber( s ){
-      return Number(String(s).replace(/[^0-9.,-]+/g,""))
-    }
-
-    function onFocus(e){
-      var value = e.target.value;
-      e.target.value = value ? localStringToNumber(value) : ''
-    }
-
-    function onBlur(e){
-      var value = e.target.value
-
-      var options = {
-        maximumFractionDigits : 2,
-        currency              : currency,
-        style                 : "currency",
-        currencyDisplay       : "symbol"
-      }
-
-      e.target.value = (value || value === 0)
-        ? localStringToNumber(value).toLocaleString(undefined, options)
-        : ''
-    }
-
-
-  });
-</script>
 
 <script>
 
