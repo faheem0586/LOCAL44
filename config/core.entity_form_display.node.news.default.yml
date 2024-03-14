@@ -12,6 +12,7 @@ dependencies:
     - field.field.node.news.field_media_image
     - field.field.node.news.field_pdf_document
     - field.field.node.news.field_tags
+    - field.field.node.news.field_video
     - node.type.news
   module:
     - datetime
@@ -89,6 +90,13 @@ content:
     weight: 2
     region: content
     settings: {  }
+    third_party_settings: {  }
+  field_video:
+    type: media_library_widget
+    weight: 43
+    region: content
+    settings:
+      media_types: {  }
     third_party_settings: {  }
   path:
     type: path
