@@ -1,0 +1,42 @@
+uuid: 9152265e-bf6e-4f08-bbd4-bc011d6a86c2
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.gallery_album.field_cover_photo
+    - field.field.node.gallery_album.field_photo
+    - image.style.gallery_album_teaser_image
+    - node.type.gallery_album
+  module:
+    - media
+    - user
+id: node.gallery_album.teaser
+targetEntityType: node
+bundle: gallery_album
+mode: teaser
+content:
+  field_cover_photo:
+    type: media_thumbnail
+    label: hidden
+    settings:
+      image_link: content
+      image_style: gallery_album_teaser_image
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_photo:
+    type: media_thumbnail
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: gallery_album_teaser_image
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  links: true
