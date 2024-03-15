@@ -12,6 +12,7 @@ dependencies:
     - field.field.node.news.field_media_image
     - field.field.node.news.field_pdf_document
     - field.field.node.news.field_tags
+    - field.field.node.news.field_video
     - node.type.news
   module:
     - datetime
@@ -71,6 +72,15 @@ content:
       link: true
     third_party_settings: {  }
     weight: 10
+    region: content
+  field_video:
+    type: entity_reference_entity_view
+    label: above
+    settings:
+      view_mode: default
+      link: false
+    third_party_settings: {  }
+    weight: 13
     region: content
   links:
     settings: {  }

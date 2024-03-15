@@ -13,6 +13,7 @@ dependencies:
     - field.field.node.news.field_media_image
     - field.field.node.news.field_pdf_document
     - field.field.node.news.field_tags
+    - field.field.node.news.field_video
     - node.type.news
   module:
     - datetime
@@ -59,3 +60,4 @@ hidden:
   field_media_image: true
   field_pdf_document: true
   field_tags: true
+  field_video: true
