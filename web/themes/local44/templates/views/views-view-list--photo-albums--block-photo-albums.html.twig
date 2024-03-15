@@ -1,0 +1,21 @@
+<div class="photo-gallery-holder">
+ <div class="left-icon">
+  <img src="{{ drupal_url(active_theme_path() ~ '/images/img10.png', {absolute: true}) }}" alt="">
+ </div>
+ <div class="container">
+  <div class="container-holder">
+   <div class="photo-gallery-top">
+    <h2>Albums</h2> 
+   </div>
+   <ul class="photo-albums-list">
+
+    {% for row in rows %}
+     <li{{row.attributes}}>
+      {{- row.content -}}
+     </li>
+    {% endfor %}
+
+   </ul>
+  </div>
+ </div>
+</div>
