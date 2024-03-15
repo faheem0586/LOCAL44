@@ -84,6 +84,7 @@ function local44_is_general_page() {
       'jurisdictional',
       'staff',
       'memoriam',
+      'gallery_album',
     ])) {
       return FALSE;
     }
@@ -303,6 +304,10 @@ function local44_preprocess_node(&$variables) {
 
     case 'the_desk':
       $name = 'local44_misc_latest_from_desk';
+      break;
+
+    case 'gallery_album':
+      $name = 'views_block:photo_albums-block_photo_albums';
       break;
   }
   if ($name) {
