@@ -43,9 +43,6 @@
      <span class="items">
       {% if content.field_photo %}
        {% set photo_count = content.field_photo['#items']|length %}
-       {% if content.field_cover_photo is defined %}
-        {% set photo_count = photo_count + 1 %}
-       {% endif %}
        <p>{{ photo_count }}
         {{ photo_count == 1 ? 'item' : 'items' }}</p>
       {% else %}
@@ -54,25 +51,6 @@
      </span>
     </div>
     <ul class="photo-gallery-list">
-     {% set cover_photo_rendered = false %}
-
-     {% if content.field_cover_photo is defined %}
-      {% set cover_photo_item = content.field_cover_photo['#items'].entity %}
-      {% if cover_photo_item %}
-       {% set cover_photo_file = cover_photo_item.field_media_image.entity %}
-       {% if cover_photo_file %}
-        {% set cover_photo_url = file_url(cover_photo_file.uri.value) %}
-        <li>
-         <a href="{{ cover_photo_url }}" data-fancybox="lightbox1">
-          <img
-          src="{{ cover_photo_url }}" alt="{{ cover_photo_file.alt }}">
-         <!-- You can add additional information or markup here -->
-         </a>
-        </li>
-        {% set cover_photo_rendered = true %}
-       {% endif %}
-      {% endif %}
-     {% endif %}
 
      {% for item in content.field_photo %}
       {% if item['#media'] is defined %}
