@@ -330,7 +330,9 @@ function local44_preprocess_node(&$variables) {
         foreach ($field_sections as $field_section) {
           if ($field_section->getType() == 'hero') {
             $hero_image = $field_section->get('field_image');
+            $hero_image_size = $field_section->get('field_size');
             $variables['hero_image_url'] = $hero_image->entity->field_media_image->entity->createFileUrl(FALSE);
+            $variables['hero_image_size'] = $hero_image_size->value;
             $variables['landing_page_url'] = $landing_node->toUrl()->toString();
             $variables['landing_page_title'] = $landing_node->label();
             break;
