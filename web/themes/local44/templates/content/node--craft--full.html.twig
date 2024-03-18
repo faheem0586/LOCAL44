@@ -71,7 +71,7 @@
 <div class="crafts-detail-page">
  {% set hero_image_url = file_url(node.field_hero_image.entity.uri.value) %}
  {% if hero_image_url %}
-  <section class="section banner" style="background: url('{{ hero_image_url }}') no-repeat var(--blue-primary)">
+  <section class="section banner {% if hero_image_size == '2' %} medium-img{% elseif hero_image_size == '3' %} small-img{% endif %}" style="background: url('{{ hero_image_url }}') no-repeat var(--blue-primary)">
   {% else %}
    <section class="section banner">
    {% endif %}
