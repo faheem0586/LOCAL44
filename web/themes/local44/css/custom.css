@@ -232,10 +232,14 @@ ul.local44-menu {
 
 .section.banner.small-img {
   max-height: 450px;
+  background-position: top!important;
+  min-height: 450px!important;
 }
 
 .section.banner.medium-img {
   max-height: 800px;
+  background-position: top!important; 
+  min-height: 800px!important;
 }
 
 .toolcrib-page .textfield_counter_counter {
