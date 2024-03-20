@@ -29,12 +29,6 @@ targetEntityType: node
 bundle: toolcrib
 mode: public
 content:
-  created:
-    type: datetime_timestamp
-    weight: 10
-    region: content
-    settings: {  }
-    third_party_settings: {  }
   field_ad_description:
     type: string_textarea_with_counter
     weight: 9
@@ -111,6 +105,13 @@ content:
     settings:
       placeholder: ''
     third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 10
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
   title:
     type: string_textfield
     weight: 0
@@ -121,12 +122,12 @@ content:
     third_party_settings: {  }
 hidden:
   body: true
+  created: true
   field_category: true
   field_domain_access: true
   field_domain_all_affiliates: true
   field_domain_source: true
   path: true
   promote: true
-  status: true
   sticky: true
   uid: true

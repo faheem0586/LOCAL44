@@ -307,6 +307,20 @@ ul.local44-menu {
 .jurisdictional-pdf iframe{
   height: 1100px;
 }
+
 .profile-page .banner{
   min-height: 400px !important;
+}
+
+.hide-weight .tabledrag-toggle-weight-wrapper {
+  display: none;
+}
+
+.toolcrib-ads-list .img img  {
+  height: 342.41px;
+  width: 220px !important;
+}
+
+.node-toolcrib-public-form div#edit-footer {
+  visibility: hidden;
 }
