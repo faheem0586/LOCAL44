@@ -1,5 +1,5 @@
 <div class="profile-page">
-  <section class="section banner">
+  <section class="section banner {% if hero_size == '2' %}medium-img{% elseif hero_size == '3' %}small-img{% endif %}">
 {% if member.getUserId() != current_mid[0].value %}
     <h1 class="section-heading">
       <a href="{{ node_url }}">
