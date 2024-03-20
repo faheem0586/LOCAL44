@@ -6,6 +6,7 @@
  */
 
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\node\NodeInterface;
 
 /**
  * Implements hook_mail_alter().
@@ -64,3 +65,13 @@ function local44_misc_form_alter(array &$form, FormStateInterface $form_state, $
     $form['field_ad_description']['widget'][0]['value']['#placeholder'] = t('Your text goes here');
   }
 }
+
+/**
+ * Implements hook_ENTITY_TYPE_presave().
+ */
+function local44_misc_node_presave(NodeInterface $node) {
+  if ($node->bundle() == 'toolcrib' && !$node->isPublished()) {
+    $node->set('status', FALSE);
+  }
+}
+
