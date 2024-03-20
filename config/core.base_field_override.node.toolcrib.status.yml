@@ -1,0 +1,22 @@
+uuid: 7a1f5e88-6d9c-4a20-995b-c8657d080d0a
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.toolcrib
+id: node.toolcrib.status
+field_name: status
+entity_type: node
+bundle: toolcrib
+label: Published
+description: ''
+required: false
+translatable: true
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean
