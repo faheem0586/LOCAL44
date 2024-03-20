@@ -15,3 +15,10 @@ local44_misc.user_update_profile:
   weight: -10
   class: Drupal\local44_misc\Plugin\Menu\Local44MiscMenuLink
   menu_name: my-quick-links
+
+local44_misc.hero_config:
+  title: 'Hero Section Settings'
+  description: 'Configure the Hero Section in custom LOCAL44 template'
+  parent: system.admin_config_services
+  route_name: local44_misc.hero_config
+  weight: 101

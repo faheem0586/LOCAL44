@@ -5,3 +5,12 @@ local44_misc.public:
     _controller: '\Drupal\local44_misc\Controller\Local44MiscController'
   requirements:
     _permission: 'access content'
+
+local44_misc.hero_config:
+  path: '/admin/config/hero'
+  defaults:
+    _form: '\Drupal\local44_misc\Form\HeroSectionConfigForm'
+    _title: 'Hero Section Configuration'
+  requirements:
+    _permission: 'administer site configuration'
+  _menu: 'system.admin_config'
