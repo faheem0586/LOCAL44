@@ -47,6 +47,20 @@
       <div class="container">
         <div class="container-holder">
           <div class="text">{{ content.body }}</div>
+        {% if content.field_video %}
+            {% set media_entity = content.field_video['#items'].entity %}
+            {% if media_entity %}
+                {% set file_entity = media_entity.field_media_video_file.entity %}
+                {% if file_entity %}
+                    <video controls >
+                        <source src="{{ file_url(file_entity.uri.value) }}" type="{{ file_entity.mimetype }}">
+                        Your browser does not support the video.
+                    </video>
+                {% endif %}
+            {% endif %}
+        {% endif %}
+        <br>
+        <br>
           {% if content.field_pdf_document %}
           <div class="pdf">{{content.field_pdf_document}}</div>
           {% endif %}
