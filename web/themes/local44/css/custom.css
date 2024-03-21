@@ -242,6 +242,12 @@ ul.local44-menu {
   min-height: 800px!important;
 }
 
+.section.banner.large-img {
+  max-height: 1000px;
+  background-position: top!important;
+  min-height: 1000px!important;
+}
+
 .toolcrib-page .textfield_counter_counter {
   color: var(--black-2);
   font-size: 14px;
