@@ -330,3 +330,16 @@ ul.local44-menu {
 .node-toolcrib-public-form div#edit-footer {
   visibility: hidden;
 }
+
+.local44-user-directory-current-show-filter fieldset#edit-sort-order--wrapper {
+  width: 20rem;
+  margin-left: 15px;
+}
+
+.local44-user-directory-current-show-filter .form-item-search-value label {
+  margin-left: 15px;
+}
+
+.local44-user-directory-current-show-filter .form-item-sort-by label {
+  margin-left: 15px;
+}
