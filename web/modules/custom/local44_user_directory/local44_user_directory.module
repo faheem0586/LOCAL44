@@ -74,11 +74,13 @@ function local44_user_directory_theme($existing, $type, $theme, $path) {
     'local44_user_directory_future_projects' => [
       'variables' => [
         'items' => [],
+        'filter'=> [],
       ],
     ],
     'local44_user_directory_current_projects' => [
       'variables' => [
         'items' => [],
+        'filter'=> [],
       ],
     ],
   ];

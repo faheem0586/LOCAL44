@@ -218,7 +218,8 @@ class MemberApi implements MemberApiInterface {
    * Get Current Projects.
    */
   public function getCurrentProjects() {
-    $response = $this->callServer('current_projects');
+    $query = \Drupal::request()->query->all();
+    $response = $this->callServer('current_projects', $query);
     if (isset($response['success']) && $response['success'] == TRUE) {
       return $response['data'];
     }
