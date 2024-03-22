@@ -207,11 +207,25 @@ class MemberApi implements MemberApiInterface {
    * Get Future Projects.
    */
   public function getFutureProjects() {
-    $response = $this->callServer('future_projects');
+    $query = \Drupal::request()->query->all();
+    if ($query['search_by'] == 'ShowType') {
+      $query['search_value'] = self::mediaTypes($query['search_value']);
+    }
+    $response = $this->callServer('future_projects', $query);
+
     if (isset($response['success']) && $response['success'] == TRUE) {
       return $response['data'];
     }
     return [];
+  }
+
+  static public function mediaTypes($key = NULL) {
+    $shows = ['F' => 'Feature', 'T' => 'Television', 'P' => 'Pilot', 'N' => 'NEW' ];
+    if ($key) {
+      $flip_show = array_flip($shows);
+      return $flip_show[$key] ?? $key;
+    }
+    return $shows;
   }
 
   /**
@@ -219,6 +233,9 @@ class MemberApi implements MemberApiInterface {
    */
   public function getCurrentProjects() {
     $query = \Drupal::request()->query->all();
+    if ($query['search_by'] == 'ShowType') {
+      $query['search_value'] = self::mediaTypes($query['search_value']);
+    }
     $response = $this->callServer('current_projects', $query);
     if (isset($response['success']) && $response['success'] == TRUE) {
       return $response['data'];

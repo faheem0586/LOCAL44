@@ -28,15 +28,16 @@
           </a>
         </div>
         <ul class="shows-list">
+        {% set shows = {'F': 'Feature', 'T': 'Television', 'P': 'Pilot', 'N': 'NEW' } %}
           {% for item in items %}
             <li>
-              <div class="img">
+              {# <div class="img">
                 {% set module_path = _self|split('/templates') %}
                 <img src="/{{ module_path[0] ~ '/assets/img/img94.jpg'  }}" alt="Image">
-              </div>
+              </div> #}
               <div class="info">
                 <h2 class="show-name">{{ item.ProjectName }}</h2>
-                <span class="show-type">{{ item.ShowType }}</span>
+                <span class="show-type">{{ shows[item.ShowType] }}</span>
                 <div class="row">
                   <div class="col-md-6">
                     <dl>

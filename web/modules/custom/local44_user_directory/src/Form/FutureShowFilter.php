@@ -10,23 +10,31 @@ use Drupal\Core\Form\FormStateInterface;
 /**
  * Provides a Local44 User Directory form.
  */
-final class FutureShowFilter extends FormBase {
+final class FutureShowFilter extends FormBase
+{
 
   /**
    * {@inheritdoc}
    */
-  public function getFormId(): string {
+  public function getFormId(): string
+  {
     return 'local44_user_directory_future_show_filter';
   }
 
   /**
    * {@inheritdoc}
    */
-  public function buildForm(array $form, FormStateInterface $form_state): array {
+  public function buildForm(array $form, FormStateInterface $form_state): array
+  {
     $form_state->setMethod('GET');
     $query = $this->getRequest()->query;
+    // Container for inline fields.
+    $form['container'] = [
+      '#type' => 'container',
+      '#attributes' => ['style' => 'display: flex;'],
+    ];
 
-    $form['search_by'] = [
+    $form['container']['search_by'] = [
       '#type' => 'select',
       '#title' => $this->t('Search By'),
       '#options' => [
@@ -51,16 +59,20 @@ final class FutureShowFilter extends FormBase {
         'ConstructionPhone' => $this->t('Construction Phone'),
         'ContractLink' => $this->t('Contract Link'),
       ],
+      '#empty_option' => $this->t('- Select -'),
       '#default_value' => $query->get('search_by'),
+      '#attributes' => ['style' => 'width: 160px; margin-right: 15px;'],
     ];
 
-    $form['search_value'] = [
+    // Search Value field.
+    $form['container']['search_value'] = [
       '#type' => 'textfield',
       '#title' => $this->t('Search Value'),
       '#default_value' => $query->get('search_value'),
+      '#attributes' => ['style' => 'width: 160px; margin-right: 15px;  margin-left: 15px;'],
     ];
 
-    $form['sort_by'] = [
+    $form['container']['sort_by'] = [
       '#type' => 'select',
       '#title' => $this->t('Sort By'),
       '#options' => [
@@ -86,22 +98,28 @@ final class FutureShowFilter extends FormBase {
         'CrewFilledOrNeeded' => $this->t('Crew Filled or Needed'),
         'CallBack' => $this->t('Call Back'),
       ],
+      '#empty_option' => $this->t('- Select -'),
+      '#attributes' => ['style' => 'width: 160px; margin-right: 15px;  margin-left: 15px;'],
       '#default_value' => $query->get('sort_by'),
     ];
 
-    $form['sort_order'] = [
-      '#type' => 'select',
+    // Sort Order field.
+    $form['container']['sort_order'] = [
+      '#type' => 'radios',
       '#title' => $this->t('Sort Order'),
       '#options' => [
-        '' => $this->t(''),
         'asc' => $this->t('Ascending'),
         'desc' => $this->t('Descending'),
       ],
       '#default_value' => $query->get('sort_order'),
     ];
 
-    $form['actions']['#type'] = 'actions';
-    $form['actions']['submit'] = [
+    $form['container']['actions'] = [
+      '#type' => 'actions',
+      '#attributes' => ['style' => 'width: 100%; margin-top: 10px;'],
+    ];
+
+    $form['container']['actions']['submit'] = [
       '#type' => 'submit',
       '#value' => $this->t('Submit'),
     ];
@@ -112,15 +130,16 @@ final class FutureShowFilter extends FormBase {
   /**
    * {@inheritdoc}
    */
-  public function validateForm(array &$form, FormStateInterface $form_state): void {
+  public function validateForm(array &$form, FormStateInterface $form_state): void
+  {
     // No specific validation needed, leaving it empty.
   }
 
   /**
    * {@inheritdoc}
    */
-  public function submitForm(array &$form, FormStateInterface $form_state): void {
+  public function submitForm(array &$form, FormStateInterface $form_state): void
+  {
     // No specific submission handling needed, leaving it empty.
   }
-
 }
