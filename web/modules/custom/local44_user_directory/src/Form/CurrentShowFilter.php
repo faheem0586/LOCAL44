@@ -8,31 +8,29 @@ use Drupal\Core\Form\FormStateInterface;
 /**
  * Provides a Local44 User Directory form.
  */
-final class CurrentShowFilter extends FormBase
-{
+final class CurrentShowFilter extends FormBase {
 
   /**
    * {@inheritdoc}
    */
-  public function getFormId(): string
-  {
+  public function getFormId(): string {
     return 'local44_user_directory_current_show_filter';
   }
 
   /**
    * {@inheritdoc}
    */
-  public function buildForm(array $form, FormStateInterface $form_state): array
-  {
+  public function buildForm(array $form, FormStateInterface $form_state): array {
     $form_state->setMethod('GET');
+    $query = $this->getRequest()->query;
 
-    // Container for inline fields
+    // Container for inline fields.
     $form['container'] = [
       '#type' => 'container',
       '#attributes' => ['style' => 'display: flex;'],
     ];
 
-    // Search By field
+    // Search By field.
     $form['container']['search_by'] = [
       '#type' => 'select',
       '#title' => $this->t('Search By'),
@@ -59,24 +57,19 @@ final class CurrentShowFilter extends FormBase
         'ContractLink' => $this->t('Contract Link'),
       ],
       '#empty_option' => $this->t('- Select -'),
-      '#default_value' => $selectedSortBy,
+      '#default_value' => $query->get('search_by'),
       '#attributes' => ['style' => 'width: 160px; margin-right: 15px;'],
     ];
 
-    // Search Value field
+    // Search Value field.
     $form['container']['search_value'] = [
       '#type' => 'textfield',
       '#title' => $this->t('Search Value'),
-      '#states' => [
-        'visible' => [
-          ':input[name="search_by"]' => ['!value' => 'All'],
-        ],
-      ],
+      '#default_value' => $query->get('search_value'),
       '#attributes' => ['style' => 'width: 160px; margin-right: 15px;  margin-left: 15px;'],
     ];
 
-    // Sort By field
-
+    // Sort By field.
     $form['container']['sort_by'] = [
       '#type' => 'select',
       '#title' => $this->t('Sort By'),
@@ -103,9 +96,10 @@ final class CurrentShowFilter extends FormBase
       ],
       '#empty_option' => $this->t('- Select -'),
       '#attributes' => ['style' => 'width: 160px; margin-right: 15px;  margin-left: 15px;'],
+      '#default_value' => $query->get('sort_by'),
     ];
 
-    // Sort Order field
+    // Sort Order field.
     $form['container']['sort_order'] = [
       '#type' => 'radios',
       '#title' => $this->t('Sort Order'),
@@ -113,7 +107,7 @@ final class CurrentShowFilter extends FormBase
         'asc' => $this->t('Ascending'),
         'desc' => $this->t('Descending'),
       ],
-      '#default_value' => 'asc',
+      '#default_value' => $query->get('sort_order'),
     ];
 
     $form['container']['actions'] = [
@@ -129,29 +123,18 @@ final class CurrentShowFilter extends FormBase
     return $form;
   }
 
+  /**
+   * {@inheritdoc}
+   */
+  public function validateForm(array &$form, FormStateInterface $form_state): void {
+    // No specific validation needed, leaving it empty.
+  }
 
   /**
    * {@inheritdoc}
    */
-  public function validateForm(array &$form, FormStateInterface $form_state): void
-  {
+  public function submitForm(array &$form, FormStateInterface $form_state): void {
+    // No specific submission handling needed, leaving it empty.
   }
-
-/**
- * {@inheritdoc}
- */
-public function submitForm(array &$form, FormStateInterface $form_state): void
-{
-    $values = $form_state->getValues();
-    $searchBy = $values['container']['search_by'];
-    $searchValue = $values['container']['search_value'];
-    $sortBy = $values['container']['sort_by'];
-    $sortOrder = $values['container']['sort_order'];
-    $form_state->setValue('search_by', $searchBy);
-    $form_state->setValue('search_value', $searchValue);
-    $form_state->setValue('sort_by', $sortBy);
-    $form_state->setValue('sort_order', $sortOrder);
-    $form_state->setRebuild(TRUE);
-}
 
 }

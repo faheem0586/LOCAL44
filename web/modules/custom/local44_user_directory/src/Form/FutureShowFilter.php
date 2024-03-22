@@ -10,22 +10,22 @@ use Drupal\Core\Form\FormStateInterface;
 /**
  * Provides a Local44 User Directory form.
  */
-final class FutureShowFilter extends FormBase
-{
+final class FutureShowFilter extends FormBase {
 
   /**
    * {@inheritdoc}
    */
-  public function getFormId(): string
-  {
+  public function getFormId(): string {
     return 'local44_user_directory_future_show_filter';
   }
 
   /**
    * {@inheritdoc}
    */
-  public function buildForm(array $form, FormStateInterface $form_state): array
-  {
+  public function buildForm(array $form, FormStateInterface $form_state): array {
+    $form_state->setMethod('GET');
+    $query = $this->getRequest()->query;
+
     $form['search_by'] = [
       '#type' => 'select',
       '#title' => $this->t('Search By'),
@@ -51,18 +51,13 @@ final class FutureShowFilter extends FormBase
         'ConstructionPhone' => $this->t('Construction Phone'),
         'ContractLink' => $this->t('Contract Link'),
       ],
-      '#required' => TRUE,
+      '#default_value' => $query->get('search_by'),
     ];
 
     $form['search_value'] = [
       '#type' => 'textfield',
       '#title' => $this->t('Search Value'),
-      '#required' => TRUE,
-      '#states' => [
-        'visible' => [
-          ':input[name="search_by"]' => ['!value' => 'All'],
-        ],
-      ],
+      '#default_value' => $query->get('search_value'),
     ];
 
     $form['sort_by'] = [
@@ -91,7 +86,7 @@ final class FutureShowFilter extends FormBase
         'CrewFilledOrNeeded' => $this->t('Crew Filled or Needed'),
         'CallBack' => $this->t('Call Back'),
       ],
-      '#required' => TRUE,
+      '#default_value' => $query->get('sort_by'),
     ];
 
     $form['sort_order'] = [
@@ -102,6 +97,7 @@ final class FutureShowFilter extends FormBase
         'asc' => $this->t('Ascending'),
         'desc' => $this->t('Descending'),
       ],
+      '#default_value' => $query->get('sort_order'),
     ];
 
     $form['actions']['#type'] = 'actions';
@@ -116,26 +112,15 @@ final class FutureShowFilter extends FormBase
   /**
    * {@inheritdoc}
    */
-  public function validateForm(array &$form, FormStateInterface $form_state): void
-  {
-    // @todo Validate the form here.
-    // Example:
-    // @code
-    //   if (mb_strlen($form_state->getValue('message')) < 10) {
-    //     $form_state->setErrorByName(
-    //       'message',
-    //       $this->t('Message should be at least 10 characters.'),
-    //     );
-    //   }
-    // @endcode
+  public function validateForm(array &$form, FormStateInterface $form_state): void {
+    // No specific validation needed, leaving it empty.
   }
 
   /**
    * {@inheritdoc}
    */
-  public function submitForm(array &$form, FormStateInterface $form_state): void
-  {
-    $this->messenger()->addStatus($this->t('The message has been sent.'));
-    $form_state->setRedirect('<front>');
+  public function submitForm(array &$form, FormStateInterface $form_state): void {
+    // No specific submission handling needed, leaving it empty.
   }
+
 }
