@@ -165,6 +165,12 @@
                   <td class="medium">${{balance.holdingfund_bal}}</td>
                 </tr>
               {% endif %}
+              {% if deferral_min_payable_amount > 0 %}
+                <tr>
+                  <td>Minimum Deferral Pay Amount</td>
+                  <td class="medium">${{deferral_min_payable_amount}}</td>
+                </tr>
+              {% endif %}
 
               <tr>
                 <td>
