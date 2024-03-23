@@ -4734,6 +4734,11 @@ select {
   padding: 10px;
 }
 
+.local44-user-directory-future-show-filter > .form-wrapper > *:last-child,
+.local44-user-directory-current-show-filter > .form-wrapper > *:last-child {
+  text-align: right;
+}
+
 .local44-user-directory-future-show-filter label,
 .local44-user-directory-future-show-filter legend,
 .local44-user-directory-current-show-filter label,
@@ -8121,6 +8126,7 @@ body.compensate-for-scrollbar {
   .about .img-holder:after {
     left: 21%;
   }
+  .section.banner.medium-img{min-height: 0 !important;}
 }
 @media (max-width: 1199px) {
   .we-are .text .icons {
@@ -8195,6 +8201,9 @@ body.compensate-for-scrollbar {
   .awards .img-area {
     margin: 0 auto 30px !important;
   }
+  div[data-drupal-messages=""] {
+      display: none;
+    }
 }
 @media (max-width: 767.98px) {
   body {
@@ -9399,6 +9408,11 @@ body.compensate-for-scrollbar {
   .local44-user-directory-future-show-filter > .form-wrapper > *,
   .local44-user-directory-current-show-filter > .form-wrapper > * {
     width: 50% !important;
+  }
+
+  .local44-user-directory-future-show-filter > .form-wrapper > *:last-child,
+  .local44-user-directory-current-show-filter > .form-wrapper > *:last-child {
+    text-align: left;
   }
 }
 
