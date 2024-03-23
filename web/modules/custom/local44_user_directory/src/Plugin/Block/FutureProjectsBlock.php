@@ -62,4 +62,11 @@ final class FutureProjectsBlock extends BlockBase implements ContainerFactoryPlu
     return $build;
   }
 
+  /**
+   * {@inheritdoc}
+   */
+  public function getCacheMaxAge() {
+    return 0;
+  }
+
 }
