@@ -1,0 +1,15 @@
+uuid: 582a2975-443b-4fca-9f8c-7ab09dd227b5
+langcode: en
+status: true
+dependencies: {  }
+name: toolcrib_style
+label: 'Toolcrib Style'
+effects:
+  d8e9a8f2-0647-4106-baa6-088cf9a71e7b:
+    uuid: d8e9a8f2-0647-4106-baa6-088cf9a71e7b
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 200
+      height: 200
+      anchor: center-center
