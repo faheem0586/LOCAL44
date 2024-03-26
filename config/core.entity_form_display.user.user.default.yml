@@ -13,18 +13,22 @@ dependencies:
     - field.field.user.user.field_domain_access
     - field.field.user.user.field_domain_admin
     - field.field.user.user.field_domain_all_affiliates
+    - field.field.user.user.field_email_privacy
     - field.field.user.user.field_emergency_phone
     - field.field.user.user.field_facebook
     - field.field.user.user.field_first_name
     - field.field.user.user.field_home_phone
     - field.field.user.user.field_imdb_profile
     - field.field.user.user.field_last_name
+    - field.field.user.user.field_list_in_website_dir
     - field.field.user.user.field_location
     - field.field.user.user.field_member_id
     - field.field.user.user.field_membership_standing
     - field.field.user.user.field_membership_status
+    - field.field.user.user.field_mobile_privacy
     - field.field.user.user.field_name
     - field.field.user.user.field_nick_name
+    - field.field.user.user.field_profile_picture_privacy
     - field.field.user.user.field_recognition
     - field.field.user.user.field_selected_portfolio
     - field.field.user.user.field_ssn
@@ -73,7 +77,7 @@ third_party_settings:
       label: Settings
       region: content
       parent_name: group_tabs
-      weight: 28
+      weight: 21
       format_type: tab
       format_settings:
         classes: ''
@@ -114,19 +118,19 @@ content:
     third_party_settings: {  }
   field_domain_access:
     type: options_buttons
-    weight: 32
+    weight: 38
     region: content
     settings: {  }
     third_party_settings: {  }
   field_domain_admin:
     type: options_buttons
-    weight: 34
+    weight: 40
     region: content
     settings: {  }
     third_party_settings: {  }
   field_domain_all_affiliates:
     type: boolean_checkbox
-    weight: 33
+    weight: 39
     region: content
     settings:
       display_label: true
@@ -150,17 +154,17 @@ content:
       placeholder: ''
     third_party_settings: {  }
   language:
-    weight: 31
+    weight: 37
     region: content
     settings: {  }
     third_party_settings: {  }
   simplenews:
-    weight: 28
+    weight: 36
     region: content
     settings: {  }
     third_party_settings: {  }
   timezone:
-    weight: 26
+    weight: 35
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -181,16 +185,20 @@ hidden:
   field_cover_image: true
   field_craft: true
   field_crafts_skills: true
+  field_email_privacy: true
   field_emergency_phone: true
   field_facebook: true
   field_first_name: true
   field_home_phone: true
   field_imdb_profile: true
   field_last_name: true
+  field_list_in_website_dir: true
   field_location: true
   field_membership_standing: true
   field_membership_status: true
+  field_mobile_privacy: true
   field_nick_name: true
+  field_profile_picture_privacy: true
   field_recognition: true
   field_selected_portfolio: true
   field_ssn: true

@@ -18,7 +18,7 @@ dependencies:
     - field.field.node.toolcrib.field_price
     - field.field.node.toolcrib.field_upload
     - field.field.node.toolcrib.field_zip_code
-    - image.style.media_library
+    - image.style.toolcrib_style
     - node.type.toolcrib
   module:
     - image
@@ -42,7 +42,7 @@ content:
     label: hidden
     settings:
       image_link: ''
-      image_style: media_library
+      image_style: toolcrib_style
       image_loading:
         attribute: lazy
     third_party_settings: {  }

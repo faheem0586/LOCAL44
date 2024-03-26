@@ -1,16 +1,16 @@
 <div
   class="toolcrib-page ad">
   {# <section class="section banner" style="background-image: url('{{hero_image_url}}');">
-      <h1 class="section-heading">
-        <a href="{{landing_page_url}}">
-          <svg xmlns="http://www.w3.org/2000/svg" width="87" height="87" viewbox="0 0 87 87" fill="none">
-            <path d="M48.6887 11.8608L48.6863 11.8584L44.9174 8.08949C43.5748 6.74687 41.409 6.75044 40.0866 8.08702L40.084 8.08961L7.08098 41.0757C5.73837 42.4183 5.74194 44.5841 7.07851 45.9064L7.08098 45.9089L40.0841 78.9121C41.4268 80.2547 43.5926 80.2511 44.9149 78.9145L44.9174 78.9121L48.6863 75.1432C50.0392 73.7902 50.0125 71.5793 48.6285 70.252C48.6284 70.2519 48.6283 70.2518 48.6281 70.2516L28.1724 50.7636L26.9927 49.6396H28.6221H77.4138C79.3117 49.6396 80.8364 48.115 80.8364 46.2171V40.7845C80.8364 38.8866 79.3117 37.3619 77.4138 37.3619H28.6221H26.9927L28.1724 36.238L48.6296 16.7485L48.6306 16.7476C50.0288 15.4208 50.0554 13.2133 48.6887 11.8608Z" stroke="#E8AD0B" stroke-width="1.30383"></path>
-          </svg>
-          {{ landing_page_title|t}}
-        </a>
-      </h1>
-      <h2>{{ label }}</h2>
-    </section> #}
+        <h1 class="section-heading">
+          <a href="{{landing_page_url}}">
+            <svg xmlns="http://www.w3.org/2000/svg" width="87" height="87" viewbox="0 0 87 87" fill="none">
+              <path d="M48.6887 11.8608L48.6863 11.8584L44.9174 8.08949C43.5748 6.74687 41.409 6.75044 40.0866 8.08702L40.084 8.08961L7.08098 41.0757C5.73837 42.4183 5.74194 44.5841 7.07851 45.9064L7.08098 45.9089L40.0841 78.9121C41.4268 80.2547 43.5926 80.2511 44.9149 78.9145L44.9174 78.9121L48.6863 75.1432C50.0392 73.7902 50.0125 71.5793 48.6285 70.252C48.6284 70.2519 48.6283 70.2518 48.6281 70.2516L28.1724 50.7636L26.9927 49.6396H28.6221H77.4138C79.3117 49.6396 80.8364 48.115 80.8364 46.2171V40.7845C80.8364 38.8866 79.3117 37.3619 77.4138 37.3619H28.6221H26.9927L28.1724 36.238L48.6296 16.7485L48.6306 16.7476C50.0288 15.4208 50.0554 13.2133 48.6887 11.8608Z" stroke="#E8AD0B" stroke-width="1.30383"></path>
+            </svg>
+            {{ landing_page_title|t}}
+          </a>
+        </h1>
+        <h2>{{ label }}</h2>
+      </section> #}
   <div class="toolcrib-top">
     <div class="search-form">
       <div class="search-ico">
@@ -36,10 +36,17 @@
   </div>
   <section class="toolcrib-ads-list-section  no-bottom-padding">
     <div class="top">
-      <h3>All ads</h3>
+      {% if form['#id'] is not same as("views-exposed-form-toolcrib-page-3") %}
+        <a href="/toolcrib/my/adds">
+          <h3>All ads</h3>
+        </a>
+      {% else %}
+        <h3>All ads</h3>
+      {% endif %}
+
       {# <select>
-                <option value="sort-by">Sort by</option>
-              </select> #}
+                      <option value="sort-by">Sort by</option>
+                    </select> #}
       {# {{ form.sort_bef_combine|without('#title') }} #}
 
     </div>
