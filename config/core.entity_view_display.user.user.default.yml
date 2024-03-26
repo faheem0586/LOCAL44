@@ -13,18 +13,22 @@ dependencies:
     - field.field.user.user.field_domain_access
     - field.field.user.user.field_domain_admin
     - field.field.user.user.field_domain_all_affiliates
+    - field.field.user.user.field_email_privacy
     - field.field.user.user.field_emergency_phone
     - field.field.user.user.field_facebook
     - field.field.user.user.field_first_name
     - field.field.user.user.field_home_phone
     - field.field.user.user.field_imdb_profile
     - field.field.user.user.field_last_name
+    - field.field.user.user.field_list_in_website_dir
     - field.field.user.user.field_location
     - field.field.user.user.field_member_id
     - field.field.user.user.field_membership_standing
     - field.field.user.user.field_membership_status
+    - field.field.user.user.field_mobile_privacy
     - field.field.user.user.field_name
     - field.field.user.user.field_nick_name
+    - field.field.user.user.field_profile_picture_privacy
     - field.field.user.user.field_recognition
     - field.field.user.user.field_selected_portfolio
     - field.field.user.user.field_ssn
@@ -45,6 +49,7 @@ dependencies:
     - file
     - image
     - link
+    - options
     - phone_number
     - text
     - user
@@ -113,6 +118,13 @@ content:
     third_party_settings: {  }
     weight: 12
     region: content
+  field_email_privacy:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 36
+    region: content
   field_emergency_phone:
     type: phone_number_international
     label: above
@@ -169,6 +181,16 @@ content:
     third_party_settings: {  }
     weight: 17
     region: content
+  field_list_in_website_dir:
+    type: boolean
+    label: above
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 33
+    region: content
   field_location:
     type: string
     label: above
@@ -202,6 +224,13 @@ content:
     third_party_settings: {  }
     weight: 21
     region: content
+  field_mobile_privacy:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 39
+    region: content
   field_name:
     type: string
     label: above
@@ -217,6 +246,13 @@ content:
       link_to_entity: false
     third_party_settings: {  }
     weight: 30
+    region: content
+  field_profile_picture_privacy:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 38
     region: content
   field_selected_portfolio:
     type: entity_reference_entity_view
