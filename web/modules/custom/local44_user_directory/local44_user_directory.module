@@ -48,6 +48,7 @@ function local44_user_directory_theme($existing, $type, $theme, $path) {
         'resume_form' => [],
         'work_experience_form' => [],
         'member' => NULL,
+        'privacy_form' => NULL,
       ],
     ],
     'local44_user_directory_member_edit_my_info_form' => [
@@ -71,14 +72,19 @@ function local44_user_directory_theme($existing, $type, $theme, $path) {
     'local44_user_directory_edit_member_account_form' => [
       'render element' => 'form',
     ],
+    'local44_user_directory_edit_privacy_settings_form' => [
+      'render element' => 'form',
+    ],
     'local44_user_directory_future_projects' => [
       'variables' => [
         'items' => [],
+        'filter'=> [],
       ],
     ],
     'local44_user_directory_current_projects' => [
       'variables' => [
         'items' => [],
+        'filter'=> [],
       ],
     ],
   ];
@@ -89,6 +95,7 @@ function local44_user_directory_theme($existing, $type, $theme, $path) {
  */
 function local44_user_directory_entity_type_build(array &$entity_types) {
   $entity_types['user']->setFormClass('member_account', 'Drupal\user\ProfileForm');
+  $entity_types['user']->setFormClass('privacy_settings', 'Drupal\user\ProfileForm');
 }
 
 /**
@@ -99,4 +106,9 @@ function local44_user_directory_form_alter(&$form, FormStateInterface $form_stat
     $form['#theme'] = 'local44_user_directory_edit_member_account_form';
 
   }
+
+  if ($form_id == 'user_privacy_settings_form') {
+    $form['#theme'] = 'local44_user_directory_edit_privacy_settings_form';
+  }
+
 }

@@ -70,26 +70,52 @@ class MemberEditController extends ControllerBase {
     $workExperienceForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\EditWorkExperienceForm', $member);
     $route_match = \Drupal::routeMatch();
     $memberEntity = $route_match->getParameter('member')->loadDrupalUser();
-    $securityForm = $this->entityFormBuilder()->getForm($memberEntity, 'member_account');
+    if ($memberEntity) {
+      $securityForm = $this->entityFormBuilder()->getForm($memberEntity, 'member_account');
+      $privacyForm = $this->entityFormBuilder()->getForm($memberEntity, 'privacy_settings');
+    }
 
-    $options = [
-      'fragment' => 'security-tab',
-    ];
+    if ($member) {
+      $privacyForm['#action'] = $this->getPrivacyTabUrl($member);
 
-    $url = Url::fromRoute('local44_user_directory.member_edit',
+      $options = [
+        'fragment' => 'security-tab',
+      ];
+
+      if ($member->getUserId()) {
+        $url = Url::fromRoute('local44_user_directory.member_edit',
         ['member' => $member->getUserId()],
         $options
-     )->toString();
-    $securityForm['#action'] = $url;
+        )->toString();
+        $securityForm['#action'] = $url;
+      }
+    }
 
     return [
       '#theme' => 'local44_user_directory_member_edit_form',
       '#my_info_form' => $myInfoForm,
       '#security_form' => $securityForm,
+      '#privacy_form' => $privacyForm,
       '#resume_form' => $resumeForm,
       '#work_experience_form' => $workExperienceForm,
       '#member' => $member,
     ];
+  }
+
+  /**
+   * Get Privacy Tab Url for a member edit page.
+   */
+  public function getPrivacyTabUrl($member) {
+    $privacy_tab_url_options = [
+      'fragment' => 'privacy-tab',
+    ];
+    if ($member->getUserId()) {
+      $privacy_tab_url = Url::fromRoute('local44_user_directory.member_edit',
+        ['member' => $member->getUserId()],
+        $privacy_tab_url_options
+      )->toString();
+      return $privacy_tab_url ?? NULL;
+    }
   }
 
 }
