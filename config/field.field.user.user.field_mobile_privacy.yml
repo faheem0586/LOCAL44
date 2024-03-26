@@ -1,0 +1,23 @@
+uuid: 91dd945b-d6a9-4b73-98c0-66a75dabb962
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_mobile_privacy
+  module:
+    - options
+    - user
+id: user.user.field_mobile_privacy
+field_name: field_mobile_privacy
+entity_type: user
+bundle: user
+label: Mobile
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: only_me
+default_value_callback: ''
+settings: {  }
+field_type: list_string

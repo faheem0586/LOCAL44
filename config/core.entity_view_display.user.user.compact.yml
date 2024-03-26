@@ -14,18 +14,22 @@ dependencies:
     - field.field.user.user.field_domain_access
     - field.field.user.user.field_domain_admin
     - field.field.user.user.field_domain_all_affiliates
+    - field.field.user.user.field_email_privacy
     - field.field.user.user.field_emergency_phone
     - field.field.user.user.field_facebook
     - field.field.user.user.field_first_name
     - field.field.user.user.field_home_phone
     - field.field.user.user.field_imdb_profile
     - field.field.user.user.field_last_name
+    - field.field.user.user.field_list_in_website_dir
     - field.field.user.user.field_location
     - field.field.user.user.field_member_id
     - field.field.user.user.field_membership_standing
     - field.field.user.user.field_membership_status
+    - field.field.user.user.field_mobile_privacy
     - field.field.user.user.field_name
     - field.field.user.user.field_nick_name
+    - field.field.user.user.field_profile_picture_privacy
     - field.field.user.user.field_recognition
     - field.field.user.user.field_selected_portfolio
     - field.field.user.user.field_ssn
@@ -73,18 +77,22 @@ hidden:
   field_domain_access: true
   field_domain_admin: true
   field_domain_all_affiliates: true
+  field_email_privacy: true
   field_emergency_phone: true
   field_facebook: true
   field_first_name: true
   field_home_phone: true
   field_imdb_profile: true
   field_last_name: true
+  field_list_in_website_dir: true
   field_location: true
   field_member_id: true
   field_membership_standing: true
   field_membership_status: true
+  field_mobile_privacy: true
   field_name: true
   field_nick_name: true
+  field_profile_picture_privacy: true
   field_recognition: true
   field_selected_portfolio: true
   field_ssn: true
