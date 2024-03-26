@@ -11,6 +11,7 @@ dependencies:
     - image.style.toolcrib_style
     - node.type.toolcrib
     - system.menu.admin
+    - user.role.administrator
   module:
     - better_exposed_filters
     - image
@@ -2595,6 +2596,11 @@ display:
                   placeholder_text: ''
                   collapsible: false
                   is_secondary: false
+      access:
+        type: role
+        options:
+          role:
+            administrator: administrator
       sorts:
         created:
           id: created
@@ -2719,6 +2725,7 @@ display:
           replica: false
           query_tags: {  }
       defaults:
+        access: false
         query: false
         title: false
         css_class: false
@@ -2756,7 +2763,7 @@ display:
         - 'url.query_args:sort_by'
         - 'url.query_args:sort_order'
         - 'user.node_grants:view'
-        - user.permissions
+        - user.roles
       tags: {  }
   wanted:
     id: wanted
