@@ -31,7 +31,7 @@ final class MemberViewController extends ControllerBase {
    *
    */
   public function memberView($member) {
-    $id  = \Drupal\user\Entity\User::load(\Drupal::currentUser()->id());
+    $id = Local44User::load($this->currentUser()->id());
     $current_mid = $id->field_member_id->getValue();
     return [
       '#theme' => 'local44_user_member_view',
