@@ -231,21 +231,78 @@ ul.local44-menu {
 }
 
 .section.banner.small-img {
-  max-height: 450px;
+  height: 500px;
   background-position: top!important;
-  min-height: 450px!important;
 }
 
 .section.banner.medium-img {
-  max-height: 800px;
+  height: 800px;
   background-position: top!important;
-  min-height: 800px!important;
 }
 
 .section.banner.large-img {
-  max-height: 1000px;
+  height: 1000px;
   background-position: top!important;
-  min-height: 1000px!important;
+}
+
+/* For Laptop */
+@media (max-width: 1400px) {
+  .section.banner.small-img {
+    height: 450px;
+  }
+
+  .section.banner.medium-img {
+    height: 550px;
+  }
+
+  .section.banner.large-img {
+    height: 700px;
+  }
+}
+
+/* FOR Ipad */
+@media (max-width: 1200px) {
+  .section.banner.small-img {
+    height: 300px;
+  }
+
+  .section.banner.medium-img {
+    height: 450px;
+  }
+
+  .section.banner.large-img {
+    height: 550px;
+  }
+}
+
+/* FOR Ipad mini */
+@media (max-width: 900px) {
+  .section.banner.small-img {
+    height: 240px;
+  }
+
+  .section.banner.medium-img {
+    height: 350px;
+  }
+
+  .section.banner.large-img {
+    height: 380px;
+  }
+}
+
+/* FOR MOBILES */
+@media (max-width: 600px) {
+  .section.banner.small-img {
+    height: 200px;
+  }
+
+  .section.banner.medium-img {
+    height: 200px;
+  }
+
+  .section.banner.large-img {
+    height: 250px;
+  }
 }
 
 .toolcrib-page .textfield_counter_counter {
