@@ -20,7 +20,6 @@ dependencies:
     - field.field.user.user.field_home_phone
     - field.field.user.user.field_imdb_profile
     - field.field.user.user.field_last_name
-    - field.field.user.user.field_list_in_website_dir
     - field.field.user.user.field_location
     - field.field.user.user.field_member_id
     - field.field.user.user.field_membership_standing
@@ -180,16 +179,6 @@ content:
       link_to_entity: false
     third_party_settings: {  }
     weight: 17
-    region: content
-  field_list_in_website_dir:
-    type: boolean
-    label: above
-    settings:
-      format: default
-      format_custom_false: ''
-      format_custom_true: ''
-    third_party_settings: {  }
-    weight: 33
     region: content
   field_location:
     type: string
