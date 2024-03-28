@@ -38,15 +38,15 @@
  * @ingroup themeable
  */
 #}
-  <div class="representatives-page">
-    <div class="page-holder">
-         <div class="icon-left">
-          <img src="{{ drupal_url(active_theme_path() ~ '/images/img10.png', {absolute: true}) }}" alt="image">
-        </div>
-        <div class="icon-right">
-          <img src="{{ drupal_url(active_theme_path() ~ '/images/img3.png', {absolute: true}) }}" alt="image">
-        </div>
-        {% block paragraph %}
+<div class="representatives-page">
+  <div class="page-holder">
+    <div class="icon-left">
+      <img src="{{ drupal_url(active_theme_path() ~ '/images/img10.png', {absolute: true}) }}" alt="image">
+    </div>
+    <div class="icon-right">
+      <img src="{{ drupal_url(active_theme_path() ~ '/images/img3.png', {absolute: true}) }}" alt="image">
+    </div>
+    {% block paragraph %}
       {% block content %}
         <div class="container">
           <div class="container-holder">
@@ -62,20 +62,27 @@
                   <li>
                     <div class="img-holder">
                       <div class="img">
-                      {% if member.field_thumbnail.entity.field_media_image.entity.uri.value  %}
-                        <img src="{{ file_url(member.field_thumbnail.entity.field_media_image.entity.uri.value) }}" alt="Craft"/>
+                        {% if member.field_thumbnail.entity.field_media_image.entity.uri.value  %}
+                          <img src="{{ file_url(member.field_thumbnail.entity.field_media_image.entity.uri.value) }}" alt="Craft"/>
                         {% else %}
-                       <img src="/{{ base_path ~ directory }}/images/default-user-icon-5.jpg" />
-                      {% endif %}
+                          <img src="/{{ base_path ~ directory }}/images/default-user-icon-5.jpg"/>
+                        {% endif %}
                       </div>
                     </div>
                     <div class="info">
                       <h2 class="name">{{ member_item['#title'] }}</h2>
-                      <span class="designation">{{ member.field_designation.value }}</span>
-                      <span class="email">
-                        <a href="mailto:{{ member.field_email.value }}">{{ member.field_email.value }}</a>
+                      <span class="designation">
+                        <div class="field field--name-field-designation field--type-string field--label-hidden field__item">{{ member.field_designation.value }}</div>
                       </span>
-                      <a href="tel:{{ member.field_phone_number.value }}" class="contact-number">{{ member.field_phone_number.value }}</a>
+                      {% if logged_in %}
+                        <span class="email">
+                          <a href="mailto:{{ member.field_email.value }}">{{ member.field_email.value }}</a>
+                        </span>
+                        <a href="tel:{{ member.field_phone_number.value }}" class="contact-number">{{ member.field_phone_number.value }}</a>
+                      {% else %}
+                        <span class="contact">{{"Contact"|t}}</span>
+                        <i class="fa fa-lock"></i>
+                      {% endif %}
                     </div>
                   </li>
                 {% endif %}
@@ -84,6 +91,6 @@
           </div>
         </div>
       {% endblock %}
-      {% endblock paragraph %}
-    </div>
+    {% endblock paragraph %}
   </div>
+</div>
