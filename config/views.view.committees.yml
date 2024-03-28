@@ -205,6 +205,23 @@ display:
     display_plugin: block
     position: 1
     display_options:
+      sorts:
+        created:
+          id: created
+          table: node_field_data
+          field: created
+          relationship: none
+          group_type: group
+          admin_label: ''
+          entity_type: node
+          entity_field: created
+          plugin_id: date
+          order: ASC
+          expose:
+            label: ''
+            field_identifier: ''
+          exposed: false
+          granularity: second
       style:
         type: default
         options: {  }
@@ -216,6 +233,7 @@ display:
       defaults:
         style: false
         row: false
+        sorts: false
       display_extenders: {  }
     cache_metadata:
       max-age: -1

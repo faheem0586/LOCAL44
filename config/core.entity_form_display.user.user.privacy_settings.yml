@@ -21,7 +21,6 @@ dependencies:
     - field.field.user.user.field_home_phone
     - field.field.user.user.field_imdb_profile
     - field.field.user.user.field_last_name
-    - field.field.user.user.field_list_in_website_dir
     - field.field.user.user.field_location
     - field.field.user.user.field_member_id
     - field.field.user.user.field_membership_standing
@@ -112,13 +111,6 @@ content:
     weight: 1
     region: content
     settings: {  }
-    third_party_settings: {  }
-  field_list_in_website_dir:
-    type: boolean_checkbox
-    weight: 0
-    region: content
-    settings:
-      display_label: true
     third_party_settings: {  }
   field_mobile_privacy:
     type: options_select

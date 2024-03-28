@@ -208,7 +208,7 @@ class MemberApi implements MemberApiInterface {
    */
   public function getFutureProjects() {
     $query = \Drupal::request()->query->all();
-    if ($query['search_by'] == 'ShowType') {
+    if (isset($query['search_by']) && $query['search_by'] == 'ShowType') {
       $query['search_value'] = self::mediaTypes($query['search_value']);
     }
     $response = $this->callServer('future_projects', $query);
@@ -233,7 +233,7 @@ class MemberApi implements MemberApiInterface {
    */
   public function getCurrentProjects() {
     $query = \Drupal::request()->query->all();
-    if ($query['search_by'] == 'ShowType') {
+    if (isset($query['search_by']) && $query['search_by'] == 'ShowType') {
       $query['search_value'] = self::mediaTypes($query['search_value']);
     }
     $response = $this->callServer('current_projects', $query);

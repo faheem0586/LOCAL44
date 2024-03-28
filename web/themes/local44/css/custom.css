@@ -360,3 +360,7 @@ ul.local44-menu {
   width: 200px !important;
   height: 200px !important;
 }
+
+span.contact {
+  color: var(--yello-secondary);
+}

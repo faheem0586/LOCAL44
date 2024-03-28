@@ -21,7 +21,6 @@ dependencies:
     - field.field.user.user.field_home_phone
     - field.field.user.user.field_imdb_profile
     - field.field.user.user.field_last_name
-    - field.field.user.user.field_list_in_website_dir
     - field.field.user.user.field_location
     - field.field.user.user.field_member_id
     - field.field.user.user.field_membership_standing
@@ -84,7 +83,6 @@ hidden:
   field_home_phone: true
   field_imdb_profile: true
   field_last_name: true
-  field_list_in_website_dir: true
   field_location: true
   field_member_id: true
   field_membership_standing: true
