@@ -66,6 +66,17 @@
           </div>
         </div>
       </section>
+    {% elseif content.field_variation.0['#markup'] == "Plain Content" %}
+    <section{{attributes.addClass('who-we-are')}}>
+      <div class="container">
+        <div class="container-holder">
+          <h2>{{content.field_title}}</h2>
+          <p>
+            {{content.field_content}}
+          </p>
+        </div>
+      </div>
+    </section>
     {% endif %}
   {% endblock %}
 {% endblock paragraph %}

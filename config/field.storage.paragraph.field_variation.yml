@@ -17,6 +17,9 @@ settings:
     -
       value: 'Variation 2'
       label: 'Variation 2'
+    -
+      value: 'Plain Content'
+      label: 'Plain Content'
   allowed_values_function: ''
 module: options
 locked: false
