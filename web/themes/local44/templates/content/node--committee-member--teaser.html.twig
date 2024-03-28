@@ -68,19 +68,24 @@
  */
 #}
 <div class="img-holder">
-	<div class="img">
+  <div class="img">
 
-	{% if content.field_thumbnail['#items']  %}
-	{{content.field_thumbnail}}
-	{% else %}
- <img src="/{{ base_path ~ directory }}/images/default-user-icon-5.jpg" />
-{% endif %}
-	</div>
+    {% if content.field_thumbnail['#items']  %}
+      {{content.field_thumbnail}}
+    {% else %}
+      <img src="/{{ base_path ~ directory }}/images/default-user-icon-5.jpg"/>
+    {% endif %}
+  </div>
 </div>
 <div class="info">
-	<h2 class="name">{{label}}</h2>
-	<span class="designation">{{content.field_designation}}</span>
-	<span class="email">
-   <a href="mailto:{{ content.field_email|render|striptags|trim }}">{{ content.field_email }}</a>
-	</span>
+  <h2 class="name">{{label}}</h2>
+  <span class="designation">{{content.field_designation}}</span>
+  {% if logged_in %}
+    <span class="email">
+      <a href="mailto:{{ content.field_email|render|striptags|trim }}">{{ content.field_email }}</a>
+    </span>
+  {% else %}
+    <span class="contact">{{"Contact"|t}}</span>
+    <i class="fa fa-lock"></i>
+  {% endif %}
 </div>
