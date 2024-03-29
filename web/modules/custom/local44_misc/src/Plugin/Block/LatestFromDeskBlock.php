@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\local44_misc\Plugin\Block;
 
 use Drupal\Core\Block\BlockBase;
+use Drupal\Core\Datetime\DrupalDateTime;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
 use Drupal\Core\Url;
 use Symfony\Component\DependencyInjection\ContainerInterface;
@@ -45,9 +46,14 @@ final class LatestFromDeskBlock extends BlockBase implements ContainerFactoryPlu
 
     $items = [];
     foreach ($final_nodes as $tid => $data_item) {
+
+      // Make date_object from field_desk_date of $data_item.
+      $date_object = new DrupalDateTime($data_item->get('field_desk_date')->value);
+
       $item['#title'] = $data_item->get('title')->value;
       $item['#body'] = $this->getBody($data_item);
       $item['#from'] = $data_item->get('field_the_desk_from')->entity->getName();
+      $item['#date'] = $date_object->format('F, d, Y');
       $item['#image'] = $this->getImageUrl($data_item);
       $item['#url'] = $this->getNodeUrl($data_item);
 
