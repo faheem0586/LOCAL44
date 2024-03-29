@@ -381,3 +381,15 @@ span.contact {
   padding: 3px 5px;
   margin-left: 8px;
 }
+
+.photo-gallery-list li img {
+  width: 410.61px;
+  height: 410.61px;
+  object-fit: cover;
+}
+
+.photo-albums-list .img img{
+  width: 286px!important;
+  height: 281px!important;
+  object-fit: cover;
+}
