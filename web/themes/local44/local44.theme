@@ -9,6 +9,7 @@ use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Url;
 use Drupal\local44_domain\Utility\Local44Helper;
 use Drupal\node\Entity\Node;
+use Drupal\taxonomy\Entity\Term;
 
 /**
  * Implements hook_preprocessor_html().
@@ -16,6 +17,12 @@ use Drupal\node\Entity\Node;
 function local44_preprocess_html(array &$variables) {
   if (Local44Helper::isMyDomain() && \Drupal::currentUser()->isAnonymous()) {
     $variables['attributes']['class'][] = 'my-domain-logged-out';
+  }
+
+  // If it is desk list page then change page title accordingly.
+  $desk_title = local44_get_desk_title();
+  if ($desk_title) {
+    $variables["head_title"] = $desk_title;
   }
 }
 
@@ -41,6 +48,27 @@ function local44_preprocess_page(array &$variables) {
   $route_match = \Drupal::routeMatch();
   $variables['title'] = \Drupal::service('title_resolver')
     ->getTitle($request, $route_match->getRouteObject());
+
+  // If it is desk list page then change page title accordingly.
+  $desk_title = local44_get_desk_title();
+  if ($desk_title) {
+    $variables["page"]["#title"] = $desk_title;
+    $variables["title"] = $desk_title;
+  }
+}
+
+/**
+ * Get the title for the desk list page only.
+ */
+function local44_get_desk_title() {
+  $route_match = \Drupal::routeMatch();
+  if ($route_match->getRouteName() == "view.the_desk_list.page_1") {
+    $taxonomy_term = Term::load($route_match->getParameter('taxonomy_term'));
+    if ($taxonomy_term) {
+      return $taxonomy_term->getName() ?? NULL;
+    }
+  }
+  return NULL;
 }
 
 /**
