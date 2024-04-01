@@ -3,12 +3,15 @@ langcode: en
 status: true
 dependencies:
   config:
+    - field.storage.node.field_contact_url
     - field.storage.node.field_designation
     - field.storage.node.field_email
     - field.storage.node.field_phone_number
     - field.storage.node.field_thumbnail
     - node.type.staff
   module:
+    - link
+    - local44_misc
     - media
     - node
     - phone_number
@@ -38,7 +41,7 @@ display:
           admin_label: ''
           plugin_id: field
           label: ''
-          exclude: false
+          exclude: true
           alter:
             alter_text: false
             text: ''
@@ -104,7 +107,7 @@ display:
           admin_label: ''
           plugin_id: field
           label: ''
-          exclude: false
+          exclude: true
           alter:
             alter_text: false
             text: ''
@@ -136,7 +139,7 @@ display:
           element_class: ''
           element_label_type: ''
           element_label_class: ''
-          element_label_colon: true
+          element_label_colon: false
           element_wrapper_type: ''
           element_wrapper_class: ''
           element_default_classes: true
@@ -147,7 +150,7 @@ display:
           click_sort_column: value
           type: string
           settings:
-            link_to_entity: true
+            link_to_entity: false
           group_column: value
           group_columns: {  }
           group_rows: true
@@ -167,7 +170,7 @@ display:
           admin_label: ''
           plugin_id: field
           label: ''
-          exclude: false
+          exclude: true
           alter:
             alter_text: false
             text: ''
@@ -230,7 +233,7 @@ display:
           admin_label: ''
           plugin_id: field
           label: ''
-          exclude: false
+          exclude: true
           alter:
             alter_text: false
             text: ''
@@ -292,7 +295,7 @@ display:
           admin_label: ''
           plugin_id: field
           label: ''
-          exclude: false
+          exclude: true
           alter:
             alter_text: false
             text: ''
@@ -333,7 +336,7 @@ display:
           empty_zero: false
           hide_alter_empty: true
           click_sort_column: value
-          type: phone_number_international
+          type: phone_number_local
           settings:
             as_link: false
           group_column: value
@@ -346,6 +349,171 @@ display:
           multi_type: separator
           separator: ', '
           field_api_classes: false
+        logged_in:
+          id: logged_in
+          table: views
+          field: logged_in
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: logged_in
+          label: ''
+          exclude: true
+          alter:
+            alter_text: false
+            text: ''
+            make_link: false
+            path: ''
+            absolute: false
+            external: false
+            replace_spaces: false
+            path_case: none
+            trim_whitespace: false
+            alt: ''
+            rel: ''
+            link_class: ''
+            prefix: ''
+            suffix: ''
+            target: ''
+            nl2br: false
+            max_length: 0
+            word_boundary: true
+            ellipsis: true
+            more_link: false
+            more_link_text: ''
+            more_link_path: ''
+            strip_tags: false
+            trim: false
+            preserve_tags: ''
+            html: false
+          element_type: ''
+          element_class: ''
+          element_label_type: ''
+          element_label_class: ''
+          element_label_colon: false
+          element_wrapper_type: ''
+          element_wrapper_class: ''
+          element_default_classes: true
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+          hide_alter_empty: true
+        field_contact_url:
+          id: field_contact_url
+          table: node__field_contact_url
+          field: field_contact_url
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: field
+          label: ''
+          exclude: true
+          alter:
+            alter_text: false
+            text: ''
+            make_link: false
+            path: ''
+            absolute: false
+            external: false
+            replace_spaces: false
+            path_case: none
+            trim_whitespace: false
+            alt: ''
+            rel: ''
+            link_class: ''
+            prefix: ''
+            suffix: ''
+            target: ''
+            nl2br: false
+            max_length: 0
+            word_boundary: true
+            ellipsis: true
+            more_link: false
+            more_link_text: ''
+            more_link_path: ''
+            strip_tags: false
+            trim: false
+            preserve_tags: ''
+            html: false
+          element_type: ''
+          element_class: ''
+          element_label_type: ''
+          element_label_class: ''
+          element_label_colon: false
+          element_wrapper_type: ''
+          element_wrapper_class: ''
+          element_default_classes: true
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+          hide_alter_empty: true
+          click_sort_column: options
+          type: link
+          settings:
+            trim_length: 80
+            url_only: false
+            url_plain: false
+            rel: '0'
+            target: '0'
+          group_column: ''
+          group_columns: {  }
+          group_rows: true
+          delta_limit: 0
+          delta_offset: 0
+          delta_reversed: false
+          delta_first_last: false
+          multi_type: separator
+          separator: ', '
+          field_api_classes: false
+        nothing:
+          id: nothing
+          table: views
+          field: nothing
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: custom
+          label: ''
+          exclude: false
+          alter:
+            alter_text: true
+            text: "<div class=\"img-holder\">\r\n  <div class=\"img\">\r\n    {{ field_thumbnail }}\r\n  </div>\r\n</div>\r\n<div class=\"info\">\r\n  <h2 class=\"name\">{{ title }}</h2>\r\n  <span class=\"designation\">{{ field_designation }}</span>\r\n  {% if  logged_in == 1%}\r\n    <span class=\"email\">\r\n      <a href=\"mailto:{{ field_email }}\">{{ field_email }}</a>\r\n    </span>\r\n    <a href=\"tel:{{ field_phone_number }}\" class=\"contact-number\">{{ field_phone_number }}\r\n    </a>\r\n  {%  else %}\r\n    {%  if field_contact_url is not empty %}\r\n      <br>\r\n      <a href=\"{{ field_contact_url|render|striptags|raw }}\" class=\"anchor-staff\">\r\n        <span class=\"contact\">{{\"Contact\"|t}}</span>\r\n      </a>\r\n    {%  else %}\r\n      <br>\r\n      <a href=\"/contact\" class=\"anchor-staff\">\r\n        <span class=\"contact\">{{\"Contact\"|t}}</span>\r\n</a>\r\n      {%  endif %}\r\n      <i class=\"fa fa-lock\"></i>\r\n    {% endif %}\r\n</div>"
+            make_link: false
+            path: ''
+            absolute: false
+            external: false
+            replace_spaces: false
+            path_case: none
+            trim_whitespace: false
+            alt: ''
+            rel: ''
+            link_class: ''
+            prefix: ''
+            suffix: ''
+            target: ''
+            nl2br: false
+            max_length: 0
+            word_boundary: true
+            ellipsis: true
+            more_link: false
+            more_link_text: ''
+            more_link_path: ''
+            strip_tags: false
+            trim: false
+            preserve_tags: ''
+            html: false
+          element_type: ''
+          element_class: ''
+          element_label_type: ''
+          element_label_class: ''
+          element_label_colon: false
+          element_wrapper_type: ''
+          element_wrapper_class: ''
+          element_default_classes: true
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+          hide_alter_empty: false
       pager:
         type: full
         options:
@@ -476,9 +644,21 @@ display:
             default_group_multiple: {  }
             group_items: {  }
       style:
-        type: default
+        type: html_list
+        options:
+          grouping: {  }
+          row_class: ''
+          default_row_class: true
+          type: ul
+          wrapper_class: item-list
+          class: office-staff-list
       row:
         type: fields
+        options:
+          default_field_elements: true
+          inline: {  }
+          separator: ''
+          hide_empty: false
       query:
         type: views_query
         options:
@@ -500,6 +680,7 @@ display:
         - 'user.node_grants:view'
         - user.permissions
       tags:
+        - 'config:field.storage.node.field_contact_url'
         - 'config:field.storage.node.field_designation'
         - 'config:field.storage.node.field_email'
         - 'config:field.storage.node.field_phone_number'
@@ -520,6 +701,7 @@ display:
         - 'user.node_grants:view'
         - user.permissions
       tags:
+        - 'config:field.storage.node.field_contact_url'
         - 'config:field.storage.node.field_designation'
         - 'config:field.storage.node.field_email'
         - 'config:field.storage.node.field_phone_number'
