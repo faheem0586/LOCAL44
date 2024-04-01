@@ -233,6 +233,7 @@ function local44_form_alter(&$form, FormStateInterface $form_state, $form_id) {
         'page_3',
       ])) {
         $form['#theme'] = 'local44_misc_toolcrib_view_filter_form';
+        $form['#toolcrib_url'] = local44_get_toolcrib_url();
       }
       break;
 
@@ -247,6 +248,28 @@ function local44_form_alter(&$form, FormStateInterface $form_state, $form_id) {
       }
       break;
   }
+}
+
+/**
+ * Get the toolcrib landing page url.
+ */
+function local44_get_toolcrib_url() {
+  $paragraph_ids = local44_get_paragraph('local44_misc_toolcrib');
+  if (!empty($paragraph_ids)) {
+    $node_ids = local44_get_node($paragraph_ids);
+    if (!empty($node_ids)) {
+      $landing_nodes = Node::loadMultiple($node_ids);
+      if ($landing_node = reset($landing_nodes)) {
+        $field_sections = $landing_node->get('field_section')->referencedEntities();
+        foreach ($field_sections as $field_section) {
+          if ($field_section->getType() == 'hero') {
+            return $landing_node->toUrl()->toString();
+          }
+        }
+      }
+    }
+  }
+  return NULL;
 }
 
 /**
