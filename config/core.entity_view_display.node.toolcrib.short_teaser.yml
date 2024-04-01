@@ -22,12 +22,21 @@ dependencies:
     - node.type.toolcrib
   module:
     - image
+    - phone_number
     - user
 id: node.toolcrib.short_teaser
 targetEntityType: node
 bundle: toolcrib
 mode: short_teaser
 content:
+  field_phone_number:
+    type: phone_number_local
+    label: hidden
+    settings:
+      as_link: false
+    third_party_settings: {  }
+    weight: 2
+    region: content
   field_price:
     type: number_integer
     label: hidden
@@ -59,6 +68,5 @@ hidden:
   field_domain_source: true
   field_email: true
   field_name: true
-  field_phone_number: true
   field_zip_code: true
   links: true

@@ -5,7 +5,6 @@ dependencies:
   config:
     - field.field.node.staff.body
     - field.field.node.staff.field_classification
-    - field.field.node.staff.field_contact_url
     - field.field.node.staff.field_designation
     - field.field.node.staff.field_domain_access
     - field.field.node.staff.field_domain_all_affiliates
@@ -17,7 +16,6 @@ dependencies:
     - field.field.node.staff.field_thumbnail
     - node.type.staff
   module:
-    - link
     - media_library
     - path
     - phone_number
@@ -50,14 +48,6 @@ content:
     settings:
       size: 60
       placeholder: ''
-    third_party_settings: {  }
-  field_contact_url:
-    type: link_default
-    weight: 129
-    region: content
-    settings:
-      placeholder_url: ''
-      placeholder_title: ''
     third_party_settings: {  }
   field_designation:
     type: string_textfield

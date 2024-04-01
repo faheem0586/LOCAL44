@@ -6,7 +6,6 @@ dependencies:
     - core.entity_view_mode.node.teaser
     - field.field.node.staff.body
     - field.field.node.staff.field_classification
-    - field.field.node.staff.field_contact_url
     - field.field.node.staff.field_designation
     - field.field.node.staff.field_domain_access
     - field.field.node.staff.field_domain_all_affiliates
@@ -40,7 +39,6 @@ content:
     region: content
 hidden:
   field_classification: true
-  field_contact_url: true
   field_designation: true
   field_domain_access: true
   field_domain_all_affiliates: true
