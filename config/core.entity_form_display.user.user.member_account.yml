@@ -14,6 +14,7 @@ dependencies:
     - field.field.user.user.field_domain_access
     - field.field.user.user.field_domain_admin
     - field.field.user.user.field_domain_all_affiliates
+    - field.field.user.user.field_email_privacy
     - field.field.user.user.field_emergency_phone
     - field.field.user.user.field_facebook
     - field.field.user.user.field_first_name
@@ -24,8 +25,10 @@ dependencies:
     - field.field.user.user.field_member_id
     - field.field.user.user.field_membership_standing
     - field.field.user.user.field_membership_status
+    - field.field.user.user.field_mobile_privacy
     - field.field.user.user.field_name
     - field.field.user.user.field_nick_name
+    - field.field.user.user.field_profile_picture_privacy
     - field.field.user.user.field_recognition
     - field.field.user.user.field_selected_portfolio
     - field.field.user.user.field_ssn
@@ -52,7 +55,7 @@ third_party_settings:
       label: Tabs
       region: hidden
       parent_name: ''
-      weight: 4
+      weight: 8
       format_type: tabs
       format_settings:
         classes: ''
@@ -69,7 +72,7 @@ third_party_settings:
       label: Profile
       region: hidden
       parent_name: ''
-      weight: 6
+      weight: 10
       format_type: tab
       format_settings:
         classes: ''
@@ -88,7 +91,7 @@ third_party_settings:
       label: Settings
       region: hidden
       parent_name: ''
-      weight: 12
+      weight: 16
       format_type: tab
       format_settings:
         classes: ''
@@ -107,7 +110,7 @@ third_party_settings:
       label: 'Social Links'
       region: hidden
       parent_name: ''
-      weight: 7
+      weight: 11
       format_type: tab
       format_settings:
         classes: ''
@@ -126,12 +129,12 @@ third_party_settings:
         - field_membership_status
         - field_nick_name
         - field_ssn
-        - user_picture
         - field_union_card_number
+        - user_picture
       label: Account
       region: hidden
       parent_name: ''
-      weight: 13
+      weight: 17
       format_type: tab
       format_settings:
         classes: ''
@@ -146,7 +149,7 @@ third_party_settings:
       label: 'Work Experiences'
       region: hidden
       parent_name: ''
-      weight: 8
+      weight: 12
       format_type: tab
       format_settings:
         classes: ''
@@ -161,7 +164,7 @@ third_party_settings:
       label: Recognitions
       region: hidden
       parent_name: ''
-      weight: 9
+      weight: 13
       format_type: tab
       format_settings:
         classes: ''
@@ -176,7 +179,7 @@ third_party_settings:
       label: Certifications
       region: hidden
       parent_name: ''
-      weight: 10
+      weight: 14
       format_type: tab
       format_settings:
         classes: ''
@@ -191,7 +194,7 @@ third_party_settings:
       label: 'Portfolio Gallery'
       region: hidden
       parent_name: ''
-      weight: 11
+      weight: 15
       format_type: tab
       format_settings:
         classes: ''
@@ -210,7 +213,7 @@ third_party_settings:
       label: 'Contact Details'
       region: hidden
       parent_name: ''
-      weight: 5
+      weight: 9
       format_type: tab
       format_settings:
         classes: ''
@@ -280,6 +283,7 @@ hidden:
   field_domain_access: true
   field_domain_admin: true
   field_domain_all_affiliates: true
+  field_email_privacy: true
   field_emergency_phone: true
   field_facebook: true
   field_first_name: true
@@ -289,7 +293,9 @@ hidden:
   field_location: true
   field_membership_standing: true
   field_membership_status: true
+  field_mobile_privacy: true
   field_nick_name: true
+  field_profile_picture_privacy: true
   field_recognition: true
   field_selected_portfolio: true
   field_ssn: true

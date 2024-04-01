@@ -89,6 +89,11 @@
         Work Experience
        </button>
       </li>
+      <li class="nav-item" role="presentation">
+       <button class="nav-link" id="privacy-tab" data-bs-toggle="tab" data-bs-target="#privacy-tab-pane" type="button" role="tab" aria-controls="privacy-tab-pane" aria-selected="false" tabindex="-1">
+        Privacy Settings
+       </button>
+      </li>
      </ul>
      <div class="tab-content" id="myTabContent">
 
@@ -107,6 +112,11 @@
       <div class="tab-pane fade" id="work-experience-tab-pane" role="tabpanel" aria-labelledby="work-experience-tab" tabindex="0">
        {{ work_experience_form }}
       </div>
+
+      <div class="tab-pane fade" id="privacy-tab-pane" role="tabpanel" aria-labelledby="privacy-tab" tabindex="0">
+       {{ privacy_form }}
+      </div>
+
      </div>
     </div>
    </div>

@@ -154,9 +154,7 @@ ul.local44-menu {
   height: 294px !important;
 }
 
-.field--type-entity-reference-revisions
-  .field__item:last-child
-  .representatives-page {
+.field--type-entity-reference-revisions .field__item:last-child .representatives-page {
   padding-bottom: 50px !important;
 }
 
@@ -191,8 +189,7 @@ ul.local44-menu {
 }
 
 .contact-us-page .banner {
-  background: url(../images/bg-directory-banner.jpg) no-repeat
-    var(--blue-primary) !important;
+  background: url(../images/bg-directory-banner.jpg) no-repeat var(--blue-primary) !important;
 }
 
 .edit-profile-page .resume-form #edit-resume-details-format-help-about {
@@ -332,6 +329,7 @@ ul.local44-menu {
   width: 85px;
   height: 85px;
 }
+
 @media screen and (max-width: 767px) {
   .local44-menu .menu-item {
     display: none;
@@ -367,11 +365,11 @@ ul.local44-menu {
   padding-left: 25px !important;
 }
 
-.jurisdictional-pdf iframe{
+.jurisdictional-pdf iframe {
   height: 1100px;
 }
 
-.profile-page .banner{
+.profile-page .banner {
   min-height: 400px !important;
 }
 
@@ -379,11 +377,77 @@ ul.local44-menu {
   display: none;
 }
 
-.toolcrib-ads-list .img img  {
-  height: 342.41px;
-  width: 220px !important;
-}
 
 .node-toolcrib-public-form div#edit-footer {
   visibility: hidden;
+}
+
+.local44-user-directory-current-show-filter fieldset#edit-sort-order--wrapper {
+  width: 20rem;
+  margin-left: 15px;
+}
+
+.local44-user-directory-current-show-filter .form-item-search-value label {
+  margin-left: 15px;
+}
+
+.local44-user-directory-current-show-filter .form-item-sort-by label {
+  margin-left: 15px;
+}
+
+.local44-user-directory-future-show-filter fieldset#edit-sort-order--wrapper {
+  width: 20rem;
+  margin-left: 15px;
+}
+
+.local44-user-directory-future-show-filter .form-item-search-value label {
+  margin-left: 15px;
+}
+
+.local44-user-directory-future-show-filter .form-item-sort-by label {
+  margin-left: 15px;
+}
+
+.toolcrib-page .top a {
+  text-decoration: none;
+}
+
+.product-img img {
+  width: 200px !important;
+  height: 200px !important;
+}
+
+span.contact {
+  color: var(--yello-secondary);
+}
+
+.from-desk-list .img img {
+  object-fit: cover;
+}
+
+.admin-dashboard .from-date {
+  vertical-align: text-top;
+}
+
+.admin-dashboard .from-tag {
+  display: inline-block;
+  vertical-align: middle;
+  background-color: var(--yello-secondary);
+  color: var(--white);
+  font-size: 12px;
+  line-height: 10px;
+  padding: 3px 5px;
+  margin-left: 8px;
+}
+
+.photo-gallery-list li img {
+  width: 410.61px;
+  height: 410.61px;
+  object-fit: cover;
+}
+
+.photo-albums-list .img img{
+  width: 286px!important;
+  height: 281px!important;
+  object-fit: cover;
 }

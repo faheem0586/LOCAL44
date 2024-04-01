@@ -46,3 +46,19 @@ local44_user_directory.member_page:
     _title: 'My account'
   requirements:
     _user_is_logged_in: 'TRUE'
+
+local44_user_directory.current_show_filter:
+  path: '/local44-user-directory/current-show-filter'
+  defaults:
+    _title: 'Current Show Filter'
+    _form: 'Drupal\local44_user_directory\Form\CurrentShowFilter'
+  requirements:
+    _permission: 'access content'
+
+local44_user_directory.future_show_filter:
+  path: '/local44-user-directory/future-show-filter'
+  defaults:
+    _title: 'Future Show Filter'
+    _form: 'Drupal\local44_user_directory\Form\FutureShowFilter'
+  requirements:
+    _permission: 'access content'

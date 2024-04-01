@@ -8,6 +8,7 @@ dependencies:
     - node.type.article
     - node.type.event
     - node.type.faq_s
+    - node.type.gallery_album
     - node.type.jurisdictional
     - node.type.landing_page
     - node.type.memoriam
@@ -15,6 +16,7 @@ dependencies:
     - node.type.page
     - node.type.staff
     - node.type.the_desk
+    - node.type.toolcrib
     - taxonomy.vocabulary.tags
   module:
     - comment
@@ -44,6 +46,7 @@ permissions:
   - 'create article content'
   - 'create event content'
   - 'create faq_s content'
+  - 'create gallery_album content'
   - 'create image media'
   - 'create jurisdictional content'
   - 'create memoriam content'
@@ -54,6 +57,7 @@ permissions:
   - 'create url aliases'
   - 'delete any event content'
   - 'delete any faq_s content'
+  - 'delete any gallery_album content'
   - 'delete any jurisdictional content'
   - 'delete any memoriam content'
   - 'delete any news content'
@@ -62,12 +66,14 @@ permissions:
   - 'delete article revisions'
   - 'delete event revisions'
   - 'delete faq_s revisions'
+  - 'delete gallery_album revisions'
   - 'delete jurisdictional revisions'
   - 'delete memoriam revisions'
   - 'delete own article content'
   - 'delete own event content'
   - 'delete own faq_s content'
   - 'delete own files'
+  - 'delete own gallery_album content'
   - 'delete own image media'
   - 'delete own jurisdictional content'
   - 'delete own memoriam content'
@@ -75,11 +81,13 @@ permissions:
   - 'delete own page content'
   - 'delete own staff content'
   - 'delete own the_desk content'
+  - 'delete own toolcrib content'
   - 'delete page revisions'
   - 'delete staff revisions'
   - 'delete the_desk revisions'
   - 'edit any event content'
   - 'edit any faq_s content'
+  - 'edit any gallery_album content'
   - 'edit any jurisdictional content'
   - 'edit any landing_page content'
   - 'edit any memoriam content'
@@ -91,6 +99,7 @@ permissions:
   - 'edit own document media'
   - 'edit own event content'
   - 'edit own faq_s content'
+  - 'edit own gallery_album content'
   - 'edit own jurisdictional content'
   - 'edit own landing_page content'
   - 'edit own memoriam content'

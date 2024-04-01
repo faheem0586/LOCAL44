@@ -6,7 +6,6 @@ dependencies:
     - core.entity_view_mode.node.teaser
     - field.field.node.gallery_album.field_cover_photo
     - field.field.node.gallery_album.field_photo
-    - image.style.gallery_album_teaser_image
     - node.type.gallery_album
   module:
     - media
@@ -21,7 +20,7 @@ content:
     label: hidden
     settings:
       image_link: content
-      image_style: gallery_album_teaser_image
+      image_style: ''
       image_loading:
         attribute: lazy
     third_party_settings: {  }
@@ -32,7 +31,7 @@ content:
     label: hidden
     settings:
       image_link: ''
-      image_style: gallery_album_teaser_image
+      image_style: ''
       image_loading:
         attribute: lazy
     third_party_settings: {  }
