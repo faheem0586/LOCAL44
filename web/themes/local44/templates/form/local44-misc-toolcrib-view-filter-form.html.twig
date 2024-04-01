@@ -36,13 +36,9 @@
   </div>
   <section class="toolcrib-ads-list-section  no-bottom-padding">
     <div class="top">
-      {% if form['#id'] is not same as("views-exposed-form-toolcrib-page-3") %}
-        <a href="/toolcrib/my/adds">
+        <a href="{{form['#toolcrib_url']}}">
           <h3>All ads</h3>
         </a>
-      {% else %}
-        <h3>All ads</h3>
-      {% endif %}
 
       {# <select>
                       <option value="sort-by">Sort by</option>
