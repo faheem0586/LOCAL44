@@ -16,7 +16,24 @@
        <div class="img-holder">
         <div class="img">
          {% if image_entity %}
-          <img src=" {{ file_url(image_entity.field_media_image.entity.fileuri) }}" alt="{{ image_entity.field_media_image.alt }}"/>
+          {% if image_entity.field_media_image.entity.fileuri %}
+            <img src=" {{ file_url(image_entity.field_media_image.entity.fileuri) }}" alt="{{ image_entity.field_media_image.alt }}"/>
+          {% else %}
+            {% set words = row._entity.title.value|split(' ') %}
+            {% set default_avatar = '' %}
+            {% for word in words %}
+            {% if word|slice(0, 1) matches '/^[A-Za-z]$/' and default_avatar|length < 2 %}
+              {% set default_avatar = default_avatar ~ word|slice(0, 1) %}
+            {% endif %}
+            {% endfor %}
+
+            <div class="default_avatar_holder">
+              <div class="default_avatar">
+                {{default_avatar}}
+              </div>
+            </div>
+
+          {% endif %}
          {% endif %}
         </div>
        </div>

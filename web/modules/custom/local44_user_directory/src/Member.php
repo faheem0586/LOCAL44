@@ -97,8 +97,9 @@ class Member implements MemberInterface {
     if ($user && $user->getUserPicture()) {
       return $user->getUserPicture();
     }
-    $moduleBasePath = \Drupal::service('extension.list.module')->getPath('local44_user_directory');
-    return '/' . $moduleBasePath . '/assets/img/member-default-pic.jpg';
+    // $moduleBasePath = \Drupal::service('extension.list.module')->getPath('local44_user_directory');
+    // return '/' . $moduleBasePath . '/assets/img/member-default-pic.jpg';
+    return NULL;
   }
 
   /**
