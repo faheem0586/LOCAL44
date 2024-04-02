@@ -230,6 +230,8 @@ ul.local44-menu {
 .section.banner.small-img {
   height: 500px;
   background-position: top!important;
+  min-height: auto;
+  margin-top: 0px;
 }
 
 .section.banner.medium-img {
@@ -472,4 +474,12 @@ span.contact {
 
 a.anchor-staff {
   text-decoration: none;
+}
+
+
+.toolcrib-ads-list .img img {
+  width: 100%;
+  max-width: 200px;
+  max-height: 200px;
+  object-fit: cover;
 }
