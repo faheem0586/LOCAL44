@@ -451,3 +451,25 @@ span.contact {
   height: 281px!important;
   object-fit: cover;
 }
+
+.default_avatar_holder{
+  width: 290px;
+  height: 294px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #15234A;
+
+}
+
+.default_avatar {
+  text-align: center;
+  font-size: 48px;
+  color: #D8D6D6;
+  font-size: 100px;
+  font-family: 'Poppins';
+}
+
+a.anchor-staff {
+  text-decoration: none;
+}

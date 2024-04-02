@@ -1,45 +1,19 @@
 <div class="office-staff-page">
- <div class="page-holder">
-  <div class="icon-left">
-   <img src="{{ drupal_url(active_theme_path() ~ '/images/img10.png', {absolute: true}) }}" alt=""/>
+  <div class="page-holder">
+    <div class="icon-left">
+      <img src="{{ drupal_url(active_theme_path() ~ '/images/img10.png', {absolute: true}) }}" alt=""/>
+    </div>
+    <div class="icon-right">
+      <img src="{{ drupal_url(active_theme_path() ~ '/images/img3.png', {absolute: true}) }}" alt=""/>
+    </div>
+    <div class="container">
+      <div class="container-holder">
+        {% block content %}
+          {{ content }}
+        {% endblock %}
+      </div>
+    </div>
   </div>
-  <div class="icon-right">
-   <img src="{{ drupal_url(active_theme_path() ~ '/images/img3.png', {absolute: true}) }}" alt=""/>
-  </div>
-  <div class="container">
-   <div class="container-holder">
-    <ul class="office-staff-list">
-     {% for row in content['#view'].result %}
-      {% set image_entity = row._entity.field_thumbnail.entity %}
-      <li>
-        {% if logged_in %}
-       <div class="img-holder">
-        <div class="img">
-         {% if image_entity %}
-          <img src=" {{ file_url(image_entity.field_media_image.entity.fileuri) }}" alt="{{ image_entity.field_media_image.alt }}"/>
-         {% endif %}
-        </div>
-       </div>
-       <div class="info">
-        <h2 class="name">{{ row._entity.title.value }}</h2>
-        <span class="designation">{{ row._entity.field_designation.value }}</span>
-        <span class="email">
-         <a href="mailto:{{ row._entity.field_email.value }}">{{ row._entity.field_email.value }}</a>
-        </span>
-        <a href="tel:{{ row._entity.field_phone_number.value }}" class="contact-number">{{ row._entity.field_phone_number.value }}</a>
-       </div>
-       {% else %}
-       <div class="info">
-        <h2 class="name">{{ row._entity.title.value }}</h2>
-       <span class="designation">{{ row._entity.field_designation.value }}</span> <br>
-       <span class="contact">{{"Contact"|t}}</span>
-       <i class="fa fa-lock"></i>
-       </div>
-      {% endif %}
-      </li>
-     {% endfor %}
-    </ul>
-   </div>
-  </div>
- </div>
 </div>
+
+
