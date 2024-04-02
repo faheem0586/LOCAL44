@@ -483,3 +483,7 @@ a.anchor-staff {
   max-height: 200px;
   object-fit: cover;
 }
+
+.info a{
+  text-decoration: none;
+}
