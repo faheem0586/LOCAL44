@@ -469,3 +469,7 @@ span.contact {
   font-size: 100px;
   font-family: 'Poppins';
 }
+
+a.anchor-staff {
+  text-decoration: none;
+}
