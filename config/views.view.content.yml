@@ -1040,7 +1040,7 @@ display:
       path: toolcrib/status
       menu:
         type: normal
-        title: 'Toolcrib Status'
+        title: 'Toolcrib Ads'
         description: ''
         weight: 5
         expanded: false
