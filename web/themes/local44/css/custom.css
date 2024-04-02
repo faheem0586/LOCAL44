@@ -230,6 +230,7 @@ ul.local44-menu {
 .section.banner.small-img {
   height: 500px;
   background-position: top!important;
+  min-height: auto;
 }
 
 .section.banner.medium-img {
