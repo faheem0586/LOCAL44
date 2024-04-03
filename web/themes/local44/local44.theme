@@ -120,6 +120,7 @@ function local44_is_general_page() {
       'staff',
       'memoriam',
       'gallery_album',
+      'the_desk',
     ])) {
       return FALSE;
     }
