@@ -492,3 +492,6 @@ a.anchor-staff {
   object-fit: cover;
 }
 
+.info a{
+  text-decoration: none;
+}

@@ -98,7 +98,8 @@
       <a href="mailto:{{ content.field_email|render|striptags|trim }}">{{ content.field_email }}</a>
     </span>
   {% else %}
-    <span class="contact">{{"Contact"|t}}</span>
+  <a href="/contact">
+    <span class="contact">{{"Contact"|t}}</span></a>
     <i class="fa fa-lock"></i>
   {% endif %}
 </div>

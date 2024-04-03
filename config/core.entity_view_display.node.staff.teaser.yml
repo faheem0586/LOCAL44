@@ -17,6 +17,7 @@ dependencies:
     - field.field.node.staff.field_thumbnail
     - node.type.staff
   module:
+    - phone_number
     - text
     - user
 id: node.staff.teaser
@@ -30,12 +31,20 @@ content:
     settings:
       trim_length: 600
     third_party_settings: {  }
-    weight: 101
+    weight: 1
+    region: content
+  field_phone_number:
+    type: phone_number_local
+    label: hidden
+    settings:
+      as_link: false
+    third_party_settings: {  }
+    weight: 2
     region: content
   links:
     settings: {  }
     third_party_settings: {  }
-    weight: 100
+    weight: 0
     region: content
 hidden:
   field_classification: true
@@ -45,6 +54,5 @@ hidden:
   field_domain_source: true
   field_email: true
   field_order: true
-  field_phone_number: true
   field_show_on_landing_page: true
   field_thumbnail: true
