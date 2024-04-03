@@ -410,6 +410,48 @@ function local44_preprocess_local44_user_member_view(&$variables) {
   $url = Url::fromRoute('entity.node.canonical', ['node' => $node->id()]);
   // $url = $node->toUrl('canonical', ['absolute' => TRUE]);
   $variables['node_url'] = $url->toString();
+
+  // Load user entity with the member id.
+  $users = local44_get_member_user($variables["member"]->getUserId());
+  foreach ($users as $user) {
+    $variables['email_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_email_privacy')->value);
+    $variables['mobile_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_mobile_privacy')->value);
+    $variables['profile_picture_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_profile_picture_privacy')->value);
+  }
+}
+
+/**
+ * Load user entity with the member id.
+ */
+function local44_get_member_user($member_id) {
+  $entity_type_manager = \Drupal::service('entity_type.manager');
+  $user_storage = $entity_type_manager->getStorage('user');
+  $query = $user_storage->getQuery();
+  $query->condition('field_member_id', $member_id);
+  $query->accessCheck(FALSE);
+  $user_ids = $query->execute();
+  $users = $user_storage->loadMultiple($user_ids);
+  return $users;
+}
+
+/**
+ * Check user fields privacy.
+ */
+function local44_user_fields_privacy($userId, $field_value) {
+  $current_user = \Drupal::currentUser();
+  $roles = $current_user->getRoles();
+
+  if ($field_value == 'everyone') {
+    return TRUE;
+  }
+  elseif ($field_value == 'local44_members' && in_array('member', $roles)) {
+    return TRUE;
+  }
+  elseif ($field_value == 'only_me' && (in_array('administrator', $roles) || $current_user->id() == $userId)) {
+    return TRUE;
+  }
+
+  return FALSE;
 }
 
 /**
