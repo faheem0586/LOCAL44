@@ -12,15 +12,17 @@
     {% endif %}
     <div class="info-holder">
       <div class="info">
+       {% if profile_picture_privacy %}
         <div class="img">
           <img src="{{ member.avatar }}" alt="">
         </div>
+        {% endif %}
         <div class="info-text">
 <span class="name">{{ member.firstName }} {{ member.lastName }}</span>
 
           <span class="designation">{{ member.craft }}</span>
           <ul class="contact-list">
-               {% if member.email %}
+               {% if member.email and email_privacy %}
             <li>
 <a href="mailto:{{ member.email }}">
 
@@ -31,7 +33,7 @@
 
             </li>
           {% endif %}
-            {% if member.cellPhone %}
+            {% if member.cellPhone and mobile_privacy %}
             <li>
     <a href="tel:{{ member.cellPhone }}">
 

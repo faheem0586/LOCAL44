@@ -483,3 +483,7 @@ a.anchor-staff {
   max-height: 200px;
   object-fit: cover;
 }
+
+.office-staff-list img {
+  object-fit: cover;
+}
