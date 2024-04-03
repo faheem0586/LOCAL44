@@ -487,3 +487,8 @@ a.anchor-staff {
 .directory-list-view .directory-page .directory-list .default_avatar_holder{
   display: none;
 }
+
+.office-staff-list img {
+  object-fit: cover;
+}
+
