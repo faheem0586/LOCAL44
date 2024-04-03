@@ -483,3 +483,7 @@ a.anchor-staff {
   max-height: 200px;
   object-fit: cover;
 }
+
+.directory-list-view .directory-page .directory-list .default_avatar_holder{
+  display: none;
+}
