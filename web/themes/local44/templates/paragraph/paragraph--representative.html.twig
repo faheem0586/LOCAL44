@@ -92,10 +92,12 @@
                         <span class="email">
                           <a href="mailto:{{ member.field_email.value }}">{{ member.field_email.value }}</a>
                         </span>
-                        <a href="tel:{{ member.field_phone_number.value }}" class="contact-number">{{ member.field_phone_number.value }}</a>
+                        {% set phone_number = drupal_field('field_phone_number', 'node', member.id, 'teaser')|render|striptags|spaceless %}
+                        <a href="tel:{{ phone_number }}" class="contact-number">{{ phone_number }}</a>
                       {% else %}
-                        <span class="contact">{{"Contact"|t}}</span>
-                        <i class="fa fa-lock"></i>
+                      <a href="/contact">
+                        <span class="contact">{{"Contact"|t}}</span></a>
+                      <i class="fa fa-lock"></i>
                       {% endif %}
                     </div>
                   </li>
