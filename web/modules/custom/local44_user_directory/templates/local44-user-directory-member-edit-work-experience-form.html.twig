@@ -1,34 +1,7 @@
  <div action="#" class="work-experience-form">
   <div class="fieldset">
-   <div class="row">
-    <div class="col-md-6">
-     <label for="project-name">{{form.work_experience.project_name['#title']}}</label>
-     <div class="input-holder">
-      {{form.work_experience.project_name|without('#title', '#theme_wrappers')}}
-     </div>
-    </div>
-    <div class="col-md-6">
-     <label for="project-type">{{ form.work_experience.project_type['#title'] }}</label>
-     <div class="input-holder">
-  <select name="{{ form.work_experience.project_type['#name'] }}"  required>
 
-      {% for key, label in form.work_experience.project_type['#options'] %}
-         <option value="{{ key }}" {{ form.work_experience.project_type['#value'] == key ? ' selected' : '' }}>{{ label }}</option>
-      {% endfor %}
-   </select>
-     </div>
-    </div>
-    <div class="col-md-6">
-     <label for="payroll-companies">{{ form.work_experience.payroll_company['#title'] }}</label>
-     <div class="input-holder">
-      <select name="{{ form.work_experience.payroll_company['#name'] }}"  required>
-      {% for key, label in form.work_experience.payroll_company['#options'] %}
-        <option value="{{ key }}" {{ form.work_experience.payroll_company['#value'] == key ? ' selected' : '' }}>{{ label }}</option>
-       {% endfor %}
-      </select>
-     </div>
-    </div>
-   </div>
+
    <div class="row">
     <div class="col-md-6">
      <label for="start-date">{{form.work_experience.start_date['#title']}}</label>
@@ -42,15 +15,45 @@
       {{form.work_experience.end_date|without('#title', '#theme_wrappers')}}
      </div>
     </div>
-       {# <div class="col-md-12">
-     <label for="short-description">{{form.work_experience.short_description['#title']}}</label>
-     <div class="input-holder">
-      {{form.work_experience.short_description|without('#title', '#theme_wrappers')}}
-      <span class="word-limit">
-       <span class="word">{{form.work_experience.short_description['#minlength']}}</span>/<span class="total-words">{{form.work_experience.short_description['#maxlength']}}</span>
-      </span>
-     </div>
-    </div> #}
+    </div>
+
+<div class="row">
+
+<div class="col-md-6">
+<label for="project-type">{{ form.work_experience.project_type['#title'] }}</label>
+   <div class="input-holder">
+   <select name="{{ form.work_experience.project_type['#name'] }}" required>
+
+{% for key, label in form.work_experience.project_type['#options'] %}
+         <option value="{{ key }}" {{ form.work_experience.project_type['#value'] == key ? ' selected' : '' }}>{{ label }}</option>
+            {% endfor %}
+         </select>
+      </div>
+</div>
+
+
+<div class="col-md-6">
+   <label for="project-name">{{form.work_experience.project_name['#title']}}</label>
+      <div class="input-holder">
+      {{form.work_experience.project_name|without('#title', '#theme_wrappers')}}
+         </div>
+      </div>
+
+</div>
+<div class= "row">
+<div class="col-md-6">
+<label for="payroll-companies">{{ form.work_experience.payroll_company['#title'] }}</label>
+   <div class="input-holder">
+   <select name="{{ form.work_experience.payroll_company['#name'] }}" required>
+      {% for key, label in form.work_experience.payroll_company['#options'] %}
+        <option value="{{ key }}" {{ form.work_experience.payroll_company['#value'] == key ? ' selected' : '' }}>{{ label }}</option>
+            {% endfor %}
+         </select>
+      </div>
+</div>
+</div>
+
+</div>
 
 
 
@@ -113,38 +116,30 @@
   <div class="row">
    <div class="col-lg-6">
   <dl>
-     <dt>Payroll Company:</dt>
-     <dd>{{item.payroll_company}}</dd>
-     <dt>Project Type:</dt>
+     <dt>Type:</dt>
      <dd>{{item.project_type}}</dd>
+<dt>Payroll:</dt>
+<dd>{{item.payroll_company}}</dd>
+
     </dl>
    </div>
    <div class="col-lg-6 text-lg-end">
     <dl>
 
-{% set startDateUnix = item.start_date|date('U') %}
-{% set endDateUnix = item.end_date|date('U') %}
-
-{% if startDateUnix is not null and endDateUnix is not null %}
- {% set dateDiff = endDateUnix - startDateUnix %}
-
- {% set years = (dateDiff / (365.25 * 24 * 60 * 60)) | round %}
- {% set months = ((dateDiff % (365.25 * 24 * 60 * 60)) / (30.44 * 24 * 60 * 60)) | round %}
-
- {% set year_text = (years > 1) ? 'yrs' : 'yr' %}
- {% set month_text = (months > 1) ? 'mons' : 'mon' %}
-
- {% set Date_diff = years ~ ' ' ~ year_text ~ ' ' ~ months ~ ' ' ~ month_text  %}
-
-{% endif %}
 
 {% set startDate = item.start_date %}
 {% set endDate = item.end_date %}
-{% set formattedStartDate = startDate|date('j M Y') %}
-{% set formattedEndDate = endDate|date('j M Y') %}
+{% set formattedStartDate = startDate|date('m-d-y') %}
+{% set formattedEndDate = endDate|date('m-d-y') %}
 
-     <dt>Duration:</dt>
-     <dd>{{formattedStartDate}} - {{formattedEndDate}} ({{ Date_diff }}) </dd>
+     <dt>Start:</dt>
+<dd>{{ formattedStartDate }}
+</dd>
+
+    <dt>End:</dt>
+<dd>{{formattedEndDate}}</dd>
+
+
     </dl>
    </div>
   </div>
