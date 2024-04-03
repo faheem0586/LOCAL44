@@ -3,7 +3,7 @@
           <a href="/member/{{item.user_id}}" class="img">
             {% set module_path = _self|split('/templates') %}
 
-            {% if item.avatar is null %}
+            {# {% if item.avatar is null %} #}
               {% set default_avatar = item.first_name|slice(0, 1) ~ item.last_name|slice(0, 1) %}
 
               <div class="default_avatar_holder">
@@ -12,9 +12,9 @@
               </div>
               </div>
 
-            {% else %}
+            {# {% else %}
               <img src="{{ load_members(item) }}" alt="Member Picture">
-            {% endif %}
+            {% endif %} #}
 
           </a>
           <div class="info">

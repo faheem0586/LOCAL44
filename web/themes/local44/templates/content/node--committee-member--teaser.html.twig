@@ -69,14 +69,27 @@
 #}
 <div class="img-holder">
   <div class="img">
-
-    {% if content.field_thumbnail['#items']  %}
-      {{content.field_thumbnail}}
+    {% if member.field_thumbnail.entity.field_media_image.entity.uri.value  %}
+      <img src="{{ file_url(member.field_thumbnail.entity.field_media_image.entity.uri.value) }}" alt="Craft"/>
     {% else %}
-      <img src="/{{ base_path ~ directory }}/images/default-user-icon-5.jpg"/>
+      {% set words = content.field_email['#object'].getTitle()|split(' ') %}
+      {% set default_avatar = '' %}
+      {% for word in words %}
+        {% if word|slice(0, 1) matches '/^[A-Za-z]$/' and default_avatar|length < 2 %}
+          {% set default_avatar = default_avatar ~ word|slice(0, 1) %}
+        {% endif %}
+      {% endfor %}
+
+      <div class="default_avatar_holder">
+        <div class="default_avatar">
+          {{default_avatar}}
+        </div>
+      </div>
+
     {% endif %}
   </div>
 </div>
+
 <div class="info">
   <h2 class="name">{{label}}</h2>
   <span class="designation">{{content.field_designation}}</span>

@@ -487,3 +487,6 @@ a.anchor-staff {
 .info a{
   text-decoration: none;
 }
+.office-staff-list img {
+  object-fit: cover;
+}
