@@ -116,28 +116,39 @@
   <div class="row">
    <div class="col-lg-6">
   <dl>
+{% if item.project_type %}
      <dt>Type:</dt>
      <dd>{{item.project_type}}</dd>
+     {% endif %}
+{% if item.payroll_company %}
 <dt>Payroll:</dt>
 <dd>{{item.payroll_company}}</dd>
+{% endif %}
 
     </dl>
    </div>
    <div class="col-lg-6 text-lg-end">
     <dl>
 
+{% if item.start_date %}
+	{% set startDate = item.start_date %}
+	{% set formattedStartDate = startDate|date('m-d-y') %}
 
-{% set startDate = item.start_date %}
-{% set endDate = item.end_date %}
-{% set formattedStartDate = startDate|date('m-d-y') %}
-{% set formattedEndDate = endDate|date('m-d-y') %}
+	<dt>Start:</dt>
+	<dd>{{ formattedStartDate }}
+	</dd>
 
-     <dt>Start:</dt>
-<dd>{{ formattedStartDate }}
-</dd>
+{% endif %}
 
-    <dt>End:</dt>
-<dd>{{formattedEndDate}}</dd>
+{% if item.end_date %}
+	{% set endDate = item.end_date %}
+	{% set formattedEndDate = endDate|date('m-d-y') %}
+
+	<dt>End:</dt>
+	<dd>{{formattedEndDate}}</dd>
+
+{% endif %}
+
 
 
     </dl>
