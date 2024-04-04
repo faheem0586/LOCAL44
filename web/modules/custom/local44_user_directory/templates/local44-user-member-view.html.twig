@@ -119,38 +119,38 @@
         <div class="row">
           <div class="col-lg-6">
             <dl>
-              <dt>Payroll Company:</dt>
-              <dd>{{item.payroll_company}}</dd>
-              <dt>Project Type:</dt>
-              <dd>{{item.project_type}}</dd>
+       {% if item.project_type %}
+         <dt>Type:</dt>
+        <dd>{{item.project_type}}</dd>
+      {% endif %}
+      {% if item.payroll_company %}
+    <dt>Payroll:</dt>
+    <dd>{{item.payroll_company}}</dd>
+      {% endif %}
+
             </dl>
           </div>
           <div class="col-lg-6 text-lg-end">
             <dl>
+{% if item.start_date %}
+{% set startDate = item.start_date %}
+{% set formattedStartDate = startDate|date('m-d-y') %}
 
-              {% set startDateUnix = item.start_date|date('U') %}
-              {% set endDateUnix = item.end_date|date('U') %}
+<dt>Start:</dt>
+<dd>{{ formattedStartDate }}
+</dd>
 
-              {% if startDateUnix is not null and endDateUnix is not null %}
-                {% set dateDiff = endDateUnix - startDateUnix %}
-                {% set years = (dateDiff / (365.25 * 24 * 60 * 60)) | round %}
-                {% set months = ((dateDiff % (365.25 * 24 * 60 * 60)) / (30.44 * 24 * 60 * 60)) | round %}
-                {% set year_text = (years > 1) ? 'yrs' : 'yr' %}
-                {% set month_text = (months > 1) ? 'mons' : 'mon' %}
-                {% set Date_diff = years ~ ' ' ~ year_text ~ ' ' ~ months ~ ' ' ~ month_text  %}
-                {% endif %}
+{% endif %}
 
-              {% set startDate = item.start_date %}
-              {% set endDate = item.end_date %}
-              {% set formattedStartDate = startDate|date('j M Y') %}
-              {% set formattedEndDate = endDate|date('j M Y') %}
+{% if item.end_date %}
+{% set endDate = item.end_date %}
+{% set formattedEndDate = endDate|date('m-d-y') %}
 
-              <dt>Duration:</dt>
-              <dd>{{formattedStartDate}}
-                    -
-                {{formattedEndDate}}
-                ({{ Date_diff }})
-              </dd>
+<dt>End:</dt>
+<dd>{{formattedEndDate}}</dd>
+
+{% endif %}
+
             </dl>
           </div>
         </div>
@@ -158,8 +158,8 @@
     {% endfor %}
   </li>
   </ul>
-        {% endif %}
-{% endif %}
+   {% endif %}
+  {% endif %}
 
 </div>
 </div>
