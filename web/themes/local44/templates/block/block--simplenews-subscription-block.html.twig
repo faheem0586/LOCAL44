@@ -38,7 +38,9 @@
           <div class="newsletter-area">
               <h2{{title_attributes}}>{{ "SUBSCRIBE NEWSLETTER"|t}}</h2>
               <h3>{{"Sign up to get the latest news"|t}}</h3>
-            {% block content %}
+
+
+            {# {% block content %}
               <div class="newsletter-form">
                 <div class="input-holder">
                   {{ content.mail.widget }}
@@ -47,7 +49,12 @@
                   {{ content.actions }}
                 </div>
               </div>
-            {% endblock %}
+            {% endblock %} #}
+
+
+                  {{ content }}
+
+
             <p>
               {{"Will be used in accordance with our"|t}}
               <a href="#">{{"Privacy Policy"|t}}</a>
