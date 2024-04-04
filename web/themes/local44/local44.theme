@@ -211,11 +211,12 @@ function local44_form_alter(&$form, FormStateInterface $form_state, $form_id) {
       break;
 
     case 'simplenews_subscriptions_block_news':
-      $form['actions']['manage']['#title'] = t('SIGN Up');
+      $form['actions']['manage']['#title'] = t('SUBSCRIBE');
       $form['actions']['manage']['#attributes']['class'][] = 'button';
       $form['mail']['widget'][0]['value']['#placeholder'] = t('Enter your e-mail address');
       unset($form['mail']['widget'][0]['value']['#description']);
       unset($form['actions']['submit']);
+      unset($form["actions"]["cancel"]);
       unset($form['mail']['widget'][0]['value']['#title']);
       break;
 
@@ -447,7 +448,7 @@ function local44_user_fields_privacy($userId, $field_value) {
   elseif ($field_value == 'local44_members' && in_array('member', $roles)) {
     return TRUE;
   }
-  elseif ($field_value == 'only_me' && (in_array('administrator', $roles) || $current_user->id() == $userId)) {
+  elseif (($field_value == 'only_me' || $field_value == '') && (in_array('administrator', $roles) || $current_user->id() == $userId)) {
     return TRUE;
   }
 
