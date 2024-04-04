@@ -278,7 +278,7 @@ display:
     display_plugin: page
     position: 1
     display_options:
-      title: 'For Sale'
+      title: Toolcrib
       fields:
         title:
           id: title
@@ -965,7 +965,7 @@ display:
     display_plugin: page
     position: 1
     display_options:
-      title: Wanted
+      title: Toolcrib
       fields:
         title:
           id: title
@@ -1652,7 +1652,7 @@ display:
     display_plugin: page
     position: 1
     display_options:
-      title: 'My Ads'
+      title: Toolcrib
       fields:
         title:
           id: title

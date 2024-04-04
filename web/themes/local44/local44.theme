@@ -14,7 +14,8 @@ use Drupal\taxonomy\Entity\Term;
 /**
  * Implements hook_preprocessor_html().
  */
-function local44_preprocess_html(array &$variables) {
+function local44_preprocess_html(array &$variables)
+{
   if (Local44Helper::isMyDomain() && \Drupal::currentUser()->isAnonymous()) {
     $variables['attributes']['class'][] = 'my-domain-logged-out';
   }
@@ -29,7 +30,8 @@ function local44_preprocess_html(array &$variables) {
 /**
  * Implements hook_preprocessor_page().
  */
-function local44_preprocess_page(array &$variables) {
+function local44_preprocess_page(array &$variables)
+{
   $variables['site_slogan'] = theme_get_setting('local44_site_slogan');
   $variables['company_address'] = theme_get_setting('local44_company_address');
   $variables['company_phone'] = theme_get_setting('local44_company_phone');
@@ -49,18 +51,43 @@ function local44_preprocess_page(array &$variables) {
   $variables['title'] = \Drupal::service('title_resolver')
     ->getTitle($request, $route_match->getRouteObject());
 
-  // If it is desk list page then change page title accordingly.
-  $desk_title = local44_get_desk_title();
-  if ($desk_title) {
-    $variables["page"]["#title"] = $desk_title;
-    $variables["title"] = $desk_title;
+
+  $current_path = \Drupal::service('path.current')->getPath();
+ 
+    $desk_title = local44_get_desk_title();
+    if ($desk_title) {
+      $variables["page"]["#title"] = $desk_title;
+      $variables["title"] = $desk_title;
+    } 
+   
+  $toolcrib_paths = ['/toolcrib/wanted/all', '/toolcrib/sale/all', '/toolcrib/my/adds'];
+  if (in_array($current_path, $toolcrib_paths)) {
+    $paragraph_id = local44_get_paragraph('local44_misc_toolcrib');
+    $node_ids = local44_get_node($paragraph_id);
+    $nodes = Node::loadMultiple($node_ids);
+    $node = reset($nodes);
+    $title = $node->getTitle();
+    $node->toUrl();
+    $url = Url::fromRoute('entity.node.canonical', ['node' => $node->id()]);
+    $path = $url->toString();
+
+    if ($title && $path) {
+      $variables['page']['#title'] = $title;
+      $variables['title'] = [
+        '#type' => 'link',
+        '#title' => $title,
+        '#url' => $url,
+      ];
+    }
   }
+
 }
 
 /**
  * Get the title for the desk list page only.
  */
-function local44_get_desk_title() {
+function local44_get_desk_title()
+{
   $route_match = \Drupal::routeMatch();
   if ($route_match->getRouteName() == "view.the_desk_list.page_1") {
     $taxonomy_term = Term::load($route_match->getParameter('taxonomy_term'));
@@ -74,10 +101,11 @@ function local44_get_desk_title() {
 /**
  * Implements hook_theme_suggestions_page().
  */
-function local44_theme_suggestions_page_alter(array &$suggestions, array $variables) {
+function local44_theme_suggestions_page_alter(array &$suggestions, array $variables)
+{
   if (
     Local44Helper::isMyDomain() && Drupal::currentUser()
-      ->isAnonymous() && Drupal::routeMatch()->getRouteName() == 'user.login'
+    ->isAnonymous() && Drupal::routeMatch()->getRouteName() == 'user.login'
   ) {
     $suggestions[] = 'page__my__user__login';
   }
@@ -86,7 +114,8 @@ function local44_theme_suggestions_page_alter(array &$suggestions, array $variab
 /**
  * Check if it's a general page or not.
  */
-function local44_is_general_page() {
+function local44_is_general_page()
+{
   // Return false if it's the front page.
   if (\Drupal::service('path.matcher')->isFrontPage()) {
     return FALSE;
@@ -131,7 +160,8 @@ function local44_is_general_page() {
 /**
  * Implements hook_preprocess_image_widget().
  */
-function local44_preprocess_image_widget(array &$variables) {
+function local44_preprocess_image_widget(array &$variables)
+{
   $data = &$variables['data'];
 
   // This prevents image widget templates from rendering preview container HTML
@@ -146,7 +176,8 @@ function local44_preprocess_image_widget(array &$variables) {
 /**
  * Implements hook_theme().
  */
-function local44_theme($existing, $type, $theme, $path) {
+function local44_theme($existing, $type, $theme, $path)
+{
   return [
     'local44_user_login_form' => [
       'render element' => 'form',
@@ -183,7 +214,8 @@ function local44_theme($existing, $type, $theme, $path) {
 /**
  * Implements hook_form_alter().
  */
-function local44_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+function local44_form_alter(&$form, FormStateInterface $form_state, $form_id)
+{
   switch ($form_id) {
     case 'user_login_form':
       $form['#theme'] = 'local44_user_login_form';
@@ -270,7 +302,8 @@ function local44_form_alter(&$form, FormStateInterface $form_state, $form_id) {
 /**
  * Get the toolcrib landing page url.
  */
-function local44_get_toolcrib_url() {
+function local44_get_toolcrib_url()
+{
   $paragraph_ids = local44_get_paragraph('local44_misc_toolcrib');
   if (!empty($paragraph_ids)) {
     $node_ids = local44_get_node($paragraph_ids);
@@ -292,7 +325,8 @@ function local44_get_toolcrib_url() {
 /**
  * Custom validation handler for the user login form.
  */
-function local44_user_login_form_validate(&$form, FormStateInterface $form_state) {
+function local44_user_login_form_validate(&$form, FormStateInterface $form_state)
+{
   $name = $form_state->getValue('name');
   $pass = $form_state->getValue('pass');
 
@@ -302,7 +336,7 @@ function local44_user_login_form_validate(&$form, FormStateInterface $form_state
   // Check if the user exists and the password is correct.
   if (
     $user && \Drupal::service('password')
-      ->check($pass, $user->getPassword())
+    ->check($pass, $user->getPassword())
   ) {
     // Successful login, display a success message.
     \Drupal::messenger()->addMessage(t('Login successful'), 'status');
@@ -312,7 +346,8 @@ function local44_user_login_form_validate(&$form, FormStateInterface $form_state
 /**
  * Implements hook_preprocess_status_messages().
  */
-function local44_preprocess_status_messages(&$variables) {
+function local44_preprocess_status_messages(&$variables)
+{
   $variables['#attached']['library'][] = 'local44/notifyjs';
   $messages = [];
   foreach ($variables['message_list'] as $type => $msgs) {
@@ -327,7 +362,8 @@ function local44_preprocess_status_messages(&$variables) {
 /**
  * Implements hook_preprocess_HOOK().
  */
-function local44_preprocess_block__system_menu_block__account(&$variables) {
+function local44_preprocess_block__system_menu_block__account(&$variables)
+{
   $domainNegotiator = \Drupal::service('domain.negotiator');
   $variables['domain_id'] = $domainNegotiator->getActiveId();
 }
@@ -335,7 +371,8 @@ function local44_preprocess_block__system_menu_block__account(&$variables) {
 /**
  * Implements hook_preprocess_HOOK().
  */
-function local44_preprocess_node(&$variables) {
+function local44_preprocess_node(&$variables)
+{
   if ($variables['view_mode'] != 'full') {
     return;
   }
@@ -417,7 +454,8 @@ function local44_preprocess_node(&$variables) {
 /**
  * Implements hook_preprocess_HOOK().
  */
-function local44_preprocess_local44_user_member_view(&$variables) {
+function local44_preprocess_local44_user_member_view(&$variables)
+{
   $name = 'local44_user_directory_member_directory';
   $paragraph_id = local44_get_paragraph($name);
   $node_ids = local44_get_node($paragraph_id);
@@ -439,7 +477,8 @@ function local44_preprocess_local44_user_member_view(&$variables) {
 /**
  * Load user entity with the member id.
  */
-function local44_get_member_user($member_id) {
+function local44_get_member_user($member_id)
+{
   $entity_type_manager = \Drupal::service('entity_type.manager');
   $user_storage = $entity_type_manager->getStorage('user');
   $query = $user_storage->getQuery();
@@ -453,17 +492,16 @@ function local44_get_member_user($member_id) {
 /**
  * Check user fields privacy.
  */
-function local44_user_fields_privacy($userId, $field_value) {
+function local44_user_fields_privacy($userId, $field_value)
+{
   $current_user = \Drupal::currentUser();
   $roles = $current_user->getRoles();
 
   if ($field_value == 'everyone') {
     return TRUE;
-  }
-  elseif ($field_value == 'local44_members' && in_array('member', $roles)) {
+  } elseif ($field_value == 'local44_members' && in_array('member', $roles)) {
     return TRUE;
-  }
-  elseif (($field_value == 'only_me' || $field_value == '') && (in_array('administrator', $roles) || $current_user->id() == $userId)) {
+  } elseif (($field_value == 'only_me' || $field_value == '') && (in_array('administrator', $roles) || $current_user->id() == $userId)) {
     return TRUE;
   }
 
@@ -473,7 +511,8 @@ function local44_user_fields_privacy($userId, $field_value) {
 /**
  * Get the paragraph id in a block.
  */
-function local44_get_paragraph($name) {
+function local44_get_paragraph($name)
+{
   $paragraph_ids = \Drupal::entityQuery('paragraph')
     ->condition('type', 'pull_content')
     ->condition('field_block', $name)
@@ -485,7 +524,8 @@ function local44_get_paragraph($name) {
 /**
  * Get the node ID of landing page out of Paragraph id.
  */
-function local44_get_node($paragraph_ids) {
+function local44_get_node($paragraph_ids)
+{
   $node_ids = \Drupal::entityQuery('node')
     ->condition('type', 'landing_page')
     ->condition('field_section', $paragraph_ids, 'IN')

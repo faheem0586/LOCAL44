@@ -229,19 +229,19 @@ ul.local44-menu {
 
 .section.banner.small-img {
   height: 500px;
-  background-position: top!important;
+  background-position: top !important;
   min-height: auto;
   margin-top: 0px;
 }
 
 .section.banner.medium-img {
   height: 800px;
-  background-position: top!important;
+  background-position: top !important;
 }
 
 .section.banner.large-img {
   height: 1000px;
-  background-position: top!important;
+  background-position: top !important;
 }
 
 /* For Laptop */
@@ -448,13 +448,13 @@ span.contact {
   object-fit: cover;
 }
 
-.photo-albums-list .img img{
-  width: 286px!important;
-  height: 281px!important;
+.photo-albums-list .img img {
+  width: 286px !important;
+  height: 281px !important;
   object-fit: cover;
 }
 
-.default_avatar_holder{
+.default_avatar_holder {
   width: 290px;
   height: 294px;
   display: flex;
@@ -484,7 +484,7 @@ a.anchor-staff {
   object-fit: cover;
 }
 
-.directory-list-view .directory-page .directory-list .default_avatar_holder{
+.directory-list-view .directory-page .directory-list .default_avatar_holder {
   display: none;
 }
 
@@ -492,10 +492,27 @@ a.anchor-staff {
   object-fit: cover;
 }
 
-.info a{
+.info a {
   text-decoration: none;
 }
 
-.newsletter-form .btn-holder{
+.newsletter-form .btn-holder {
   text-align: center !important;
+}
+
+h2.toolcrib-subheading {
+  color: var(--white);
+  font-family: var(--poppins-font);
+  font-size: 60px;
+  font-weight: 700;
+  margin: 0 0 50px 20px;
+  z-index: 1;
+}
+
+.my-ads {
+  margin-left: 35px;
+}
+
+.font-size-toolcrib a {
+  font-size: 80px;
 }
