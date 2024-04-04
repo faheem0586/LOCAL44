@@ -1,7 +1,7 @@
 local44_misc.public:
-  path: '/local44/public'
+  path: '/local44/post-ad'
   defaults:
-    _title: 'Public'
+    _title: 'Toolcrib'
     _controller: '\Drupal\local44_misc\Controller\Local44MiscController'
   requirements:
     _permission: 'access content'

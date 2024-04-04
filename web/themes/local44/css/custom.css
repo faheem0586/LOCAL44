@@ -495,3 +495,20 @@ a.anchor-staff {
 .info a{
   text-decoration: none;
 }
+
+h2.toolcrib-subheading {
+  color: var(--white);
+  font-family: var(--poppins-font);
+  font-size: 60px;
+  font-weight: 700;
+  margin: 0 0 50px 20px;
+  z-index: 1;
+}
+
+.my-ads {
+  margin-left: 35px;
+}
+
+.font-size-toolcrib a {
+  font-size: 80px;
+}
