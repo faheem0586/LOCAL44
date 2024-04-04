@@ -1,7 +1,7 @@
 <div class="slide">
   <div class="product">
     <div class="product-img">
-      {{ content.field_upload[0] }}
+      <a href="{{ path('entity.node.canonical', {'node': node.id}) }}">{{ content.field_upload[0] }}</a>
     </div>
     <div class="product-info">
       <h3>
