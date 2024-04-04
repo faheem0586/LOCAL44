@@ -495,3 +495,7 @@ a.anchor-staff {
 .info a{
   text-decoration: none;
 }
+
+.newsletter-form .btn-holder{
+  text-align: center !important;
+}
