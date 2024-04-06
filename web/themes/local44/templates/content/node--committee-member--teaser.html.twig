@@ -97,6 +97,10 @@
     <span class="email">
       <a href="mailto:{{ content.field_email|render|striptags|trim }}">{{ content.field_email }}</a>
     </span>
+    {% set phone = content.field_phone_number|render|striptags|spaceless %}
+    {% if phone|length > 0  %}
+    <a href="tel:{{ phone }}" class="contact-number">{{ phone }}</a>
+      {% endif %}
   {% else %}
   <a href="/contact">
     <span class="contact">{{"Contact"|t}}</span></a>
