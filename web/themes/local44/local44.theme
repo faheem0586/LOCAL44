@@ -60,7 +60,7 @@ function local44_preprocess_page(array &$variables)
       $variables["title"] = $desk_title;
     }
 
-  $toolcrib_paths = ['/toolcrib/wanted/all', '/toolcrib/sale/all', '/toolcrib/my/adds', '/local44/post-ad'];
+  $toolcrib_paths = ['/toolcrib/wanted/all', '/toolcrib/sale/all', '/toolcrib/my/adds', '/toolcrib/post-ad'];
   if (in_array($current_path, $toolcrib_paths)) {
     $paragraph_id = local44_get_paragraph('local44_misc_toolcrib');
     $node_ids = local44_get_node($paragraph_id);
