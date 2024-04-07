@@ -669,7 +669,7 @@ display:
           exclude: false
           alter:
             alter_text: true
-            text: "<div class=\"img\">\r\n {{ field_upload }} \r\n</div>\r\n<div class=\"info\">\r\n  <h4>\r\n  {{ title }} \r\n  </h4>\r\n  <span class=\"price\">{{ field_price }}</span>\r\n  <span class=\"category\"><strong>Category:</strong> {{ field_category_list }}</span>\r\n{{ body }}\r\n  <hr>\r\n  <ul class=\"contact-ul\">\r\n    <li><strong>Expiration Date:</strong> {{ content.field_expiry }}</li>\r\n    <li><strong>Hits:</strong> {{ totalcount }}</li>\r\n  </ul>\r\n</div>\r\n"
+            text: "<div class=\"img\">\r\n {{ field_upload }} \r\n</div>\r\n<div class=\"info\">\r\n  <h4>\r\n  {{ title }} \r\n  </h4>\r\n  <span class=\"price\">{{ field_price }}</span>\r\n  <span class=\"category\"><strong>Category:</strong> {{ field_category_list }}</span>\r\n{{ body }}\r\n  <hr>\r\n</div>\r\n"
             make_link: false
             path: ''
             absolute: false
@@ -1356,7 +1356,7 @@ display:
           exclude: false
           alter:
             alter_text: true
-            text: "<div class=\"img\">\r\n {{ field_upload }} \r\n</div>\r\n<div class=\"info\">\r\n  <h4>\r\n  {{ title }} \r\n  </h4>\r\n  <span class=\"price\">{{ field_price }}</span>\r\n  <span class=\"category\"><strong>Category:</strong> {{ field_category_list }}</span>\r\n{{ body }}\r\n  <hr>\r\n  <ul class=\"contact-ul\">\r\n    <li><strong>Expiration Date:</strong> {{ content.field_expiry }}</li>\r\n    <li><strong>Hits:</strong> {{ totalcount }}</li>\r\n    <li><strong>Published</strong></li>\r\n  </ul>\r\n</div>\r\n"
+            text: "<div class=\"img\">\r\n {{ field_upload }} \r\n</div>\r\n<div class=\"info\">\r\n  <h4>\r\n  {{ title }} \r\n  </h4>\r\n  <span class=\"price\">{{ field_price }}</span>\r\n  <span class=\"category\"><strong>Category:</strong> {{ field_category_list }}</span>\r\n{{ body }}\r\n  <hr>\r\n</div>\r\n"
             make_link: false
             path: ''
             absolute: false
