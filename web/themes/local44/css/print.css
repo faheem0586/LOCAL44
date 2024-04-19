@@ -1,0 +1,50 @@
+.section {
+  display: none;
+}
+
+.text-area {
+  display: none;
+}
+
+.shows-list {
+  display: none;
+}
+
+.current-shows {
+  display: block;
+  width: 100%;
+  overflow-x: scroll;
+  font-size: small;
+  overflow: visible;
+  height: auto;
+}
+
+.print-current-shows {
+  display: block;
+  width: 100%;
+}
+
+
+.Scrollable_Wrap{
+    display: block;
+    width: 100%;
+    overflow-x: scroll;
+    font-size: small;
+    overflow: visible;
+    height: auto;
+  }
+
+
+.print-body {
+  display: block;
+  width: 100%;
+}
+
+.table.custom thead th {
+  border: none;
+}
+
+.table.custom tbody td {
+  border: none;
+}
+

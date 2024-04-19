@@ -33,9 +33,9 @@ final class CurrentShowFilter extends FormBase {
     // Search By field.
     $form['container']['search_by'] = [
       '#type' => 'select',
-      '#title' => $this->t('Search By'),
+      // '#title' => $this->t('Search By'),
       '#options' => [
-        'All' => $this->t('All'),
+        'All' => $this->t('All Fields'),
         'ShowType' => $this->t('Show Type'),
         'ProjectName' => $this->t('Project Name'),
         'PayrollCompany' => $this->t('Payroll Company'),
@@ -56,16 +56,17 @@ final class CurrentShowFilter extends FormBase {
         'ConstructionPhone' => $this->t('Construction Phone'),
         'ContractLink' => $this->t('Contract Link'),
       ],
-      '#empty_option' => $this->t('- Select -'),
-      '#default_value' => $query->get('search_by'),
+      // '#empty_option' => $this->t('All Fields'),
+      '#default_value' => $query->get('search_by') ?? 'All',
       '#attributes' => ['style' => 'width: 160px; margin-right: 15px;'],
     ];
 
     // Search Value field.
     $form['container']['search_value'] = [
-      '#type' => 'textfield',
-      '#title' => $this->t('Search Value'),
+      '#type' => 'search',
+      // '#title' => $this->t('Search Value'),
       '#default_value' => $query->get('search_value'),
+      '#placeholder' => $this->t('TYPE TO SEARCH'),
       '#attributes' => ['style' => 'width: 160px; margin-right: 15px;  margin-left: 15px;'],
     ];
 
@@ -119,6 +120,8 @@ final class CurrentShowFilter extends FormBase {
       '#type' => 'submit',
       '#value' => $this->t('Submit'),
     ];
+
+    $form['#theme'] = 'local44_user_directory_current_show_filter_form';
 
     return $form;
   }
