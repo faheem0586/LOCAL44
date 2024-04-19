@@ -32,10 +32,16 @@ function local44_user_directory_theme($existing, $type, $theme, $path) {
     'local44_user_directory_form' => [
       'render element' => 'form',
     ],
+    'local44_user_directory_current_show_filter_form' => [
+      'render element' => 'form',
+    ],
+    'local44_user_directory_future_show_filter_form' => [
+      'render element' => 'form',
+    ],
     'local44_user_member_view' => [
       'variables' => [
         'member' => [],
-        'current_mid'=> [],
+        'current_mid' => [],
       ],
 
     ],
@@ -78,13 +84,13 @@ function local44_user_directory_theme($existing, $type, $theme, $path) {
     'local44_user_directory_future_projects' => [
       'variables' => [
         'items' => [],
-        'filter'=> [],
+        'filter' => [],
       ],
     ],
     'local44_user_directory_current_projects' => [
       'variables' => [
         'items' => [],
-        'filter'=> [],
+        'filter' => [],
       ],
     ],
   ];
