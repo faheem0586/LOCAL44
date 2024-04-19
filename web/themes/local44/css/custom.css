@@ -516,3 +516,11 @@ h2.toolcrib-subheading {
 .font-size-toolcrib a {
   font-size: 80px;
 }
+
+.Scrollable_Wrap ,.current-shows {
+ display: none;
+}
+
+.print-body, .print-current-shows {
+  display: none;
+}
