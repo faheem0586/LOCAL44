@@ -524,3 +524,42 @@ h2.toolcrib-subheading {
 .print-body, .print-current-shows {
   display: none;
 }
+.local44-user-directory-current-show-filter #edit-search-by,
+.local44-user-directory-future-show-filter #edit-search-by {
+  border-color: var(--blue-primary);
+  height: 60px;
+  background: none;
+  border-right: none;
+}
+
+.local44-user-directory-current-show-filter .shows-search-form input[type="search"],
+.local44-user-directory-future-show-filter .shows-search-form input[type="search"] {
+  width: 100% !important;
+  height: auto !important;
+  margin-right: 0px !important;
+  margin-left: 0px !important;
+  font-size: 37px !important;
+}
+
+.local44-user-directory-current-show-filter .form-item-sort-by,
+.local44-user-directory-future-show-filter .form-item-sort-by {
+  display: none;
+}
+
+.local44-user-directory-current-show-filter .dropdown-menu,
+.local44-user-directory-future-show-filter .dropdown-menu {
+  border: 1px solid white;
+}
+
+.local44-user-directory-current-show-filter .dropdown-item.selected,
+.local44-user-directory-future-show-filter .dropdown-item.selected {
+  background-color: #CDCDCD
+}
+
+.local44-user-directory-current-show-filter .search-by-icon,
+.local44-user-directory-future-show-filter .search-by-icon {
+  position: absolute;
+  right: 200px;
+  top: 55%;
+  transform: translateY(-50%);
+}

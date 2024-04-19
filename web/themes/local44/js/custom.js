@@ -8,6 +8,43 @@
       this.changeDirectoryView();
       this.autoSubmit();
       this.activeTab();
+      this.sortByButton(context);
+    },
+
+    /**
+     * Replace the sort by field with a custom one and mimic the behavoir.
+     */
+    sortByButton: function (context) {
+      // Get reference to the dropdown menu
+      const dropdownMenus = $(context).find(".local44-user-directory-current-show-filter .dropdown-menu, .local44-user-directory-future-show-filter .dropdown-menu");
+
+      // Add event listener to each dropdown item
+      dropdownMenus.find(".dropdown-item").on("click", function (event) {
+        event.preventDefault();
+
+        // Get the data-value attribute of the clicked item
+        const selectedValue = $(this).data("value");
+
+        // Find the corresponding option in the Drupal select field
+        const selectField = $("#edit-sort-by");
+        const options = selectField.find("option");
+
+        options.each(function () {
+          if ($(this).val() === selectedValue) {
+            // Set the selected attribute for the corresponding option
+            $(this).prop("selected", true);
+
+            // Trigger change event to update Drupal select field
+            selectField.trigger("change");
+          }
+        });
+
+        // Remove 'selected' class from all dropdown items
+        dropdownMenus.find(".dropdown-item").removeClass("selected");
+
+        // Add 'selected' class to the clicked item
+        $(this).addClass("selected");
+      });
     },
 
     /*
