@@ -17,6 +17,16 @@
     sortByButton: function (context) {
       // Get reference to the dropdown menu
       const dropdownMenus = $(context).find(".local44-user-directory-current-show-filter .dropdown-menu, .local44-user-directory-future-show-filter .dropdown-menu");
+      const selectField = $("#edit-sort-by");
+
+      // Get the default value from #edit-sort-by
+      const defaultValue = selectField.val();
+
+      // If there is a already a default value, set it in dropdownMenus
+      if (defaultValue) {
+        dropdownMenus.find(".dropdown-item").removeClass("selected");
+        dropdownMenus.find(`.dropdown-item[data-value="${defaultValue}"]`).addClass("selected");
+      }
 
       // Add event listener to each dropdown item
       dropdownMenus.find(".dropdown-item").on("click", function (event) {
