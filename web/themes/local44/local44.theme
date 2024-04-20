@@ -53,14 +53,14 @@ function local44_preprocess_page(array &$variables)
 
 
   $current_path = \Drupal::service('path.current')->getPath();
- 
+
     $desk_title = local44_get_desk_title();
     if ($desk_title) {
       $variables["page"]["#title"] = $desk_title;
       $variables["title"] = $desk_title;
-    } 
-   
-  $toolcrib_paths = ['/toolcrib/wanted/all', '/toolcrib/sale/all', '/toolcrib/my/adds'];
+    }
+
+  $toolcrib_paths = ['/toolcrib/wanted/all', '/toolcrib/sale/all', '/toolcrib/my/adds', '/toolcrib/post-ad'];
   if (in_array($current_path, $toolcrib_paths)) {
     $paragraph_id = local44_get_paragraph('local44_misc_toolcrib');
     $node_ids = local44_get_node($paragraph_id);
@@ -426,6 +426,9 @@ function local44_preprocess_node(&$variables)
   if ($name) {
     $paragraph_ids = local44_get_paragraph($name);
     if (empty($paragraph_ids)) {
+      // Add hero_image_size configuration value.
+      $config = \Drupal::config('local44_misc.hero');
+      $variables['hero_image_size'] = $config->get('hero_image_size') ?: '1';
       return;
     }
     $node_ids = local44_get_node($paragraph_ids);

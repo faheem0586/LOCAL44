@@ -14,6 +14,7 @@ local44_user_directory.member_edit:
     _role: 'authenticated'
     _permission: 'access content'
   options:
+    no_cache: TRUE
     parameters:
       member:
         type: member
@@ -26,6 +27,7 @@ local44_user_directory.member_view:
   requirements:
     _permission: 'access content'
   options:
+    no_cache: TRUE
     parameters:
       member:
         type: member
