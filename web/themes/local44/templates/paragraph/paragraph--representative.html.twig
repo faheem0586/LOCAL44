@@ -39,74 +39,72 @@
  */
 #}
 <div class="representatives-page">
-  <div class="page-holder">
-    <div class="icon-left">
-      <img src="{{ drupal_url(active_theme_path() ~ '/images/img10.png', {absolute: true}) }}" alt="image">
-    </div>
-    <div class="icon-right">
-      <img src="{{ drupal_url(active_theme_path() ~ '/images/img3.png', {absolute: true}) }}" alt="image">
-    </div>
-    {% block paragraph %}
-      {% block content %}
-        <div class="container">
-          <div class="container-holder">
-            <strong class="heading">{{content.field_title}}</strong>
-            <strong class="sub-heading">{{content.field_craft}}</strong>
-            <ul class="office-staff-list">
-              {% for member_item in content.field_members %}
-                {% set member = member_item['#entity'] %}
-                {% if member.field_thumbnail.entity.field_media_image.entity.uri.value is not empty
-                      or member.field_designation.value is not empty
-                      or member.field_email.value is not empty
-                      or member.field_phone_number.value is not empty %}
-                  <li>
-                    <div class="img-holder">
-                      <div class="img">
-                        {% if member.field_thumbnail.entity.field_media_image.entity.uri.value  %}
-                          <img src="{{ file_url(member.field_thumbnail.entity.field_media_image.entity.uri.value) }}" alt="Craft"/>
-                        {% else %}
-                         {# <img src="/{{ base_path ~ directory }}/images/default-user-icon-5.jpg"/> #}
-                          {% set words = member_item['#title']|split(' ') %}
-                          {% set default_avatar = '' %}
-                            {% for word in words %}
-                                {% if word|slice(0, 1) matches '/^[A-Za-z]$/' and default_avatar|length < 2 %}
-                                    {% set default_avatar = default_avatar ~ word|slice(0, 1) %}
-                                {% endif %}
-                            {% endfor %}
-
-                          <div class="default_avatar_holder">
-                            <div class="default_avatar">
-                              {{default_avatar}}
-                            </div>
-                          </div>
-
-                        {% endif %}
-                      </div>
-                    </div>
-                    <div class="info">
-                      <h2 class="name">{{ member_item['#title'] }}</h2>
-                      <span class="designation">
-                        <div class="field field--name-field-designation field--type-string field--label-hidden field__item">{{ member.field_designation.value }}</div>
-                      </span>
-                      {% if logged_in %}
-                        <span class="email">
-                          <a href="mailto:{{ member.field_email.value }}">{{ member.field_email.value }}</a>
-                        </span>
-                        {% set phone_number = drupal_field('field_phone_number', 'node', member.id, 'teaser')|render|striptags|spaceless %}
-                        <a href="tel:{{ phone_number }}" class="contact-number">{{ phone_number }}</a>
-                      {% else %}
-                      <a href="/contact">
-                        <span class="contact">{{"Contact"|t}}</span></a>
-                      <i class="fa fa-lock"></i>
-                      {% endif %}
-                    </div>
-                  </li>
-                {% endif %}
-              {% endfor %}
-            </ul>
-          </div>
-        </div>
-      {% endblock %}
-    {% endblock paragraph %}
+ <div class="page-holder">
+  <div class="icon-left">
+   <img src="{{ drupal_url(active_theme_path() ~ '/images/img10.png', {absolute: true}) }}" alt="image">
   </div>
+  <div class="icon-right">
+   <img src="{{ drupal_url(active_theme_path() ~ '/images/img3.png', {absolute: true}) }}" alt="image">
+  </div>
+  {% block paragraph %}
+   {% block content %}
+    <div class="container">
+     <div class="container-holder">
+      <strong class="heading">{{content.field_title}}</strong>
+      <strong class="sub-heading">{{content.field_craft}}</strong>
+      <ul class="office-staff-list">
+       {% for member_item in content.field_members %}
+        {% if (member_item['#entity']) %}
+         {% set member = member_item['#entity'] %}
+         <li>
+          <div class="img-holder">
+           <div class="img">
+            {% if member.field_thumbnail.entity.field_media_image.entity.uri.value  %}
+             <img src="{{ file_url(member.field_thumbnail.entity.field_media_image.entity.uri.value) }}" alt="Craft"/>
+            {% else %}
+             {# <img src="/{{ base_path ~ directory }}/images/default-user-icon-5.jpg"/> #}
+             {% set words = member_item['#title']|split(' ') %}
+             {% set default_avatar = '' %}
+             {% for word in words %}
+              {% if word|slice(0, 1) matches '/^[A-Za-z]$/' and default_avatar|length < 2 %}
+               {% set default_avatar = default_avatar ~ word|slice(0, 1) %}
+              {% endif %}
+             {% endfor %}
+
+             <div class="default_avatar_holder">
+              <div class="default_avatar">
+               {{default_avatar}}
+              </div>
+             </div>
+
+            {% endif %}
+           </div>
+          </div>
+          <div class="info">
+           <h2 class="name">{{ member_item['#title'] }}</h2>
+           <span class="designation">
+            <div class="field field--name-field-designation field--type-string field--label-hidden field__item">{{ member.field_designation.value }}</div>
+           </span>
+           {% if logged_in %}
+            <span class="email">
+             <a href="mailto:{{ member.field_email.value }}">{{ member.field_email.value }}</a>
+            </span>
+            {% set phone_number = drupal_field('field_phone_number', 'node', member.id, 'teaser')|render|striptags|spaceless %}
+            <a href="tel:{{ phone_number }}" class="contact-number">{{ phone_number }}</a>
+           {% else %}
+            <a href="/contact">
+             <span class="contact">{{"Contact"|t}}</span>
+            </a>
+            <i class="fa fa-lock"></i>
+           {% endif %}
+          </div>
+         </li>
+        {% endif %}
+       {% endfor %}
+      </ul>
+     </div>
+    </div>
+   {% endblock %}
+  {% endblock paragraph %}
+ </div>
 </div>
