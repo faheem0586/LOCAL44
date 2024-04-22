@@ -452,6 +452,11 @@ function local44_preprocess_node(&$variables)
       }
     }
   }
+
+  // Add hero_size configuration value (for craft node page).
+  $config = \Drupal::config('local44_misc.hero');
+  $variables['hero_size'] = $config->get('hero_image_size') ?: '1';
+
 }
 
 /**
