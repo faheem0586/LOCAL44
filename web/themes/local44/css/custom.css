@@ -490,6 +490,7 @@ a.anchor-staff {
 
 .office-staff-list img {
   object-fit: cover;
+  position: unset;
 }
 
 .info a {
