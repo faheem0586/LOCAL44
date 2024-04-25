@@ -11087,13 +11087,13 @@ body.compensate-for-scrollbar {
 
 @media (min-width: 1920px) {
   .section.we-are .section-heading {
-    font-size: 300px;
+    font-size: 12vw;
   }
 
-  .we-are h2 {
-    font-size: 100px;
+  .we-are .text .icons{
+    left: 85%;
+    bottom: 0;
   }
-
   .we-are .text .icons .box {
     width: 200px;
     height: 200px;
@@ -11104,6 +11104,7 @@ body.compensate-for-scrollbar {
     width: 270px;
     height: 270px;
   }
+  .we-are .holder{padding: 6vh 0;}
 }
 
 @media print {
