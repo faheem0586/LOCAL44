@@ -455,12 +455,12 @@ span.contact {
 }
 
 .default_avatar_holder {
-  width: 290px;
-  height: 294px;
   display: flex;
   justify-content: center;
   align-items: center;
   background-color: #15234A;
+  position: relative;
+  padding: 50%;
 
 }
 
@@ -470,6 +470,7 @@ span.contact {
   color: #D8D6D6;
   font-size: 100px;
   font-family: 'Poppins';
+  position: absolute;
 }
 
 a.anchor-staff {
