@@ -1,17 +1,19 @@
 uuid: 50cc41e1-92ef-47f9-99e8-9baa273901d9
 langcode: en
 status: true
-dependencies: {  }
+dependencies:
+  module:
+    - focal_point
 _core:
   default_config_hash: Y9NmnZHQq20ASSyTNA6JnwtWrJJiSajOehGDtmUFdM0
 name: medium
 label: 'Medium (220×220)'
 effects:
-  bddf0d06-42f9-4c75-a700-a33cafa25ea0:
-    uuid: bddf0d06-42f9-4c75-a700-a33cafa25ea0
-    id: image_scale
-    weight: 0
+  9c30028c-49f6-4bad-af23-f6e0200cacb8:
+    uuid: 9c30028c-49f6-4bad-af23-f6e0200cacb8
+    id: focal_point_scale_and_crop
+    weight: 3
     data:
       width: 220
       height: 220
-      upscale: false
+      crop_type: focal_point
