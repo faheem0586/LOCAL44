@@ -1,5 +1,5 @@
 local44_misc.user_edit_form:
-  title: 'Edit Profile'
+  title: 'Update Profile'
   weight: -10
   class: Drupal\local44_misc\Plugin\Menu\Local44MiscMenuLink
   menu_name: account
@@ -15,6 +15,18 @@ local44_misc.user_update_profile:
   weight: -10
   class: Drupal\local44_misc\Plugin\Menu\Local44MiscMenuLink
   menu_name: my-quick-links
+
+local44_misc.user_work_history:
+  title: 'Work History'
+  weight: -12
+  class: Drupal\local44_misc\Plugin\Menu\Local44MiscMenuWork
+  menu_name: my-quick-links
+
+local44_misc.user_work_history_account:
+  title: 'Work History'
+  weight: -12
+  class: Drupal\local44_misc\Plugin\Menu\Local44MiscMenuWork
+  menu_name: account
 
 local44_misc.hero_config:
   title: 'Hero Section Settings'
