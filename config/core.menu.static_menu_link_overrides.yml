@@ -54,12 +54,6 @@ definitions:
     parent: ''
     expanded: false
     enabled: true
-  local44_misc__user_work:
-    weight: -48
-    menu_name: account
-    parent: ''
-    expanded: false
-    enabled: true
   local44_misc__user_work_history_account:
     weight: -48
     menu_name: account
