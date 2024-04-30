@@ -544,4 +544,3 @@ function local44_get_node($paragraph_ids)
     ->execute();
   return $node_ids;
 }
-
