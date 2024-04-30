@@ -15,7 +15,7 @@ use Symfony\Component\Validator\Constraint;
  */
 class MemberRequiredFieldsConstraint extends Constraint {
 
-   /**
+  /**
    * Constraint message.
    *
    * @var string

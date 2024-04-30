@@ -5,3 +5,35 @@ local44_payment.pay_bill:
     _title: 'Pay Bill'
   requirements:
     _permission: 'access content'
+
+local44_payment.ajax:
+  path: '/local44-payment/ajax'
+  defaults:
+    _title: 'Ajax'
+    _controller: '\Drupal\local44_payment\Controller\Local44PaymentController'
+  requirements:
+    _permission: 'access content'
+
+local44_payment.card_info:
+  path: '/local44-payment/card_info/{cardNumber}'
+  defaults:
+    _title: 'Ajax'
+    _controller: '\Drupal\local44_payment\Controller\Local44PaymentController::getCardInfoNutrino'
+  requirements:
+    _permission: 'access content'
+
+local44_payment.payment_processors:
+  path: '/admin/config/system/payment-processors'
+  defaults:
+    _title: 'Payment Processors'
+    _form: 'Drupal\local44_payment\Form\PaymentProcessors'
+  requirements:
+    _permission: 'administer site configuration'
+
+local44_payment.payment_settings:
+  path: '/admin/config/system/payment-settings'
+  defaults:
+    _title: 'Payment Settings'
+    _form: 'Drupal\local44_payment\Form\PaymentSettings'
+  requirements:
+    _permission: 'administer site configuration'

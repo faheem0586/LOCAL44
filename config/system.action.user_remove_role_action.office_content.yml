@@ -1,0 +1,14 @@
+uuid: c74f7dc6-843d-4d05-a9e8-4161d6b54df0
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.office_content
+  module:
+    - user
+id: user_remove_role_action.office_content
+label: 'Remove the Office content role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: office_content

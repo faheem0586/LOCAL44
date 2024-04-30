@@ -1,0 +1,23 @@
+uuid: aec87445-a1e1-4712-9f2e-c9e6624df386
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_price
+    - node.type.toolcrib
+id: node.toolcrib.field_price
+field_name: field_price
+entity_type: node
+bundle: toolcrib
+label: Price
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: $
+  suffix: ''
+field_type: integer

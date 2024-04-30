@@ -1,0 +1,29 @@
+uuid: c2a8ea51-4b85-409a-8b21-5c921bfcece1
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_the_desk_from
+    - node.type.the_desk
+    - taxonomy.vocabulary.from_the_desk
+id: node.the_desk.field_the_desk_from
+field_name: field_the_desk_from
+entity_type: node
+bundle: the_desk
+label: From
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      from_the_desk: from_the_desk
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

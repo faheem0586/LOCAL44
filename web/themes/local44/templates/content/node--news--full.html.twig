@@ -1,12 +1,12 @@
 <div class="news-detail-page">
-
+{# {{kint(content)}} #}
   {% if content.field_media_image %}
     {% set media_entity = content.field_media_image.0['#media'] %}
 
     {% set image_url = file_url(media_entity.field_media_image.entity.fileuri) %}
-    <section class="section banner" style="background-image: url('{{hero_image_url}}');">
+    <section class="section banner {% if hero_image_size == '2' %} medium-img{% elseif hero_image_size == '3' %} small-img {% elseif hero_image_size == '1' %}large-img{% endif %}" style="background-image: url('{{hero_image_url}}');">
     {% else %}
-      <section class="section banner">
+      <section class="section banner {% if hero_image_size == '2' %} medium-img{% elseif hero_image_size == '3' %} small-img {% elseif hero_image_size == '1' %}large-img{% endif %}">
       {% endif %}
       <h1 class="section-heading">
         <a href="{{landing_page_url}}">
@@ -26,13 +26,13 @@
         </h2>
         <ul class="social-network">
           <li>
-            <a href="#" class="icon-facebook"></a>
+             <a href="https://facebook.com/sharer/sharer.php?u={{ url('<current>') }}" target="_blank" class="icon-facebook"></a>
           </li>
           <li>
-            <a href="#" class="icon-x"></a>
+             <a href="https://twitter.com/intent/tweet?url={{ url('<current>') }}" target="_blank" class="icon-x"></a>
           </li>
           <li>
-            <a href="#" class="icon-threads"></a>
+            <a href="https://www.threads.net/intent/post?text={{ url('<current>')|render|url_encode }}" target="_blank" class="icon-threads"></a>
           </li>
         </ul>
       </div>
@@ -47,6 +47,20 @@
       <div class="container">
         <div class="container-holder">
           <div class="text">{{ content.body }}</div>
+        {% if content.field_video %}
+            {% set media_entity = content.field_video['#items'].entity %}
+            {% if media_entity %}
+                {% set file_entity = media_entity.field_media_video_file.entity %}
+                {% if file_entity %}
+                    <video controls >
+                        <source src="{{ file_url(file_entity.uri.value) }}" type="{{ file_entity.mimetype }}">
+                        Your browser does not support the video.
+                    </video>
+                {% endif %}
+            {% endif %}
+        {% endif %}
+        <br>
+        <br>
           {% if content.field_pdf_document %}
           <div class="pdf">{{content.field_pdf_document}}</div>
           {% endif %}

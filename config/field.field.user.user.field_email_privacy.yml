@@ -1,0 +1,23 @@
+uuid: 869fd1c8-4787-4306-b239-2861da3a154c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_email_privacy
+  module:
+    - options
+    - user
+id: user.user.field_email_privacy
+field_name: field_email_privacy
+entity_type: user
+bundle: user
+label: Email
+description: ''
+required: true
+translatable: false
+default_value:
+  -
+    value: only_me
+default_value_callback: ''
+settings: {  }
+field_type: list_string

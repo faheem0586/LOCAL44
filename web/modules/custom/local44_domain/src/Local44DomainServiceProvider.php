@@ -1,4 +1,6 @@
-<?php declare(strict_types = 1);
+<?php
+
+declare(strict_types=1);
 
 namespace Drupal\local44_domain;
 
@@ -17,10 +19,10 @@ final class Local44DomainServiceProvider implements ServiceModifierInterface {
    * {@inheritdoc}
    */
   public function alter(ContainerBuilder $container): void {
-      if ($container->hasDefinition('user.auth')) {
-        $container->getDefinition('user.auth')
-          ->setClass(Local44UserAuth::class);
-      }
+    if ($container->hasDefinition('user.auth')) {
+      $container->getDefinition('user.auth')
+        ->setClass(Local44UserAuth::class);
+    }
   }
 
 }

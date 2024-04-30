@@ -68,15 +68,42 @@
  */
 #}
 <div class="img-holder">
-	<div class="img">
-	{{content.field_thumbnail}}
-	</div>
-</div>
-<div class="info">
-	<h2 class="name">{{label}}</h2>
-	<span class="designation">{{content.field_designation}}</span>
-	<span class="email">
-   <a href="mailto:{{ content.field_email|render|striptags|trim }}">{{ content.field_email }}</a>
-	</span>
+  <div class="img">
+    {% if member.field_thumbnail.entity.field_media_image.entity.uri.value  %}
+      <img src="{{ file_url(member.field_thumbnail.entity.field_media_image.entity.uri.value) }}" alt="Craft"/>
+    {% else %}
+      {% set words = content.field_email['#object'].getTitle()|split(' ') %}
+      {% set default_avatar = '' %}
+      {% for word in words %}
+        {% if word|slice(0, 1) matches '/^[A-Za-z]$/' and default_avatar|length < 2 %}
+          {% set default_avatar = default_avatar ~ word|slice(0, 1) %}
+        {% endif %}
+      {% endfor %}
+
+      <div class="default_avatar_holder">
+        <div class="default_avatar">
+          {{default_avatar}}
+        </div>
+      </div>
+
+    {% endif %}
+  </div>
 </div>
 
+<div class="info">
+  <h2 class="name">{{label}}</h2>
+  <span class="designation">{{content.field_designation}}</span>
+  {% if logged_in %}
+    <span class="email">
+      <a href="mailto:{{ content.field_email|render|striptags|trim }}">{{ content.field_email }}</a>
+    </span>
+    {% set phone = content.field_phone_number|render|striptags|spaceless %}
+    {% if phone|length > 0  %}
+    <a href="tel:{{ phone }}" class="contact-number">{{ phone }}</a>
+      {% endif %}
+  {% else %}
+  <a href="/contact">
+    <span class="contact">{{"Contact"|t}}</span></a>
+    <i class="fa fa-lock"></i>
+  {% endif %}
+</div>

@@ -1,9 +1,13 @@
 <?php
+
 namespace Drupal\local44_user_directory\Service;
 
+/**
+ *
+ */
 interface MemberApiInterface {
 
- /**
+  /**
    * Retrieves the API host from the configuration.
    *
    * @return string
@@ -30,7 +34,7 @@ interface MemberApiInterface {
    */
   public function getCrafts();
 
- /**
+  /**
    * Calls the server API.
    *
    * @param string $relativeUrl
@@ -72,35 +76,35 @@ interface MemberApiInterface {
   /**
    * Retrieves information about a specific member.
    *
-   * @param int $memberId
+   * @param int $userId
    *   The ID of the member.
    *
    * @return Member
    *   An object representing the member.
    */
-  public function getMember($memberId);
+  public function getMember($userId);
 
   /**
    * Retrieves the work history of a specific member.
    *
-   * @param int|null $memberId
+   * @param int|null $userId
    *   The ID of the member. Defaults to NULL.
    *
    * @return array|null
    *   An array representing the work history, or NULL if not available.
    */
-  public function getWorkHistory($memberId = NULL);
+  public function getWorkHistory($userId = NULL);
 
   /**
    * Retrieves the balance information of a specific member.
    *
-   * @param int|null $memberId
+   * @param int|null $userId
    *   The ID of the member. Defaults to NULL.
    *
    * @return array|null
    *   An array representing the balance information, or NULL if not available.
    */
-  public function getBalance($memberId = NULL);
+  public function getBalance($userId = NULL);
 
   /**
    * Updates the profile information of a member.
@@ -114,10 +118,60 @@ interface MemberApiInterface {
   public function updateProfile($member);
 
   /**
+   * Updates the resume information of a member.
+   *
+   * @param array $member
+   *   An array containing the member data to be updated.
+   *
+   * @param array $resumeData
+   *   An array containing the member data to be updated.
+   *
+   * @return array
+   *   The API response for the update operation.
+   */
+  public function updateResume($member, $resumeData);
+
+  /**
    * Retrieves the total number of members from the last request.
    *
    * @return int
    *   The total number of members.
    */
   public function getTotal();
+
+  /**
+   * Get the total project types.
+   *
+   * @return array
+   *   The project types.
+   */
+  public function getProjectTypes();
+
+  /**
+   * Get the total payroll companies.
+   *
+   * @return array
+   *   The payroll companies.
+   */
+  public function getPayrollCompanies();
+
+  /**
+   * Updates the work experience of a member.
+   *
+   * @param array $member
+   *   An array containing the member data to be updated.
+   *
+   * @return array
+   *   The API response for the update operation.
+   */
+  public function submitWorkExperience($member);
+
+  /**
+   * Get the list of countries.
+   *
+   * @return array
+   *   The countries list.
+   */
+  public function getCountries();
+
 }

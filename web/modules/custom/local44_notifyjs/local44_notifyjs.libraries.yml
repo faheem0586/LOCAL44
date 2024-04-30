@@ -1,0 +1,5 @@
+# Custom library for general purposes.
+notifyjs:
+  js:
+    https://rawgit.com/notifyjs/notifyjs/master/dist/notify.js: {type: external, minified: true}
+    js/script.js: {}

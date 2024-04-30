@@ -1,0 +1,24 @@
+<h2>From the desk</h2>
+<ul class="from-desk-list">
+ {% for tid, item in items %}
+  <li>
+   <div class="info-holder">
+    <div class="img">
+     <img src="{{ item['#image'] }}" alt="">
+    </div>
+    <div class="info">
+     <h4 class="name">{{ item['#title'] }}</h4>
+     <span class="designation">
+      <span class="from-date">{{ item['#date'] }}</span>
+      <span class="from-tag">{{ item['#from'] }}</span>
+     </span>
+    </div>
+   </div>
+   <p>
+    {{item['#body']|raw}}
+    <a href="{{ path('view.the_desk_list.page_1', {'taxonomy_term': tid})}}" class="read-more">&nbsp;{{"View All"|t}}</a>
+    <a href="{{ item['#url'] }}" class="read-more">{{"Read More"|t}}&nbsp;|</a>
+   </p>
+  </li>
+ {% endfor %}
+</ul>

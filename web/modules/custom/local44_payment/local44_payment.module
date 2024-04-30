@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @file
  * Primary module hooks for Local44 Payment module.
@@ -8,11 +9,36 @@
  * Implements hook_theme().
  */
 function local44_payment_theme($existing, $type, $theme, $path) {
-  return [ 
-   'pay_bill' => [
-    'variables' => [
-     'balance' => NULL,
+  return [
+    'pay_bill' => [
+      'variables' => [
+        'api_url' => NULL,
+        'balance' => NULL,
+        'member' => NULL,
+        'user_id' => NULL,
+        'member_id' => NULL,
+        'standing' => NULL,
+        'union_number' => NULL,
+        'show_payment_form' => TRUE,
+        'error' => NULL,
+        'description' => NULL,
+        'misc_dues' => 0,
+        'prepaid_balance' => 0,
+        'sub_total' => NULL,
+        'deferral_min_payable_amount' => 0,
+        'payment_processors' => NULL,
+        'payment_disclosure' => '',
+        'pending_quarter' => NULL,
+        'is_deferral_accepted' => FALSE,
+        'current_quarter' => 1,
+        'next_dues_1' => NULL,
+        'next_dues_2' => NULL,
+        'next_dues_3' => NULL,
+        'next_dues_4' => NULL,
+        'countries' => NULL,
+        '#payment_processor_config' => [],
+        '#payment_setting_config' => [],
+      ],
     ],
-   ], 
   ];
 }

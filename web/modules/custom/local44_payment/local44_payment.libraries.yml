@@ -1,0 +1,21 @@
+# Third-party library (CDN).
+vue:
+  header: true
+  remote: https://vuejs.org/
+  license:
+    name: MIT
+  js:
+   https://unpkg.com/vue@3.4.21/dist/vue.global.js: {type: external}
+   js/script.js: {}
+  dependencies:
+    - core/drupal
+
+axios:
+  header: true
+  remote: https://axios-http.com/
+  license:
+    name: MIT
+  js:
+    https://unpkg.com/axios/dist/axios.min.js: { type: external }
+  dependencies:
+    - core/drupal

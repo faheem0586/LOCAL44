@@ -1,0 +1,50 @@
+processors:
+  -
+    pos: terminal
+    processor_name: Authorize.net
+    batch_cutoff_time: '  17:50:00'
+    paid_by: credit
+    fee_method: Percentage
+    fee_factor: '0.029'
+  -
+    pos: terminal
+    processor_name: Authorize.net
+    batch_cutoff_time: '  17:50:00'
+    paid_by: debit
+    fee_method: Value
+    fee_factor: '0.75'
+  -
+    pos: virtual
+    processor_name: Authorize.net
+    batch_cutoff_time: '  17:50:00'
+    paid_by: credit
+    fee_method: Percentage
+    fee_factor: '0.028'
+  -
+    pos: virtual
+    processor_name: Authorize.net
+    batch_cutoff_time: '  17:50:00'
+    paid_by: debit
+    fee_method: Value
+    fee_factor: '1.95'
+  -
+    pos: web
+    processor_name: Authorize.net
+    batch_cutoff_time: '  17:50:00'
+    paid_by: credit
+    fee_method: Percentage
+    fee_factor: '2.9'
+  -
+    pos: web
+    processor_name: Authorize.net
+    batch_cutoff_time: '  17:50:00'
+    paid_by: debit
+    fee_method: Value
+    fee_factor: '1.95'
+  -
+    pos: ''
+    processor_name: ''
+    batch_cutoff_time: ''
+    paid_by: ''
+    fee_method: ''
+    fee_factor: ''

@@ -9,9 +9,11 @@ dependencies:
     - field.field.node.craft.field_domain_all_affiliates
     - field.field.node.craft.field_domain_source
     - field.field.node.craft.field_hero_image
+    - field.field.node.craft.field_landing_page
     - node.type.craft
   module:
     - image
+    - link
     - text
     - user
 id: node.craft.default
@@ -44,6 +46,18 @@ content:
         attribute: lazy
     third_party_settings: {  }
     weight: 2
+    region: content
+  field_landing_page:
+    type: link
+    label: above
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 3
     region: content
 hidden:
   field_domain_access: true

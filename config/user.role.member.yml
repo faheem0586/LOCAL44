@@ -1,10 +1,13 @@
 uuid: b529d778-0a4a-4273-b2b8-5ee795f9ab13
 langcode: en
 status: true
-dependencies: {  }
+dependencies:
+  module:
+    - node
 id: member
 label: Member
 weight: 0
 is_admin: null
 permissions:
   - 'access user profiles'
+  - 'view own unpublished content'

@@ -1,0 +1,19 @@
+uuid: fc31454b-a009-4ddd-b2f9-057caccf32c4
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_email
+    - node.type.toolcrib
+id: node.toolcrib.field_email
+field_name: field_email
+entity_type: node
+bundle: toolcrib
+label: Email
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: email

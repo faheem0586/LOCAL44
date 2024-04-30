@@ -3,3 +3,4 @@ _core:
 mode: simple
 ignored_config_entities:
   - 'domain_alias.alias.*'
+  - local44_misc.hero

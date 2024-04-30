@@ -50,7 +50,7 @@ content:
     weight: 104
     region: content
   field_phone_number:
-    type: phone_number_international
+    type: phone_number_local
     label: hidden
     settings:
       as_link: false

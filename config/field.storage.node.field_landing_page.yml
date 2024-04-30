@@ -1,0 +1,19 @@
+uuid: c3e77c46-0d8c-4fca-8c56-c8a7137d1409
+langcode: en
+status: true
+dependencies:
+  module:
+    - link
+    - node
+id: node.field_landing_page
+field_name: field_landing_page
+entity_type: node
+type: link
+settings: {  }
+module: link
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

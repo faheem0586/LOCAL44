@@ -4,13 +4,16 @@ status: true
 dependencies:
   config:
     - field.field.node.staff.body
+    - field.field.node.staff.field_classification
     - field.field.node.staff.field_designation
     - field.field.node.staff.field_domain_access
     - field.field.node.staff.field_domain_all_affiliates
     - field.field.node.staff.field_domain_source
     - field.field.node.staff.field_email
     - field.field.node.staff.field_order
+    - field.field.node.staff.field_organization
     - field.field.node.staff.field_phone_number
+    - field.field.node.staff.field_show_on_landing_page
     - field.field.node.staff.field_thumbnail
     - node.type.staff
   module:
@@ -27,7 +30,15 @@ content:
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 101
+    weight: 1
+    region: content
+  field_classification:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 8
     region: content
   field_designation:
     type: string
@@ -35,14 +46,14 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 102
+    weight: 3
     region: content
   field_email:
     type: basic_string
     label: above
     settings: {  }
     third_party_settings: {  }
-    weight: 104
+    weight: 5
     region: content
   field_order:
     type: number_integer
@@ -51,7 +62,15 @@ content:
       thousand_separator: ''
       prefix_suffix: true
     third_party_settings: {  }
-    weight: 106
+    weight: 7
+    region: content
+  field_organization:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 2
     region: content
   field_phone_number:
     type: phone_number_international
@@ -59,7 +78,17 @@ content:
     settings:
       as_link: false
     third_party_settings: {  }
-    weight: 105
+    weight: 6
+    region: content
+  field_show_on_landing_page:
+    type: boolean
+    label: above
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 9
     region: content
   field_thumbnail:
     type: entity_reference_entity_view
@@ -68,12 +97,12 @@ content:
       view_mode: default
       link: false
     third_party_settings: {  }
-    weight: 103
+    weight: 4
     region: content
   links:
     settings: {  }
     third_party_settings: {  }
-    weight: 100
+    weight: 0
     region: content
 hidden:
   field_domain_access: true

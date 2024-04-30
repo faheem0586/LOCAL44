@@ -1,0 +1,24 @@
+uuid: ec73ab38-499d-45cc-98fe-b009fc4a9203
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - node.type.toolcrib
+  module:
+    - text
+id: node.toolcrib.body
+field_name: body
+entity_type: node
+bundle: toolcrib
+label: Body
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: true
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

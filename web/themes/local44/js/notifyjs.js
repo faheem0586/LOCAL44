@@ -9,7 +9,7 @@
   Drupal.behaviors.local44Notifyjs = {
     attach (context, settings) {
       let messages = settings.local44_notifyjs.messages;
-      $.notify.defaults( {   globalPosition: 'bottom right'} )
+      $.notify.defaults( {   globalPosition: 'top right'} )
       for(let type in messages) {
         switch (type) {
           case 'status':

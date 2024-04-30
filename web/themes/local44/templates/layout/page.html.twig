@@ -69,7 +69,7 @@
    {% if is_general_page %}
     <div class="general-page">
 
-      <section class="section banner">
+      <section class="section banner {% if hero_size == '2' %}medium-img{% elseif hero_size == '3' %}small-img {% elseif hero_size == '1' %}large-img{% endif %}">
         <h1 class="section-heading">
           {{title}}
 
@@ -152,7 +152,7 @@
               </div>
               <div class="col-6 col-lg-3">
                 {% if page.footer_column_3 %}
-                  {{ page.footer_column_3 }}
+                 {{page.footer_column_3}}
                 {% endif %}
               </div>
               <div class="col-6 col-lg-3">

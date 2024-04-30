@@ -69,7 +69,7 @@
 #}
 
 <div class="committees-detail-page">
-	<section class="section banner" style="background-image: url('{{hero_image_url}}');">
+	<section class="section banner {% if hero_image_size == '2' %} medium-img{% elseif hero_image_size == '3' %} small-img {% elseif hero_image_size == '1' %}large-img{% endif %}" style="background-image: url('{{hero_image_url}}');">
 		<h1 class="section-heading">
 			<a href="{{landing_page_url}}">
 				<svg xmlns="http://www.w3.org/2000/svg" width="87" height="87" viewbox="0 0 87 87" fill="none">
@@ -85,7 +85,7 @@
 			<img src="images/img10.png" alt="">
 		</div>
 		<div class="container">
-			<div class="container-holder">
+			<div class="container-holder jurisdictional-pdf">
 				{% if node.field_pdf_document is not empty  %}
 					{{content.field_pdf_document}}
 				{% endif %}
@@ -96,4 +96,3 @@
 		</div>
 	</div>
 </div>
-

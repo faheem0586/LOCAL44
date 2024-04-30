@@ -1,0 +1,21 @@
+uuid: f4db890f-1682-4c4a-9959-ab9445c1d3c1
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_born_date
+    - node.type.memoriam
+  module:
+    - datetime
+id: node.memoriam.field_born_date
+field_name: field_born_date
+entity_type: node
+bundle: memoriam
+label: Born
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

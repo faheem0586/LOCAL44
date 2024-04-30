@@ -1,34 +1,121 @@
-<?php declare(strict_types = 1);
+<?php
+
+declare(strict_types=1);
 
 namespace Drupal\local44_user_directory\Controller;
 
 use Drupal\Core\Controller\ControllerBase;
+use Drupal\Core\Url;
 use Drupal\local44_bundle\Entity\User\Local44User;
+use Drupal\local44_bundle\Local44UserInterface;
+use Symfony\Component\DependencyInjection\ContainerInterface;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 
+/**
+ *
+ */
 class MemberEditController extends ControllerBase {
 
- public function edit($member) {
-  $myInfoForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\EditMyInfoForm', $member);
-//   $securityForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\EditSecurityForm', $member);
-  // $unionCardForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\EditUnionCardForm', $member);
-  // $timeLanguageForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\EditTimeLanguageForm', $member);
-  $resumeForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\EditResumeForm', $member);
-  $workExperienceForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\EditWorkExperienceForm', $member);
-$route_match = \Drupal::routeMatch();
-  $memberEntity = $route_match->getParameter('member')->loadDrupalUser();
-  $securityForm = $this->entityFormBuilder()->getForm($memberEntity,'member_account');
+  protected $currentUser;
+  protected $currentMemberId;
 
+  public function __construct() {
+    $this->currentUser = \Drupal::currentUser();
+    $this->currentMemberId = $this->getCurrentMemberId();
+  }
 
-      return [
-         '#theme' => 'local44_user_directory_member_edit_form',
-         '#my_info_form' => $myInfoForm,
-         '#security_form' => $securityForm,
-         // '#union_card_form' => $unionCardForm,
-         // '#time_language_form' => $timeLanguageForm,
-         '#resume_form' => $resumeForm,
-         '#work_experience_form' => $workExperienceForm,
-         '#member' => $member,
+  /**
+   *
+   */
+  public static function create(ContainerInterface $container) {
+    return new static(
+     $container->get('current_user')
+    );
+  }
+
+  /**
+   * Get the Member Id From current user.
+   */
+  private function getCurrentMemberId(): ?int {
+    if ($this->currentUser->isAuthenticated()) {
+      $local44User = Local44User::load($this->currentUser->id());
+      if ($local44User instanceof Local44UserInterface) {
+        return $local44User->getMemberUid();
+      }
+    }
+    return NULL;
+  }
+
+  /**
+   * Check page access.
+   */
+  public function accessCheck($memberId) {
+    $hasAdminId = $this->currentUser->id() == 1;
+    $hasAdminRole = $this->currentUser->hasRole('administrator');
+    $isCurrentMember = $this->currentMemberId == $memberId;
+    if ($hasAdminId || $hasAdminRole || $isCurrentMember) {
+      return;
+    }
+    throw new AccessDeniedHttpException();
+  }
+
+  /**
+   * Load edit page.
+   */
+  public function edit($member) {
+    // Check page access.
+    $this->accessCheck($member->getUserId());
+    $myInfoForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\EditMyInfoForm', $member);
+    $resumeForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\EditResumeForm', $member);
+    $workExperienceForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\EditWorkExperienceForm', $member);
+    $route_match = \Drupal::routeMatch();
+    $memberEntity = $route_match->getParameter('member')->loadDrupalUser();
+    if ($memberEntity) {
+      $securityForm = $this->entityFormBuilder()->getForm($memberEntity, 'member_account');
+      $privacyForm = $this->entityFormBuilder()->getForm($memberEntity, 'privacy_settings');
+    }
+
+    if ($member) {
+      $privacyForm['#action'] = $this->getPrivacyTabUrl($member);
+
+      $options = [
+        'fragment' => 'security-tab',
       ];
-   }
+
+      if ($member->getUserId()) {
+        $url = Url::fromRoute('local44_user_directory.member_edit',
+        ['member' => $member->getUserId()],
+        $options
+        )->toString();
+        $securityForm['#action'] = $url;
+      }
+    }
+
+    return [
+      '#theme' => 'local44_user_directory_member_edit_form',
+      '#my_info_form' => $myInfoForm,
+      '#security_form' => $securityForm,
+      '#privacy_form' => $privacyForm,
+      '#resume_form' => $resumeForm,
+      '#work_experience_form' => $workExperienceForm,
+      '#member' => $member,
+    ];
+  }
+
+  /**
+   * Get Privacy Tab Url for a member edit page.
+   */
+  public function getPrivacyTabUrl($member) {
+    $privacy_tab_url_options = [
+      'fragment' => 'privacy-tab',
+    ];
+    if ($member->getUserId()) {
+      $privacy_tab_url = Url::fromRoute('local44_user_directory.member_edit',
+        ['member' => $member->getUserId()],
+        $privacy_tab_url_options
+      )->toString();
+      return $privacy_tab_url ?? NULL;
+    }
+  }
 
 }
