@@ -662,3 +662,7 @@ ul.pager__items.js-pager__items {
 .path-search .committees-list h3 a:hover svg path {
   fill: var(--yello-secondary);
 }
+
+.path-search details#edit-advanced {
+  display: none;
+}
