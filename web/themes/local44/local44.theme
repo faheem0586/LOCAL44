@@ -296,6 +296,9 @@ function local44_form_alter(&$form, FormStateInterface $form_state, $form_id)
         $form['field_phone']['widget']['0']['value']['#type'] = 'tel';
       }
       break;
+    case 'search_form':
+        $form['#attributes']['class'][] = 'search-svg-icon';
+      break;
   }
 }
 
