@@ -7,6 +7,7 @@ dependencies:
     - field.field.user.user.field_cell_phone
     - field.field.user.user.field_certification
     - field.field.user.user.field_city
+    - field.field.user.user.field_city_privacy
     - field.field.user.user.field_cover_image
     - field.field.user.user.field_craft
     - field.field.user.user.field_crafts_skills
@@ -38,7 +39,9 @@ dependencies:
     - field.field.user.user.field_union_card_number
     - field.field.user.user.field_upload_resume
     - field.field.user.user.field_website
+    - field.field.user.user.field_website_privacy
     - field.field.user.user.field_work_experience
+    - field.field.user.user.field_work_history_privacy
     - field.field.user.user.field_work_phone
     - field.field.user.user.field_zip
     - field.field.user.user.user_picture
@@ -90,6 +93,13 @@ content:
       link_to_entity: false
     third_party_settings: {  }
     weight: 23
+    region: content
+  field_city_privacy:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 41
     region: content
   field_cover_image:
     type: entity_reference_entity_view
@@ -326,6 +336,13 @@ content:
     third_party_settings: {  }
     weight: 3
     region: content
+  field_website_privacy:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 40
+    region: content
   field_work_experience:
     type: entity_reference_revisions_entity_view
     label: above
@@ -334,6 +351,13 @@ content:
       link: ''
     third_party_settings: {  }
     weight: 10
+    region: content
+  field_work_history_privacy:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 42
     region: content
   field_work_phone:
     type: phone_number_international

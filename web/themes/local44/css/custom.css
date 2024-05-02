@@ -518,13 +518,16 @@ h2.toolcrib-subheading {
   font-size: 80px;
 }
 
-.Scrollable_Wrap ,.current-shows {
- display: none;
-}
-
-.print-body, .print-current-shows {
+.Scrollable_Wrap,
+.current-shows {
   display: none;
 }
+
+.print-body,
+.print-current-shows {
+  display: none;
+}
+
 .local44-user-directory-current-show-filter #edit-search-by,
 .local44-user-directory-future-show-filter #edit-search-by {
   border-color: var(--blue-primary);
@@ -564,3 +567,50 @@ h2.toolcrib-subheading {
   top: 55%;
   transform: translateY(-50%);
 }
+
+.security-form input[type="submit"],
+.privacy-form input[type="submit"],
+.work-experience-form button[type="submit"],
+.information-form button[type="submit"],
+.resume-form button[type="submit"] {
+  margin-left: 120px;
+}
+
+.work-experience-form button[type="submit"],
+.information-form button[type="submit"],
+.resume-form button[type="submit"] {
+  background-color: #EFEFEF !important;
+}
+
+.work-experience-form button[type="submit"]:hover,
+.information-form button[type="submit"]:hover,
+.resume-form button[type="submit"]:hover {
+  background-color: var(--blue-primary) !important;
+}
+
+
+.work-experience-form .please-note {
+  margin-left: 120px;
+}
+
+.information-form .fieldset .col-md-6{
+  padding-top: 20px!important;
+  padding-bottom: 0px!important;
+}
+
+.information-form .fieldset .col-md-6 label{
+  margin-bottom: 0px !important;
+}
+
+.information-form .fieldset .input-holder input{
+  margin-top: 0px !important;
+}
+
+.work-history-item dl{
+  margin-bottom: 0px;
+}
+.work-history-item {
+  margin-bottom: 10px;
+}
+
+/* information-form */

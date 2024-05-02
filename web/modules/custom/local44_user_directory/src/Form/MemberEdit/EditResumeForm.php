@@ -6,6 +6,7 @@ namespace Drupal\local44_user_directory\Form\MemberEdit;
 
 use Drupal\local44_user_directory\Form\MemberEditBaseForm;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\user\Entity\User;
 
 /**
  * Provides a Local44 User Directory My Information form.
@@ -60,7 +61,7 @@ final class EditResumeForm extends MemberEditBaseForm {
     ];
     $form['resume']['resume_update'] = [
       '#type' => 'submit',
-      '#value' => $this->t('Update'),
+      '#value' => $this->t('Save'),
     ];
 
     $this->member = $member;

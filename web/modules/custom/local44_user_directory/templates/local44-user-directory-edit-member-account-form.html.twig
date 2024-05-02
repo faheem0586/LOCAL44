@@ -14,7 +14,7 @@
     <label for="username">{{form.account.name['#title']}}</label>
     <div class="input-holder">
      <input type="text" value="{{ form.account.name['#default_value']}}" readonly>
-     <span class="icon" data-bs-toggle="tooltip" data-bs-title="Field is visible on profile">
+     <span class="icon" data-bs-toggle="tooltip" data-bs-title="Field is not visible on profile">
       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="18" viewbox="0 0 20 18" fill="none">
        <path d="M7.76094 11.3667C7.18594 10.7927 6.83594 10.0127 6.83594 9.13768C6.83594 7.38468 8.24794 5.97168 9.99994 5.97168C10.8669 5.97168 11.6649 6.32268 12.2299 6.89668" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
        <path d="M13.1034 9.69873C12.8714 10.9887 11.8554 12.0067 10.5664 12.2407" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -24,6 +24,7 @@
       </svg>
      </span>
     </div>
+   <span class="please-note">Username is case sensitive</span>
    </div>
 
    <div class="col-md-6">

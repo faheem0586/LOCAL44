@@ -7,7 +7,7 @@
       this.categoryFilter();
       this.changeDirectoryView();
       this.autoSubmit();
-      this.activeTab();
+      // this.activeTab();
       this.sortByButton(context);
     },
 

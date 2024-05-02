@@ -144,7 +144,7 @@ final class EditMyInfoForm extends MemberEditBaseForm {
 
     $form['my_information']['submit'] = [
       '#type' => 'submit',
-      '#value' => $this->t('Update'),
+      '#value' => $this->t('Save'),
     ];
 
     return $form;
