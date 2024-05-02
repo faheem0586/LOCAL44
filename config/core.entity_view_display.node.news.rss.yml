@@ -53,7 +53,7 @@ content:
     type: datetime_default
     label: hidden
     settings:
-      timezone_override: ''
+      timezone_override: America/New_York
       format_type: olivero_medium
     third_party_settings: {  }
     weight: 1

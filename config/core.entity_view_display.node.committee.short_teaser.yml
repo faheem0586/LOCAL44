@@ -5,6 +5,9 @@ dependencies:
   config:
     - core.entity_view_mode.node.short_teaser
     - field.field.node.committee.body
+    - field.field.node.committee.field_domain_access
+    - field.field.node.committee.field_domain_all_affiliates
+    - field.field.node.committee.field_domain_source
     - field.field.node.committee.field_members
     - node.type.committee
   module:
@@ -35,4 +38,7 @@ content:
     third_party_settings: {  }
     weight: 100
     region: content
-hidden: {  }
+hidden:
+  field_domain_access: true
+  field_domain_all_affiliates: true
+  field_domain_source: true

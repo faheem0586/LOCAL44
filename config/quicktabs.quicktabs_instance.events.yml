@@ -1,0 +1,61 @@
+uuid: af4b3bd6-00d5-4204-8aa1-80e36178f00b
+langcode: en
+status: true
+dependencies: {  }
+id: events
+label: Events
+renderer: quick_tabs
+hide_empty_tabs: false
+default_tab: 1
+options:
+  quick_tabs:
+    ajax: false
+    class: ''
+    style: ''
+configuration_data:
+  -
+    title: 'Past Events'
+    weight: 0
+    type: view_content
+    content:
+      block_content:
+        options:
+          bid: 'entity_view:node'
+          block_title: ''
+          display_title: false
+      view_content:
+        options:
+          vid: events
+          display: past_events
+          args: ''
+      node_content:
+        options:
+          nid: ''
+          view_mode: full
+          hide_title: true
+      qtabs_content:
+        options:
+          machine_name: retiree_events
+  -
+    title: 'Future Events'
+    weight: 0
+    type: view_content
+    content:
+      block_content:
+        options:
+          bid: 'entity_view:node'
+          block_title: ''
+          display_title: false
+      view_content:
+        options:
+          vid: events
+          display: future_events
+          args: ''
+      node_content:
+        options:
+          nid: ''
+          view_mode: full
+          hide_title: true
+      qtabs_content:
+        options:
+          machine_name: retiree_events
