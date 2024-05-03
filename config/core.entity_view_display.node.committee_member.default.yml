@@ -6,6 +6,9 @@ dependencies:
     - field.field.node.committee_member.body
     - field.field.node.committee_member.field_craft
     - field.field.node.committee_member.field_designation
+    - field.field.node.committee_member.field_domain_access
+    - field.field.node.committee_member.field_domain_all_affiliates
+    - field.field.node.committee_member.field_domain_source
     - field.field.node.committee_member.field_email
     - field.field.node.committee_member.field_phone_number
     - field.field.node.committee_member.field_thumbnail
@@ -41,6 +44,32 @@ content:
       link_to_entity: false
     third_party_settings: {  }
     weight: 102
+    region: content
+  field_domain_access:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 107
+    region: content
+  field_domain_all_affiliates:
+    type: boolean
+    label: above
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 108
+    region: content
+  field_domain_source:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 109
     region: content
   field_email:
     type: basic_string

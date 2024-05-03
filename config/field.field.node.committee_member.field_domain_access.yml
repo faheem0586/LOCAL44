@@ -1,0 +1,26 @@
+uuid: 82980fb7-35a6-4c80-b8e8-701431c6adcb
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_domain_access
+    - node.type.committee_member
+id: node.committee_member.field_domain_access
+field_name: field_domain_access
+entity_type: node
+bundle: committee_member
+label: 'Domain Access'
+description: 'Select the affiliate domain(s) for this content'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: 'Drupal\domain_access\DomainAccessManager::getDefaultValue'
+settings:
+  handler: 'default:domain'
+  handler_settings:
+    target_bundles: null
+    sort:
+      field: weight
+      direction: ASC
+    auto_create: false
+field_type: entity_reference

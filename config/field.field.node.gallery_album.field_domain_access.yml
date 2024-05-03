@@ -1,0 +1,26 @@
+uuid: dd9a3a46-c980-4437-84f2-d64edca4544c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_domain_access
+    - node.type.gallery_album
+id: node.gallery_album.field_domain_access
+field_name: field_domain_access
+entity_type: node
+bundle: gallery_album
+label: 'Domain Access'
+description: 'Select the affiliate domain(s) for this content'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: 'Drupal\domain_access\DomainAccessManager::getDefaultValue'
+settings:
+  handler: 'default:domain'
+  handler_settings:
+    target_bundles: null
+    sort:
+      field: weight
+      direction: ASC
+    auto_create: false
+field_type: entity_reference

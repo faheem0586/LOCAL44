@@ -43,7 +43,7 @@ content:
     type: datetime_default
     label: hidden
     settings:
-      timezone_override: ''
+      timezone_override: America/New_York
       format_type: medium
     third_party_settings: {  }
     weight: 3

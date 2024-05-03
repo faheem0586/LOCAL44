@@ -393,7 +393,25 @@ display:
           plugin_id: entity_reverse
           required: true
       group_by: true
-      header: {  }
+      use_more: false
+      use_more_always: false
+      use_more_text: 'All News'
+      link_display: custom_url
+      link_url: '#'
+      header:
+        area:
+          id: area
+          table: views
+          field: area
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: text
+          empty: false
+          content:
+            value: '<a class="all-news" > All News</a>'
+            format: full_html
+          tokenize: false
       footer: {  }
       display_extenders: {  }
     cache_metadata:
