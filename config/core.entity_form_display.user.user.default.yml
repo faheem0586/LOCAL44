@@ -7,6 +7,7 @@ dependencies:
     - field.field.user.user.field_cell_phone
     - field.field.user.user.field_certification
     - field.field.user.user.field_city
+    - field.field.user.user.field_city_privacy
     - field.field.user.user.field_cover_image
     - field.field.user.user.field_craft
     - field.field.user.user.field_crafts_skills
@@ -38,13 +39,16 @@ dependencies:
     - field.field.user.user.field_union_card_number
     - field.field.user.user.field_upload_resume
     - field.field.user.user.field_website
+    - field.field.user.user.field_website_privacy
     - field.field.user.user.field_work_experience
+    - field.field.user.user.field_work_history_privacy
     - field.field.user.user.field_work_phone
     - field.field.user.user.field_zip
     - field.field.user.user.user_picture
     - image.style.thumbnail
   module:
     - field_group
+    - file
     - image
     - readonly_field_widget
     - user
@@ -91,6 +95,7 @@ third_party_settings:
         - user_picture
         - field_name
         - account
+        - field_upload_resume
       label: Account
       region: content
       parent_name: group_tabs
@@ -152,6 +157,13 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
+  field_upload_resume:
+    type: file_generic
+    weight: 7
+    region: content
+    settings:
+      progress_indicator: throbber
+    third_party_settings: {  }
   language:
     weight: 37
     region: content
@@ -181,6 +193,7 @@ hidden:
   field_cell_phone: true
   field_certification: true
   field_city: true
+  field_city_privacy: true
   field_cover_image: true
   field_craft: true
   field_crafts_skills: true
@@ -205,9 +218,10 @@ hidden:
   field_thread: true
   field_twitter: true
   field_union_card_number: true
-  field_upload_resume: true
   field_website: true
+  field_website_privacy: true
   field_work_experience: true
+  field_work_history_privacy: true
   field_work_phone: true
   field_zip: true
   path: true

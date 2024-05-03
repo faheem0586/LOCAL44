@@ -15,11 +15,11 @@ settings:
       value: only_me
       label: '🔒Only me'
     -
-      value: everyone
-      label: '🌏︎ Everyone'
-    -
       value: local44_members
       label: '👥 Local 44 Members'
+    -
+      value: everyone
+      label: '🌏︎ Everyone'
   allowed_values_function: ''
 module: options
 locked: false

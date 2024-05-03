@@ -8,6 +8,7 @@ dependencies:
     - field.field.user.user.field_cell_phone
     - field.field.user.user.field_certification
     - field.field.user.user.field_city
+    - field.field.user.user.field_city_privacy
     - field.field.user.user.field_cover_image
     - field.field.user.user.field_craft
     - field.field.user.user.field_crafts_skills
@@ -39,11 +40,14 @@ dependencies:
     - field.field.user.user.field_union_card_number
     - field.field.user.user.field_upload_resume
     - field.field.user.user.field_website
+    - field.field.user.user.field_website_privacy
     - field.field.user.user.field_work_experience
+    - field.field.user.user.field_work_history_privacy
     - field.field.user.user.field_work_phone
     - field.field.user.user.field_zip
     - field.field.user.user.user_picture
   module:
+    - advanced_text_formatter
     - field_group
     - user
 third_party_settings:
@@ -265,7 +269,9 @@ content:
     settings:
       size: 60
       placeholder: ''
-    third_party_settings: {  }
+    third_party_settings:
+      advanced_text_formatter:
+        show_token_tree: 0
   timezone:
     weight: 1
     region: content
@@ -277,6 +283,7 @@ hidden:
   field_cell_phone: true
   field_certification: true
   field_city: true
+  field_city_privacy: true
   field_cover_image: true
   field_craft: true
   field_crafts_skills: true
@@ -306,7 +313,9 @@ hidden:
   field_union_card_number: true
   field_upload_resume: true
   field_website: true
+  field_website_privacy: true
   field_work_experience: true
+  field_work_history_privacy: true
   field_work_phone: true
   field_zip: true
   language: true

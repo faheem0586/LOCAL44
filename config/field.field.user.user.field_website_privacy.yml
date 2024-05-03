@@ -1,0 +1,23 @@
+uuid: e1707a78-ab34-4a11-89d4-be2b3b2cf1b6
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_website_privacy
+  module:
+    - options
+    - user
+id: user.user.field_website_privacy
+field_name: field_website_privacy
+entity_type: user
+bundle: user
+label: Website
+description: ''
+required: true
+translatable: false
+default_value:
+  -
+    value: only_me
+default_value_callback: ''
+settings: {  }
+field_type: list_string

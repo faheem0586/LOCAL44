@@ -7,7 +7,7 @@
       this.categoryFilter();
       this.changeDirectoryView();
       this.autoSubmit();
-      this.activeTab();
+      // this.activeTab();
       this.sortByButton(context);
     },
 
@@ -102,6 +102,12 @@
     },
 
     categoryFilter: function () {
+      // Function to reset category filter
+      function resetCategoryFilter() {
+        // Reset the category filter to show all news
+        $('.js-form-item-field-category-target-id .form-select').val('').trigger('change');
+      }
+
       // When a category link is clicked
       $('.category').on('click', function (e) {
         e.preventDefault(); // Prevent default action
@@ -109,9 +115,17 @@
         var tid = $(this).data('tag-tid'); // Get the data-tag-tid value
 
         $('.js-form-item-field-category-target-id .form-select').val(tid).trigger('change');
+      });
 
+      // Click event handler for "All News" link
+      $('.news-categories .view-header a').on('click', function (e) {
+        e.preventDefault(); // Prevent default action
+
+        // Call the resetCategoryFilter function
+        resetCategoryFilter();
       });
     },
+
 // Craft submit form
     autoSubmit: function(){
       $('.js-craft-submit').on('change', function () {

@@ -86,10 +86,14 @@ content:
       media_types: {  }
     third_party_settings: {  }
   field_tags:
-    type: options_buttons
+    type: entity_reference_autocomplete
     weight: 2
     region: content
-    settings: {  }
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
     third_party_settings: {  }
   field_video:
     type: media_library_widget

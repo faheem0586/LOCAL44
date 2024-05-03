@@ -5,10 +5,17 @@
      <label for="aka">{{form.my_information.aka['#title']}}</label>
      <div class="input-holder">
       {{ form.my_information.aka|without('#title', '#theme_wrappers')}}
-      <span class="icon" data-bs-toggle="tooltip" data-bs-title="Field is visible on profile">
-       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="17" viewbox="0 0 20 17" fill="none">
+      <span class="icon" data-bs-toggle="tooltip" data-bs-title="Field is not visible on profile">
+       {# <svg xmlns="http://www.w3.org/2000/svg" width="20" height="17" viewbox="0 0 20 17" fill="none">
         <path fill-rule="evenodd" clip-rule="evenodd" d="M13.1628 8.05311C13.1628 9.79911 11.7468 11.2141 10.0008 11.2141C8.25484 11.2141 6.83984 9.79911 6.83984 8.05311C6.83984 6.30611 8.25484 4.89111 10.0008 4.89111C11.7468 4.89111 13.1628 6.30611 13.1628 8.05311Z" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
         <path fill-rule="evenodd" clip-rule="evenodd" d="M9.998 15.355C13.806 15.355 17.289 12.617 19.25 8.05298C17.289 3.48898 13.806 0.750977 9.998 0.750977H10.002C6.194 0.750977 2.711 3.48898 0.75 8.05298C2.711 12.617 6.194 15.355 10.002 15.355H9.998Z" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+       </svg> #}
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="18" viewbox="0 0 20 18" fill="none">
+        <path d="M7.76094 11.3667C7.18594 10.7927 6.83594 10.0127 6.83594 9.13768C6.83594 7.38468 8.24794 5.97168 9.99994 5.97168C10.8669 5.97168 11.6649 6.32268 12.2299 6.89668" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M13.1034 9.69873C12.8714 10.9887 11.8554 12.0067 10.5664 12.2407" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M4.655 14.472C3.068 13.226 1.724 11.406 0.75 9.13698C1.734 6.85798 3.087 5.02798 4.684 3.77198C6.271 2.51598 8.102 1.83398 10 1.83398C11.909 1.83398 13.739 2.52598 15.336 3.79098" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M17.4487 5.99072C18.1367 6.90472 18.7417 7.95972 19.2507 9.13672C17.2837 13.6937 13.8077 16.4387 10.0008 16.4387C9.13775 16.4387 8.28675 16.2987 7.46875 16.0257" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M17.8873 1.24951L2.11328 17.0235" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
        </svg>
       </span>
      </div>
@@ -31,7 +38,7 @@
        {{form.my_information.email_opt_in|without('#title', '#theme_wrappers')}}
        <label for="email-opt-in">{{form.my_information.email_opt_in['#title']}}</label>
       </div>
-      <span class="icon" data-bs-toggle="tooltip" data-bs-title="Field is visible on profile">
+      <span class="icon" data-bs-toggle="tooltip" data-bs-title="Field is not visible on profile">
        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="18" viewbox="0 0 20 18" fill="none">
         <path d="M7.76094 11.3667C7.18594 10.7927 6.83594 10.0127 6.83594 9.13768C6.83594 7.38468 8.24794 5.97168 9.99994 5.97168C10.8669 5.97168 11.6649 6.32268 12.2299 6.89668" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
         <path d="M13.1034 9.69873C12.8714 10.9887 11.8554 12.0067 10.5664 12.2407" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -52,20 +59,12 @@
      <label for="address">{{form.my_information.address['#title']}}</label>
      <div class="input-holder">
       {{form.my_information.address|without('#title', '#theme_wrappers')}}
-      <span class="icon" data-bs-toggle="tooltip" data-bs-title="Field is visible on profile">
-       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="17" viewbox="0 0 20 17" fill="none">
+      <span class="icon" data-bs-toggle="tooltip" data-bs-title="Field is not visible on profile">
+       {# <svg xmlns="http://www.w3.org/2000/svg" width="20" height="17" viewbox="0 0 20 17" fill="none">
         <path fill-rule="evenodd" clip-rule="evenodd" d="M13.1628 8.05311C13.1628 9.79911 11.7468 11.2141 10.0008 11.2141C8.25484 11.2141 6.83984 9.79911 6.83984 8.05311C6.83984 6.30611 8.25484 4.89111 10.0008 4.89111C11.7468 4.89111 13.1628 6.30611 13.1628 8.05311Z" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
         <path fill-rule="evenodd" clip-rule="evenodd" d="M9.998 15.355C13.806 15.355 17.289 12.617 19.25 8.05298C17.289 3.48898 13.806 0.750977 9.998 0.750977H10.002C6.194 0.750977 2.711 3.48898 0.75 8.05298C2.711 12.617 6.194 15.355 10.002 15.355H9.998Z" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-       </svg>
-      </span>
-     </div>
-    </div>
-    <div class="col-md-6">
-     <label for="city">{{form.my_information.city['#title']}}</label>
-     <div class="input-holder">
-      {{form.my_information.city|without('#title', '#theme_wrappers')}}
-      <span class="icon" data-bs-toggle="tooltip" data-bs-title="Field is visible on profile">
-       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="18" viewbox="0 0 20 18" fill="none">
+       </svg> #}
+         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="18" viewbox="0 0 20 18" fill="none">
         <path d="M7.76094 11.3667C7.18594 10.7927 6.83594 10.0127 6.83594 9.13768C6.83594 7.38468 8.24794 5.97168 9.99994 5.97168C10.8669 5.97168 11.6649 6.32268 12.2299 6.89668" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
         <path d="M13.1034 9.69873C12.8714 10.9887 11.8554 12.0067 10.5664 12.2407" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
         <path d="M4.655 14.472C3.068 13.226 1.724 11.406 0.75 9.13698C1.734 6.85798 3.087 5.02798 4.684 3.77198C6.271 2.51598 8.102 1.83398 10 1.83398C11.909 1.83398 13.739 2.52598 15.336 3.79098" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -76,10 +75,29 @@
      </div>
     </div>
     <div class="col-md-6">
+     <label for="city">{{form.my_information.city['#title']}}</label>
+     <div class="input-holder">
+      {{form.my_information.city|without('#title', '#theme_wrappers')}}
+      <span class="icon" data-bs-toggle="tooltip" data-bs-title="Field is visible on profile">
+       {# <svg xmlns="http://www.w3.org/2000/svg" width="20" height="18" viewbox="0 0 20 18" fill="none">
+        <path d="M7.76094 11.3667C7.18594 10.7927 6.83594 10.0127 6.83594 9.13768C6.83594 7.38468 8.24794 5.97168 9.99994 5.97168C10.8669 5.97168 11.6649 6.32268 12.2299 6.89668" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M13.1034 9.69873C12.8714 10.9887 11.8554 12.0067 10.5664 12.2407" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M4.655 14.472C3.068 13.226 1.724 11.406 0.75 9.13698C1.734 6.85798 3.087 5.02798 4.684 3.77198C6.271 2.51598 8.102 1.83398 10 1.83398C11.909 1.83398 13.739 2.52598 15.336 3.79098" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M17.4487 5.99072C18.1367 6.90472 18.7417 7.95972 19.2507 9.13672C17.2837 13.6937 13.8077 16.4387 10.0008 16.4387C9.13775 16.4387 8.28675 16.2987 7.46875 16.0257" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M17.8873 1.24951L2.11328 17.0235" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+       </svg> #}
+         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="17" viewbox="0 0 20 17" fill="none">
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M13.1628 8.05311C13.1628 9.79911 11.7468 11.2141 10.0008 11.2141C8.25484 11.2141 6.83984 9.79911 6.83984 8.05311C6.83984 6.30611 8.25484 4.89111 10.0008 4.89111C11.7468 4.89111 13.1628 6.30611 13.1628 8.05311Z" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M9.998 15.355C13.806 15.355 17.289 12.617 19.25 8.05298C17.289 3.48898 13.806 0.750977 9.998 0.750977H10.002C6.194 0.750977 2.711 3.48898 0.75 8.05298C2.711 12.617 6.194 15.355 10.002 15.355H9.998Z" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+       </svg>
+      </span>
+     </div>
+    </div>
+    <div class="col-md-6">
      <label for="state">{{form.my_information.state['#title']}}</label>
      <div class="input-holder">
       {{form.my_information.state|without('#title', '#theme_wrappers')}}
-      <span class="icon" data-bs-toggle="tooltip" data-bs-title="Field is visible on profile">
+      <span class="icon" data-bs-toggle="tooltip" data-bs-title="Field is not visible on profile">
        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="18" viewbox="0 0 20 18" fill="none">
         <path d="M7.76094 11.3667C7.18594 10.7927 6.83594 10.0127 6.83594 9.13768C6.83594 7.38468 8.24794 5.97168 9.99994 5.97168C10.8669 5.97168 11.6649 6.32268 12.2299 6.89668" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
         <path d="M13.1034 9.69873C12.8714 10.9887 11.8554 12.0067 10.5664 12.2407" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -94,7 +112,7 @@
      <label for="zip">{{form.my_information.zip['#title']}}</label>
      <div class="input-holder">
       {{form.my_information.zip|without('#title', '#theme_wrappers')}}
-      <span class="icon" data-bs-toggle="tooltip" data-bs-title="Field is visible on profile">
+      <span class="icon" data-bs-toggle="tooltip" data-bs-title="Field is not visible on profile">
        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="18" viewbox="0 0 20 18" fill="none">
         <path d="M7.76094 11.3667C7.18594 10.7927 6.83594 10.0127 6.83594 9.13768C6.83594 7.38468 8.24794 5.97168 9.99994 5.97168C10.8669 5.97168 11.6649 6.32268 12.2299 6.89668" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
         <path d="M13.1034 9.69873C12.8714 10.9887 11.8554 12.0067 10.5664 12.2407" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -109,7 +127,7 @@
      <label for="home-phone">{{form.my_information.home_phone['#title']}}</label>
      <div class="input-holder">
       {{form.my_information.home_phone|without('#title', '#theme_wrappers')}}
-      <span class="icon" data-bs-toggle="tooltip" data-bs-title="Field is visible on profile">
+      <span class="icon" data-bs-toggle="tooltip" data-bs-title="Field is not visible on profile">
        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="18" viewbox="0 0 20 18" fill="none">
         <path d="M7.76094 11.3667C7.18594 10.7927 6.83594 10.0127 6.83594 9.13768C6.83594 7.38468 8.24794 5.97168 9.99994 5.97168C10.8669 5.97168 11.6649 6.32268 12.2299 6.89668" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
         <path d="M13.1034 9.69873C12.8714 10.9887 11.8554 12.0067 10.5664 12.2407" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -124,20 +142,13 @@
      <label for="work-phone">{{form.my_information.work_phone['#title']}}</label>
      <div class="input-holder">
       {{form.my_information.work_phone|without('#title', '#theme_wrappers')}}
-      <span class="icon" data-bs-toggle="tooltip" data-bs-title="Field is visible on profile">
-       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="17" viewbox="0 0 20 17" fill="none">
+      <span class="icon" data-bs-toggle="tooltip" data-bs-title="Field is not visible on profile">
+       {# <svg xmlns="http://www.w3.org/2000/svg" width="20" height="17" viewbox="0 0 20 17" fill="none">
         <path fill-rule="evenodd" clip-rule="evenodd" d="M13.1628 8.05311C13.1628 9.79911 11.7468 11.2141 10.0008 11.2141C8.25484 11.2141 6.83984 9.79911 6.83984 8.05311C6.83984 6.30611 8.25484 4.89111 10.0008 4.89111C11.7468 4.89111 13.1628 6.30611 13.1628 8.05311Z" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
         <path fill-rule="evenodd" clip-rule="evenodd" d="M9.998 15.355C13.806 15.355 17.289 12.617 19.25 8.05298C17.289 3.48898 13.806 0.750977 9.998 0.750977H10.002C6.194 0.750977 2.711 3.48898 0.75 8.05298C2.711 12.617 6.194 15.355 10.002 15.355H9.998Z" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-       </svg>
-      </span>
-     </div>
-    </div>
-    <div class="col-md-6">
-     <label for="cell-phone">{{form.my_information.cell_phone['#title']}}</label>
-     <div class="input-holder">
-      {{form.my_information.cell_phone|without('#title', '#theme_wrappers')}}
-      <span class="icon" data-bs-toggle="tooltip" data-bs-title="Field is visible on profile">
-       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="18" viewbox="0 0 20 18" fill="none">
+       </svg> #}
+
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="18" viewbox="0 0 20 18" fill="none">
         <path d="M7.76094 11.3667C7.18594 10.7927 6.83594 10.0127 6.83594 9.13768C6.83594 7.38468 8.24794 5.97168 9.99994 5.97168C10.8669 5.97168 11.6649 6.32268 12.2299 6.89668" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
         <path d="M13.1034 9.69873C12.8714 10.9887 11.8554 12.0067 10.5664 12.2407" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
         <path d="M4.655 14.472C3.068 13.226 1.724 11.406 0.75 9.13698C1.734 6.85798 3.087 5.02798 4.684 3.77198C6.271 2.51598 8.102 1.83398 10 1.83398C11.909 1.83398 13.739 2.52598 15.336 3.79098" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -148,10 +159,30 @@
      </div>
     </div>
     <div class="col-md-6">
+     <label for="cell-phone">{{form.my_information.cell_phone['#title']}}</label>
+     <div class="input-holder">
+      {{form.my_information.cell_phone|without('#title', '#theme_wrappers')}}
+      <span class="icon" data-bs-toggle="tooltip" data-bs-title="Field is not visible on profile">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="17" viewbox="0 0 20 17" fill="none">
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M13.1628 8.05311C13.1628 9.79911 11.7468 11.2141 10.0008 11.2141C8.25484 11.2141 6.83984 9.79911 6.83984 8.05311C6.83984 6.30611 8.25484 4.89111 10.0008 4.89111C11.7468 4.89111 13.1628 6.30611 13.1628 8.05311Z" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M9.998 15.355C13.806 15.355 17.289 12.617 19.25 8.05298C17.289 3.48898 13.806 0.750977 9.998 0.750977H10.002C6.194 0.750977 2.711 3.48898 0.75 8.05298C2.711 12.617 6.194 15.355 10.002 15.355H9.998Z" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+       </svg>
+       
+       {# <svg xmlns="http://www.w3.org/2000/svg" width="20" height="18" viewbox="0 0 20 18" fill="none">
+        <path d="M7.76094 11.3667C7.18594 10.7927 6.83594 10.0127 6.83594 9.13768C6.83594 7.38468 8.24794 5.97168 9.99994 5.97168C10.8669 5.97168 11.6649 6.32268 12.2299 6.89668" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M13.1034 9.69873C12.8714 10.9887 11.8554 12.0067 10.5664 12.2407" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M4.655 14.472C3.068 13.226 1.724 11.406 0.75 9.13698C1.734 6.85798 3.087 5.02798 4.684 3.77198C6.271 2.51598 8.102 1.83398 10 1.83398C11.909 1.83398 13.739 2.52598 15.336 3.79098" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M17.4487 5.99072C18.1367 6.90472 18.7417 7.95972 19.2507 9.13672C17.2837 13.6937 13.8077 16.4387 10.0008 16.4387C9.13775 16.4387 8.28675 16.2987 7.46875 16.0257" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M17.8873 1.24951L2.11328 17.0235" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+       </svg> #}
+      </span>
+     </div>
+    </div>
+    <div class="col-md-6">
      <label for="emergency-phone">{{form.my_information.emergency_phone['#title']}}</label>
      <div class="input-holder">
       {{form.my_information.emergency_phone|without('#title', '#theme_wrappers')}}
-      <span class="icon" data-bs-toggle="tooltip" data-bs-title="Field is visible on profile">
+      <span class="icon" data-bs-toggle="tooltip" data-bs-title="Field is not visible on profile">
        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="18" viewbox="0 0 20 18" fill="none">
         <path d="M7.76094 11.3667C7.18594 10.7927 6.83594 10.0127 6.83594 9.13768C6.83594 7.38468 8.24794 5.97168 9.99994 5.97168C10.8669 5.97168 11.6649 6.32268 12.2299 6.89668" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
         <path d="M13.1034 9.69873C12.8714 10.9887 11.8554 12.0067 10.5664 12.2407" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -166,10 +197,17 @@
      <label for="other-phone">{{form.my_information.other_phone['#title']}}</label>
      <div class="input-holder">
       {{form.my_information.other_phone|without('#title', '#theme_wrappers')}}
-      <span class="icon" data-bs-toggle="tooltip" data-bs-title="Field is visible on profile">
-       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="17" viewbox="0 0 20 17" fill="none">
+      <span class="icon" data-bs-toggle="tooltip" data-bs-title="Field is not visible on profile">
+       {# <svg xmlns="http://www.w3.org/2000/svg" width="20" height="17" viewbox="0 0 20 17" fill="none">
         <path fill-rule="evenodd" clip-rule="evenodd" d="M13.1628 8.05311C13.1628 9.79911 11.7468 11.2141 10.0008 11.2141C8.25484 11.2141 6.83984 9.79911 6.83984 8.05311C6.83984 6.30611 8.25484 4.89111 10.0008 4.89111C11.7468 4.89111 13.1628 6.30611 13.1628 8.05311Z" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
         <path fill-rule="evenodd" clip-rule="evenodd" d="M9.998 15.355C13.806 15.355 17.289 12.617 19.25 8.05298C17.289 3.48898 13.806 0.750977 9.998 0.750977H10.002C6.194 0.750977 2.711 3.48898 0.75 8.05298C2.711 12.617 6.194 15.355 10.002 15.355H9.998Z" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+       </svg> #}
+         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="18" viewbox="0 0 20 18" fill="none">
+        <path d="M7.76094 11.3667C7.18594 10.7927 6.83594 10.0127 6.83594 9.13768C6.83594 7.38468 8.24794 5.97168 9.99994 5.97168C10.8669 5.97168 11.6649 6.32268 12.2299 6.89668" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M13.1034 9.69873C12.8714 10.9887 11.8554 12.0067 10.5664 12.2407" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M4.655 14.472C3.068 13.226 1.724 11.406 0.75 9.13698C1.734 6.85798 3.087 5.02798 4.684 3.77198C6.271 2.51598 8.102 1.83398 10 1.83398C11.909 1.83398 13.739 2.52598 15.336 3.79098" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M17.4487 5.99072C18.1367 6.90472 18.7417 7.95972 19.2507 9.13672C17.2837 13.6937 13.8077 16.4387 10.0008 16.4387C9.13775 16.4387 8.28675 16.2987 7.46875 16.0257" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M17.8873 1.24951L2.11328 17.0235" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
        </svg>
       </span>
      </div>
@@ -178,7 +216,7 @@
      <label for="fax">{{form.my_information.fax['#title']}}</label>
      <div class="input-holder">
       {{form.my_information.fax|without('#title', '#theme_wrappers')}}
-      <span class="icon" data-bs-toggle="tooltip" data-bs-title="Field is visible on profile">
+      <span class="icon" data-bs-toggle="tooltip" data-bs-title="Field is not visible on profile">
        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="18" viewbox="0 0 20 18" fill="none">
         <path d="M7.76094 11.3667C7.18594 10.7927 6.83594 10.0127 6.83594 9.13768C6.83594 7.38468 8.24794 5.97168 9.99994 5.97168C10.8669 5.97168 11.6649 6.32268 12.2299 6.89668" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
         <path d="M13.1034 9.69873C12.8714 10.9887 11.8554 12.0067 10.5664 12.2407" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -193,7 +231,7 @@
      <label for="pager">{{form.my_information.pager['#title']}}</label>
      <div class="input-holder">
       {{form.my_information.pager|without('#title', '#theme_wrappers')}}
-      <span class="icon" data-bs-toggle="tooltip" data-bs-title="Field is visible on profile">
+      <span class="icon" data-bs-toggle="tooltip" data-bs-title="Field is not visible on profile">
        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="18" viewbox="0 0 20 18" fill="none">
         <path d="M7.76094 11.3667C7.18594 10.7927 6.83594 10.0127 6.83594 9.13768C6.83594 7.38468 8.24794 5.97168 9.99994 5.97168C10.8669 5.97168 11.6649 6.32268 12.2299 6.89668" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
         <path d="M13.1034 9.69873C12.8714 10.9887 11.8554 12.0067 10.5664 12.2407" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -209,19 +247,23 @@
      <div class="input-holder">
       {{form.my_information.website|without('#title', '#theme_wrappers')}}
       <span class="icon" data-bs-toggle="tooltip" data-bs-title="Field is visible on profile">
-       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="18" viewbox="0 0 20 18" fill="none">
+       {# <svg xmlns="http://www.w3.org/2000/svg" width="20" height="18" viewbox="0 0 20 18" fill="none">
         <path d="M7.76094 11.3667C7.18594 10.7927 6.83594 10.0127 6.83594 9.13768C6.83594 7.38468 8.24794 5.97168 9.99994 5.97168C10.8669 5.97168 11.6649 6.32268 12.2299 6.89668" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
         <path d="M13.1034 9.69873C12.8714 10.9887 11.8554 12.0067 10.5664 12.2407" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
         <path d="M4.655 14.472C3.068 13.226 1.724 11.406 0.75 9.13698C1.734 6.85798 3.087 5.02798 4.684 3.77198C6.271 2.51598 8.102 1.83398 10 1.83398C11.909 1.83398 13.739 2.52598 15.336 3.79098" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
         <path d="M17.4487 5.99072C18.1367 6.90472 18.7417 7.95972 19.2507 9.13672C17.2837 13.6937 13.8077 16.4387 10.0008 16.4387C9.13775 16.4387 8.28675 16.2987 7.46875 16.0257" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
         <path d="M17.8873 1.24951L2.11328 17.0235" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+       </svg> #}
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="17" viewbox="0 0 20 17" fill="none">
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M13.1628 8.05311C13.1628 9.79911 11.7468 11.2141 10.0008 11.2141C8.25484 11.2141 6.83984 9.79911 6.83984 8.05311C6.83984 6.30611 8.25484 4.89111 10.0008 4.89111C11.7468 4.89111 13.1628 6.30611 13.1628 8.05311Z" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M9.998 15.355C13.806 15.355 17.289 12.617 19.25 8.05298C17.289 3.48898 13.806 0.750977 9.998 0.750977H10.002C6.194 0.750977 2.711 3.48898 0.75 8.05298C2.711 12.617 6.194 15.355 10.002 15.355H9.998Z" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
        </svg>
       </span>
      </div>
     </div>
    </div>
   </div>
-  <div class="text-end">
+  <div class="text-start">
    <button class="button" type="submit">{{form.my_information.submit['#value']}}</button>
   </div>
  </div>

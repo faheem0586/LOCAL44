@@ -4,6 +4,9 @@ status: true
 dependencies:
   config:
     - field.field.node.committee.body
+    - field.field.node.committee.field_domain_access
+    - field.field.node.committee.field_domain_all_affiliates
+    - field.field.node.committee.field_domain_source
     - field.field.node.committee.field_members
     - node.type.committee
   module:
@@ -20,6 +23,32 @@ content:
     settings: {  }
     third_party_settings: {  }
     weight: 101
+    region: content
+  field_domain_access:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 103
+    region: content
+  field_domain_all_affiliates:
+    type: boolean
+    label: above
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 104
+    region: content
+  field_domain_source:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 105
     region: content
   field_members:
     type: entity_reference_entity_view
