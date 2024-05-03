@@ -5510,7 +5510,7 @@ const tooltipList = [...tooltipTriggerList].map(
   (tooltipTriggerEl) => new bootstrap.Tooltip(tooltipTriggerEl)
 );
 
-let dropdowns = document.querySelectorAll('.dropdown-toggle')
+let dropdowns = document.querySelectorAll('.inner-dropdown-menu > .dropdown-toggle')
 dropdowns.forEach((dd)=>{
   dd.addEventListener('mouseover', function (e) {
     var el = this.nextElementSibling
