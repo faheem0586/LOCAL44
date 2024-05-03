@@ -1,0 +1,23 @@
+uuid: 6dee89c4-cc3e-4a83-a637-75007ec13014
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_membership_type
+    - node.type.event
+  module:
+    - options
+id: node.event.field_membership_type
+field_name: field_membership_type
+entity_type: node
+bundle: event
+label: 'Membership Type'
+description: ''
+required: true
+translatable: false
+default_value:
+  -
+    value: '2'
+default_value_callback: ''
+settings: {  }
+field_type: list_string

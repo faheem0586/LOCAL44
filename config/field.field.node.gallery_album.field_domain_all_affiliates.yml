@@ -1,0 +1,21 @@
+uuid: 6107e4d0-e07a-460b-af4e-665513884323
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_domain_all_affiliates
+    - node.type.gallery_album
+id: node.gallery_album.field_domain_all_affiliates
+field_name: field_domain_all_affiliates
+entity_type: node
+bundle: gallery_album
+label: 'Send to all affiliates'
+description: 'Make this content available on all domains.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

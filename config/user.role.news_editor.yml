@@ -9,7 +9,6 @@ dependencies:
     - node.type.news
     - node.type.reel
   module:
-    - content_access
     - filter
     - media
     - node
@@ -44,8 +43,6 @@ permissions:
   - 'edit own image media'
   - 'edit own news content'
   - 'edit own reel content'
-  - 'grant content access'
-  - 'grant own content access'
   - 'revert all revisions'
   - 'revert news revisions'
   - 'revert reel revisions'

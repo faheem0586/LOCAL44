@@ -70,6 +70,7 @@
         "drupal/pathauto": "^1.12",
         "drupal/pdf": "^1.2",
         "drupal/phone_number": "^2.0@alpha",
+        "drupal/quicktabs": "^3.0@alpha",
         "drupal/readonly_field_widget": "^1.5",
         "drupal/redirect_after_login": "^3.0",
         "drupal/require_login": "^3.0",
@@ -165,4 +166,5 @@
         "phpcs": "phpcs",
         "phpcbf": "phpcbf"
     }
+
 }
