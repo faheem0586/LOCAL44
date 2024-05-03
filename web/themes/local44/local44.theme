@@ -218,6 +218,25 @@ function local44_theme($existing, $type, $theme, $path)
 function local44_form_alter(&$form, FormStateInterface $form_state, $form_id)
 {
   switch ($form_id) {
+    case 'user_privacy_settings_form':
+      $fields = [
+        'field_email_privacy',
+        'field_mobile_privacy',
+        'field_profile_picture_privacy',
+        'field_website_privacy',
+        'field_city_privacy',
+        'field_work_history_privacy',
+      ];
+
+      $default_value = 'only_me';
+
+      foreach ($fields as $field) {
+        if (empty($form[$field]['widget']['#default_value'])) {
+          $form[$field]['widget']['#default_value'] = $default_value;
+        }
+      }
+      break;
+
     case 'user_login_form':
       $form['#theme'] = 'local44_user_login_form';
       $form['actions']['submit']['#value'] = t('LOGIN');
@@ -483,6 +502,9 @@ function local44_preprocess_local44_user_member_view(&$variables)
     $variables['email_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_email_privacy')->value);
     $variables['mobile_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_mobile_privacy')->value);
     $variables['profile_picture_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_profile_picture_privacy')->value);
+    $variables['website_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_website_privacy')->value);
+    $variables['city_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_city_privacy')->value);
+    $variables['work_history_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_work_history_privacy')->value);
   }
 }
 

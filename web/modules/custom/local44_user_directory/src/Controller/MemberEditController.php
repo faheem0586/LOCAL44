@@ -75,6 +75,9 @@ class MemberEditController extends ControllerBase {
       $privacyForm = $this->entityFormBuilder()->getForm($memberEntity, 'privacy_settings');
     }
 
+    $securityForm["account"]["pass"]["pass1"]["#title"] = "New Password";
+    $securityForm["account"]["pass"]["pass2"]["#title"] = "Confirm New Password";
+
     if ($member) {
       $privacyForm['#action'] = $this->getPrivacyTabUrl($member);
 

@@ -17,6 +17,7 @@ class Member implements MemberInterface {
   protected $last_name;
   protected $avatar;
   protected $resume;
+  protected $resumeFile;
   protected $craft;
   protected $cell_phone;
   protected $website;
@@ -147,8 +148,7 @@ class Member implements MemberInterface {
   /**
    * @return mixed
    */
-  public function getMiddleName()
-  {
+  public function getMiddleName() {
     return $this->middle_name;
   }
 
@@ -264,7 +264,6 @@ class Member implements MemberInterface {
     return $this->projects;
   }
 
-
   /**
    * Setter methods for each property.
    */
@@ -305,6 +304,20 @@ class Member implements MemberInterface {
    */
   public function setFirstName($first_name) {
     $this->first_name = $first_name;
+  }
+
+  /**
+   * Get Resume File.
+   */
+  public function getResumeFile() {
+    $user = $this->loadDrupalUser();
+    if ($user) {
+      if ($file_uri = $user->getResumeUrl()) {
+        $url = \Drupal::service('file_url_generator')->generate($file_uri);
+        return $url->toString();
+      }
+    }
+    return NULL;
   }
 
   /**
@@ -352,8 +365,7 @@ class Member implements MemberInterface {
   /**
    * @param mixed $middle_name
    */
-  public function setMiddleName($middle_name): void
-  {
+  public function setMiddleName($middle_name): void {
     $this->middle_name = $middle_name;
   }
 
@@ -465,96 +477,84 @@ class Member implements MemberInterface {
   /**
    * @return mixed
    */
-  public function getPrincipalCraftId()
-  {
+  public function getPrincipalCraftId() {
     return $this->principal_craft_id;
   }
 
   /**
    * @param mixed $principal_craft_id
    */
-  public function setPrincipalCraftId($principal_craft_id): void
-  {
+  public function setPrincipalCraftId($principal_craft_id): void {
     $this->principal_craft_id = $principal_craft_id;
   }
 
   /**
    * @return mixed
    */
-  public function getPercapitaBillingFlag()
-  {
+  public function getPercapitaBillingFlag() {
     return $this->percapita_billing_flag;
   }
 
   /**
    * @param mixed $percapita_billing_flag
    */
-  public function setPercapitaBillingFlag($percapita_billing_flag): void
-  {
+  public function setPercapitaBillingFlag($percapita_billing_flag): void {
     $this->percapita_billing_flag = $percapita_billing_flag;
   }
 
   /**
    * @return mixed
    */
-  public function getDeferralDuesOffered()
-  {
+  public function getDeferralDuesOffered() {
     return $this->deferral_dues_offered;
   }
 
   /**
    * @param mixed $deferral_dues_offered
    */
-  public function setDeferralDuesOffered($deferral_dues_offered): void
-  {
+  public function setDeferralDuesOffered($deferral_dues_offered): void {
     $this->deferral_dues_offered = $deferral_dues_offered;
   }
 
   /**
    * @return mixed
    */
-  public function getDeferralDuesOptin()
-  {
+  public function getDeferralDuesOptin() {
     return $this->deferral_dues_optin;
   }
 
   /**
    * @param mixed $deferral_dues_optin
    */
-  public function setDeferralDuesOptin($deferral_dues_optin): void
-  {
+  public function setDeferralDuesOptin($deferral_dues_optin): void {
     $this->deferral_dues_optin = $deferral_dues_optin;
   }
 
   /**
    * @return mixed
    */
-  public function getDeferralOptinSource()
-  {
+  public function getDeferralOptinSource() {
     return $this->deferral_optin_source;
   }
 
   /**
    * @param mixed $deferral_optin_source
    */
-  public function setDeferralOptinSource($deferral_optin_source): void
-  {
+  public function setDeferralOptinSource($deferral_optin_source): void {
     $this->deferral_optin_source = $deferral_optin_source;
   }
 
   /**
    * @return mixed
    */
-  public function getDeferralNotInterested()
-  {
+  public function getDeferralNotInterested() {
     return $this->deferral_not_interested;
   }
 
   /**
    * @param mixed $deferral_not_interested
    */
-  public function setDeferralNotInterested($deferral_not_interested): void
-  {
+  public function setDeferralNotInterested($deferral_not_interested): void {
     $this->deferral_not_interested = $deferral_not_interested;
   }
 

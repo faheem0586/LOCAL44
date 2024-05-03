@@ -44,7 +44,7 @@
 
             </li>
           {% endif %}
-            {% if member.city %}
+           {% if member.city and city_privacy %}
             <li>
               <a href="#">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none">
@@ -54,7 +54,7 @@
 
             </li>
           {% endif %}
-          {% if member.website %}
+          {% if member.website and website_privacy %}
             <li>
 <a href="#">{{ member.website }}</a>
 
@@ -64,10 +64,10 @@
         </div>
       </div>
       <div class="info-right">
-      {% if member.resume %}
+      {% if member.getResumeFile() %}
         <ul class="profile-list">
           <li>
-            <a href="#">PDF Resume</a>
+            <a href="{{member.getResumeFile()}}">PDF Resume</a>
           </li>
         </ul>
       {% endif %}
@@ -95,10 +95,11 @@
 {% if logged_in %}
 
 
+ {% if work_history_privacy %}
   <ul class="profile-info-list">
 
   <li>
-    <h2>Work Experience</h2>
+    <h2>Work History</h2>
 
     {% for item in member.projects %}
       {% if item.member_project_id %}
@@ -134,7 +135,7 @@
             <dl>
 {% if item.start_date %}
 {% set startDate = item.start_date %}
-{% set formattedStartDate = startDate|date('m-d-y') %}
+{% set formattedStartDate = startDate|date('m-d-Y') %}
 
 <dt>Start:</dt>
 <dd>{{ formattedStartDate }}
@@ -144,7 +145,7 @@
 
 {% if item.end_date %}
 {% set endDate = item.end_date %}
-{% set formattedEndDate = endDate|date('m-d-y') %}
+{% set formattedEndDate = endDate|date('m-d-Y') %}
 
 <dt>End:</dt>
 <dd>{{formattedEndDate}}</dd>
@@ -158,6 +159,7 @@
     {% endfor %}
   </li>
   </ul>
+    {% endif %}
    {% endif %}
   {% endif %}
 

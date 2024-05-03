@@ -18,6 +18,7 @@ interface Local44UserInterface {
   const FIELD_MEMBERSHIP_STATUS = 'field_membership_status';
   const FIELD_MEMBER_UID = 'field_member_id';
   const USER_PICTURE = 'user_picture';
+  const FIELD_RESUME = 'field_upload_resume';
 
   // Roles.
   const ROLE_MEMBER = 'member';
@@ -72,5 +73,31 @@ interface Local44UserInterface {
    * @return string|null
    */
   public function getUserPicture(): ?string;
+
+  /**
+   * Set the file id for resume.
+   *
+   * @param int $fid
+   *   The file fid.
+   *
+   * @return self
+   *   The self.
+   */
+  public function setResume($fid): self;
+
+  /**
+   * Get the Resume File URL.
+   *
+   * @return string|null
+   *   The Resume File URL.
+   */
+  public function getResumeUrl(): ?string;
+
+  /**
+   * Check if the user has Resume.
+   *
+   * @return bool
+   */
+  public function hasResume(): bool;
 
 }
