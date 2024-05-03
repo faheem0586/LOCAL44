@@ -48,6 +48,7 @@ dependencies:
     - image.style.thumbnail
   module:
     - field_group
+    - file
     - image
     - readonly_field_widget
     - user
@@ -94,6 +95,7 @@ third_party_settings:
         - user_picture
         - field_name
         - account
+        - field_upload_resume
       label: Account
       region: content
       parent_name: group_tabs
@@ -155,6 +157,13 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
+  field_upload_resume:
+    type: file_generic
+    weight: 7
+    region: content
+    settings:
+      progress_indicator: throbber
+    third_party_settings: {  }
   language:
     weight: 37
     region: content
@@ -209,7 +218,6 @@ hidden:
   field_thread: true
   field_twitter: true
   field_union_card_number: true
-  field_upload_resume: true
   field_website: true
   field_website_privacy: true
   field_work_experience: true

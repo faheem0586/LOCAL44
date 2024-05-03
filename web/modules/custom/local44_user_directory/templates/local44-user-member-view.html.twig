@@ -64,10 +64,10 @@
         </div>
       </div>
       <div class="info-right">
-      {% if member.resume %}
+      {% if member.getResumeFile() %}
         <ul class="profile-list">
           <li>
-            <a href="#">PDF Resume</a>
+            <a href="{{member.getResumeFile()}}">PDF Resume</a>
           </li>
         </ul>
       {% endif %}
