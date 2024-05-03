@@ -12,6 +12,7 @@ dependencies:
     - field.field.node.staff.field_domain_source
     - field.field.node.staff.field_email
     - field.field.node.staff.field_order
+    - field.field.node.staff.field_organization
     - field.field.node.staff.field_phone_number
     - field.field.node.staff.field_show_on_landing_page
     - field.field.node.staff.field_thumbnail
@@ -54,5 +55,6 @@ hidden:
   field_domain_source: true
   field_email: true
   field_order: true
+  field_organization: true
   field_show_on_landing_page: true
   field_thumbnail: true
