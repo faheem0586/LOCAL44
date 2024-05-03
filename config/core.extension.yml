@@ -21,7 +21,6 @@ module:
   config: 0
   config_ignore: 0
   contact: 0
-  content_access: 0
   contextual: 0
   crop: 0
   ctools: 0
@@ -35,6 +34,7 @@ module:
   domain_alias: 0
   domain_config: 0
   domain_config_ui: 0
+  domain_content: 0
   domain_source: 0
   dynamic_page_cache: 0
   editor: 0
@@ -99,6 +99,7 @@ module:
   pdf: 0
   phone_number: 0
   phpass: 0
+  quicktabs: 0
   readonly_field_widget: 0
   redirect_after_login: 0
   require_login: 0

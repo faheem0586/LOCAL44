@@ -35,4 +35,6 @@ settings:
       'views_block:news-block_1': 'views_block:news-block_1'
       'views_block:photo_albums-block_photo_albums': 'views_block:photo_albums-block_photo_albums'
       'views_block:staff-block_1': 'views_block:staff-block_1'
+      'quicktabs_block:events': 'quicktabs_block:events'
+      'quicktabs_block:retiree_events': 'quicktabs_block:retiree_events'
 field_type: block_field

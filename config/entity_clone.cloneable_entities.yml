@@ -54,3 +54,4 @@ cloneable_entities:
   - migration
   - rest_resource_config
   - file_resup
+  - quicktabs_instance
