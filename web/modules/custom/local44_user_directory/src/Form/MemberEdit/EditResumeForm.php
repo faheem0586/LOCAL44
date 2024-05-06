@@ -32,8 +32,10 @@ final class EditResumeForm extends MemberEditBaseForm {
    */
   public function buildForm(array $form, FormStateInterface $form_state, $member = NULL): array {
     $member_user = $member->loadDrupalUser();
-    $resume_id = $member_user->getResume();
-    $file = File::load($resume_id->id());
+    $resume = $member_user->getResume();
+    if ($resume) {
+      $file = File::load($resume->id());
+    }
 
     // Set the theme template.
     $form['#theme'] = 'local44_user_directory_member_edit_resume_form';
