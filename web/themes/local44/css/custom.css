@@ -675,11 +675,11 @@ ul.pager__items.js-pager__items {
   color: #333; /* Adjust the color of the links */
   padding: 5px 10px; /* Adjust the padding inside each link */
   border: 1px solid #ccc; /* Add a border around each link */
-  border-radius: 5px; /* Add some rounded corners to the links */
+  /* border-radius: 5px; Add some rounded corners to the links */
 }
 
 .pager__item a:hover {
-  background-color: #f0f0f0; /* Change the background color on hover */
+  /*background-color: #0a0a0a;  Change the background color on hover */
 }
 
 .path-search .general-page {
