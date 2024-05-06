@@ -659,6 +659,11 @@ color: #e8ad0b;
   color: #e8ad0b;
 }
 
+.item-list>ul>li.active>a{
+background-color: var(--blue-primary);
+  color: #e8ad0b;
+}
+
 ul.pager__items.js-pager__items {
   display: flex;
   list-style-type: none;
