@@ -107,8 +107,8 @@ function initFancybox() {
   "function" == typeof define && define.amd
     ? define(["jquery"], i)
     : "undefined" != typeof exports
-    ? (module.exports = i(require("jquery")))
-    : i(jQuery);
+      ? (module.exports = i(require("jquery")))
+      : i(jQuery);
 })(function (i) {
   "use strict";
   var e = window.Slick || {};
@@ -229,7 +229,7 @@ function initFancybox() {
           ? ((n.hidden = "mozHidden"),
             (n.visibilityChange = "mozvisibilitychange"))
           : "undefined" != typeof document.webkitHidden &&
-            ((n.hidden = "webkitHidden"),
+          ((n.hidden = "webkitHidden"),
             (n.visibilityChange = "webkitvisibilitychange")),
         (n.autoPlay = i.proxy(n.autoPlay, n)),
         (n.autoPlayClear = i.proxy(n.autoPlayClear, n)),
@@ -267,11 +267,11 @@ function initFancybox() {
             ? 0 === t && 0 === s.$slides.length
               ? i(e).appendTo(s.$slideTrack)
               : o
-              ? i(e).insertBefore(s.$slides.eq(t))
-              : i(e).insertAfter(s.$slides.eq(t))
+                ? i(e).insertBefore(s.$slides.eq(t))
+                : i(e).insertAfter(s.$slides.eq(t))
             : o === !0
-            ? i(e).prependTo(s.$slideTrack)
-            : i(e).appendTo(s.$slideTrack),
+              ? i(e).prependTo(s.$slideTrack)
+              : i(e).appendTo(s.$slideTrack),
           (s.$slides = s.$slideTrack.children(this.options.slide)),
           s.$slideTrack.children(this.options.slide).detach(),
           s.$slideTrack.append(s.$slides),
@@ -300,44 +300,44 @@ function initFancybox() {
         s.transformsEnabled === !1
           ? s.options.vertical === !1
             ? s.$slideTrack.animate(
-                { left: e },
-                s.options.speed,
-                s.options.easing,
-                t
-              )
+              { left: e },
+              s.options.speed,
+              s.options.easing,
+              t
+            )
             : s.$slideTrack.animate(
-                { top: e },
-                s.options.speed,
-                s.options.easing,
-                t
-              )
+              { top: e },
+              s.options.speed,
+              s.options.easing,
+              t
+            )
           : s.cssTransitions === !1
-          ? (s.options.rtl === !0 && (s.currentLeft = -s.currentLeft),
-            i({ animStart: s.currentLeft }).animate(
-              { animStart: e },
-              {
-                duration: s.options.speed,
-                easing: s.options.easing,
-                step: function (i) {
-                  (i = Math.ceil(i)),
-                    s.options.vertical === !1
-                      ? ((o[s.animType] = "translate(" + i + "px, 0px)"),
-                        s.$slideTrack.css(o))
-                      : ((o[s.animType] = "translate(0px," + i + "px)"),
-                        s.$slideTrack.css(o));
-                },
-                complete: function () {
-                  t && t.call();
-                },
-              }
-            ))
-          : (s.applyTransition(),
-            (e = Math.ceil(e)),
-            s.options.vertical === !1
-              ? (o[s.animType] = "translate3d(" + e + "px, 0px, 0px)")
-              : (o[s.animType] = "translate3d(0px," + e + "px, 0px)"),
-            s.$slideTrack.css(o),
-            t &&
+            ? (s.options.rtl === !0 && (s.currentLeft = -s.currentLeft),
+              i({ animStart: s.currentLeft }).animate(
+                { animStart: e },
+                {
+                  duration: s.options.speed,
+                  easing: s.options.easing,
+                  step: function (i) {
+                    (i = Math.ceil(i)),
+                      s.options.vertical === !1
+                        ? ((o[s.animType] = "translate(" + i + "px, 0px)"),
+                          s.$slideTrack.css(o))
+                        : ((o[s.animType] = "translate(0px," + i + "px)"),
+                          s.$slideTrack.css(o));
+                  },
+                  complete: function () {
+                    t && t.call();
+                  },
+                }
+              ))
+            : (s.applyTransition(),
+              (e = Math.ceil(e)),
+              s.options.vertical === !1
+                ? (o[s.animType] = "translate3d(" + e + "px, 0px, 0px)")
+                : (o[s.animType] = "translate3d(0px," + e + "px, 0px)"),
+              s.$slideTrack.css(o),
+              t &&
               setTimeout(function () {
                 s.disableTransition(), t.call();
               }, s.options.speed));
@@ -362,19 +362,19 @@ function initFancybox() {
         t = {};
       e.options.fade === !1
         ? (t[e.transitionType] =
-            e.transformType + " " + e.options.speed + "ms " + e.options.cssEase)
+          e.transformType + " " + e.options.speed + "ms " + e.options.cssEase)
         : (t[e.transitionType] =
-            "opacity " + e.options.speed + "ms " + e.options.cssEase),
+          "opacity " + e.options.speed + "ms " + e.options.cssEase),
         e.options.fade === !1 ? e.$slideTrack.css(t) : e.$slides.eq(i).css(t);
     }),
     (e.prototype.autoPlay = function () {
       var i = this;
       i.autoPlayClear(),
         i.slideCount > i.options.slidesToShow &&
-          (i.autoPlayTimer = setInterval(
-            i.autoPlayIterator,
-            i.options.autoplaySpeed
-          ));
+        (i.autoPlayTimer = setInterval(
+          i.autoPlayIterator,
+          i.options.autoplaySpeed
+        ));
     }),
     (e.prototype.autoPlayClear = function () {
       var i = this;
@@ -390,31 +390,31 @@ function initFancybox() {
           (1 === i.direction && i.currentSlide + 1 === i.slideCount - 1
             ? (i.direction = 0)
             : 0 === i.direction &&
-              ((e = i.currentSlide - i.options.slidesToScroll),
+            ((e = i.currentSlide - i.options.slidesToScroll),
               i.currentSlide - 1 === 0 && (i.direction = 1))),
-        i.slideHandler(e));
+          i.slideHandler(e));
     }),
     (e.prototype.buildArrows = function () {
       var e = this;
       e.options.arrows === !0 &&
         ((e.$prevArrow = i(e.options.prevArrow).addClass("slick-arrow")),
-        (e.$nextArrow = i(e.options.nextArrow).addClass("slick-arrow")),
-        e.slideCount > e.options.slidesToShow
-          ? (e.$prevArrow
+          (e.$nextArrow = i(e.options.nextArrow).addClass("slick-arrow")),
+          e.slideCount > e.options.slidesToShow
+            ? (e.$prevArrow
               .removeClass("slick-hidden")
               .removeAttr("aria-hidden tabindex"),
-            e.$nextArrow
-              .removeClass("slick-hidden")
-              .removeAttr("aria-hidden tabindex"),
-            e.htmlExpr.test(e.options.prevArrow) &&
+              e.$nextArrow
+                .removeClass("slick-hidden")
+                .removeAttr("aria-hidden tabindex"),
+              e.htmlExpr.test(e.options.prevArrow) &&
               e.$prevArrow.prependTo(e.options.appendArrows),
-            e.htmlExpr.test(e.options.nextArrow) &&
+              e.htmlExpr.test(e.options.nextArrow) &&
               e.$nextArrow.appendTo(e.options.appendArrows),
-            e.options.infinite !== !0 &&
+              e.options.infinite !== !0 &&
               e.$prevArrow
                 .addClass("slick-disabled")
                 .attr("aria-disabled", "true"))
-          : e.$prevArrow
+            : e.$prevArrow
               .add(e.$nextArrow)
               .addClass("slick-hidden")
               .attr({ "aria-disabled": "true", tabindex: "-1" }));
@@ -426,8 +426,8 @@ function initFancybox() {
       if (o.options.dots === !0 && o.slideCount > o.options.slidesToShow) {
         for (
           o.$slider.addClass("slick-dotted"),
-            t = i("<ul />").addClass(o.options.dotsClass),
-            e = 0;
+          t = i("<ul />").addClass(o.options.dotsClass),
+          e = 0;
           e <= o.getDotCount();
           e += 1
         )
@@ -455,7 +455,7 @@ function initFancybox() {
         (e.$list = e.$slideTrack.wrap('<div class="slick-list"/>').parent()),
         e.$slideTrack.css("opacity", 0),
         (e.options.centerMode !== !0 && e.options.swipeToSlide !== !0) ||
-          (e.options.slidesToScroll = 1),
+        (e.options.slidesToScroll = 1),
         i("img[data-lazy]", e.$slider).not("[src]").addClass("slick-loading"),
         e.setupInfinite(),
         e.buildArrows(),
@@ -477,13 +477,13 @@ function initFancybox() {
         l = this;
       if (
         ((o = document.createDocumentFragment()),
-        (n = l.$slider.children()),
-        l.options.rows > 0)
+          (n = l.$slider.children()),
+          l.options.rows > 0)
       ) {
         for (
           r = l.options.slidesPerRow * l.options.rows,
-            s = Math.ceil(n.length / r),
-            i = 0;
+          s = Math.ceil(n.length / r),
+          i = 0;
           i < s;
           i++
         ) {
@@ -521,9 +521,9 @@ function initFancybox() {
         ("window" === r.respondTo
           ? (n = a)
           : "slider" === r.respondTo
-          ? (n = d)
-          : "min" === r.respondTo && (n = Math.min(a, d)),
-        r.options.responsive &&
+            ? (n = d)
+            : "min" === r.respondTo && (n = Math.min(a, d)),
+          r.options.responsive &&
           r.options.responsive.length &&
           null !== r.options.responsive)
       ) {
@@ -536,14 +536,14 @@ function initFancybox() {
         null !== s
           ? null !== r.activeBreakpoint
             ? (s !== r.activeBreakpoint || t) &&
-              ((r.activeBreakpoint = s),
+            ((r.activeBreakpoint = s),
               "unslick" === r.breakpointSettings[s]
                 ? r.unslick(s)
                 : ((r.options = i.extend(
-                    {},
-                    r.originalSettings,
-                    r.breakpointSettings[s]
-                  )),
+                  {},
+                  r.originalSettings,
+                  r.breakpointSettings[s]
+                )),
                   e === !0 && (r.currentSlide = r.options.initialSlide),
                   r.refresh(e)),
               (l = s))
@@ -551,15 +551,15 @@ function initFancybox() {
               "unslick" === r.breakpointSettings[s]
                 ? r.unslick(s)
                 : ((r.options = i.extend(
-                    {},
-                    r.originalSettings,
-                    r.breakpointSettings[s]
-                  )),
+                  {},
+                  r.originalSettings,
+                  r.breakpointSettings[s]
+                )),
                   e === !0 && (r.currentSlide = r.options.initialSlide),
                   r.refresh(e)),
               (l = s))
           : null !== r.activeBreakpoint &&
-            ((r.activeBreakpoint = null),
+          ((r.activeBreakpoint = null),
             (r.options = r.originalSettings),
             e === !0 && (r.currentSlide = r.options.initialSlide),
             r.refresh(e),
@@ -574,7 +574,7 @@ function initFancybox() {
         r = this,
         l = i(e.currentTarget);
       switch (
-        (l.is("a") && e.preventDefault(),
+      (l.is("a") && e.preventDefault(),
         l.is("li") || (l = l.closest("li")),
         (n = r.slideCount % r.options.slidesToScroll !== 0),
         (o = n
@@ -585,12 +585,12 @@ function initFancybox() {
         case "previous":
           (s = 0 === o ? r.options.slidesToScroll : r.options.slidesToShow - o),
             r.slideCount > r.options.slidesToShow &&
-              r.slideHandler(r.currentSlide - s, !1, t);
+            r.slideHandler(r.currentSlide - s, !1, t);
           break;
         case "next":
           (s = 0 === o ? r.options.slidesToScroll : o),
             r.slideCount > r.options.slidesToShow &&
-              r.slideHandler(r.currentSlide + s, !1, t);
+            r.slideHandler(r.currentSlide + s, !1, t);
           break;
         case "index":
           var d =
@@ -628,15 +628,15 @@ function initFancybox() {
           .off("click.slick", e.changeSlide)
           .off("mouseenter.slick", i.proxy(e.interrupt, e, !0))
           .off("mouseleave.slick", i.proxy(e.interrupt, e, !1)),
-        e.options.accessibility === !0 &&
+          e.options.accessibility === !0 &&
           e.$dots.off("keydown.slick", e.keyHandler)),
         e.$slider.off("focus.slick blur.slick"),
         e.options.arrows === !0 &&
-          e.slideCount > e.options.slidesToShow &&
-          (e.$prevArrow && e.$prevArrow.off("click.slick", e.changeSlide),
+        e.slideCount > e.options.slidesToShow &&
+        (e.$prevArrow && e.$prevArrow.off("click.slick", e.changeSlide),
           e.$nextArrow && e.$nextArrow.off("click.slick", e.changeSlide),
           e.options.accessibility === !0 &&
-            (e.$prevArrow && e.$prevArrow.off("keydown.slick", e.keyHandler),
+          (e.$prevArrow && e.$prevArrow.off("keydown.slick", e.keyHandler),
             e.$nextArrow && e.$nextArrow.off("keydown.slick", e.keyHandler))),
         e.$list.off("touchstart.slick mousedown.slick", e.swipeHandler),
         e.$list.off("touchmove.slick mousemove.slick", e.swipeHandler),
@@ -646,9 +646,9 @@ function initFancybox() {
         i(document).off(e.visibilityChange, e.visibility),
         e.cleanUpSlideEvents(),
         e.options.accessibility === !0 &&
-          e.$list.off("keydown.slick", e.keyHandler),
+        e.$list.off("keydown.slick", e.keyHandler),
         e.options.focusOnSelect === !0 &&
-          i(e.$slideTrack).children().off("click.slick", e.selectHandler),
+        i(e.$slideTrack).children().off("click.slick", e.selectHandler),
         i(window).off(
           "orientationchange.slick.slick-" + e.instanceUid,
           e.orientationChange
@@ -670,8 +670,8 @@ function initFancybox() {
         e = this;
       e.options.rows > 0 &&
         ((i = e.$slides.children().children()),
-        i.removeAttr("style"),
-        e.$slider.empty().append(i));
+          i.removeAttr("style"),
+          e.$slider.empty().append(i));
     }),
     (e.prototype.clickHandler = function (i) {
       var e = this;
@@ -686,29 +686,29 @@ function initFancybox() {
         i(".slick-cloned", t.$slider).detach(),
         t.$dots && t.$dots.remove(),
         t.$prevArrow &&
-          t.$prevArrow.length &&
-          (t.$prevArrow
-            .removeClass("slick-disabled slick-arrow slick-hidden")
-            .removeAttr("aria-hidden aria-disabled tabindex")
-            .css("display", ""),
+        t.$prevArrow.length &&
+        (t.$prevArrow
+          .removeClass("slick-disabled slick-arrow slick-hidden")
+          .removeAttr("aria-hidden aria-disabled tabindex")
+          .css("display", ""),
           t.htmlExpr.test(t.options.prevArrow) && t.$prevArrow.remove()),
         t.$nextArrow &&
-          t.$nextArrow.length &&
-          (t.$nextArrow
-            .removeClass("slick-disabled slick-arrow slick-hidden")
-            .removeAttr("aria-hidden aria-disabled tabindex")
-            .css("display", ""),
+        t.$nextArrow.length &&
+        (t.$nextArrow
+          .removeClass("slick-disabled slick-arrow slick-hidden")
+          .removeAttr("aria-hidden aria-disabled tabindex")
+          .css("display", ""),
           t.htmlExpr.test(t.options.nextArrow) && t.$nextArrow.remove()),
         t.$slides &&
-          (t.$slides
-            .removeClass(
-              "slick-slide slick-active slick-center slick-visible slick-current"
-            )
-            .removeAttr("aria-hidden")
-            .removeAttr("data-slick-index")
-            .each(function () {
-              i(this).attr("style", i(this).data("originalStyling"));
-            }),
+        (t.$slides
+          .removeClass(
+            "slick-slide slick-active slick-center slick-visible slick-current"
+          )
+          .removeAttr("aria-hidden")
+          .removeAttr("data-slick-index")
+          .each(function () {
+            i(this).attr("style", i(this).data("originalStyling"));
+          }),
           t.$slideTrack.children(this.options.slide).detach(),
           t.$slideTrack.detach(),
           t.$list.detach(),
@@ -736,20 +736,20 @@ function initFancybox() {
         : (t.applyTransition(i),
           t.$slides.eq(i).css({ opacity: 1, zIndex: t.options.zIndex }),
           e &&
-            setTimeout(function () {
-              t.disableTransition(i), e.call();
-            }, t.options.speed));
+          setTimeout(function () {
+            t.disableTransition(i), e.call();
+          }, t.options.speed));
     }),
     (e.prototype.fadeSlideOut = function (i) {
       var e = this;
       e.cssTransitions === !1
         ? e.$slides
-            .eq(i)
-            .animate(
-              { opacity: 0, zIndex: e.options.zIndex - 2 },
-              e.options.speed,
-              e.options.easing
-            )
+          .eq(i)
+          .animate(
+            { opacity: 0, zIndex: e.options.zIndex - 2 },
+            e.options.speed,
+            e.options.easing
+          )
         : (e.applyTransition(i),
           e.$slides.eq(i).css({ opacity: 0, zIndex: e.options.zIndex - 2 }));
     }),
@@ -758,10 +758,10 @@ function initFancybox() {
         var e = this;
         null !== i &&
           ((e.$slidesCache = e.$slides),
-          e.unload(),
-          e.$slideTrack.children(this.options.slide).detach(),
-          e.$slidesCache.filter(i).appendTo(e.$slideTrack),
-          e.reinit());
+            e.unload(),
+            e.$slideTrack.children(this.options.slide).detach(),
+            e.$slidesCache.filter(i).appendTo(e.$slideTrack),
+            e.reinit());
       }),
     (e.prototype.focusHandler = function () {
       var e = this;
@@ -793,7 +793,7 @@ function initFancybox() {
       if (i.options.infinite === !0)
         if (i.slideCount <= i.options.slidesToShow) ++o;
         else
-          for (; e < i.slideCount; )
+          for (; e < i.slideCount;)
             ++o,
               (e = t + i.options.slidesToScroll),
               (t +=
@@ -802,7 +802,7 @@ function initFancybox() {
                   : i.options.slidesToShow);
       else if (i.options.centerMode === !0) o = i.slideCount;
       else if (i.options.asNavFor)
-        for (; e < i.slideCount; )
+        for (; e < i.slideCount;)
           ++o,
             (e = t + i.options.slidesToScroll),
             (t +=
@@ -829,81 +829,81 @@ function initFancybox() {
         (t = n.$slides.first().outerHeight(!0)),
         n.options.infinite === !0
           ? (n.slideCount > n.options.slidesToShow &&
-              ((n.slideOffset = n.slideWidth * n.options.slidesToShow * -1),
+            ((n.slideOffset = n.slideWidth * n.options.slidesToShow * -1),
               (s = -1),
               n.options.vertical === !0 &&
-                n.options.centerMode === !0 &&
-                (2 === n.options.slidesToShow
-                  ? (s = -1.5)
-                  : 1 === n.options.slidesToShow && (s = -2)),
+              n.options.centerMode === !0 &&
+              (2 === n.options.slidesToShow
+                ? (s = -1.5)
+                : 1 === n.options.slidesToShow && (s = -2)),
               (r = t * n.options.slidesToShow * s)),
             n.slideCount % n.options.slidesToScroll !== 0 &&
-              i + n.options.slidesToScroll > n.slideCount &&
-              n.slideCount > n.options.slidesToShow &&
-              (i > n.slideCount
-                ? ((n.slideOffset =
-                    (n.options.slidesToShow - (i - n.slideCount)) *
-                    n.slideWidth *
-                    -1),
-                  (r = (n.options.slidesToShow - (i - n.slideCount)) * t * -1))
-                : ((n.slideOffset =
-                    (n.slideCount % n.options.slidesToScroll) *
-                    n.slideWidth *
-                    -1),
-                  (r = (n.slideCount % n.options.slidesToScroll) * t * -1))))
+            i + n.options.slidesToScroll > n.slideCount &&
+            n.slideCount > n.options.slidesToShow &&
+            (i > n.slideCount
+              ? ((n.slideOffset =
+                (n.options.slidesToShow - (i - n.slideCount)) *
+                n.slideWidth *
+                -1),
+                (r = (n.options.slidesToShow - (i - n.slideCount)) * t * -1))
+              : ((n.slideOffset =
+                (n.slideCount % n.options.slidesToScroll) *
+                n.slideWidth *
+                -1),
+                (r = (n.slideCount % n.options.slidesToScroll) * t * -1))))
           : i + n.options.slidesToShow > n.slideCount &&
-            ((n.slideOffset =
-              (i + n.options.slidesToShow - n.slideCount) * n.slideWidth),
+          ((n.slideOffset =
+            (i + n.options.slidesToShow - n.slideCount) * n.slideWidth),
             (r = (i + n.options.slidesToShow - n.slideCount) * t)),
         n.slideCount <= n.options.slidesToShow &&
-          ((n.slideOffset = 0), (r = 0)),
+        ((n.slideOffset = 0), (r = 0)),
         n.options.centerMode === !0 && n.slideCount <= n.options.slidesToShow
           ? (n.slideOffset =
-              (n.slideWidth * Math.floor(n.options.slidesToShow)) / 2 -
-              (n.slideWidth * n.slideCount) / 2)
+            (n.slideWidth * Math.floor(n.options.slidesToShow)) / 2 -
+            (n.slideWidth * n.slideCount) / 2)
           : n.options.centerMode === !0 && n.options.infinite === !0
-          ? (n.slideOffset +=
+            ? (n.slideOffset +=
               n.slideWidth * Math.floor(n.options.slidesToShow / 2) -
               n.slideWidth)
-          : n.options.centerMode === !0 &&
+            : n.options.centerMode === !0 &&
             ((n.slideOffset = 0),
-            (n.slideOffset +=
-              n.slideWidth * Math.floor(n.options.slidesToShow / 2))),
+              (n.slideOffset +=
+                n.slideWidth * Math.floor(n.options.slidesToShow / 2))),
         (e =
           n.options.vertical === !1
             ? i * n.slideWidth * -1 + n.slideOffset
             : i * t * -1 + r),
         n.options.variableWidth === !0 &&
-          ((o =
-            n.slideCount <= n.options.slidesToShow || n.options.infinite === !1
-              ? n.$slideTrack.children(".slick-slide").eq(i)
-              : n.$slideTrack
-                  .children(".slick-slide")
-                  .eq(i + n.options.slidesToShow)),
+        ((o =
+          n.slideCount <= n.options.slidesToShow || n.options.infinite === !1
+            ? n.$slideTrack.children(".slick-slide").eq(i)
+            : n.$slideTrack
+              .children(".slick-slide")
+              .eq(i + n.options.slidesToShow)),
           (e =
             n.options.rtl === !0
               ? o[0]
                 ? (n.$slideTrack.width() - o[0].offsetLeft - o.width()) * -1
                 : 0
               : o[0]
-              ? o[0].offsetLeft * -1
-              : 0),
+                ? o[0].offsetLeft * -1
+                : 0),
           n.options.centerMode === !0 &&
-            ((o =
-              n.slideCount <= n.options.slidesToShow ||
+          ((o =
+            n.slideCount <= n.options.slidesToShow ||
               n.options.infinite === !1
-                ? n.$slideTrack.children(".slick-slide").eq(i)
-                : n.$slideTrack
-                    .children(".slick-slide")
-                    .eq(i + n.options.slidesToShow + 1)),
+              ? n.$slideTrack.children(".slick-slide").eq(i)
+              : n.$slideTrack
+                .children(".slick-slide")
+                .eq(i + n.options.slidesToShow + 1)),
             (e =
               n.options.rtl === !0
                 ? o[0]
                   ? (n.$slideTrack.width() - o[0].offsetLeft - o.width()) * -1
                   : 0
                 : o[0]
-                ? o[0].offsetLeft * -1
-                : 0),
+                  ? o[0].offsetLeft * -1
+                  : 0),
             (e += (n.$list.width() - o.outerWidth()) / 2))),
         e
       );
@@ -950,16 +950,16 @@ function initFancybox() {
         (o = n.swipeLeft * -1 + s),
         n.options.swipeToSlide === !0
           ? (n.$slideTrack.find(".slick-slide").each(function (e, s) {
-              var r, l, d;
-              if (
-                ((r = i(s).outerWidth()),
+            var r, l, d;
+            if (
+              ((r = i(s).outerWidth()),
                 (l = s.offsetLeft),
                 n.options.centerMode !== !0 && (l += r / 2),
                 (d = l + r),
                 o < d)
-              )
-                return (t = s), !1;
-            }),
+            )
+              return (t = s), !1;
+          }),
             (e = Math.abs(i(t).attr("data-slick-index") - n.currentSlide) || 1))
           : n.options.slidesToScroll
       );
@@ -973,16 +973,16 @@ function initFancybox() {
       var t = this;
       i(t.$slider).hasClass("slick-initialized") ||
         (i(t.$slider).addClass("slick-initialized"),
-        t.buildRows(),
-        t.buildOut(),
-        t.setProps(),
-        t.startLoad(),
-        t.loadSlider(),
-        t.initializeEvents(),
-        t.updateArrows(),
-        t.updateDots(),
-        t.checkResponsive(!0),
-        t.focusHandler()),
+          t.buildRows(),
+          t.buildOut(),
+          t.setProps(),
+          t.startLoad(),
+          t.loadSlider(),
+          t.initializeEvents(),
+          t.updateArrows(),
+          t.updateDots(),
+          t.checkResponsive(!0),
+          t.focusHandler()),
         e && t.$slider.trigger("init", [t]),
         t.options.accessibility === !0 && t.initADA(),
         t.options.autoplay && ((t.paused = !1), t.autoPlay());
@@ -999,22 +999,22 @@ function initFancybox() {
         .find("a, input, button, select")
         .attr({ tabindex: "-1" }),
         null !== e.$dots &&
-          (e.$slides
-            .not(e.$slideTrack.find(".slick-cloned"))
-            .each(function (t) {
-              var s = o.indexOf(t);
-              if (
-                (i(this).attr({
-                  role: "tabpanel",
-                  id: "slick-slide" + e.instanceUid + t,
-                  tabindex: -1,
-                }),
+        (e.$slides
+          .not(e.$slideTrack.find(".slick-cloned"))
+          .each(function (t) {
+            var s = o.indexOf(t);
+            if (
+              (i(this).attr({
+                role: "tabpanel",
+                id: "slick-slide" + e.instanceUid + t,
+                tabindex: -1,
+              }),
                 s !== -1)
-              ) {
-                var n = "slick-slide-control" + e.instanceUid + s;
-                i("#" + n).length && i(this).attr({ "aria-describedby": n });
-              }
-            }),
+            ) {
+              var n = "slick-slide-control" + e.instanceUid + s;
+              i("#" + n).length && i(this).attr({ "aria-describedby": n });
+            }
+          }),
           e.$dots
             .attr("role", "tablist")
             .find("li")
@@ -1050,12 +1050,12 @@ function initFancybox() {
         (i.$prevArrow
           .off("click.slick")
           .on("click.slick", { message: "previous" }, i.changeSlide),
-        i.$nextArrow
-          .off("click.slick")
-          .on("click.slick", { message: "next" }, i.changeSlide),
-        i.options.accessibility === !0 &&
+          i.$nextArrow
+            .off("click.slick")
+            .on("click.slick", { message: "next" }, i.changeSlide),
+          i.options.accessibility === !0 &&
           (i.$prevArrow.on("keydown.slick", i.keyHandler),
-          i.$nextArrow.on("keydown.slick", i.keyHandler)));
+            i.$nextArrow.on("keydown.slick", i.keyHandler)));
     }),
     (e.prototype.initDotEvents = function () {
       var e = this;
@@ -1066,20 +1066,20 @@ function initFancybox() {
           { message: "index" },
           e.changeSlide
         ),
-        e.options.accessibility === !0 &&
+          e.options.accessibility === !0 &&
           e.$dots.on("keydown.slick", e.keyHandler)),
         e.options.dots === !0 &&
-          e.options.pauseOnDotsHover === !0 &&
-          e.slideCount > e.options.slidesToShow &&
-          i("li", e.$dots)
-            .on("mouseenter.slick", i.proxy(e.interrupt, e, !0))
-            .on("mouseleave.slick", i.proxy(e.interrupt, e, !1));
+        e.options.pauseOnDotsHover === !0 &&
+        e.slideCount > e.options.slidesToShow &&
+        i("li", e.$dots)
+          .on("mouseenter.slick", i.proxy(e.interrupt, e, !0))
+          .on("mouseleave.slick", i.proxy(e.interrupt, e, !1));
     }),
     (e.prototype.initSlideEvents = function () {
       var e = this;
       e.options.pauseOnHover &&
         (e.$list.on("mouseenter.slick", i.proxy(e.interrupt, e, !0)),
-        e.$list.on("mouseleave.slick", i.proxy(e.interrupt, e, !1)));
+          e.$list.on("mouseleave.slick", i.proxy(e.interrupt, e, !1)));
     }),
     (e.prototype.initializeEvents = function () {
       var e = this;
@@ -1109,9 +1109,9 @@ function initFancybox() {
         e.$list.on("click.slick", e.clickHandler),
         i(document).on(e.visibilityChange, i.proxy(e.visibility, e)),
         e.options.accessibility === !0 &&
-          e.$list.on("keydown.slick", e.keyHandler),
+        e.$list.on("keydown.slick", e.keyHandler),
         e.options.focusOnSelect === !0 &&
-          i(e.$slideTrack).children().on("click.slick", e.selectHandler),
+        i(e.$slideTrack).children().on("click.slick", e.selectHandler),
         i(window).on(
           "orientationchange.slick.slick-" + e.instanceUid,
           i.proxy(e.orientationChange, e)
@@ -1130,21 +1130,21 @@ function initFancybox() {
         i.slideCount > i.options.slidesToShow &&
         (i.$prevArrow.show(), i.$nextArrow.show()),
         i.options.dots === !0 &&
-          i.slideCount > i.options.slidesToShow &&
-          i.$dots.show();
+        i.slideCount > i.options.slidesToShow &&
+        i.$dots.show();
     }),
     (e.prototype.keyHandler = function (i) {
       var e = this;
       i.target.tagName.match("TEXTAREA|INPUT|SELECT") ||
         (37 === i.keyCode && e.options.accessibility === !0
           ? e.changeSlide({
-              data: { message: e.options.rtl === !0 ? "next" : "previous" },
-            })
+            data: { message: e.options.rtl === !0 ? "next" : "previous" },
+          })
           : 39 === i.keyCode &&
-            e.options.accessibility === !0 &&
-            e.changeSlide({
-              data: { message: e.options.rtl === !0 ? "previous" : "next" },
-            }));
+          e.options.accessibility === !0 &&
+          e.changeSlide({
+            data: { message: e.options.rtl === !0 ? "previous" : "next" },
+          }));
     }),
     (e.prototype.lazyLoad = function () {
       function e(e) {
@@ -1186,17 +1186,17 @@ function initFancybox() {
             ? ((s = r.currentSlide + (r.options.slidesToShow / 2 + 1)),
               (n = s + r.options.slidesToShow + 2))
             : ((s = Math.max(
-                0,
-                r.currentSlide - (r.options.slidesToShow / 2 + 1)
-              )),
+              0,
+              r.currentSlide - (r.options.slidesToShow / 2 + 1)
+            )),
               (n = 2 + (r.options.slidesToShow / 2 + 1) + r.currentSlide))
           : ((s = r.options.infinite
-              ? r.options.slidesToShow + r.currentSlide
-              : r.currentSlide),
+            ? r.options.slidesToShow + r.currentSlide
+            : r.currentSlide),
             (n = Math.ceil(s + r.options.slidesToShow)),
             r.options.fade === !0 && (s > 0 && s--, n <= r.slideCount && n++)),
-        (t = r.$slider.find(".slick-slide").slice(s, n)),
-        "anticipated" === r.options.lazyLoad)
+          (t = r.$slider.find(".slick-slide").slice(s, n)),
+          "anticipated" === r.options.lazyLoad)
       )
         for (
           var l = s - 1, d = n, a = r.$slider.find(".slick-slide"), c = 0;
@@ -1212,15 +1212,15 @@ function initFancybox() {
         r.slideCount <= r.options.slidesToShow
           ? ((o = r.$slider.find(".slick-slide")), e(o))
           : r.currentSlide >= r.slideCount - r.options.slidesToShow
-          ? ((o = r.$slider
+            ? ((o = r.$slider
               .find(".slick-cloned")
               .slice(0, r.options.slidesToShow)),
-            e(o))
-          : 0 === r.currentSlide &&
+              e(o))
+            : 0 === r.currentSlide &&
             ((o = r.$slider
               .find(".slick-cloned")
               .slice(r.options.slidesToShow * -1)),
-            e(o));
+              e(o));
     }),
     (e.prototype.loadSlider = function () {
       var i = this;
@@ -1258,11 +1258,11 @@ function initFancybox() {
       if (
         !t.unslicked &&
         (t.$slider.trigger("afterChange", [t, e]),
-        (t.animating = !1),
-        t.slideCount > t.options.slidesToShow && t.setPosition(),
-        (t.swipeLeft = null),
-        t.options.autoplay && t.autoPlay(),
-        t.options.accessibility === !0 &&
+          (t.animating = !1),
+          t.slideCount > t.options.slidesToShow && t.setPosition(),
+          (t.swipeLeft = null),
+          t.options.autoplay && t.autoPlay(),
+          t.options.accessibility === !0 &&
           (t.initADA(), t.options.focusOnChange))
       ) {
         var o = i(t.$slides.get(t.currentSlide));
@@ -1305,12 +1305,12 @@ function initFancybox() {
           (r.onerror = function () {
             e < 3
               ? setTimeout(function () {
-                  l.progressiveLazyLoad(e + 1);
-                }, 500)
+                l.progressiveLazyLoad(e + 1);
+              }, 500)
               : (t
-                  .removeAttr("data-lazy")
-                  .removeClass("slick-loading")
-                  .addClass("slick-lazyload-error"),
+                .removeAttr("data-lazy")
+                .removeClass("slick-loading")
+                .addClass("slick-lazyload-error"),
                 l.$slider.trigger("lazyLoadError", [l, t, o]),
                 l.progressiveLazyLoad());
           }),
@@ -1340,7 +1340,7 @@ function initFancybox() {
         s.respondTo = s.options.respondTo || "window";
         for (e in n)
           if (((o = s.breakpoints.length - 1), n.hasOwnProperty(e))) {
-            for (t = n[e].breakpoint; o >= 0; )
+            for (t = n[e].breakpoint; o >= 0;)
               s.breakpoints[o] &&
                 s.breakpoints[o] === t &&
                 s.breakpoints.splice(o, 1),
@@ -1359,8 +1359,8 @@ function initFancybox() {
         .addClass("slick-slide")),
         (e.slideCount = e.$slides.length),
         e.currentSlide >= e.slideCount &&
-          0 !== e.currentSlide &&
-          (e.currentSlide = e.currentSlide - e.options.slidesToScroll),
+        0 !== e.currentSlide &&
+        (e.currentSlide = e.currentSlide - e.options.slidesToScroll),
         e.slideCount <= e.options.slidesToShow && (e.currentSlide = 0),
         e.registerBreakpoints(),
         e.setProps(),
@@ -1375,7 +1375,7 @@ function initFancybox() {
         e.initSlideEvents(),
         e.checkResponsive(!1, !0),
         e.options.focusOnSelect === !0 &&
-          i(e.$slideTrack).children().on("click.slick", e.selectHandler),
+        i(e.$slideTrack).children().on("click.slick", e.selectHandler),
         e.setSlideClasses(
           "number" == typeof e.currentSlide ? e.currentSlide : 0
         ),
@@ -1389,11 +1389,11 @@ function initFancybox() {
       var e = this;
       i(window).width() !== e.windowWidth &&
         (clearTimeout(e.windowDelay),
-        (e.windowDelay = window.setTimeout(function () {
-          (e.windowWidth = i(window).width()),
-            e.checkResponsive(),
-            e.unslicked || e.setPosition();
-        }, 50)));
+          (e.windowDelay = window.setTimeout(function () {
+            (e.windowWidth = i(window).width()),
+              e.checkResponsive(),
+              e.unslicked || e.setPosition();
+          }, 50)));
     }),
     (e.prototype.removeSlide = e.prototype.slickRemove =
       function (i, e, t) {
@@ -1403,7 +1403,7 @@ function initFancybox() {
             ? ((e = i), (i = e === !0 ? 0 : o.slideCount - 1))
             : (i = e === !0 ? --i : i),
           !(o.slideCount < 1 || i < 0 || i > o.slideCount - 1) &&
-            (o.unload(),
+          (o.unload(),
             t === !0
               ? o.$slideTrack.children().remove()
               : o.$slideTrack.children(this.options.slide).eq(i).remove(),
@@ -1436,12 +1436,12 @@ function initFancybox() {
       var i = this;
       i.options.vertical === !1
         ? i.options.centerMode === !0 &&
-          i.$list.css({ padding: "0px " + i.options.centerPadding })
+        i.$list.css({ padding: "0px " + i.options.centerPadding })
         : (i.$list.height(
-            i.$slides.first().outerHeight(!0) * i.options.slidesToShow
-          ),
+          i.$slides.first().outerHeight(!0) * i.options.slidesToShow
+        ),
           i.options.centerMode === !0 &&
-            i.$list.css({ padding: i.options.centerPadding + " 0px" })),
+          i.$list.css({ padding: i.options.centerPadding + " 0px" })),
         (i.listWidth = i.$list.width()),
         (i.listHeight = i.$list.height()),
         i.options.vertical === !1 && i.options.variableWidth === !1
@@ -1452,14 +1452,14 @@ function initFancybox() {
               )
             ))
           : i.options.variableWidth === !0
-          ? i.$slideTrack.width(5e3 * i.slideCount)
-          : ((i.slideWidth = Math.ceil(i.listWidth)),
-            i.$slideTrack.height(
-              Math.ceil(
-                i.$slides.first().outerHeight(!0) *
+            ? i.$slideTrack.width(5e3 * i.slideCount)
+            : ((i.slideWidth = Math.ceil(i.listWidth)),
+              i.$slideTrack.height(
+                Math.ceil(
+                  i.$slides.first().outerHeight(!0) *
                   i.$slideTrack.children(".slick-slide").length
-              )
-            ));
+                )
+              ));
       var e = i.$slides.first().outerWidth(!0) - i.$slides.first().width();
       i.options.variableWidth === !1 &&
         i.$slideTrack.children(".slick-slide").width(i.slideWidth - e);
@@ -1471,19 +1471,19 @@ function initFancybox() {
         (e = t.slideWidth * o * -1),
           t.options.rtl === !0
             ? i(s).css({
-                position: "relative",
-                right: e,
-                top: 0,
-                zIndex: t.options.zIndex - 2,
-                opacity: 0,
-              })
+              position: "relative",
+              right: e,
+              top: 0,
+              zIndex: t.options.zIndex - 2,
+              opacity: 0,
+            })
             : i(s).css({
-                position: "relative",
-                left: e,
-                top: 0,
-                zIndex: t.options.zIndex - 2,
-                opacity: 0,
-              });
+              position: "relative",
+              left: e,
+              top: 0,
+              zIndex: t.options.zIndex - 2,
+              opacity: 0,
+            });
       }),
         t.$slides
           .eq(t.currentSlide)
@@ -1513,13 +1513,13 @@ function initFancybox() {
           ("object" === i.type(arguments[0])
             ? ((o = arguments[0]), (l = arguments[1]), (n = "multiple"))
             : "string" === i.type(arguments[0]) &&
-              ((o = arguments[0]),
+            ((o = arguments[0]),
               (s = arguments[1]),
               (l = arguments[2]),
               "responsive" === arguments[0] && "array" === i.type(arguments[1])
                 ? (n = "responsive")
                 : "undefined" != typeof arguments[1] && (n = "single")),
-          "single" === n)
+            "single" === n)
         )
           r.options[o] = s;
         else if ("multiple" === n)
@@ -1531,7 +1531,7 @@ function initFancybox() {
             if ("array" !== i.type(r.options.responsive))
               r.options.responsive = [s[t]];
             else {
-              for (e = r.options.responsive.length - 1; e >= 0; )
+              for (e = r.options.responsive.length - 1; e >= 0;)
                 r.options.responsive[e].breakpoint === s[t].breakpoint &&
                   r.options.responsive.splice(e, 1),
                   e--;
@@ -1558,40 +1558,40 @@ function initFancybox() {
         (void 0 === e.WebkitTransition &&
           void 0 === e.MozTransition &&
           void 0 === e.msTransition) ||
-          (i.options.useCSS === !0 && (i.cssTransitions = !0)),
+        (i.options.useCSS === !0 && (i.cssTransitions = !0)),
         i.options.fade &&
-          ("number" == typeof i.options.zIndex
-            ? i.options.zIndex < 3 && (i.options.zIndex = 3)
-            : (i.options.zIndex = i.defaults.zIndex)),
+        ("number" == typeof i.options.zIndex
+          ? i.options.zIndex < 3 && (i.options.zIndex = 3)
+          : (i.options.zIndex = i.defaults.zIndex)),
         void 0 !== e.OTransform &&
-          ((i.animType = "OTransform"),
+        ((i.animType = "OTransform"),
           (i.transformType = "-o-transform"),
           (i.transitionType = "OTransition"),
           void 0 === e.perspectiveProperty &&
-            void 0 === e.webkitPerspective &&
-            (i.animType = !1)),
+          void 0 === e.webkitPerspective &&
+          (i.animType = !1)),
         void 0 !== e.MozTransform &&
-          ((i.animType = "MozTransform"),
+        ((i.animType = "MozTransform"),
           (i.transformType = "-moz-transform"),
           (i.transitionType = "MozTransition"),
           void 0 === e.perspectiveProperty &&
-            void 0 === e.MozPerspective &&
-            (i.animType = !1)),
+          void 0 === e.MozPerspective &&
+          (i.animType = !1)),
         void 0 !== e.webkitTransform &&
-          ((i.animType = "webkitTransform"),
+        ((i.animType = "webkitTransform"),
           (i.transformType = "-webkit-transform"),
           (i.transitionType = "webkitTransition"),
           void 0 === e.perspectiveProperty &&
-            void 0 === e.webkitPerspective &&
-            (i.animType = !1)),
+          void 0 === e.webkitPerspective &&
+          (i.animType = !1)),
         void 0 !== e.msTransform &&
-          ((i.animType = "msTransform"),
+        ((i.animType = "msTransform"),
           (i.transformType = "-ms-transform"),
           (i.transitionType = "msTransition"),
           void 0 === e.msTransform && (i.animType = !1)),
         void 0 !== e.transform &&
-          i.animType !== !1 &&
-          ((i.animType = "transform"),
+        i.animType !== !1 &&
+        ((i.animType = "transform"),
           (i.transformType = "transform"),
           (i.transitionType = "transition")),
         (i.transformsEnabled =
@@ -1608,46 +1608,46 @@ function initFancybox() {
           .find(".slick-slide")
           .removeClass("slick-active slick-center slick-current")
           .attr("aria-hidden", "true")),
-        n.$slides.eq(i).addClass("slick-current"),
-        n.options.centerMode === !0)
+          n.$slides.eq(i).addClass("slick-current"),
+          n.options.centerMode === !0)
       ) {
         var r = n.options.slidesToShow % 2 === 0 ? 1 : 0;
         (e = Math.floor(n.options.slidesToShow / 2)),
           n.options.infinite === !0 &&
-            (i >= e && i <= n.slideCount - 1 - e
-              ? n.$slides
-                  .slice(i - e + r, i + e + 1)
-                  .addClass("slick-active")
-                  .attr("aria-hidden", "false")
-              : ((o = n.options.slidesToShow + i),
-                t
-                  .slice(o - e + 1 + r, o + e + 2)
-                  .addClass("slick-active")
-                  .attr("aria-hidden", "false")),
+          (i >= e && i <= n.slideCount - 1 - e
+            ? n.$slides
+              .slice(i - e + r, i + e + 1)
+              .addClass("slick-active")
+              .attr("aria-hidden", "false")
+            : ((o = n.options.slidesToShow + i),
+              t
+                .slice(o - e + 1 + r, o + e + 2)
+                .addClass("slick-active")
+                .attr("aria-hidden", "false")),
             0 === i
               ? t
-                  .eq(t.length - 1 - n.options.slidesToShow)
-                  .addClass("slick-center")
+                .eq(t.length - 1 - n.options.slidesToShow)
+                .addClass("slick-center")
               : i === n.slideCount - 1 &&
-                t.eq(n.options.slidesToShow).addClass("slick-center")),
+              t.eq(n.options.slidesToShow).addClass("slick-center")),
           n.$slides.eq(i).addClass("slick-center");
       } else
         i >= 0 && i <= n.slideCount - n.options.slidesToShow
           ? n.$slides
-              .slice(i, i + n.options.slidesToShow)
-              .addClass("slick-active")
-              .attr("aria-hidden", "false")
+            .slice(i, i + n.options.slidesToShow)
+            .addClass("slick-active")
+            .attr("aria-hidden", "false")
           : t.length <= n.options.slidesToShow
-          ? t.addClass("slick-active").attr("aria-hidden", "false")
-          : ((s = n.slideCount % n.options.slidesToShow),
-            (o = n.options.infinite === !0 ? n.options.slidesToShow + i : i),
-            n.options.slidesToShow == n.options.slidesToScroll &&
-            n.slideCount - i < n.options.slidesToShow
-              ? t
+            ? t.addClass("slick-active").attr("aria-hidden", "false")
+            : ((s = n.slideCount % n.options.slidesToShow),
+              (o = n.options.infinite === !0 ? n.options.slidesToShow + i : i),
+              n.options.slidesToShow == n.options.slidesToScroll &&
+                n.slideCount - i < n.options.slidesToShow
+                ? t
                   .slice(o - (n.options.slidesToShow - s), o + s)
                   .addClass("slick-active")
                   .attr("aria-hidden", "false")
-              : t
+                : t
                   .slice(o, o + n.options.slidesToShow)
                   .addClass("slick-active")
                   .attr("aria-hidden", "false"));
@@ -1662,16 +1662,16 @@ function initFancybox() {
         s = this;
       if (
         (s.options.fade === !0 && (s.options.centerMode = !1),
-        s.options.infinite === !0 &&
+          s.options.infinite === !0 &&
           s.options.fade === !1 &&
           ((t = null), s.slideCount > s.options.slidesToShow))
       ) {
         for (
           o =
-            s.options.centerMode === !0
-              ? s.options.slidesToShow + 1
-              : s.options.slidesToShow,
-            e = s.slideCount;
+          s.options.centerMode === !0
+            ? s.options.slidesToShow + 1
+            : s.options.slidesToShow,
+          e = s.slideCount;
           e > s.slideCount - o;
           e -= 1
         )
@@ -1725,10 +1725,10 @@ function initFancybox() {
         a = this;
       if (
         ((e = e || !1),
-        !(
-          (a.animating === !0 && a.options.waitForAnimate === !0) ||
-          (a.options.fade === !0 && a.currentSlide === i)
-        ))
+          !(
+            (a.animating === !0 && a.options.waitForAnimate === !0) ||
+            (a.options.fade === !0 && a.currentSlide === i)
+          ))
       )
         return (
           e === !1 && a.asNavFor(i),
@@ -1737,64 +1737,64 @@ function initFancybox() {
           (r = a.getLeft(a.currentSlide)),
           (a.currentLeft = null === a.swipeLeft ? r : a.swipeLeft),
           a.options.infinite === !1 &&
-          a.options.centerMode === !1 &&
-          (i < 0 || i > a.getDotCount() * a.options.slidesToScroll)
+            a.options.centerMode === !1 &&
+            (i < 0 || i > a.getDotCount() * a.options.slidesToScroll)
             ? void (
-                a.options.fade === !1 &&
-                ((o = a.currentSlide),
+              a.options.fade === !1 &&
+              ((o = a.currentSlide),
                 t !== !0 && a.slideCount > a.options.slidesToShow
                   ? a.animateSlide(r, function () {
-                      a.postSlide(o);
-                    })
+                    a.postSlide(o);
+                  })
                   : a.postSlide(o))
-              )
+            )
             : a.options.infinite === !1 &&
               a.options.centerMode === !0 &&
               (i < 0 || i > a.slideCount - a.options.slidesToScroll)
-            ? void (
+              ? void (
                 a.options.fade === !1 &&
                 ((o = a.currentSlide),
-                t !== !0 && a.slideCount > a.options.slidesToShow
-                  ? a.animateSlide(r, function () {
+                  t !== !0 && a.slideCount > a.options.slidesToShow
+                    ? a.animateSlide(r, function () {
                       a.postSlide(o);
                     })
-                  : a.postSlide(o))
+                    : a.postSlide(o))
               )
-            : (a.options.autoplay && clearInterval(a.autoPlayTimer),
-              (s =
-                o < 0
-                  ? a.slideCount % a.options.slidesToScroll !== 0
-                    ? a.slideCount - (a.slideCount % a.options.slidesToScroll)
-                    : a.slideCount + o
-                  : o >= a.slideCount
-                  ? a.slideCount % a.options.slidesToScroll !== 0
-                    ? 0
-                    : o - a.slideCount
-                  : o),
-              (a.animating = !0),
-              a.$slider.trigger("beforeChange", [a, a.currentSlide, s]),
-              (n = a.currentSlide),
-              (a.currentSlide = s),
-              a.setSlideClasses(a.currentSlide),
-              a.options.asNavFor &&
+              : (a.options.autoplay && clearInterval(a.autoPlayTimer),
+                (s =
+                  o < 0
+                    ? a.slideCount % a.options.slidesToScroll !== 0
+                      ? a.slideCount - (a.slideCount % a.options.slidesToScroll)
+                      : a.slideCount + o
+                    : o >= a.slideCount
+                      ? a.slideCount % a.options.slidesToScroll !== 0
+                        ? 0
+                        : o - a.slideCount
+                      : o),
+                (a.animating = !0),
+                a.$slider.trigger("beforeChange", [a, a.currentSlide, s]),
+                (n = a.currentSlide),
+                (a.currentSlide = s),
+                a.setSlideClasses(a.currentSlide),
+                a.options.asNavFor &&
                 ((l = a.getNavTarget()),
-                (l = l.slick("getSlick")),
-                l.slideCount <= l.options.slidesToShow &&
+                  (l = l.slick("getSlick")),
+                  l.slideCount <= l.options.slidesToShow &&
                   l.setSlideClasses(a.currentSlide)),
-              a.updateDots(),
-              a.updateArrows(),
-              a.options.fade === !0
-                ? (t !== !0
+                a.updateDots(),
+                a.updateArrows(),
+                a.options.fade === !0
+                  ? (t !== !0
                     ? (a.fadeSlideOut(n),
                       a.fadeSlide(s, function () {
                         a.postSlide(s);
                       }))
                     : a.postSlide(s),
-                  void a.animateHeight())
-                : void (t !== !0 && a.slideCount > a.options.slidesToShow
+                    void a.animateHeight())
+                  : void (t !== !0 && a.slideCount > a.options.slidesToShow
                     ? a.animateSlide(d, function () {
-                        a.postSlide(s);
-                      })
+                      a.postSlide(s);
+                    })
                     : a.postSlide(s)))
         );
     }),
@@ -1804,8 +1804,8 @@ function initFancybox() {
         i.slideCount > i.options.slidesToShow &&
         (i.$prevArrow.hide(), i.$nextArrow.hide()),
         i.options.dots === !0 &&
-          i.slideCount > i.options.slidesToShow &&
-          i.$dots.hide(),
+        i.slideCount > i.options.slidesToShow &&
+        i.$dots.hide(),
         i.$slider.addClass("slick-loading");
     }),
     (e.prototype.swipeDirection = function () {
@@ -1825,18 +1825,18 @@ function initFancybox() {
             ? "left"
             : "right"
           : o <= 360 && o >= 315
-          ? s.options.rtl === !1
-            ? "left"
-            : "right"
-          : o >= 135 && o <= 225
-          ? s.options.rtl === !1
-            ? "right"
-            : "left"
-          : s.options.verticalSwiping === !0
-          ? o >= 35 && o <= 135
-            ? "down"
-            : "up"
-          : "vertical"
+            ? s.options.rtl === !1
+              ? "left"
+              : "right"
+            : o >= 135 && o <= 225
+              ? s.options.rtl === !1
+                ? "right"
+                : "left"
+              : s.options.verticalSwiping === !0
+                ? o >= 35 && o <= 135
+                  ? "down"
+                  : "up"
+                : "vertical"
       );
     }),
     (e.prototype.swipeEnd = function (i) {
@@ -1847,14 +1847,14 @@ function initFancybox() {
         return (o.scrolling = !1), !1;
       if (
         ((o.interrupted = !1),
-        (o.shouldClick = !(o.touchObject.swipeLength > 10)),
-        void 0 === o.touchObject.curX)
+          (o.shouldClick = !(o.touchObject.swipeLength > 10)),
+          void 0 === o.touchObject.curX)
       )
         return !1;
       if (
         (o.touchObject.edgeHit === !0 &&
           o.$slider.trigger("edge", [o, o.swipeDirection()]),
-        o.touchObject.swipeLength >= o.touchObject.minSwipe)
+          o.touchObject.swipeLength >= o.touchObject.minSwipe)
       ) {
         switch ((t = o.swipeDirection())) {
           case "left":
@@ -1873,8 +1873,8 @@ function initFancybox() {
         }
         "vertical" != t &&
           (o.slideHandler(e),
-          (o.touchObject = {}),
-          o.$slider.trigger("swipe", [o, t]));
+            (o.touchObject = {}),
+            o.$slider.trigger("swipe", [o, t]));
       } else
         o.touchObject.startX !== o.touchObject.curX &&
           (o.slideHandler(o.currentSlide), (o.touchObject = {}));
@@ -1889,13 +1889,13 @@ function initFancybox() {
         )
       )
         switch (
-          ((e.touchObject.fingerCount =
-            i.originalEvent && void 0 !== i.originalEvent.touches
-              ? i.originalEvent.touches.length
-              : 1),
+        ((e.touchObject.fingerCount =
+          i.originalEvent && void 0 !== i.originalEvent.touches
+            ? i.originalEvent.touches.length
+            : 1),
           (e.touchObject.minSwipe = e.listWidth / e.options.touchThreshold),
           e.options.verticalSwiping === !0 &&
-            (e.touchObject.minSwipe = e.listHeight / e.options.touchThreshold),
+          (e.touchObject.minSwipe = e.listHeight / e.options.touchThreshold),
           i.data.action)
         ) {
           case "start":
@@ -1919,7 +1919,7 @@ function initFancybox() {
       return (
         (n = void 0 !== i.originalEvent ? i.originalEvent.touches : null),
         !(!l.dragging || l.scrolling || (n && 1 !== n.length)) &&
-          ((e = l.getLeft(l.currentSlide)),
+        ((e = l.getLeft(l.currentSlide)),
           (l.touchObject.curX = void 0 !== n ? n[0].pageX : i.clientX),
           (l.touchObject.curY = void 0 !== n ? n[0].pageY : i.clientY),
           (l.touchObject.swipeLength = Math.round(
@@ -1931,32 +1931,32 @@ function initFancybox() {
           !l.options.verticalSwiping && !l.swiping && r > 4
             ? ((l.scrolling = !0), !1)
             : (l.options.verticalSwiping === !0 &&
-                (l.touchObject.swipeLength = r),
+              (l.touchObject.swipeLength = r),
               (t = l.swipeDirection()),
               void 0 !== i.originalEvent &&
-                l.touchObject.swipeLength > 4 &&
-                ((l.swiping = !0), i.preventDefault()),
+              l.touchObject.swipeLength > 4 &&
+              ((l.swiping = !0), i.preventDefault()),
               (s =
                 (l.options.rtl === !1 ? 1 : -1) *
                 (l.touchObject.curX > l.touchObject.startX ? 1 : -1)),
               l.options.verticalSwiping === !0 &&
-                (s = l.touchObject.curY > l.touchObject.startY ? 1 : -1),
+              (s = l.touchObject.curY > l.touchObject.startY ? 1 : -1),
               (o = l.touchObject.swipeLength),
               (l.touchObject.edgeHit = !1),
               l.options.infinite === !1 &&
-                ((0 === l.currentSlide && "right" === t) ||
-                  (l.currentSlide >= l.getDotCount() && "left" === t)) &&
-                ((o = l.touchObject.swipeLength * l.options.edgeFriction),
+              ((0 === l.currentSlide && "right" === t) ||
+                (l.currentSlide >= l.getDotCount() && "left" === t)) &&
+              ((o = l.touchObject.swipeLength * l.options.edgeFriction),
                 (l.touchObject.edgeHit = !0)),
               l.options.vertical === !1
                 ? (l.swipeLeft = e + o * s)
                 : (l.swipeLeft = e + o * (l.$list.height() / l.listWidth) * s),
               l.options.verticalSwiping === !0 && (l.swipeLeft = e + o * s),
               l.options.fade !== !0 &&
-                l.options.touchMove !== !1 &&
-                (l.animating === !0
-                  ? ((l.swipeLeft = null), !1)
-                  : void l.setCSS(l.swipeLeft))))
+              l.options.touchMove !== !1 &&
+              (l.animating === !0
+                ? ((l.swipeLeft = null), !1)
+                : void l.setCSS(l.swipeLeft))))
       );
     }),
     (e.prototype.swipeStart = function (i) {
@@ -1965,11 +1965,11 @@ function initFancybox() {
       return (
         (t.interrupted = !0),
         1 !== t.touchObject.fingerCount ||
-        t.slideCount <= t.options.slidesToShow
+          t.slideCount <= t.options.slidesToShow
           ? ((t.touchObject = {}), !1)
           : (void 0 !== i.originalEvent &&
-              void 0 !== i.originalEvent.touches &&
-              (e = i.originalEvent.touches[0]),
+            void 0 !== i.originalEvent.touches &&
+            (e = i.originalEvent.touches[0]),
             (t.touchObject.startX = t.touchObject.curX =
               void 0 !== e ? e.pageX : i.clientX),
             (t.touchObject.startY = t.touchObject.curY =
@@ -1982,20 +1982,20 @@ function initFancybox() {
         var i = this;
         null !== i.$slidesCache &&
           (i.unload(),
-          i.$slideTrack.children(this.options.slide).detach(),
-          i.$slidesCache.appendTo(i.$slideTrack),
-          i.reinit());
+            i.$slideTrack.children(this.options.slide).detach(),
+            i.$slidesCache.appendTo(i.$slideTrack),
+            i.reinit());
       }),
     (e.prototype.unload = function () {
       var e = this;
       i(".slick-cloned", e.$slider).remove(),
         e.$dots && e.$dots.remove(),
         e.$prevArrow &&
-          e.htmlExpr.test(e.options.prevArrow) &&
-          e.$prevArrow.remove(),
+        e.htmlExpr.test(e.options.prevArrow) &&
+        e.$prevArrow.remove(),
         e.$nextArrow &&
-          e.htmlExpr.test(e.options.nextArrow) &&
-          e.$nextArrow.remove(),
+        e.htmlExpr.test(e.options.nextArrow) &&
+        e.$nextArrow.remove(),
         e.$slides
           .removeClass("slick-slide slick-active slick-visible slick-current")
           .attr("aria-hidden", "true")
@@ -2010,46 +2010,46 @@ function initFancybox() {
         e = this;
       (i = Math.floor(e.options.slidesToShow / 2)),
         e.options.arrows === !0 &&
-          e.slideCount > e.options.slidesToShow &&
-          !e.options.infinite &&
-          (e.$prevArrow
-            .removeClass("slick-disabled")
-            .attr("aria-disabled", "false"),
+        e.slideCount > e.options.slidesToShow &&
+        !e.options.infinite &&
+        (e.$prevArrow
+          .removeClass("slick-disabled")
+          .attr("aria-disabled", "false"),
           e.$nextArrow
             .removeClass("slick-disabled")
             .attr("aria-disabled", "false"),
           0 === e.currentSlide
             ? (e.$prevArrow
-                .addClass("slick-disabled")
-                .attr("aria-disabled", "true"),
+              .addClass("slick-disabled")
+              .attr("aria-disabled", "true"),
               e.$nextArrow
                 .removeClass("slick-disabled")
                 .attr("aria-disabled", "false"))
             : e.currentSlide >= e.slideCount - e.options.slidesToShow &&
               e.options.centerMode === !1
-            ? (e.$nextArrow
+              ? (e.$nextArrow
                 .addClass("slick-disabled")
                 .attr("aria-disabled", "true"),
-              e.$prevArrow
-                .removeClass("slick-disabled")
-                .attr("aria-disabled", "false"))
-            : e.currentSlide >= e.slideCount - 1 &&
+                e.$prevArrow
+                  .removeClass("slick-disabled")
+                  .attr("aria-disabled", "false"))
+              : e.currentSlide >= e.slideCount - 1 &&
               e.options.centerMode === !0 &&
               (e.$nextArrow
                 .addClass("slick-disabled")
                 .attr("aria-disabled", "true"),
-              e.$prevArrow
-                .removeClass("slick-disabled")
-                .attr("aria-disabled", "false")));
+                e.$prevArrow
+                  .removeClass("slick-disabled")
+                  .attr("aria-disabled", "false")));
     }),
     (e.prototype.updateDots = function () {
       var i = this;
       null !== i.$dots &&
         (i.$dots.find("li").removeClass("slick-active").end(),
-        i.$dots
-          .find("li")
-          .eq(Math.floor(i.currentSlide / i.options.slidesToScroll))
-          .addClass("slick-active"));
+          i.$dots
+            .find("li")
+            .eq(Math.floor(i.currentSlide / i.options.slidesToScroll))
+            .addClass("slick-active"));
     }),
     (e.prototype.visibility = function () {
       var i = this;
@@ -2068,7 +2068,7 @@ function initFancybox() {
           ("object" == typeof s || "undefined" == typeof s
             ? (o[i].slick = new e(o[i], s))
             : (t = o[i].slick[s].apply(o[i].slick, n)),
-          "undefined" != typeof t)
+            "undefined" != typeof t)
         )
           return t;
       return o;
@@ -2204,10 +2204,10 @@ window.ResponsiveHelper = (function ($) {
       r = 0;
     (t && t.isDefaultPrevented()) ||
       (t.preventDefault(),
-      (e = e || {}),
-      t && t.data && (e = h(t.data.options, e)),
-      (o = e.$target || n(t.currentTarget).trigger("blur")),
-      ((a = n.fancybox.getInstance()) && a.$trigger && a.$trigger.is(o)) ||
+        (e = e || {}),
+        t && t.data && (e = h(t.data.options, e)),
+        (o = e.$target || n(t.currentTarget).trigger("blur")),
+        ((a = n.fancybox.getInstance()) && a.$trigger && a.$trigger.is(o)) ||
         (e.selector
           ? (s = n(e.selector))
           : ((i = o.attr("data-fancybox") || ""),
@@ -2217,147 +2217,147 @@ window.ResponsiveHelper = (function ($) {
                   ? s.filter('[data-fancybox="' + i + '"]')
                   : n('[data-fancybox="' + i + '"]')))
               : (s = [o])),
-        (r = n(s).index(o)),
-        r < 0 && (r = 0),
-        (a = n.fancybox.open(s, e, r)),
-        (a.$trigger = o)));
+          (r = n(s).index(o)),
+          r < 0 && (r = 0),
+          (a = n.fancybox.open(s, e, r)),
+          (a.$trigger = o)));
   }
-  if (((t.console = t.console || { info: function (t) {} }), n)) {
+  if (((t.console = t.console || { info: function (t) { } }), n)) {
     if (n.fn.fancybox) return void console.info("fancyBox already initialized");
     var a = {
-        closeExisting: !1,
-        loop: !1,
-        gutter: 50,
-        keyboard: !0,
-        preventCaptionOverlap: !0,
-        arrows: !0,
-        infobar: !0,
-        smallBtn: "auto",
-        toolbar: "auto",
-        buttons: ["zoom", "slideShow", "thumbs", "close"],
-        idleTime: 3,
-        protect: !1,
-        modal: !1,
-        image: { preload: !1 },
-        ajax: { settings: { data: { fancybox: !0 } } },
-        iframe: {
-          tpl: '<iframe id="fancybox-frame{rnd}" name="fancybox-frame{rnd}" class="fancybox-iframe" allowfullscreen="allowfullscreen" allow="autoplay; fullscreen" src=""></iframe>',
-          preload: !0,
-          css: {},
-          attr: { scrolling: "auto" },
-        },
-        video: {
-          tpl: '<video class="fancybox-video" controls controlsList="nodownload" poster="{{poster}}"><source src="{{src}}" type="{{format}}" />Sorry, your browser doesn\'t support embedded videos, <a href="{{src}}">download</a> and watch with your favorite video player!</video>',
-          format: "",
-          autoStart: !0,
-        },
-        defaultType: "image",
-        animationEffect: "zoom",
-        animationDuration: 366,
-        zoomOpacity: "auto",
-        transitionEffect: "fade",
-        transitionDuration: 366,
-        slideClass: "",
-        baseClass: "",
-        baseTpl:
-          '<div class="fancybox-container" role="dialog" tabindex="-1"><div class="fancybox-bg"></div><div class="fancybox-inner"><div class="fancybox-infobar"><span data-fancybox-index></span>&nbsp;/&nbsp;<span data-fancybox-count></span></div><div class="fancybox-toolbar">{{buttons}}</div><div class="fancybox-navigation">{{arrows}}</div><div class="fancybox-stage"></div><div class="fancybox-caption"><div class="fancybox-caption__body"></div></div></div></div>',
-        spinnerTpl: '<div class="fancybox-loading"></div>',
-        errorTpl: '<div class="fancybox-error"><p>{{ERROR}}</p></div>',
-        btnTpl: {
-          download:
-            '<a download data-fancybox-download class="fancybox-button fancybox-button--download" title="{{DOWNLOAD}}" href="javascript:;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18.62 17.09V19H5.38v-1.91zm-2.97-6.96L17 11.45l-5 4.87-5-4.87 1.36-1.32 2.68 2.64V5h1.92v7.77z"/></svg></a>',
-          zoom: '<button data-fancybox-zoom class="fancybox-button fancybox-button--zoom" title="{{ZOOM}}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18.7 17.3l-3-3a5.9 5.9 0 0 0-.6-7.6 5.9 5.9 0 0 0-8.4 0 5.9 5.9 0 0 0 0 8.4 5.9 5.9 0 0 0 7.7.7l3 3a1 1 0 0 0 1.3 0c.4-.5.4-1 0-1.5zM8.1 13.8a4 4 0 0 1 0-5.7 4 4 0 0 1 5.7 0 4 4 0 0 1 0 5.7 4 4 0 0 1-5.7 0z"/></svg></button>',
-          close:
-            '<button data-fancybox-close class="fancybox-button fancybox-button--close" title="{{CLOSE}}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 10.6L6.6 5.2 5.2 6.6l5.4 5.4-5.4 5.4 1.4 1.4 5.4-5.4 5.4 5.4 1.4-1.4-5.4-5.4 5.4-5.4-1.4-1.4-5.4 5.4z"/></svg></button>',
-          arrowLeft:
-            '<button data-fancybox-prev class="fancybox-button fancybox-button--arrow_left" title="{{PREV}}"><div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11.28 15.7l-1.34 1.37L5 12l4.94-5.07 1.34 1.38-2.68 2.72H19v1.94H8.6z"/></svg></div></button>',
-          arrowRight:
-            '<button data-fancybox-next class="fancybox-button fancybox-button--arrow_right" title="{{NEXT}}"><div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15.4 12.97l-2.68 2.72 1.34 1.38L19 12l-4.94-5.07-1.34 1.38 2.68 2.72H5v1.94z"/></svg></div></button>',
-          smallBtn:
-            '<button type="button" data-fancybox-close class="fancybox-button fancybox-close-small" title="{{CLOSE}}"><svg xmlns="http://www.w3.org/2000/svg" version="1" viewBox="0 0 24 24"><path d="M13 12l5-5-1-1-5 5-5-5-1 1 5 5-5 5 1 1 5-5 5 5 1-1z"/></svg></button>',
-        },
-        parentEl: "body",
-        hideScrollbar: !0,
-        autoFocus: !0,
-        backFocus: !0,
-        trapFocus: !0,
-        fullScreen: { autoStart: !1 },
-        touch: { vertical: !0, momentum: !0 },
-        hash: null,
-        media: {},
-        slideShow: { autoStart: !1, speed: 3e3 },
-        thumbs: {
-          autoStart: !1,
-          hideOnClose: !0,
-          parentEl: ".fancybox-container",
-          axis: "y",
-        },
-        wheel: "auto",
-        onInit: n.noop,
-        beforeLoad: n.noop,
-        afterLoad: n.noop,
-        beforeShow: n.noop,
-        afterShow: n.noop,
-        beforeClose: n.noop,
-        afterClose: n.noop,
-        onActivate: n.noop,
-        onDeactivate: n.noop,
+      closeExisting: !1,
+      loop: !1,
+      gutter: 50,
+      keyboard: !0,
+      preventCaptionOverlap: !0,
+      arrows: !0,
+      infobar: !0,
+      smallBtn: "auto",
+      toolbar: "auto",
+      buttons: ["zoom", "slideShow", "thumbs", "close"],
+      idleTime: 3,
+      protect: !1,
+      modal: !1,
+      image: { preload: !1 },
+      ajax: { settings: { data: { fancybox: !0 } } },
+      iframe: {
+        tpl: '<iframe id="fancybox-frame{rnd}" name="fancybox-frame{rnd}" class="fancybox-iframe" allowfullscreen="allowfullscreen" allow="autoplay; fullscreen" src=""></iframe>',
+        preload: !0,
+        css: {},
+        attr: { scrolling: "auto" },
+      },
+      video: {
+        tpl: '<video class="fancybox-video" controls controlsList="nodownload" poster="{{poster}}"><source src="{{src}}" type="{{format}}" />Sorry, your browser doesn\'t support embedded videos, <a href="{{src}}">download</a> and watch with your favorite video player!</video>',
+        format: "",
+        autoStart: !0,
+      },
+      defaultType: "image",
+      animationEffect: "zoom",
+      animationDuration: 366,
+      zoomOpacity: "auto",
+      transitionEffect: "fade",
+      transitionDuration: 366,
+      slideClass: "",
+      baseClass: "",
+      baseTpl:
+        '<div class="fancybox-container" role="dialog" tabindex="-1"><div class="fancybox-bg"></div><div class="fancybox-inner"><div class="fancybox-infobar"><span data-fancybox-index></span>&nbsp;/&nbsp;<span data-fancybox-count></span></div><div class="fancybox-toolbar">{{buttons}}</div><div class="fancybox-navigation">{{arrows}}</div><div class="fancybox-stage"></div><div class="fancybox-caption"><div class="fancybox-caption__body"></div></div></div></div>',
+      spinnerTpl: '<div class="fancybox-loading"></div>',
+      errorTpl: '<div class="fancybox-error"><p>{{ERROR}}</p></div>',
+      btnTpl: {
+        download:
+          '<a download data-fancybox-download class="fancybox-button fancybox-button--download" title="{{DOWNLOAD}}" href="javascript:;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18.62 17.09V19H5.38v-1.91zm-2.97-6.96L17 11.45l-5 4.87-5-4.87 1.36-1.32 2.68 2.64V5h1.92v7.77z"/></svg></a>',
+        zoom: '<button data-fancybox-zoom class="fancybox-button fancybox-button--zoom" title="{{ZOOM}}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18.7 17.3l-3-3a5.9 5.9 0 0 0-.6-7.6 5.9 5.9 0 0 0-8.4 0 5.9 5.9 0 0 0 0 8.4 5.9 5.9 0 0 0 7.7.7l3 3a1 1 0 0 0 1.3 0c.4-.5.4-1 0-1.5zM8.1 13.8a4 4 0 0 1 0-5.7 4 4 0 0 1 5.7 0 4 4 0 0 1 0 5.7 4 4 0 0 1-5.7 0z"/></svg></button>',
+        close:
+          '<button data-fancybox-close class="fancybox-button fancybox-button--close" title="{{CLOSE}}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 10.6L6.6 5.2 5.2 6.6l5.4 5.4-5.4 5.4 1.4 1.4 5.4-5.4 5.4 5.4 1.4-1.4-5.4-5.4 5.4-5.4-1.4-1.4-5.4 5.4z"/></svg></button>',
+        arrowLeft:
+          '<button data-fancybox-prev class="fancybox-button fancybox-button--arrow_left" title="{{PREV}}"><div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11.28 15.7l-1.34 1.37L5 12l4.94-5.07 1.34 1.38-2.68 2.72H19v1.94H8.6z"/></svg></div></button>',
+        arrowRight:
+          '<button data-fancybox-next class="fancybox-button fancybox-button--arrow_right" title="{{NEXT}}"><div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15.4 12.97l-2.68 2.72 1.34 1.38L19 12l-4.94-5.07-1.34 1.38 2.68 2.72H5v1.94z"/></svg></div></button>',
+        smallBtn:
+          '<button type="button" data-fancybox-close class="fancybox-button fancybox-close-small" title="{{CLOSE}}"><svg xmlns="http://www.w3.org/2000/svg" version="1" viewBox="0 0 24 24"><path d="M13 12l5-5-1-1-5 5-5-5-1 1 5 5-5 5 1 1 5-5 5 5 1-1z"/></svg></button>',
+      },
+      parentEl: "body",
+      hideScrollbar: !0,
+      autoFocus: !0,
+      backFocus: !0,
+      trapFocus: !0,
+      fullScreen: { autoStart: !1 },
+      touch: { vertical: !0, momentum: !0 },
+      hash: null,
+      media: {},
+      slideShow: { autoStart: !1, speed: 3e3 },
+      thumbs: {
+        autoStart: !1,
+        hideOnClose: !0,
+        parentEl: ".fancybox-container",
+        axis: "y",
+      },
+      wheel: "auto",
+      onInit: n.noop,
+      beforeLoad: n.noop,
+      afterLoad: n.noop,
+      beforeShow: n.noop,
+      afterShow: n.noop,
+      beforeClose: n.noop,
+      afterClose: n.noop,
+      onActivate: n.noop,
+      onDeactivate: n.noop,
+      clickContent: function (t, e) {
+        return "image" === t.type && "zoom";
+      },
+      clickSlide: "close",
+      clickOutside: "close",
+      dblclickContent: !1,
+      dblclickSlide: !1,
+      dblclickOutside: !1,
+      mobile: {
+        preventCaptionOverlap: !1,
+        idleTime: !1,
         clickContent: function (t, e) {
+          return "image" === t.type && "toggleControls";
+        },
+        clickSlide: function (t, e) {
+          return "image" === t.type ? "toggleControls" : "close";
+        },
+        dblclickContent: function (t, e) {
           return "image" === t.type && "zoom";
         },
-        clickSlide: "close",
-        clickOutside: "close",
-        dblclickContent: !1,
-        dblclickSlide: !1,
-        dblclickOutside: !1,
-        mobile: {
-          preventCaptionOverlap: !1,
-          idleTime: !1,
-          clickContent: function (t, e) {
-            return "image" === t.type && "toggleControls";
-          },
-          clickSlide: function (t, e) {
-            return "image" === t.type ? "toggleControls" : "close";
-          },
-          dblclickContent: function (t, e) {
-            return "image" === t.type && "zoom";
-          },
-          dblclickSlide: function (t, e) {
-            return "image" === t.type && "zoom";
-          },
-        },
-        lang: "en",
-        i18n: {
-          en: {
-            CLOSE: "Close",
-            NEXT: "Next",
-            PREV: "Previous",
-            ERROR:
-              "The requested content cannot be loaded. <br/> Please try again later.",
-            PLAY_START: "Start slideshow",
-            PLAY_STOP: "Pause slideshow",
-            FULL_SCREEN: "Full screen",
-            THUMBS: "Thumbnails",
-            DOWNLOAD: "Download",
-            SHARE: "Share",
-            ZOOM: "Zoom",
-          },
-          de: {
-            CLOSE: "Schlie&szlig;en",
-            NEXT: "Weiter",
-            PREV: "Zur&uuml;ck",
-            ERROR:
-              "Die angeforderten Daten konnten nicht geladen werden. <br/> Bitte versuchen Sie es sp&auml;ter nochmal.",
-            PLAY_START: "Diaschau starten",
-            PLAY_STOP: "Diaschau beenden",
-            FULL_SCREEN: "Vollbild",
-            THUMBS: "Vorschaubilder",
-            DOWNLOAD: "Herunterladen",
-            SHARE: "Teilen",
-            ZOOM: "Vergr&ouml;&szlig;ern",
-          },
+        dblclickSlide: function (t, e) {
+          return "image" === t.type && "zoom";
         },
       },
+      lang: "en",
+      i18n: {
+        en: {
+          CLOSE: "Close",
+          NEXT: "Next",
+          PREV: "Previous",
+          ERROR:
+            "The requested content cannot be loaded. <br/> Please try again later.",
+          PLAY_START: "Start slideshow",
+          PLAY_STOP: "Pause slideshow",
+          FULL_SCREEN: "Full screen",
+          THUMBS: "Thumbnails",
+          DOWNLOAD: "Download",
+          SHARE: "Share",
+          ZOOM: "Zoom",
+        },
+        de: {
+          CLOSE: "Schlie&szlig;en",
+          NEXT: "Weiter",
+          PREV: "Zur&uuml;ck",
+          ERROR:
+            "Die angeforderten Daten konnten nicht geladen werden. <br/> Bitte versuchen Sie es sp&auml;ter nochmal.",
+          PLAY_START: "Diaschau starten",
+          PLAY_STOP: "Diaschau beenden",
+          FULL_SCREEN: "Vollbild",
+          THUMBS: "Vorschaubilder",
+          DOWNLOAD: "Herunterladen",
+          SHARE: "Teilen",
+          ZOOM: "Vergr&ouml;&szlig;ern",
+        },
+      },
+    },
       s = n(t),
       r = n(e),
       c = 0,
@@ -2415,13 +2415,13 @@ window.ResponsiveHelper = (function ($) {
         return (
           !(!t || t.ownerDocument !== e) &&
           (n(".fancybox-container").css("pointer-events", "none"),
-          (o = {
-            x: t.getBoundingClientRect().left + t.offsetWidth / 2,
-            y: t.getBoundingClientRect().top + t.offsetHeight / 2,
-          }),
-          (i = e.elementFromPoint(o.x, o.y) === t),
-          n(".fancybox-container").css("pointer-events", ""),
-          i)
+            (o = {
+              x: t.getBoundingClientRect().left + t.offsetWidth / 2,
+              y: t.getBoundingClientRect().top + t.offsetHeight / 2,
+            }),
+            (i = e.elementFromPoint(o.x, o.y) === t),
+            n(".fancybox-container").css("pointer-events", ""),
+            i)
         );
       },
       b = function (t, e, o) {
@@ -2450,14 +2450,14 @@ window.ResponsiveHelper = (function ($) {
         r.closeExisting && n.fancybox.close(!0),
           n("body").addClass("fancybox-active"),
           !n.fancybox.getInstance() &&
-            !1 !== r.hideScrollbar &&
-            !n.fancybox.isMobile &&
-            e.body.scrollHeight > t.innerHeight &&
-            (n("head").append(
-              '<style id="fancybox-style-noscroll" type="text/css">.compensate-for-scrollbar{margin-right:' +
-                (t.innerWidth - e.documentElement.clientWidth) +
-                "px;}</style>"
-            ),
+          !1 !== r.hideScrollbar &&
+          !n.fancybox.isMobile &&
+          e.body.scrollHeight > t.innerHeight &&
+          (n("head").append(
+            '<style id="fancybox-style-noscroll" type="text/css">.compensate-for-scrollbar{margin-right:' +
+            (t.innerWidth - e.documentElement.clientWidth) +
+            "px;}</style>"
+          ),
             n("body").addClass("compensate-for-scrollbar")),
           (i = ""),
           n.each(r.buttons, function (t, e) {
@@ -2512,92 +2512,92 @@ window.ResponsiveHelper = (function ($) {
           n.isPlainObject(e)
             ? ((l = e), (d = e.opts || e))
             : "object" === n.type(e) && n(e).length
-            ? ((i = n(e)),
-              (d = i.data() || {}),
-              (d = n.extend(!0, {}, d, d.options)),
-              (d.$orig = i),
-              (l.src = o.opts.src || d.src || i.attr("href")),
-              l.type || l.src || ((l.type = "inline"), (l.src = e)))
-            : (l = { type: "html", src: e + "" }),
+              ? ((i = n(e)),
+                (d = i.data() || {}),
+                (d = n.extend(!0, {}, d, d.options)),
+                (d.$orig = i),
+                (l.src = o.opts.src || d.src || i.attr("href")),
+                l.type || l.src || ((l.type = "inline"), (l.src = e)))
+              : (l = { type: "html", src: e + "" }),
             (l.opts = n.extend(!0, {}, o.opts, d)),
             n.isArray(d.buttons) && (l.opts.buttons = d.buttons),
             n.fancybox.isMobile &&
-              l.opts.mobile &&
-              (l.opts = h(l.opts, l.opts.mobile)),
+            l.opts.mobile &&
+            (l.opts = h(l.opts, l.opts.mobile)),
             (a = l.type || l.opts.type),
             (r = l.src || ""),
             !a &&
-              r &&
-              ((s = r.match(/\.(mp4|mov|ogv|webm)((\?|#).*)?$/i))
-                ? ((a = "video"),
-                  l.opts.video.format ||
-                    (l.opts.video.format =
-                      "video/" + ("ogv" === s[1] ? "ogg" : s[1])))
-                : r.match(
-                    /(^data:image\/[a-z0-9+\/=]*,)|(\.(jp(e|g|eg)|gif|png|bmp|webp|svg|ico)((\?|#).*)?$)/i
-                  )
+            r &&
+            ((s = r.match(/\.(mp4|mov|ogv|webm)((\?|#).*)?$/i))
+              ? ((a = "video"),
+                l.opts.video.format ||
+                (l.opts.video.format =
+                  "video/" + ("ogv" === s[1] ? "ogg" : s[1])))
+              : r.match(
+                /(^data:image\/[a-z0-9+\/=]*,)|(\.(jp(e|g|eg)|gif|png|bmp|webp|svg|ico)((\?|#).*)?$)/i
+              )
                 ? (a = "image")
                 : r.match(/\.(pdf)((\?|#).*)?$/i)
-                ? ((a = "iframe"),
-                  (l = n.extend(!0, l, {
-                    contentType: "pdf",
-                    opts: { iframe: { preload: !1 } },
-                  })))
-                : "#" === r.charAt(0) && (a = "inline")),
+                  ? ((a = "iframe"),
+                    (l = n.extend(!0, l, {
+                      contentType: "pdf",
+                      opts: { iframe: { preload: !1 } },
+                    })))
+                  : "#" === r.charAt(0) && (a = "inline")),
             a ? (l.type = a) : o.trigger("objectNeedsType", l),
             l.contentType ||
-              (l.contentType =
-                n.inArray(l.type, ["html", "inline", "ajax"]) > -1
-                  ? "html"
-                  : l.type),
+            (l.contentType =
+              n.inArray(l.type, ["html", "inline", "ajax"]) > -1
+                ? "html"
+                : l.type),
             (l.index = o.group.length),
             "auto" == l.opts.smallBtn &&
-              (l.opts.smallBtn =
-                n.inArray(l.type, ["html", "inline", "ajax"]) > -1),
+            (l.opts.smallBtn =
+              n.inArray(l.type, ["html", "inline", "ajax"]) > -1),
             "auto" === l.opts.toolbar && (l.opts.toolbar = !l.opts.smallBtn),
             (l.$thumb = l.opts.$thumb || null),
             l.opts.$trigger &&
-              l.index === o.opts.index &&
-              ((l.$thumb = l.opts.$trigger.find("img:first")),
+            l.index === o.opts.index &&
+            ((l.$thumb = l.opts.$trigger.find("img:first")),
               l.$thumb.length && (l.opts.$orig = l.opts.$trigger)),
             (l.$thumb && l.$thumb.length) ||
-              !l.opts.$orig ||
-              (l.$thumb = l.opts.$orig.find("img:first")),
+            !l.opts.$orig ||
+            (l.$thumb = l.opts.$orig.find("img:first")),
             l.$thumb && !l.$thumb.length && (l.$thumb = null),
             (l.thumb = l.opts.thumb || (l.$thumb ? l.$thumb[0].src : null)),
             "function" === n.type(l.opts.caption) &&
-              (l.opts.caption = l.opts.caption.apply(e, [o, l])),
+            (l.opts.caption = l.opts.caption.apply(e, [o, l])),
             "function" === n.type(o.opts.caption) &&
-              (l.opts.caption = o.opts.caption.apply(e, [o, l])),
+            (l.opts.caption = o.opts.caption.apply(e, [o, l])),
             l.opts.caption instanceof n ||
-              (l.opts.caption =
-                void 0 === l.opts.caption ? "" : l.opts.caption + ""),
+            (l.opts.caption =
+              void 0 === l.opts.caption ? "" : l.opts.caption + ""),
             "ajax" === l.type &&
-              ((c = r.split(/\s+/, 2)),
+            ((c = r.split(/\s+/, 2)),
               c.length > 1 &&
-                ((l.src = c.shift()), (l.opts.filter = c.shift()))),
+              ((l.src = c.shift()), (l.opts.filter = c.shift()))),
             l.opts.modal &&
-              (l.opts = n.extend(!0, l.opts, {
-                trapFocus: !0,
-                infobar: 0,
-                toolbar: 0,
-                smallBtn: 0,
-                keyboard: 0,
-                slideShow: 0,
-                fullScreen: 0,
-                thumbs: 0,
-                touch: 0,
-                clickContent: !1,
-                clickSlide: !1,
-                clickOutside: !1,
-                dblclickContent: !1,
-                dblclickSlide: !1,
-                dblclickOutside: !1,
-              })),
+            (l.opts = n.extend(!0, l.opts, {
+              trapFocus: !0,
+              infobar: 0,
+              toolbar: 0,
+              smallBtn: 0,
+              keyboard: 0,
+              slideShow: 0,
+              fullScreen: 0,
+              thumbs: 0,
+              touch: 0,
+              clickContent: !1,
+              clickSlide: !1,
+              clickOutside: !1,
+              dblclickContent: !1,
+              dblclickSlide: !1,
+              dblclickOutside: !1,
+            })),
             o.group.push(l);
         }),
           Object.keys(o.slides).length &&
-            (o.updateControls(),
+          (o.updateControls(),
             (e = o.Thumbs) && e.isActive && (e.create(), e.focus()));
       },
       addEvents: function () {
@@ -2631,8 +2631,8 @@ window.ResponsiveHelper = (function ($) {
                   e.update(t);
                 })))
               : (e.current &&
-                  "iframe" === e.current.type &&
-                  e.$refs.stage.hide(),
+                "iframe" === e.current.type &&
+                e.$refs.stage.hide(),
                 setTimeout(
                   function () {
                     e.$refs.stage.show(), e.update(t);
@@ -2657,13 +2657,13 @@ window.ResponsiveHelper = (function ($) {
               return 8 === a || 27 === a
                 ? (t.preventDefault(), void e.close(t))
                 : 37 === a || 38 === a
-                ? (t.preventDefault(), void e.previous())
-                : 39 === a || 40 === a
-                ? (t.preventDefault(), void e.next())
-                : void e.trigger("afterKeydown", t, a);
+                  ? (t.preventDefault(), void e.previous())
+                  : 39 === a || 40 === a
+                    ? (t.preventDefault(), void e.next())
+                    : void e.trigger("afterKeydown", t, a);
           }),
           e.group[e.currIndex].opts.idleTime &&
-            ((e.idleSecondsCounter = 0),
+          ((e.idleSecondsCounter = 0),
             r.on(
               "mousemove.fb-idle mouseleave.fb-idle mousedown.fb-idle touchstart.fb-idle touchmove.fb-idle scroll.fb-idle keydown.fb-idle",
               function (t) {
@@ -2684,7 +2684,7 @@ window.ResponsiveHelper = (function ($) {
           r.off("keydown.fb .fb-idle"),
           this.$refs.container.off(".fb-close .fb-prev .fb-next"),
           e.idleInterval &&
-            (t.clearInterval(e.idleInterval), (e.idleInterval = null));
+          (t.clearInterval(e.idleInterval), (e.idleInterval = null));
       },
       previous: function (t) {
         return this.jumpTo(this.currPos - 1, t);
@@ -2707,37 +2707,37 @@ window.ResponsiveHelper = (function ($) {
         if (!(f.isDragging || f.isClosing || (f.isAnimating && f.firstRun))) {
           if (
             ((t = parseInt(t, 10)),
-            !(a = f.current ? f.current.opts.loop : f.opts.loop) &&
+              !(a = f.current ? f.current.opts.loop : f.opts.loop) &&
               (t < 0 || t >= h))
           )
             return !1;
           if (
             ((o = f.firstRun = !Object.keys(f.slides).length),
-            (r = f.current),
-            (f.prevIndex = f.currIndex),
-            (f.prevPos = f.currPos),
-            (s = f.createSlide(t)),
-            h > 1 &&
+              (r = f.current),
+              (f.prevIndex = f.currIndex),
+              (f.prevPos = f.currPos),
+              (s = f.createSlide(t)),
+              h > 1 &&
               ((a || s.index < h - 1) && f.createSlide(t + 1),
-              (a || s.index > 0) && f.createSlide(t - 1)),
-            (f.current = s),
-            (f.currIndex = s.index),
-            (f.currPos = s.pos),
-            f.trigger("beforeShow", o),
-            f.updateControls(),
-            (s.forcedDuration = void 0),
-            n.isNumeric(e)
-              ? (s.forcedDuration = e)
-              : (e = s.opts[o ? "animationDuration" : "transitionDuration"]),
-            (e = parseInt(e, 10)),
-            (i = f.isMoved(s)),
-            s.$slide.addClass("fancybox-slide--current"),
-            o)
+                (a || s.index > 0) && f.createSlide(t - 1)),
+              (f.current = s),
+              (f.currIndex = s.index),
+              (f.currPos = s.pos),
+              f.trigger("beforeShow", o),
+              f.updateControls(),
+              (s.forcedDuration = void 0),
+              n.isNumeric(e)
+                ? (s.forcedDuration = e)
+                : (e = s.opts[o ? "animationDuration" : "transitionDuration"]),
+              (e = parseInt(e, 10)),
+              (i = f.isMoved(s)),
+              s.$slide.addClass("fancybox-slide--current"),
+              o)
           )
             return (
               s.opts.animationEffect &&
-                e &&
-                f.$refs.container.css("transition-duration", e + "ms"),
+              e &&
+              f.$refs.container.css("transition-duration", e + "ms"),
               f.$refs.container.addClass("fancybox-is-open").trigger("focus"),
               f.loadSlide(s),
               void f.preload("image")
@@ -2767,10 +2767,10 @@ window.ResponsiveHelper = (function ($) {
                     left: i - l.left + u,
                   }),
                     o.pos !== s.pos &&
-                      o.$slide.addClass(
-                        "fancybox-slide--" +
-                          (o.pos > s.pos ? "next" : "previous")
-                      ),
+                    o.$slide.addClass(
+                      "fancybox-slide--" +
+                      (o.pos > s.pos ? "next" : "previous")
+                    ),
                     p(o.$slide),
                     n.fancybox.animate(
                       o.$slide,
@@ -2792,9 +2792,9 @@ window.ResponsiveHelper = (function ($) {
                     );
                 }))
               : e &&
-                s.opts.transitionEffect &&
-                ((d =
-                  "fancybox-animated fancybox-fx-" + s.opts.transitionEffect),
+              s.opts.transitionEffect &&
+              ((d =
+                "fancybox-animated fancybox-fx-" + s.opts.transitionEffect),
                 r.$slide.addClass(
                   "fancybox-slide--" + (r.pos > s.pos ? "next" : "previous")
                 ),
@@ -2823,10 +2823,10 @@ window.ResponsiveHelper = (function ($) {
           (o = t % i.group.length),
           (o = o < 0 ? i.group.length + o : o),
           !i.slides[t] &&
-            i.group[o] &&
-            ((e = n('<div class="fancybox-slide"></div>').appendTo(
-              i.$refs.stage
-            )),
+          i.group[o] &&
+          ((e = n('<div class="fancybox-slide"></div>').appendTo(
+            i.$refs.stage
+          )),
             (i.slides[t] = n.extend(!0, {}, i.group[o], {
               pos: t,
               $slide: e,
@@ -2856,34 +2856,34 @@ window.ResponsiveHelper = (function ($) {
           !d.isLoaded ||
           d.hasError ||
           ((l.isAnimating = !0),
-          n.fancybox.stop(u),
-          (t = void 0 === t ? 0.5 * f : t),
-          (e = void 0 === e ? 0.5 * p : e),
-          (i = n.fancybox.getTranslate(u)),
-          (i.top -= n.fancybox.getTranslate(d.$slide).top),
-          (i.left -= n.fancybox.getTranslate(d.$slide).left),
-          (r = h / i.width),
-          (c = g / i.height),
-          (a = 0.5 * f - 0.5 * h),
-          (s = 0.5 * p - 0.5 * g),
-          h > f &&
+            n.fancybox.stop(u),
+            (t = void 0 === t ? 0.5 * f : t),
+            (e = void 0 === e ? 0.5 * p : e),
+            (i = n.fancybox.getTranslate(u)),
+            (i.top -= n.fancybox.getTranslate(d.$slide).top),
+            (i.left -= n.fancybox.getTranslate(d.$slide).left),
+            (r = h / i.width),
+            (c = g / i.height),
+            (a = 0.5 * f - 0.5 * h),
+            (s = 0.5 * p - 0.5 * g),
+            h > f &&
             ((a = i.left * r - (t * r - t)),
-            a > 0 && (a = 0),
-            a < f - h && (a = f - h)),
-          g > p &&
+              a > 0 && (a = 0),
+              a < f - h && (a = f - h)),
+            g > p &&
             ((s = i.top * c - (e * c - e)),
-            s > 0 && (s = 0),
-            s < p - g && (s = p - g)),
-          l.updateCursor(h, g),
-          n.fancybox.animate(
-            u,
-            { top: s, left: a, scaleX: r, scaleY: c },
-            o || 366,
-            function () {
-              l.isAnimating = !1;
-            }
-          ),
-          l.SlideShow && l.SlideShow.isActive && l.SlideShow.stop());
+              s > 0 && (s = 0),
+              s < p - g && (s = p - g)),
+            l.updateCursor(h, g),
+            n.fancybox.animate(
+              u,
+              { top: s, left: a, scaleX: r, scaleY: c },
+              o || 366,
+              function () {
+                l.isAnimating = !1;
+              }
+            ),
+            l.SlideShow && l.SlideShow.isActive && l.SlideShow.stop());
       },
       scaleToFit: function (t) {
         var e,
@@ -2897,22 +2897,22 @@ window.ResponsiveHelper = (function ($) {
           !i.isLoaded ||
           i.hasError ||
           ((o.isAnimating = !0),
-          n.fancybox.stop(a),
-          (e = o.getFitPos(i)),
-          o.updateCursor(e.width, e.height),
-          n.fancybox.animate(
-            a,
-            {
-              top: e.top,
-              left: e.left,
-              scaleX: e.width / a.width(),
-              scaleY: e.height / a.height(),
-            },
-            t || 366,
-            function () {
-              o.isAnimating = !1;
-            }
-          ));
+            n.fancybox.stop(a),
+            (e = o.getFitPos(i)),
+            o.updateCursor(e.width, e.height),
+            n.fancybox.animate(
+              a,
+              {
+                top: e.top,
+                left: e.left,
+                scaleX: e.width / a.width(),
+                scaleY: e.height / a.height(),
+              },
+              t || 366,
+              function () {
+                o.isAnimating = !1;
+              }
+            ));
       },
       getFitPos: function (t) {
         var e,
@@ -2928,35 +2928,35 @@ window.ResponsiveHelper = (function ($) {
         return (
           !!(t.isLoaded && r && r.length) &&
           ((e = n.fancybox.getTranslate(s.$refs.stage).width),
-          (o = n.fancybox.getTranslate(s.$refs.stage).height),
-          (e -=
-            parseFloat(c.css("paddingLeft")) +
-            parseFloat(c.css("paddingRight")) +
-            parseFloat(r.css("marginLeft")) +
-            parseFloat(r.css("marginRight"))),
-          (o -=
-            parseFloat(c.css("paddingTop")) +
-            parseFloat(c.css("paddingBottom")) +
-            parseFloat(r.css("marginTop")) +
-            parseFloat(r.css("marginBottom"))),
-          (l && d) || ((l = e), (d = o)),
-          (i = Math.min(1, e / l, o / d)),
-          (l *= i),
-          (d *= i),
-          l > e - 0.5 && (l = e),
-          d > o - 0.5 && (d = o),
-          "image" === t.type
-            ? ((u.top =
+            (o = n.fancybox.getTranslate(s.$refs.stage).height),
+            (e -=
+              parseFloat(c.css("paddingLeft")) +
+              parseFloat(c.css("paddingRight")) +
+              parseFloat(r.css("marginLeft")) +
+              parseFloat(r.css("marginRight"))),
+            (o -=
+              parseFloat(c.css("paddingTop")) +
+              parseFloat(c.css("paddingBottom")) +
+              parseFloat(r.css("marginTop")) +
+              parseFloat(r.css("marginBottom"))),
+            (l && d) || ((l = e), (d = o)),
+            (i = Math.min(1, e / l, o / d)),
+            (l *= i),
+            (d *= i),
+            l > e - 0.5 && (l = e),
+            d > o - 0.5 && (d = o),
+            "image" === t.type
+              ? ((u.top =
                 Math.floor(0.5 * (o - d)) + parseFloat(c.css("paddingTop"))),
-              (u.left =
-                Math.floor(0.5 * (e - l)) + parseFloat(c.css("paddingLeft"))))
-            : "video" === t.contentType &&
+                (u.left =
+                  Math.floor(0.5 * (e - l)) + parseFloat(c.css("paddingLeft"))))
+              : "video" === t.contentType &&
               ((a =
                 t.opts.width && t.opts.height ? l / d : t.opts.ratio || 16 / 9),
-              d > l / a ? (d = l / a) : l > d * a && (l = d * a)),
-          (u.width = l),
-          (u.height = d),
-          u)
+                d > l / a ? (d = l / a) : l > d * a && (l = d * a)),
+            (u.width = l),
+            (u.height = d),
+            u)
         );
       },
       update: function (t) {
@@ -2973,21 +2973,21 @@ window.ResponsiveHelper = (function ($) {
           r = t.$slide;
         o.adjustCaption(t),
           i &&
-            (a || s || "video" === t.contentType) &&
-            !t.hasError &&
-            (n.fancybox.stop(i),
+          (a || s || "video" === t.contentType) &&
+          !t.hasError &&
+          (n.fancybox.stop(i),
             n.fancybox.setTranslate(i, o.getFitPos(t)),
             t.pos === o.currPos && ((o.isAnimating = !1), o.updateCursor())),
           o.adjustLayout(t),
           r.length &&
-            (r.trigger("refresh"),
+          (r.trigger("refresh"),
             t.pos === o.currPos &&
-              o.$refs.toolbar
-                .add(o.$refs.navigation.find(".fancybox-button--arrow_right"))
-                .toggleClass(
-                  "compensate-for-scrollbar",
-                  r.get(0).scrollHeight > r.get(0).clientHeight
-                )),
+            o.$refs.toolbar
+              .add(o.$refs.navigation.find(".fancybox-button--arrow_right"))
+              .toggleClass(
+                "compensate-for-scrollbar",
+                r.get(0).scrollHeight > r.get(0).clientHeight
+              )),
           o.trigger("onUpdate", t, e);
       },
       centerSlide: function (t) {
@@ -2997,20 +2997,20 @@ window.ResponsiveHelper = (function ($) {
         !e.isClosing &&
           o &&
           (i.siblings().css({ transform: "", opacity: "" }),
-          i
-            .parent()
-            .children()
-            .removeClass("fancybox-slide--previous fancybox-slide--next"),
-          n.fancybox.animate(
-            i,
-            { top: 0, left: 0, opacity: 1 },
-            void 0 === t ? 0 : t,
-            function () {
-              i.css({ transform: "", opacity: "" }),
-                o.isComplete || e.complete();
-            },
-            !1
-          ));
+            i
+              .parent()
+              .children()
+              .removeClass("fancybox-slide--previous fancybox-slide--next"),
+            n.fancybox.animate(
+              i,
+              { top: 0, left: 0, opacity: 1 },
+              void 0 === t ? 0 : t,
+              function () {
+                i.css({ transform: "", opacity: "" }),
+                  o.isComplete || e.complete();
+              },
+              !1
+            ));
       },
       isMoved: function (t) {
         var e,
@@ -3019,8 +3019,8 @@ window.ResponsiveHelper = (function ($) {
         return (
           !!i &&
           ((o = n.fancybox.getTranslate(this.$refs.stage)),
-          (e = n.fancybox.getTranslate(i.$slide)),
-          !i.$slide.hasClass("fancybox-animated") &&
+            (e = n.fancybox.getTranslate(i.$slide)),
+            !i.$slide.hasClass("fancybox-animated") &&
             (Math.abs(e.top - o.top) > 0.5 || Math.abs(e.left - o.left) > 0.5))
         );
       },
@@ -3036,21 +3036,21 @@ window.ResponsiveHelper = (function ($) {
           (r.removeClass(
             "fancybox-is-zoomable fancybox-can-zoomIn fancybox-can-zoomOut fancybox-can-swipe fancybox-can-pan"
           ),
-          (o = a.canPan(t, e)),
-          (i = !!o || a.isZoomable()),
-          r.toggleClass("fancybox-is-zoomable", i),
-          n("[data-fancybox-zoom]").prop("disabled", !i),
-          o
-            ? r.addClass("fancybox-can-pan")
-            : i &&
-              ("zoom" === s.opts.clickContent ||
-                (n.isFunction(s.opts.clickContent) &&
-                  "zoom" == s.opts.clickContent(s)))
-            ? r.addClass("fancybox-can-zoomIn")
-            : s.opts.touch &&
-              (s.opts.touch.vertical || a.group.length > 1) &&
-              "video" !== s.contentType &&
-              r.addClass("fancybox-can-swipe"));
+            (o = a.canPan(t, e)),
+            (i = !!o || a.isZoomable()),
+            r.toggleClass("fancybox-is-zoomable", i),
+            n("[data-fancybox-zoom]").prop("disabled", !i),
+            o
+              ? r.addClass("fancybox-can-pan")
+              : i &&
+                ("zoom" === s.opts.clickContent ||
+                  (n.isFunction(s.opts.clickContent) &&
+                    "zoom" == s.opts.clickContent(s)))
+                ? r.addClass("fancybox-can-zoomIn")
+                : s.opts.touch &&
+                (s.opts.touch.vertical || a.group.length > 1) &&
+                "video" !== s.contentType &&
+                r.addClass("fancybox-can-swipe"));
       },
       isZoomable: function () {
         var t,
@@ -3075,7 +3075,7 @@ window.ResponsiveHelper = (function ($) {
           void 0 !== t && void 0 !== e
             ? (i = t < a.width && e < a.height)
             : s &&
-              ((i = n.fancybox.getTranslate(s)),
+            ((i = n.fancybox.getTranslate(s)),
               (i = i.width < a.width && i.height < a.height)),
           i
         );
@@ -3087,17 +3087,17 @@ window.ResponsiveHelper = (function ($) {
           s = !1;
         return (
           "image" === i.type &&
-            (i.isComplete || (t && e)) &&
-            !i.hasError &&
-            ((s = o.getFitPos(i)),
+          (i.isComplete || (t && e)) &&
+          !i.hasError &&
+          ((s = o.getFitPos(i)),
             void 0 !== t && void 0 !== e
               ? (a = { width: t, height: e })
               : i.isComplete && (a = n.fancybox.getTranslate(i.$content)),
             a &&
-              s &&
-              (s =
-                Math.abs(a.width - s.width) > 1.5 ||
-                Math.abs(a.height - s.height) > 1.5)),
+            s &&
+            (s =
+              Math.abs(a.width - s.width) > 1.5 ||
+              Math.abs(a.height - s.height) > 1.5)),
           s
         );
       },
@@ -3110,7 +3110,7 @@ window.ResponsiveHelper = (function ($) {
           if (((t.isLoading = !0), !1 === a.trigger("beforeLoad", t)))
             return (t.isLoading = !1), !1;
           switch (
-            ((e = t.type),
+          ((e = t.type),
             (o = t.$slide),
             o.off("refresh").trigger("onReset").addClass(t.opts.slideClass),
             e)
@@ -3178,10 +3178,10 @@ window.ResponsiveHelper = (function ($) {
             .addClass("fancybox-is-hidden")
             .appendTo(t.$slide.addClass("fancybox-slide--image"))),
           !1 !== t.opts.preload &&
-            t.opts.width &&
-            t.opts.height &&
-            t.thumb &&
-            ((t.width = t.opts.width),
+          t.opts.width &&
+          t.opts.height &&
+          t.thumb &&
+          ((t.width = t.opts.width),
             (t.height = t.opts.height),
             (o = e.createElement("img")),
             (o.onerror = function () {
@@ -3234,11 +3234,11 @@ window.ResponsiveHelper = (function ($) {
           }
           !n && o.length && (n = o[o.length - 1]),
             n &&
-              ((e.src = n.url),
+            ((e.src = n.url),
               e.width &&
-                e.height &&
-                "w" == n.postfix &&
-                ((e.height = (e.width / e.height) * n.value),
+              e.height &&
+              "w" == n.postfix &&
+              ((e.height = (e.width / e.height) * n.value),
                 (e.width = n.value)),
               (e.opts.srcset = s));
         }
@@ -3259,28 +3259,28 @@ window.ResponsiveHelper = (function ($) {
                 this.naturalWidth,
                 this.naturalHeight
               ),
-              o.afterLoad(t)),
+                o.afterLoad(t)),
               o.isClosing ||
-                (t.opts.srcset &&
-                  ((e = t.opts.sizes),
+              (t.opts.srcset &&
+                ((e = t.opts.sizes),
                   (e && "auto" !== e) ||
-                    (e =
-                      (t.width / t.height > 1 && s.width() / s.height() > 1
-                        ? "100"
-                        : Math.round((t.width / t.height) * 100)) + "vw"),
+                  (e =
+                    (t.width / t.height > 1 && s.width() / s.height() > 1
+                      ? "100"
+                      : Math.round((t.width / t.height) * 100)) + "vw"),
                   a.attr("sizes", e).attr("srcset", t.opts.srcset)),
                 t.$ghost &&
-                  setTimeout(function () {
-                    t.$ghost && !o.isClosing && t.$ghost.hide();
-                  }, Math.min(300, Math.max(1e3, t.height / 1600))),
+                setTimeout(function () {
+                  t.$ghost && !o.isClosing && t.$ghost.hide();
+                }, Math.min(300, Math.max(1e3, t.height / 1600))),
                 o.hideLoading(t));
           })
           .addClass("fancybox-image")
           .attr("src", t.src)
           .appendTo(t.$content)),
           (i.complete || "complete" == i.readyState) &&
-          a.naturalWidth &&
-          a.naturalHeight
+            a.naturalWidth &&
+            a.naturalHeight
             ? a.trigger("load")
             : i.error && a.trigger("error");
       },
@@ -3299,8 +3299,8 @@ window.ResponsiveHelper = (function ($) {
           a = t.$slide;
         (t.$content = n(
           '<div class="fancybox-content' +
-            (i.preload ? " fancybox-is-hidden" : "") +
-            '"></div>'
+          (i.preload ? " fancybox-is-hidden" : "") +
+          '"></div>'
         )
           .css(i.css)
           .appendTo(a)),
@@ -3323,27 +3323,27 @@ window.ResponsiveHelper = (function ($) {
                 if (1 === e[0].isReady) {
                   try {
                     (n = e.contents()), (o = n.find("body"));
-                  } catch (t) {}
+                  } catch (t) { }
                   o &&
                     o.length &&
                     o.children().length &&
                     (a.css("overflow", "visible"),
-                    s.css({
-                      width: "100%",
-                      "max-width": "100%",
-                      height: "9999px",
-                    }),
-                    void 0 === r &&
+                      s.css({
+                        width: "100%",
+                        "max-width": "100%",
+                        height: "9999px",
+                      }),
+                      void 0 === r &&
                       (r = Math.ceil(
                         Math.max(o[0].clientWidth, o.outerWidth(!0))
                       )),
-                    s.css("width", r || "").css("max-width", ""),
-                    void 0 === c &&
+                      s.css("width", r || "").css("max-width", ""),
+                      void 0 === c &&
                       (c = Math.ceil(
                         Math.max(o[0].clientHeight, o.outerHeight(!0))
                       )),
-                    s.css("height", c || ""),
-                    a.css("overflow", "auto")),
+                      s.css("height", c || ""),
+                      a.css("overflow", "auto")),
                     s.removeClass("fancybox-is-hidden");
                 }
               }))
@@ -3356,7 +3356,7 @@ window.ResponsiveHelper = (function ($) {
                 .hide()
                 .unbind()
                 .attr("src", "//about:blank");
-            } catch (t) {}
+            } catch (t) { }
             n(this).off("refresh.fb").empty(),
               (t.isLoaded = !1),
               (t.isRevealed = !1);
@@ -3366,46 +3366,46 @@ window.ResponsiveHelper = (function ($) {
         var o = this;
         o.isClosing ||
           (o.hideLoading(t),
-          t.$content && n.fancybox.stop(t.$content),
-          t.$slide.empty(),
-          l(e) && e.parent().length
-            ? ((e.hasClass("fancybox-content") ||
+            t.$content && n.fancybox.stop(t.$content),
+            t.$slide.empty(),
+            l(e) && e.parent().length
+              ? ((e.hasClass("fancybox-content") ||
                 e.parent().hasClass("fancybox-content")) &&
                 e.parents(".fancybox-slide").trigger("onReset"),
-              (t.$placeholder = n("<div>").hide().insertAfter(e)),
-              e.css("display", "inline-block"))
-            : t.hasError ||
+                (t.$placeholder = n("<div>").hide().insertAfter(e)),
+                e.css("display", "inline-block"))
+              : t.hasError ||
               ("string" === n.type(e) &&
                 (e = n("<div>").append(n.trim(e)).contents()),
-              t.opts.filter && (e = n("<div>").html(e).find(t.opts.filter))),
-          t.$slide.one("onReset", function () {
-            n(this).find("video,audio").trigger("pause"),
-              t.$placeholder &&
+                t.opts.filter && (e = n("<div>").html(e).find(t.opts.filter))),
+            t.$slide.one("onReset", function () {
+              n(this).find("video,audio").trigger("pause"),
+                t.$placeholder &&
                 (t.$placeholder
                   .after(e.removeClass("fancybox-content").hide())
                   .remove(),
-                (t.$placeholder = null)),
-              t.$smallBtn && (t.$smallBtn.remove(), (t.$smallBtn = null)),
-              t.hasError ||
+                  (t.$placeholder = null)),
+                t.$smallBtn && (t.$smallBtn.remove(), (t.$smallBtn = null)),
+                t.hasError ||
                 (n(this).empty(), (t.isLoaded = !1), (t.isRevealed = !1));
-          }),
-          n(e).appendTo(t.$slide),
-          n(e).is("video,audio") &&
+            }),
+            n(e).appendTo(t.$slide),
+            n(e).is("video,audio") &&
             (n(e).addClass("fancybox-video"),
-            n(e).wrap("<div></div>"),
-            (t.contentType = "video"),
-            (t.opts.width = t.opts.width || n(e).attr("width")),
-            (t.opts.height = t.opts.height || n(e).attr("height"))),
-          (t.$content = t.$slide
-            .children()
-            .filter("div,form,main,video,audio,article,.fancybox-content")
-            .first()),
-          t.$content.siblings().hide(),
-          t.$content.length ||
+              n(e).wrap("<div></div>"),
+              (t.contentType = "video"),
+              (t.opts.width = t.opts.width || n(e).attr("width")),
+              (t.opts.height = t.opts.height || n(e).attr("height"))),
+            (t.$content = t.$slide
+              .children()
+              .filter("div,form,main,video,audio,article,.fancybox-content")
+              .first()),
+            t.$content.siblings().hide(),
+            t.$content.length ||
             (t.$content = t.$slide.wrapInner("<div></div>").children().first()),
-          t.$content.addClass("fancybox-content"),
-          t.$slide.addClass("fancybox-slide--" + t.contentType),
-          o.afterLoad(t));
+            t.$content.addClass("fancybox-content"),
+            t.$slide.addClass("fancybox-slide--" + t.contentType),
+            o.afterLoad(t));
       },
       setError: function (t) {
         (t.hasError = !0),
@@ -3436,26 +3436,26 @@ window.ResponsiveHelper = (function ($) {
         var e = this;
         e.isClosing ||
           ((t.isLoading = !1),
-          (t.isLoaded = !0),
-          e.trigger("afterLoad", t),
-          e.hideLoading(t),
-          !t.opts.smallBtn ||
+            (t.isLoaded = !0),
+            e.trigger("afterLoad", t),
+            e.hideLoading(t),
+            !t.opts.smallBtn ||
             (t.$smallBtn && t.$smallBtn.length) ||
             (t.$smallBtn = n(e.translate(t, t.opts.btnTpl.smallBtn)).appendTo(
               t.$content
             )),
-          t.opts.protect &&
+            t.opts.protect &&
             t.$content &&
             !t.hasError &&
             (t.$content.on("contextmenu.fb", function (t) {
               return 2 == t.button && t.preventDefault(), !0;
             }),
-            "image" === t.type &&
+              "image" === t.type &&
               n('<div class="fancybox-spaceball"></div>').appendTo(t.$content)),
-          e.adjustCaption(t),
-          e.adjustLayout(t),
-          t.pos === e.currPos && e.updateCursor(),
-          e.revealContent(t));
+            e.adjustCaption(t),
+            e.adjustLayout(t),
+            t.pos === e.currPos && e.updateCursor(),
+            e.revealContent(t));
       },
       adjustCaption: function (t) {
         var e,
@@ -3467,14 +3467,14 @@ window.ResponsiveHelper = (function ($) {
           r = !1;
         s.toggleClass("fancybox-caption--separate", a),
           a &&
-            i &&
-            i.length &&
-            (o.pos !== n.currPos
-              ? ((e = s.clone().appendTo(s.parent())),
-                e.children().eq(0).empty().html(i),
-                (r = e.outerHeight(!0)),
-                e.empty().remove())
-              : n.$caption && (r = n.$caption.outerHeight(!0)),
+          i &&
+          i.length &&
+          (o.pos !== n.currPos
+            ? ((e = s.clone().appendTo(s.parent())),
+              e.children().eq(0).empty().html(i),
+              (r = e.outerHeight(!0)),
+              e.empty().remove())
+            : n.$caption && (r = n.$caption.outerHeight(!0)),
             o.$slide.css("padding-bottom", r || ""));
       },
       adjustLayout: function (t) {
@@ -3487,15 +3487,15 @@ window.ResponsiveHelper = (function ($) {
         s.isLoaded &&
           !0 !== s.opts.disableLayoutFix &&
           (s.$content.css("margin-bottom", ""),
-          s.$content.outerHeight() > s.$slide.height() + 0.5 &&
+            s.$content.outerHeight() > s.$slide.height() + 0.5 &&
             ((o = s.$slide[0].style["padding-bottom"]),
-            (i = s.$slide.css("padding-bottom")),
-            parseFloat(i) > 0 &&
+              (i = s.$slide.css("padding-bottom")),
+              parseFloat(i) > 0 &&
               ((e = s.$slide[0].scrollHeight),
-              s.$slide.css("padding-bottom", 0),
-              Math.abs(e - s.$slide[0].scrollHeight) < 1 && (n = i),
-              s.$slide.css("padding-bottom", o))),
-          s.$content.css("margin-bottom", n));
+                s.$slide.css("padding-bottom", 0),
+                Math.abs(e - s.$slide[0].scrollHeight) < 1 && (n = i),
+                s.$slide.css("padding-bottom", o))),
+            s.$content.css("margin-bottom", n));
       },
       revealContent: function (t) {
         var e,
@@ -3518,20 +3518,20 @@ window.ResponsiveHelper = (function ($) {
           )),
           (!d && t.pos === s.currPos && i) || (e = !1),
           "zoom" === e &&
-            (t.pos === s.currPos &&
+          (t.pos === s.currPos &&
             i &&
             "image" === t.type &&
             !t.hasError &&
             (l = s.getThumbPos(t))
-              ? (c = s.getFitPos(t))
-              : (e = "fade")),
+            ? (c = s.getFitPos(t))
+            : (e = "fade")),
           "zoom" === e
             ? ((s.isAnimating = !0),
               (c.scaleX = c.width / l.width),
               (c.scaleY = c.height / l.height),
               (a = t.opts.zoomOpacity),
               "auto" == a &&
-                (a = Math.abs(t.width / t.height - l.width / l.height) > 0.1),
+              (a = Math.abs(t.width / t.height - l.width / l.height) > 0.1),
               a && ((l.opacity = 0.1), (c.opacity = 1)),
               n.fancybox.setTranslate(
                 t.$content.removeClass("fancybox-is-hidden"),
@@ -3565,10 +3565,10 @@ window.ResponsiveHelper = (function ($) {
                   ))
                 : (t.$content.removeClass("fancybox-is-hidden"),
                   u ||
-                    !d ||
-                    "image" !== t.type ||
-                    t.hasError ||
-                    t.$content.hide().fadeIn("fast"),
+                  !d ||
+                  "image" !== t.type ||
+                  t.hasError ||
+                  t.$content.hide().fadeIn("fast"),
                   void (t.pos === s.currPos && s.complete())))
         );
       },
@@ -3583,19 +3583,19 @@ window.ResponsiveHelper = (function ($) {
         return (
           !(!c || !g(c[0])) &&
           ((e = n.fancybox.getTranslate(c)),
-          (o = parseFloat(c.css("border-top-width") || 0)),
-          (i = parseFloat(c.css("border-right-width") || 0)),
-          (a = parseFloat(c.css("border-bottom-width") || 0)),
-          (s = parseFloat(c.css("border-left-width") || 0)),
-          (r = {
-            top: e.top + o,
-            left: e.left + s,
-            width: e.width - i - s,
-            height: e.height - o - a,
-            scaleX: 1,
-            scaleY: 1,
-          }),
-          e.width > 0 && e.height > 0 && r)
+            (o = parseFloat(c.css("border-top-width") || 0)),
+            (i = parseFloat(c.css("border-right-width") || 0)),
+            (a = parseFloat(c.css("border-bottom-width") || 0)),
+            (s = parseFloat(c.css("border-left-width") || 0)),
+            (r = {
+              top: e.top + o,
+              left: e.left + s,
+              width: e.width - i - s,
+              height: e.height - o - a,
+              scaleX: 1,
+              scaleY: 1,
+            }),
+            e.width > 0 && e.height > 0 && r)
         );
       },
       complete: function () {
@@ -3607,20 +3607,20 @@ window.ResponsiveHelper = (function ($) {
           o.isLoaded &&
           (o.isComplete ||
             ((o.isComplete = !0),
-            o.$slide.siblings().trigger("onReset"),
-            e.preload("inline"),
-            p(o.$slide),
-            o.$slide.addClass("fancybox-slide--complete"),
-            n.each(e.slides, function (t, o) {
-              o.pos >= e.currPos - 1 && o.pos <= e.currPos + 1
-                ? (i[o.pos] = o)
-                : o && (n.fancybox.stop(o.$slide), o.$slide.off().remove());
-            }),
-            (e.slides = i)),
-          (e.isAnimating = !1),
-          e.updateCursor(),
-          e.trigger("afterShow"),
-          o.opts.video.autoStart &&
+              o.$slide.siblings().trigger("onReset"),
+              e.preload("inline"),
+              p(o.$slide),
+              o.$slide.addClass("fancybox-slide--complete"),
+              n.each(e.slides, function (t, o) {
+                o.pos >= e.currPos - 1 && o.pos <= e.currPos + 1
+                  ? (i[o.pos] = o)
+                  : o && (n.fancybox.stop(o.$slide), o.$slide.off().remove());
+              }),
+              (e.slides = i)),
+            (e.isAnimating = !1),
+            e.updateCursor(),
+            e.trigger("afterShow"),
+            o.opts.video.autoStart &&
             o.$slide
               .find("video,audio")
               .filter(":visible:first")
@@ -3631,11 +3631,11 @@ window.ResponsiveHelper = (function ($) {
                   : this.webkitExitFullscreen && this.webkitExitFullscreen(),
                   e.next();
               }),
-          o.opts.autoFocus &&
+            o.opts.autoFocus &&
             "html" === o.contentType &&
             ((t = o.$content.find("input[autofocus]:enabled:visible:first")),
-            t.length ? t.trigger("focus") : e.focus(null, !0)),
-          o.$slide.scrollTop(0).scrollLeft(0));
+              t.length ? t.trigger("focus") : e.focus(null, !0)),
+            o.$slide.scrollTop(0).scrollLeft(0));
       },
       preload: function (t) {
         var e,
@@ -3643,9 +3643,9 @@ window.ResponsiveHelper = (function ($) {
           o = this;
         o.group.length < 2 ||
           ((n = o.slides[o.currPos + 1]),
-          (e = o.slides[o.currPos - 1]),
-          e && e.type === t && o.loadSlide(e),
-          n && n.type === t && o.loadSlide(n));
+            (e = o.slides[o.currPos - 1]),
+            e && e.type === t && o.loadSlide(e),
+            n && n.type === t && o.loadSlide(n));
       },
       focus: function (t, o) {
         var i,
@@ -3670,23 +3670,23 @@ window.ResponsiveHelper = (function ($) {
           ((i =
             !t && s.current && s.current.isComplete
               ? s.current.$slide.find(
-                  "*:visible" + (o ? ":not(.fancybox-close-small)" : "")
-                )
+                "*:visible" + (o ? ":not(.fancybox-close-small)" : "")
+              )
               : s.$refs.container.find("*:visible")),
-          (i = i.filter(r).filter(function () {
-            return (
-              "hidden" !== n(this).css("visibility") &&
-              !n(this).hasClass("disabled")
-            );
-          })),
-          i.length
-            ? ((a = i.index(e.activeElement)),
-              t && t.shiftKey
-                ? (a < 0 || 0 == a) &&
+            (i = i.filter(r).filter(function () {
+              return (
+                "hidden" !== n(this).css("visibility") &&
+                !n(this).hasClass("disabled")
+              );
+            })),
+            i.length
+              ? ((a = i.index(e.activeElement)),
+                t && t.shiftKey
+                  ? (a < 0 || 0 == a) &&
                   (t.preventDefault(), i.eq(i.length - 1).trigger("focus"))
-                : (a < 0 || a == i.length - 1) &&
+                  : (a < 0 || a == i.length - 1) &&
                   (t && t.preventDefault(), i.eq(0).trigger("focus")))
-            : s.$refs.container.trigger("focus"));
+              : s.$refs.container.trigger("focus"));
       },
       activate: function () {
         var t = this;
@@ -3718,30 +3718,30 @@ window.ResponsiveHelper = (function ($) {
         return (
           !u.isClosing &&
           ((u.isClosing = !0),
-          !1 === u.trigger("beforeClose", t)
-            ? ((u.isClosing = !1),
-              d(function () {
-                u.update();
-              }),
-              !1)
-            : (u.removeEvents(),
-              (a = f.$content),
-              (o = f.opts.animationEffect),
-              (i = n.isNumeric(e) ? e : o ? f.opts.animationDuration : 0),
-              f.$slide.removeClass(
-                "fancybox-slide--complete fancybox-slide--next fancybox-slide--previous fancybox-animated"
-              ),
-              !0 !== t ? n.fancybox.stop(f.$slide) : (o = !1),
-              f.$slide.siblings().trigger("onReset").remove(),
-              i &&
+            !1 === u.trigger("beforeClose", t)
+              ? ((u.isClosing = !1),
+                d(function () {
+                  u.update();
+                }),
+                !1)
+              : (u.removeEvents(),
+                (a = f.$content),
+                (o = f.opts.animationEffect),
+                (i = n.isNumeric(e) ? e : o ? f.opts.animationDuration : 0),
+                f.$slide.removeClass(
+                  "fancybox-slide--complete fancybox-slide--next fancybox-slide--previous fancybox-animated"
+                ),
+                !0 !== t ? n.fancybox.stop(f.$slide) : (o = !1),
+                f.$slide.siblings().trigger("onReset").remove(),
+                i &&
                 u.$refs.container
                   .removeClass("fancybox-is-open")
                   .addClass("fancybox-is-closing")
                   .css("transition-duration", i + "ms"),
-              u.hideLoading(f),
-              u.hideControls(!0),
-              u.updateCursor(),
-              "zoom" !== o ||
+                u.hideLoading(f),
+                u.hideControls(!0),
+                u.updateCursor(),
+                "zoom" !== o ||
                 (a &&
                   i &&
                   "image" === f.type &&
@@ -3749,39 +3749,39 @@ window.ResponsiveHelper = (function ($) {
                   !f.hasError &&
                   (l = u.getThumbPos(f))) ||
                 (o = "fade"),
-              "zoom" === o
-                ? (n.fancybox.stop(a),
-                  (s = n.fancybox.getTranslate(a)),
-                  (c = {
-                    top: s.top,
-                    left: s.left,
-                    scaleX: s.width / l.width,
-                    scaleY: s.height / l.height,
-                    width: l.width,
-                    height: l.height,
-                  }),
-                  (r = f.opts.zoomOpacity),
-                  "auto" == r &&
+                "zoom" === o
+                  ? (n.fancybox.stop(a),
+                    (s = n.fancybox.getTranslate(a)),
+                    (c = {
+                      top: s.top,
+                      left: s.left,
+                      scaleX: s.width / l.width,
+                      scaleY: s.height / l.height,
+                      width: l.width,
+                      height: l.height,
+                    }),
+                    (r = f.opts.zoomOpacity),
+                    "auto" == r &&
                     (r =
                       Math.abs(f.width / f.height - l.width / l.height) > 0.1),
-                  r && (l.opacity = 0),
-                  n.fancybox.setTranslate(a, c),
-                  p(a),
-                  n.fancybox.animate(a, l, i, h),
-                  !0)
-                : (o && i
+                    r && (l.opacity = 0),
+                    n.fancybox.setTranslate(a, c),
+                    p(a),
+                    n.fancybox.animate(a, l, i, h),
+                    !0)
+                  : (o && i
                     ? n.fancybox.animate(
-                        f.$slide
-                          .addClass("fancybox-slide--previous")
-                          .removeClass("fancybox-slide--current"),
-                        "fancybox-animated fancybox-fx-" + o,
-                        i,
-                        h
-                      )
+                      f.$slide
+                        .addClass("fancybox-slide--previous")
+                        .removeClass("fancybox-slide--current"),
+                      "fancybox-animated fancybox-fx-" + o,
+                      i,
+                      h
+                    )
                     : !0 === t
-                    ? setTimeout(h, i)
-                    : h(),
-                  !0)))
+                      ? setTimeout(h, i)
+                      : h(),
+                    !0)))
         );
       },
       cleanUp: function (e) {
@@ -3794,10 +3794,10 @@ window.ResponsiveHelper = (function ($) {
           s.$refs.container.empty().remove(),
           s.trigger("afterClose", e),
           s.current.opts.backFocus &&
-            ((r && r.length && r.is(":visible")) || (r = s.$trigger),
+          ((r && r.length && r.is(":visible")) || (r = s.$trigger),
             r &&
-              r.length &&
-              ((i = t.scrollX),
+            r.length &&
+            ((i = t.scrollX),
               (a = t.scrollY),
               r.trigger("focus"),
               n("html, body").scrollTop(a).scrollLeft(i))),
@@ -3806,8 +3806,8 @@ window.ResponsiveHelper = (function ($) {
           o
             ? o.activate()
             : (n("body").removeClass(
-                "fancybox-active compensate-for-scrollbar"
-              ),
+              "fancybox-active compensate-for-scrollbar"
+            ),
               n("#fancybox-style-noscroll").remove());
       },
       trigger: function (t, e) {
@@ -3817,9 +3817,9 @@ window.ResponsiveHelper = (function ($) {
           s = e && e.opts ? e : a.current;
         if (
           (s ? i.unshift(s) : (s = a),
-          i.unshift(a),
-          n.isFunction(s.opts[t]) && (o = s.opts[t].apply(s, i)),
-          !1 === o)
+            i.unshift(a),
+            n.isFunction(s.opts[t]) && (o = s.opts[t].apply(s, i)),
+            !1 === o)
         )
           return o;
         "afterClose" !== t && a.$refs
@@ -3848,16 +3848,16 @@ window.ResponsiveHelper = (function ($) {
             .prop("disabled", !o.opts.loop && i >= t.group.length - 1),
           "image" === o.type
             ? a
-                .find("[data-fancybox-zoom]")
-                .show()
-                .end()
-                .find("[data-fancybox-download]")
-                .attr("href", o.opts.image.src || o.src)
-                .show()
+              .find("[data-fancybox-zoom]")
+              .show()
+              .end()
+              .find("[data-fancybox-download]")
+              .attr("href", o.opts.image.src || o.src)
+              .show()
             : o.opts.toolbar &&
-              a.find("[data-fancybox-download],[data-fancybox-zoom]").hide(),
+            a.find("[data-fancybox-download],[data-fancybox-zoom]").hide(),
           n(e.activeElement).is(":hidden,[disabled]") &&
-            t.$refs.container.trigger("focus");
+          t.$refs.container.trigger("focus");
       },
       hideControls: function (t) {
         var e = this,
@@ -3900,15 +3900,15 @@ window.ResponsiveHelper = (function ($) {
         defaults: a,
         getInstance: function (t) {
           var e = n(
-              '.fancybox-container:not(".fancybox-is-closing"):last'
-            ).data("FancyBox"),
+            '.fancybox-container:not(".fancybox-is-closing"):last'
+          ).data("FancyBox"),
             o = Array.prototype.slice.call(arguments, 1);
           return (
             e instanceof b &&
             ("string" === n.type(t)
               ? e[t].apply(e, o)
               : "function" === n.type(t) && t.apply(e, o),
-            e)
+              e)
           );
         },
         open: function (t, e, n) {
@@ -3954,11 +3954,11 @@ window.ResponsiveHelper = (function ($) {
           if (t && e)
             return (
               (void 0 === e.left && void 0 === e.top) ||
-                ((n =
-                  (void 0 === e.left ? t.position().left : e.left) +
-                  "px, " +
-                  (void 0 === e.top ? t.position().top : e.top) +
-                  "px"),
+              ((n =
+                (void 0 === e.left ? t.position().left : e.left) +
+                "px, " +
+                (void 0 === e.top ? t.position().top : e.top) +
+                "px"),
                 (n = this.use3d
                   ? "translate3d(" + n + ", 0px)"
                   : "translate(" + n + ")")),
@@ -3984,9 +3984,9 @@ window.ResponsiveHelper = (function ($) {
                 (t.is(c.originalEvent.target) &&
                   "z-index" != c.originalEvent.propertyName)) &&
                 (r.stop(t),
-                n.isNumeric(o) && t.css("transition-duration", ""),
-                n.isPlainObject(e)
-                  ? void 0 !== e.scaleX &&
+                  n.isNumeric(o) && t.css("transition-duration", ""),
+                  n.isPlainObject(e)
+                    ? void 0 !== e.scaleX &&
                     void 0 !== e.scaleY &&
                     r.setTranslate(t, {
                       top: e.top,
@@ -3996,17 +3996,17 @@ window.ResponsiveHelper = (function ($) {
                       scaleX: 1,
                       scaleY: 1,
                     })
-                  : !0 !== a && t.removeClass(e),
-                n.isFunction(i) && i(c));
+                    : !0 !== a && t.removeClass(e),
+                  n.isFunction(i) && i(c));
             }),
             n.isNumeric(o) && t.css("transition-duration", o + "ms"),
             n.isPlainObject(e)
               ? (void 0 !== e.scaleX &&
-                  void 0 !== e.scaleY &&
-                  (delete e.width,
+                void 0 !== e.scaleY &&
+                (delete e.width,
                   delete e.height,
                   t.parent().hasClass("fancybox-slide--image") &&
-                    t.parent().addClass("fancybox-is-scaling")),
+                  t.parent().addClass("fancybox-is-scaling")),
                 n.fancybox.setTranslate(t, e))
               : t.addClass(e),
             t.data(
@@ -4020,9 +4020,9 @@ window.ResponsiveHelper = (function ($) {
           t &&
             t.length &&
             (clearTimeout(t.data("timer")),
-            e && t.trigger(f),
-            t.off(f).css("transition-duration", ""),
-            t.parent().removeClass("fancybox-is-scaling"));
+              e && t.trigger(f),
+              t.off(f).css("transition-duration", ""),
+              t.parent().removeClass("fancybox-is-scaling"));
         },
       }),
       (n.fn.fancybox = function (t) {
@@ -4032,13 +4032,13 @@ window.ResponsiveHelper = (function ($) {
           (e = t.selector || !1),
           e
             ? n("body")
-                .off("click.fb-start", e)
-                .on("click.fb-start", e, { options: t }, i)
+              .off("click.fb-start", e)
+              .on("click.fb-start", e, { options: t }, i)
             : this.off("click.fb-start").on(
-                "click.fb-start",
-                { items: this, options: t },
-                i
-              ),
+              "click.fb-start",
+              { items: this, options: t },
+              i
+            ),
           this
         );
       }),
@@ -4061,8 +4061,8 @@ window.ResponsiveHelper = (function ($) {
             case "focusin":
               n(".fancybox-button").removeClass("fancybox-focus"),
                 n(this).is(t) ||
-                  n(this).is("[disabled]") ||
-                  n(this).addClass("fancybox-focus");
+                n(this).is("[disabled]") ||
+                n(this).addClass("fancybox-focus");
               break;
             case "focusout":
               n(".fancybox-button").removeClass("fancybox-focus");
@@ -4074,79 +4074,79 @@ window.ResponsiveHelper = (function ($) {
   (function (t) {
     "use strict";
     var e = {
-        youtube: {
-          matcher:
-            /(youtube\.com|youtu\.be|youtube\-nocookie\.com)\/(watch\?(.*&)?v=|v\/|u\/|embed\/?)?(videoseries\?list=(.*)|[\w-]{11}|\?listType=(.*)&list=(.*))(.*)/i,
-          params: {
-            autoplay: 1,
-            autohide: 1,
-            fs: 1,
-            rel: 0,
-            hd: 1,
-            wmode: "transparent",
-            enablejsapi: 1,
-            html5: 1,
-          },
-          paramPlace: 8,
-          type: "iframe",
-          url: "https://www.youtube-nocookie.com/embed/$4",
-          thumb: "https://img.youtube.com/vi/$4/hqdefault.jpg",
+      youtube: {
+        matcher:
+          /(youtube\.com|youtu\.be|youtube\-nocookie\.com)\/(watch\?(.*&)?v=|v\/|u\/|embed\/?)?(videoseries\?list=(.*)|[\w-]{11}|\?listType=(.*)&list=(.*))(.*)/i,
+        params: {
+          autoplay: 1,
+          autohide: 1,
+          fs: 1,
+          rel: 0,
+          hd: 1,
+          wmode: "transparent",
+          enablejsapi: 1,
+          html5: 1,
         },
-        vimeo: {
-          matcher: /^.+vimeo.com\/(.*\/)?([\d]+)(.*)?/,
-          params: {
-            autoplay: 1,
-            hd: 1,
-            show_title: 1,
-            show_byline: 1,
-            show_portrait: 0,
-            fullscreen: 1,
-          },
-          paramPlace: 3,
-          type: "iframe",
-          url: "//player.vimeo.com/video/$2",
+        paramPlace: 8,
+        type: "iframe",
+        url: "https://www.youtube-nocookie.com/embed/$4",
+        thumb: "https://img.youtube.com/vi/$4/hqdefault.jpg",
+      },
+      vimeo: {
+        matcher: /^.+vimeo.com\/(.*\/)?([\d]+)(.*)?/,
+        params: {
+          autoplay: 1,
+          hd: 1,
+          show_title: 1,
+          show_byline: 1,
+          show_portrait: 0,
+          fullscreen: 1,
         },
-        instagram: {
-          matcher: /(instagr\.am|instagram\.com)\/p\/([a-zA-Z0-9_\-]+)\/?/i,
-          type: "image",
-          url: "//$1/p/$2/media/?size=l",
-        },
-        gmap_place: {
-          matcher:
-            /(maps\.)?google\.([a-z]{2,3}(\.[a-z]{2})?)\/(((maps\/(place\/(.*)\/)?\@(.*),(\d+.?\d+?)z))|(\?ll=))(.*)?/i,
-          type: "iframe",
-          url: function (t) {
-            return (
-              "//maps.google." +
-              t[2] +
-              "/?ll=" +
-              (t[9]
-                ? t[9] +
-                  "&z=" +
-                  Math.floor(t[10]) +
-                  (t[12] ? t[12].replace(/^\//, "&") : "")
-                : t[12] + ""
-              ).replace(/\?/, "&") +
-              "&output=" +
-              (t[12] && t[12].indexOf("layer=c") > 0 ? "svembed" : "embed")
-            );
-          },
-        },
-        gmap_search: {
-          matcher:
-            /(maps\.)?google\.([a-z]{2,3}(\.[a-z]{2})?)\/(maps\/search\/)(.*)/i,
-          type: "iframe",
-          url: function (t) {
-            return (
-              "//maps.google." +
-              t[2] +
-              "/maps?q=" +
-              t[5].replace("query=", "q=").replace("api=1", "") +
-              "&output=embed"
-            );
-          },
+        paramPlace: 3,
+        type: "iframe",
+        url: "//player.vimeo.com/video/$2",
+      },
+      instagram: {
+        matcher: /(instagr\.am|instagram\.com)\/p\/([a-zA-Z0-9_\-]+)\/?/i,
+        type: "image",
+        url: "//$1/p/$2/media/?size=l",
+      },
+      gmap_place: {
+        matcher:
+          /(maps\.)?google\.([a-z]{2,3}(\.[a-z]{2})?)\/(((maps\/(place\/(.*)\/)?\@(.*),(\d+.?\d+?)z))|(\?ll=))(.*)?/i,
+        type: "iframe",
+        url: function (t) {
+          return (
+            "//maps.google." +
+            t[2] +
+            "/?ll=" +
+            (t[9]
+              ? t[9] +
+              "&z=" +
+              Math.floor(t[10]) +
+              (t[12] ? t[12].replace(/^\//, "&") : "")
+              : t[12] + ""
+            ).replace(/\?/, "&") +
+            "&output=" +
+            (t[12] && t[12].indexOf("layer=c") > 0 ? "svembed" : "embed")
+          );
         },
       },
+      gmap_search: {
+        matcher:
+          /(maps\.)?google\.([a-z]{2,3}(\.[a-z]{2})?)\/(maps\/search\/)(.*)/i,
+        type: "iframe",
+        url: function (t) {
+          return (
+            "//maps.google." +
+            t[2] +
+            "/maps?q=" +
+            t[5].replace("query=", "q=").replace("api=1", "") +
+            "&output=embed"
+          );
+        },
+      },
+    },
       n = function (e, n, o) {
         if (e)
           return (
@@ -4196,11 +4196,11 @@ window.ResponsiveHelper = (function ($) {
                   : n(o.thumb, c)),
               "youtube" === e
                 ? (p = p.replace(/&t=((\d+)m)?(\d+)s/, function (t, e, n, o) {
-                    return (
-                      "&start=" +
-                      ((n ? 60 * parseInt(n, 10) : 0) + parseInt(o, 10))
-                    );
-                  }))
+                  return (
+                    "&start=" +
+                    ((n ? 60 * parseInt(n, 10) : 0) + parseInt(o, 10))
+                  );
+                }))
                 : "vimeo" === e && (p = p.replace("&%23", "#")),
               !1
             );
@@ -4208,12 +4208,12 @@ window.ResponsiveHelper = (function ($) {
         }),
         h
           ? (a.opts.thumb ||
-              (a.opts.$thumb && a.opts.$thumb.length) ||
-              (a.opts.thumb = r),
+            (a.opts.$thumb && a.opts.$thumb.length) ||
+            (a.opts.thumb = r),
             "iframe" === h &&
-              (a.opts = t.extend(!0, a.opts, {
-                iframe: { preload: !1, attr: { scrolling: "no" } },
-              })),
+            (a.opts = t.extend(!0, a.opts, {
+              iframe: { preload: !1, attr: { scrolling: "no" } },
+            })),
             t.extend(a, {
               type: h,
               src: p,
@@ -4223,8 +4223,8 @@ window.ResponsiveHelper = (function ($) {
                 "image" === h
                   ? "image"
                   : "gmap_place" == f || "gmap_search" == f
-                  ? "map"
-                  : "video",
+                    ? "map"
+                    : "video",
             }))
           : p && (a.type = a.opts.defaultType);
     });
@@ -4250,35 +4250,35 @@ window.ResponsiveHelper = (function ($) {
           });
         this[t].loading ||
           ((this[t].loading = !0),
-          (e = document.createElement("script")),
-          (e.type = "text/javascript"),
-          (e.src = this[t].src),
-          "youtube" === t
-            ? (window.onYouTubeIframeAPIReady = function () {
+            (e = document.createElement("script")),
+            (e.type = "text/javascript"),
+            (e.src = this[t].src),
+            "youtube" === t
+              ? (window.onYouTubeIframeAPIReady = function () {
                 (n[t].loaded = !0), n.done(t);
               })
-            : (e.onload = function () {
+              : (e.onload = function () {
                 (n[t].loaded = !0), n.done(t);
               }),
-          document.body.appendChild(e));
+            document.body.appendChild(e));
       },
       done: function (e) {
         var n, o, i;
         "youtube" === e && delete window.onYouTubeIframeAPIReady,
           (n = t.fancybox.getInstance()) &&
-            ((o = n.current.$content.find("iframe")),
+          ((o = n.current.$content.find("iframe")),
             "youtube" === e && void 0 !== YT && YT
               ? (i = new YT.Player(o.attr("id"), {
-                  events: {
-                    onStateChange: function (t) {
-                      0 == t.data && n.next();
-                    },
+                events: {
+                  onStateChange: function (t) {
+                    0 == t.data && n.next();
                   },
-                }))
+                },
+              }))
               : "vimeo" === e &&
-                void 0 !== Vimeo &&
-                Vimeo &&
-                ((i = new Vimeo.Player(o)),
+              void 0 !== Vimeo &&
+              Vimeo &&
+              ((i = new Vimeo.Player(o)),
                 i.on("ended", function () {
                   n.next();
                 })));
@@ -4295,16 +4295,16 @@ window.ResponsiveHelper = (function ($) {
   (function (t, e, n) {
     "use strict";
     var o = (function () {
-        return (
-          t.requestAnimationFrame ||
-          t.webkitRequestAnimationFrame ||
-          t.mozRequestAnimationFrame ||
-          t.oRequestAnimationFrame ||
-          function (e) {
-            return t.setTimeout(e, 1e3 / 60);
-          }
-        );
-      })(),
+      return (
+        t.requestAnimationFrame ||
+        t.webkitRequestAnimationFrame ||
+        t.mozRequestAnimationFrame ||
+        t.oRequestAnimationFrame ||
+        function (e) {
+          return t.setTimeout(e, 1e3 / 60);
+        }
+      );
+    })(),
       i = (function () {
         return (
           t.cancelAnimationFrame ||
@@ -4323,8 +4323,8 @@ window.ResponsiveHelper = (function ($) {
             e.touches && e.touches.length
               ? e.touches
               : e.changedTouches && e.changedTouches.length
-              ? e.changedTouches
-              : [e]);
+                ? e.changedTouches
+                : [e]);
         for (var o in e)
           e[o].pageX
             ? n.push({ x: e[o].pageX, y: e[o].pageY })
@@ -4336,8 +4336,8 @@ window.ResponsiveHelper = (function ($) {
           ? "x" === n
             ? t.x - e.x
             : "y" === n
-            ? t.y - e.y
-            : Math.sqrt(Math.pow(t.x - e.x, 2) + Math.pow(t.y - e.y, 2))
+              ? t.y - e.y
+              : Math.sqrt(Math.pow(t.x - e.x, 2) + Math.pow(t.y - e.y, 2))
           : 0;
       },
       r = function (t) {
@@ -4362,11 +4362,11 @@ window.ResponsiveHelper = (function ($) {
         return i || a;
       },
       l = function (t) {
-        for (var e = !1; ; ) {
+        for (var e = !1; ;) {
           if ((e = c(t.get(0)))) break;
           if (
             ((t = t.parent()),
-            !t.length || t.hasClass("fancybox-stage") || t.is("body"))
+              !t.length || t.hasClass("fancybox-stage") || t.is("body"))
           )
             break;
         }
@@ -4401,7 +4401,7 @@ window.ResponsiveHelper = (function ($) {
           h = "touchstart" == o.type;
         if (
           (h && i.$container.off("mousedown.fb.touch"),
-          (!o.originalEvent || 2 != o.originalEvent.button) &&
+            (!o.originalEvent || 2 != o.originalEvent.button) &&
             f.length &&
             c.length &&
             !r(c) &&
@@ -4413,7 +4413,7 @@ window.ResponsiveHelper = (function ($) {
             return o.stopPropagation(), void o.preventDefault();
           (i.realPoints = i.startPoints = a(o)),
             i.startPoints.length &&
-              (u.touch && o.stopPropagation(),
+            (u.touch && o.stopPropagation(),
               (i.startEvent = o),
               (i.canTap = !0),
               (i.$target = c),
@@ -4452,23 +4452,23 @@ window.ResponsiveHelper = (function ($) {
                   n.proxy(i, "ontouchmove")
                 ),
               n.fancybox.isMobile &&
-                e.addEventListener("scroll", i.onscroll, !0),
+              e.addEventListener("scroll", i.onscroll, !0),
               (((i.opts || i.canPan) &&
                 (c.is(i.$stage) || i.$stage.find(c).length)) ||
                 (c.is(".fancybox-image") && o.preventDefault(),
-                n.fancybox.isMobile &&
+                  n.fancybox.isMobile &&
                   c.parents(".fancybox-caption").length)) &&
-                ((i.isScrollable = l(c) || l(c.parent())),
+              ((i.isScrollable = l(c) || l(c.parent())),
                 (n.fancybox.isMobile && i.isScrollable) || o.preventDefault(),
                 (1 === i.startPoints.length || u.hasError) &&
-                  (i.canPan
-                    ? (n.fancybox.stop(i.$content), (i.isPanning = !0))
-                    : (i.isSwiping = !0),
+                (i.canPan
+                  ? (n.fancybox.stop(i.$content), (i.isPanning = !0))
+                  : (i.isSwiping = !0),
                   i.$container.addClass("fancybox-is-grabbing")),
                 2 === i.startPoints.length &&
-                  "image" === u.type &&
-                  (u.isLoaded || u.$ghost) &&
-                  ((i.canTap = !1),
+                "image" === u.type &&
+                (u.isLoaded || u.$ghost) &&
+                ((i.canTap = !1),
                   (i.isSwiping = !1),
                   (i.isPanning = !1),
                   (i.isZooming = !0),
@@ -4501,23 +4501,23 @@ window.ResponsiveHelper = (function ($) {
           0 === t.originalEvent.buttons
           ? void e.ontouchend(t)
           : e.isScrolling
-          ? void (e.canTap = !1)
-          : ((e.newPoints = a(t)),
-            void (
-              (e.opts || e.canPan) &&
-              e.newPoints.length &&
-              e.newPoints.length &&
-              ((e.isSwiping && !0 === e.isSwiping) || t.preventDefault(),
-              (e.distanceX = s(e.newPoints[0], e.startPoints[0], "x")),
-              (e.distanceY = s(e.newPoints[0], e.startPoints[0], "y")),
-              (e.distance = s(e.newPoints[0], e.startPoints[0])),
-              e.distance > 0 &&
-                (e.isSwiping
-                  ? e.onSwipe(t)
-                  : e.isPanning
-                  ? e.onPan()
-                  : e.isZooming && e.onZoom()))
-            ));
+            ? void (e.canTap = !1)
+            : ((e.newPoints = a(t)),
+              void (
+                (e.opts || e.canPan) &&
+                e.newPoints.length &&
+                e.newPoints.length &&
+                ((e.isSwiping && !0 === e.isSwiping) || t.preventDefault(),
+                  (e.distanceX = s(e.newPoints[0], e.startPoints[0], "x")),
+                  (e.distanceY = s(e.newPoints[0], e.startPoints[0], "y")),
+                  (e.distance = s(e.newPoints[0], e.startPoints[0])),
+                  e.distance > 0 &&
+                  (e.isSwiping
+                    ? e.onSwipe(t)
+                    : e.isPanning
+                      ? e.onPan()
+                      : e.isZooming && e.onZoom()))
+              ));
       }),
       (d.prototype.onSwipe = function (e) {
         var a,
@@ -4528,15 +4528,15 @@ window.ResponsiveHelper = (function ($) {
         if (!0 !== c)
           "x" == c &&
             (s.distanceX > 0 &&
-            (s.instance.group.length < 2 ||
-              (0 === s.instance.current.index && !s.instance.current.opts.loop))
+              (s.instance.group.length < 2 ||
+                (0 === s.instance.current.index && !s.instance.current.opts.loop))
               ? (l += Math.pow(s.distanceX, 0.8))
               : s.distanceX < 0 &&
                 (s.instance.group.length < 2 ||
                   (s.instance.current.index === s.instance.group.length - 1 &&
                     !s.instance.current.opts.loop))
-              ? (l -= Math.pow(-s.distanceX, 0.8))
-              : (l += s.distanceX)),
+                ? (l -= Math.pow(-s.distanceX, 0.8))
+                : (l += s.distanceX)),
             (s.sliderLastPos = {
               top: "x" == c ? 0 : s.sliderStartPos.top + s.distanceY,
               left: l,
@@ -4554,22 +4554,22 @@ window.ResponsiveHelper = (function ($) {
                       o * e.opts.gutter,
                   });
                 }),
-                s.$container.addClass("fancybox-is-sliding"));
+                  s.$container.addClass("fancybox-is-sliding"));
             }));
         else if (Math.abs(s.distance) > 10) {
           if (
             ((s.canTap = !1),
-            r.group.length < 2 && s.opts.vertical
-              ? (s.isSwiping = "y")
-              : r.isDragging ||
-                !1 === s.opts.vertical ||
-                ("auto" === s.opts.vertical && n(t).width() > 800)
-              ? (s.isSwiping = "x")
-              : ((a = Math.abs(
-                  (180 * Math.atan2(s.distanceY, s.distanceX)) / Math.PI
-                )),
-                (s.isSwiping = a > 45 && a < 135 ? "y" : "x")),
-            "y" === s.isSwiping && n.fancybox.isMobile && s.isScrollable)
+              r.group.length < 2 && s.opts.vertical
+                ? (s.isSwiping = "y")
+                : r.isDragging ||
+                  !1 === s.opts.vertical ||
+                  ("auto" === s.opts.vertical && n(t).width() > 800)
+                  ? (s.isSwiping = "x")
+                  : ((a = Math.abs(
+                    (180 * Math.atan2(s.distanceY, s.distanceX)) / Math.PI
+                  )),
+                    (s.isSwiping = a > 45 && a < 135 ? "y" : "x")),
+              "y" === s.isSwiping && n.fancybox.isMobile && s.isScrollable)
           )
             return void (s.isScrolling = !0);
           (r.isDragging = s.isSwiping),
@@ -4590,7 +4590,7 @@ window.ResponsiveHelper = (function ($) {
                     return (e.match(/(^|\s)fancybox-fx-\S+/g) || []).join(" ");
                   }),
                 e.pos === r.current.pos &&
-                  ((s.sliderStartPos.top = o.top - i.top),
+                ((s.sliderStartPos.top = o.top - i.top),
                   (s.sliderStartPos.left = o.left - i.left)),
                 n.fancybox.setTranslate(e.$slide, {
                   top: o.top - i.top,
@@ -4693,17 +4693,17 @@ window.ResponsiveHelper = (function ($) {
           l = o.isScrolling;
         if (
           ((o.endPoints = a(t)),
-          (o.dMs = Math.max(new Date().getTime() - o.startTime, 1)),
-          o.$container.removeClass("fancybox-is-grabbing"),
-          n(e).off(".fb.touch"),
-          e.removeEventListener("scroll", o.onscroll, !0),
-          o.requestId && (i(o.requestId), (o.requestId = null)),
-          (o.isSwiping = !1),
-          (o.isPanning = !1),
-          (o.isZooming = !1),
-          (o.isScrolling = !1),
-          (o.instance.isDragging = !1),
-          o.canTap)
+            (o.dMs = Math.max(new Date().getTime() - o.startTime, 1)),
+            o.$container.removeClass("fancybox-is-grabbing"),
+            n(e).off(".fb.touch"),
+            e.removeEventListener("scroll", o.onscroll, !0),
+            o.requestId && (i(o.requestId), (o.requestId = null)),
+            (o.isSwiping = !1),
+            (o.isPanning = !1),
+            (o.isZooming = !1),
+            (o.isScrolling = !1),
+            (o.instance.isDragging = !1),
+            o.canTap)
         )
           return o.onTap(t);
         (o.speed = 100),
@@ -4720,17 +4720,17 @@ window.ResponsiveHelper = (function ($) {
         (o.sliderLastPos = null),
           "y" == t && !e && Math.abs(o.distanceY) > 50
             ? (n.fancybox.animate(
-                o.instance.current.$slide,
-                {
-                  top: o.sliderStartPos.top + o.distanceY + 150 * o.velocityY,
-                  opacity: 0,
-                },
-                200
-              ),
+              o.instance.current.$slide,
+              {
+                top: o.sliderStartPos.top + o.distanceY + 150 * o.velocityY,
+                opacity: 0,
+              },
+              200
+            ),
               (i = o.instance.close(!0, 250)))
             : r && o.distanceX > 0
-            ? (i = o.instance.previous(300))
-            : r && o.distanceX < 0 && (i = o.instance.next(300)),
+              ? (i = o.instance.previous(300))
+              : r && o.distanceX < 0 && (i = o.instance.next(300)),
           !1 !== i || ("x" != t && "y" != t) || o.instance.centerSlide(200),
           o.$container.removeClass("fancybox-is-sliding");
       }),
@@ -4744,15 +4744,15 @@ window.ResponsiveHelper = (function ($) {
             ? ((t = i.contentLastPos.left), (e = i.contentLastPos.top))
             : ((t = i.contentLastPos.left + 500 * i.velocityX),
               (e = i.contentLastPos.top + 500 * i.velocityY)),
-          (o = i.limitPosition(
-            t,
-            e,
-            i.contentStartPos.width,
-            i.contentStartPos.height
-          )),
-          (o.width = i.contentStartPos.width),
-          (o.height = i.contentStartPos.height),
-          n.fancybox.animate(i.$content, o, 366));
+            (o = i.limitPosition(
+              t,
+              e,
+              i.contentStartPos.width,
+              i.contentStartPos.height
+            )),
+            (o.width = i.contentStartPos.width),
+            (o.height = i.contentStartPos.height),
+            n.fancybox.animate(i.$content, o, 366));
       }),
       (d.prototype.endZooming = function () {
         var t,
@@ -4765,19 +4765,19 @@ window.ResponsiveHelper = (function ($) {
           c = a.newHeight;
         a.contentLastPos &&
           ((t = a.contentLastPos.left),
-          (e = a.contentLastPos.top),
-          (i = { top: e, left: t, width: r, height: c, scaleX: 1, scaleY: 1 }),
-          n.fancybox.setTranslate(a.$content, i),
-          r < a.canvasWidth && c < a.canvasHeight
-            ? a.instance.scaleToFit(150)
-            : r > s.width || c > s.height
-            ? a.instance.scaleToActual(
-                a.centerPointStartX,
-                a.centerPointStartY,
-                150
-              )
-            : ((o = a.limitPosition(t, e, r, c)),
-              n.fancybox.animate(a.$content, o, 150)));
+            (e = a.contentLastPos.top),
+            (i = { top: e, left: t, width: r, height: c, scaleX: 1, scaleY: 1 }),
+            n.fancybox.setTranslate(a.$content, i),
+            r < a.canvasWidth && c < a.canvasHeight
+              ? a.instance.scaleToFit(150)
+              : r > s.width || c > s.height
+                ? a.instance.scaleToActual(
+                  a.centerPointStartX,
+                  a.centerPointStartY,
+                  150
+                )
+                : ((o = a.limitPosition(t, e, r, c)),
+                  n.fancybox.animate(a.$content, o, 150)));
       }),
       (d.prototype.onTap = function (e) {
         var o,
@@ -4810,8 +4810,8 @@ window.ResponsiveHelper = (function ($) {
                     (r.canPan()
                       ? r.scaleToFit()
                       : r.isScaledDown()
-                      ? r.scaleToActual(d, u)
-                      : r.group.length < 2 && r.close(i.startEvent));
+                        ? r.scaleToActual(d, u)
+                        : r.group.length < 2 && r.close(i.startEvent));
               }
           };
         if (
@@ -4836,8 +4836,8 @@ window.ResponsiveHelper = (function ($) {
           if (i.tapped) {
             if (
               (clearTimeout(i.tapped),
-              (i.tapped = null),
-              Math.abs(d - i.tapX) > 50 || Math.abs(u - i.tapY) > 50)
+                (i.tapped = null),
+                Math.abs(d - i.tapX) > 50 || Math.abs(u - i.tapY) > 50)
             )
               return this;
             f("dblclick" + o);
@@ -4845,10 +4845,10 @@ window.ResponsiveHelper = (function ($) {
             (i.tapX = d),
               (i.tapY = u),
               c.opts["dblclick" + o] &&
-              c.opts["dblclick" + o] !== c.opts["click" + o]
+                c.opts["dblclick" + o] !== c.opts["click" + o]
                 ? (i.tapped = setTimeout(function () {
-                    (i.tapped = null), r.isAnimating || f("click" + o);
-                  }, 500))
+                  (i.tapped = null), r.isAnimating || f("click" + o);
+                }, 500))
                 : f("click" + o);
           return this;
         }
@@ -4889,9 +4889,9 @@ window.ResponsiveHelper = (function ($) {
           n.group.length < 2 || !o
             ? t.$button.hide()
             : o.progress &&
-              (t.$progress = e(
-                '<div class="fancybox-progress"></div>'
-              ).appendTo(n.$refs.inner));
+            (t.$progress = e(
+              '<div class="fancybox-progress"></div>'
+            ).appendTo(n.$refs.inner));
       },
       set: function (t) {
         var n = this,
@@ -4899,13 +4899,13 @@ window.ResponsiveHelper = (function ($) {
           i = o.current;
         i && (!0 === t || i.opts.loop || o.currIndex < o.group.length - 1)
           ? n.isActive &&
-            "video" !== i.contentType &&
-            (n.$progress &&
-              e.fancybox.animate(
-                n.$progress.show(),
-                { scaleX: 1 },
-                i.opts.slideShow.speed
-              ),
+          "video" !== i.contentType &&
+          (n.$progress &&
+            e.fancybox.animate(
+              n.$progress.show(),
+              { scaleX: 1 },
+              i.opts.slideShow.speed
+            ),
             (n.timer = setTimeout(function () {
               o.current.opts.loop || o.current.index != o.group.length - 1
                 ? o.next()
@@ -4930,9 +4930,9 @@ window.ResponsiveHelper = (function ($) {
             )
             .removeClass("fancybox-button--play")
             .addClass("fancybox-button--pause"),
-          (t.isActive = !0),
-          e.isComplete && t.set(!0),
-          t.instance.trigger("onSlideShowChange", !0));
+            (t.isActive = !0),
+            e.isComplete && t.set(!0),
+            t.instance.trigger("onSlideShowChange", !0));
       },
       stop: function () {
         var t = this,
@@ -4992,49 +4992,49 @@ window.ResponsiveHelper = (function ($) {
     var n = (function () {
       for (
         var e = [
-            [
-              "requestFullscreen",
-              "exitFullscreen",
-              "fullscreenElement",
-              "fullscreenEnabled",
-              "fullscreenchange",
-              "fullscreenerror",
-            ],
-            [
-              "webkitRequestFullscreen",
-              "webkitExitFullscreen",
-              "webkitFullscreenElement",
-              "webkitFullscreenEnabled",
-              "webkitfullscreenchange",
-              "webkitfullscreenerror",
-            ],
-            [
-              "webkitRequestFullScreen",
-              "webkitCancelFullScreen",
-              "webkitCurrentFullScreenElement",
-              "webkitCancelFullScreen",
-              "webkitfullscreenchange",
-              "webkitfullscreenerror",
-            ],
-            [
-              "mozRequestFullScreen",
-              "mozCancelFullScreen",
-              "mozFullScreenElement",
-              "mozFullScreenEnabled",
-              "mozfullscreenchange",
-              "mozfullscreenerror",
-            ],
-            [
-              "msRequestFullscreen",
-              "msExitFullscreen",
-              "msFullscreenElement",
-              "msFullscreenEnabled",
-              "MSFullscreenChange",
-              "MSFullscreenError",
-            ],
+          [
+            "requestFullscreen",
+            "exitFullscreen",
+            "fullscreenElement",
+            "fullscreenEnabled",
+            "fullscreenchange",
+            "fullscreenerror",
           ],
-          n = {},
-          o = 0;
+          [
+            "webkitRequestFullscreen",
+            "webkitExitFullscreen",
+            "webkitFullscreenElement",
+            "webkitFullscreenEnabled",
+            "webkitfullscreenchange",
+            "webkitfullscreenerror",
+          ],
+          [
+            "webkitRequestFullScreen",
+            "webkitCancelFullScreen",
+            "webkitCurrentFullScreenElement",
+            "webkitCancelFullScreen",
+            "webkitfullscreenchange",
+            "webkitfullscreenerror",
+          ],
+          [
+            "mozRequestFullScreen",
+            "mozCancelFullScreen",
+            "mozFullScreenElement",
+            "mozFullScreenEnabled",
+            "mozfullscreenchange",
+            "mozfullscreenerror",
+          ],
+          [
+            "msRequestFullscreen",
+            "msExitFullscreen",
+            "msFullscreenElement",
+            "msFullscreenEnabled",
+            "MSFullscreenChange",
+            "MSFullscreenError",
+          ],
+        ],
+        n = {},
+        o = 0;
         o < e.length;
         o++
       ) {
@@ -5081,14 +5081,14 @@ window.ResponsiveHelper = (function ($) {
               "image" === n.current.type &&
               n.isAnimating &&
               ((n.isAnimating = !1),
-              n.update(!0, !0, 0),
-              n.isComplete || n.complete()),
-            n.trigger("onFullscreenChange", t),
-            n.$refs.container.toggleClass("fancybox-is-fullscreen", t),
-            n.$refs.toolbar
-              .find("[data-fancybox-fullscreen]")
-              .toggleClass("fancybox-button--fsenter", !t)
-              .toggleClass("fancybox-button--fsexit", t));
+                n.update(!0, !0, 0),
+                n.isComplete || n.complete()),
+              n.trigger("onFullscreenChange", t),
+              n.$refs.container.toggleClass("fancybox-is-fullscreen", t),
+              n.$refs.toolbar
+                .find("[data-fancybox-fullscreen]")
+                .toggleClass("fancybox-button--fsenter", !t)
+                .toggleClass("fancybox-button--fsexit", t));
         });
     }
     e(t).on({
@@ -5108,8 +5108,8 @@ window.ResponsiveHelper = (function ($) {
               }
             ),
             e.opts.fullScreen &&
-              !0 === e.opts.fullScreen.autoStart &&
-              o.request(),
+            !0 === e.opts.fullScreen.autoStart &&
+            o.request(),
             (e.FullScreen = o))
           : e && e.$refs.toolbar.find("[data-fancybox-fullscreen]").hide();
       },
@@ -5170,8 +5170,8 @@ window.ResponsiveHelper = (function ($) {
         );
         o > 1 && e.opts
           ? (e.$button.removeAttr("style").on("click", function () {
-              e.toggle();
-            }),
+            e.toggle();
+          }),
             (e.isActive = !0))
           : e.$button.hide();
       },
@@ -5185,30 +5185,30 @@ window.ResponsiveHelper = (function ($) {
           ((o.$grid = e(
             '<div class="' + n + " " + n + "-" + o.opts.axis + '"></div>'
           ).appendTo(i.$refs.container.find(a).addBack().filter(a))),
-          o.$grid.on("click", "a", function () {
-            i.jumpTo(e(this).attr("data-index"));
-          })),
+            o.$grid.on("click", "a", function () {
+              i.jumpTo(e(this).attr("data-index"));
+            })),
           o.$list ||
-            (o.$list = e('<div class="' + n + '__list">').appendTo(o.$grid)),
+          (o.$list = e('<div class="' + n + '__list">').appendTo(o.$grid)),
           e.each(i.group, function (e, n) {
             (t = n.thumb),
               t || "image" !== n.type || (t = n.src),
               s.push(
                 '<a href="javascript:;" tabindex="0" data-index="' +
-                  e +
-                  '"' +
-                  (t && t.length
-                    ? ' style="background-image:url(' + t + ')"'
-                    : 'class="fancybox-thumbs-missing"') +
-                  "></a>"
+                e +
+                '"' +
+                (t && t.length
+                  ? ' style="background-image:url(' + t + ')"'
+                  : 'class="fancybox-thumbs-missing"') +
+                "></a>"
               );
           }),
           (o.$list[0].innerHTML = s.join("")),
           "x" === o.opts.axis &&
-            o.$list.width(
-              parseInt(o.$grid.css("padding-right"), 10) +
-                i.group.length * o.$list.children().eq(0).outerWidth(!0)
-            );
+          o.$list.width(
+            parseInt(o.$grid.css("padding-right"), 10) +
+            i.group.length * o.$list.children().eq(0).outerWidth(!0)
+          );
       },
       focus: function (t) {
         var e,
@@ -5222,11 +5222,11 @@ window.ResponsiveHelper = (function ($) {
             .removeClass("fancybox-thumbs-active")
             .filter('[data-index="' + o.instance.current.index + '"]')
             .addClass("fancybox-thumbs-active")),
-          (n = e.position()),
-          "y" === o.opts.axis &&
-          (n.top < 0 || n.top > i.height() - e.outerHeight())
-            ? i.stop().animate({ scrollTop: i.scrollTop() + n.top }, t)
-            : "x" === o.opts.axis &&
+            (n = e.position()),
+            "y" === o.opts.axis &&
+              (n.top < 0 || n.top > i.height() - e.outerHeight())
+              ? i.stop().animate({ scrollTop: i.scrollTop() + n.top }, t)
+              : "x" === o.opts.axis &&
               (n.left < a.scrollLeft() ||
                 n.left > a.scrollLeft() + (a.width() - e.outerWidth())) &&
               i.parent().stop().animate({ scrollLeft: n.left }, t));
@@ -5318,37 +5318,37 @@ window.ResponsiveHelper = (function ($) {
         a &&
           ("function" === e.type(a.opts.share.url) &&
             (t = a.opts.share.url.apply(a, [i, a])),
-          (o = a.opts.share.tpl
-            .replace(
-              /\{\{media\}\}/g,
-              "image" === a.type ? encodeURIComponent(a.src) : ""
-            )
-            .replace(/\{\{url\}\}/g, encodeURIComponent(t))
-            .replace(/\{\{url_raw\}\}/g, n(t))
-            .replace(
-              /\{\{descr\}\}/g,
-              i.$caption ? encodeURIComponent(i.$caption.text()) : ""
-            )),
-          e.fancybox.open({
-            src: i.translate(i, o),
-            type: "html",
-            opts: {
-              touch: !1,
-              animationEffect: !1,
-              afterLoad: function (t, e) {
-                i.$refs.container.one("beforeClose.fb", function () {
-                  t.close(null, 0);
-                }),
-                  e.$content.find(".fancybox-share__button").click(function () {
-                    return (
-                      window.open(this.href, "Share", "width=550, height=450"),
-                      !1
-                    );
-                  });
+            (o = a.opts.share.tpl
+              .replace(
+                /\{\{media\}\}/g,
+                "image" === a.type ? encodeURIComponent(a.src) : ""
+              )
+              .replace(/\{\{url\}\}/g, encodeURIComponent(t))
+              .replace(/\{\{url_raw\}\}/g, n(t))
+              .replace(
+                /\{\{descr\}\}/g,
+                i.$caption ? encodeURIComponent(i.$caption.text()) : ""
+              )),
+            e.fancybox.open({
+              src: i.translate(i, o),
+              type: "html",
+              opts: {
+                touch: !1,
+                animationEffect: !1,
+                afterLoad: function (t, e) {
+                  i.$refs.container.one("beforeClose.fb", function () {
+                    t.close(null, 0);
+                  }),
+                    e.$content.find(".fancybox-share__button").click(function () {
+                      return (
+                        window.open(this.href, "Share", "width=550, height=450"),
+                        !1
+                      );
+                    });
+                },
+                mobile: { autoFocus: !1 },
               },
-              mobile: { autoFocus: !1 },
-            },
-          }));
+            }));
       });
   })(document, jQuery),
   (function (t, e, n) {
@@ -5375,7 +5375,7 @@ window.ResponsiveHelper = (function ($) {
       return (
         !!t &&
         ((e = t.current ? t.current.opts : t.opts),
-        "" !==
+          "" !==
           (n =
             e.hash ||
             (e.$orig
@@ -5392,9 +5392,9 @@ window.ResponsiveHelper = (function ($) {
               ? "\0" === t
                 ? "�"
                 : t.slice(0, -1) +
-                  "\\" +
-                  t.charCodeAt(t.length - 1).toString(16) +
-                  " "
+                "\\" +
+                t.charCodeAt(t.length - 1).toString(16) +
+                " "
               : "\\" + t;
           }
         );
@@ -5406,7 +5406,7 @@ window.ResponsiveHelper = (function ($) {
               var n, i;
               !1 !== e.group[e.currIndex].opts.hash &&
                 ((n = o()),
-                (i = a(e)) &&
+                  (i = a(e)) &&
                   n.gallery &&
                   i == n.gallery &&
                   (e.currIndex = n.index - 1));
@@ -5418,59 +5418,59 @@ window.ResponsiveHelper = (function ($) {
                 (r = a(o)) &&
                 ((o.currentHash =
                   r + (o.group.length > 1 ? "-" + (i.index + 1) : "")),
-                t.location.hash !== "#" + o.currentHash &&
+                  t.location.hash !== "#" + o.currentHash &&
                   (s && !o.origHash && (o.origHash = t.location.hash),
-                  o.hashTimer && clearTimeout(o.hashTimer),
-                  (o.hashTimer = setTimeout(function () {
-                    "replaceState" in t.history
-                      ? (t.history[s ? "pushState" : "replaceState"](
+                    o.hashTimer && clearTimeout(o.hashTimer),
+                    (o.hashTimer = setTimeout(function () {
+                      "replaceState" in t.history
+                        ? (t.history[s ? "pushState" : "replaceState"](
                           {},
                           e.title,
                           t.location.pathname +
-                            t.location.search +
-                            "#" +
-                            o.currentHash
+                          t.location.search +
+                          "#" +
+                          o.currentHash
                         ),
-                        s && (o.hasCreatedHistory = !0))
-                      : (t.location.hash = o.currentHash),
-                      (o.hashTimer = null);
-                  }, 300))));
+                          s && (o.hasCreatedHistory = !0))
+                        : (t.location.hash = o.currentHash),
+                        (o.hashTimer = null);
+                    }, 300))));
             },
             "beforeClose.fb": function (n, o, i) {
               i &&
                 !1 !== i.opts.hash &&
                 (clearTimeout(o.hashTimer),
-                o.currentHash && o.hasCreatedHistory
-                  ? t.history.back()
-                  : o.currentHash &&
+                  o.currentHash && o.hasCreatedHistory
+                    ? t.history.back()
+                    : o.currentHash &&
                     ("replaceState" in t.history
                       ? t.history.replaceState(
-                          {},
-                          e.title,
-                          t.location.pathname +
-                            t.location.search +
-                            (o.origHash || "")
-                        )
+                        {},
+                        e.title,
+                        t.location.pathname +
+                        t.location.search +
+                        (o.origHash || "")
+                      )
                       : (t.location.hash = o.origHash)),
-                (o.currentHash = null));
+                  (o.currentHash = null));
             },
           }),
-          n(t).on("hashchange.fb", function () {
-            var t = o(),
-              e = null;
-            n.each(n(".fancybox-container").get().reverse(), function (t, o) {
-              var i = n(o).data("FancyBox");
-              if (i && i.currentHash) return (e = i), !1;
-            }),
-              e
-                ? e.currentHash === t.gallery + "-" + t.index ||
+            n(t).on("hashchange.fb", function () {
+              var t = o(),
+                e = null;
+              n.each(n(".fancybox-container").get().reverse(), function (t, o) {
+                var i = n(o).data("FancyBox");
+                if (i && i.currentHash) return (e = i), !1;
+              }),
+                e
+                  ? e.currentHash === t.gallery + "-" + t.index ||
                   (1 === t.index && e.currentHash == t.gallery) ||
                   ((e.currentHash = null), e.close())
-                : "" !== t.gallery && i(t);
-          }),
-          setTimeout(function () {
-            n.fancybox.getInstance() || i(o());
-          }, 50));
+                  : "" !== t.gallery && i(t);
+            }),
+            setTimeout(function () {
+              n.fancybox.getInstance() || i(o());
+            }, 50));
       });
   })(window, document, jQuery),
   (function (t, e) {
@@ -5487,16 +5487,16 @@ window.ResponsiveHelper = (function ($) {
               !1 === o.opts.wheel ||
               ("auto" === o.opts.wheel && "image" !== o.type) ||
               (t.preventDefault(),
-              t.stopPropagation(),
-              o.$slide.hasClass("fancybox-animated") ||
+                t.stopPropagation(),
+                o.$slide.hasClass("fancybox-animated") ||
                 ((t = t.originalEvent || t),
-                i - n < 250 ||
+                  i - n < 250 ||
                   ((n = i),
-                  e[
-                    (-t.deltaY || -t.deltaX || t.wheelDelta || -t.detail) < 0
-                      ? "next"
-                      : "previous"
-                  ]())));
+                    e[
+                      (-t.deltaY || -t.deltaX || t.wheelDelta || -t.detail) < 0
+                        ? "next"
+                        : "previous"
+                    ]())));
           }
         );
       },
