@@ -39,6 +39,15 @@ class Local44User extends UserBase implements Local44UserInterface {
     return !($this->get(Local44UserInterface::FIELD_RESUME)->isEmpty()) && $this->get(Local44UserInterface::FIELD_RESUME)->referencedEntities();
   }
 
+
+  /**
+   * {@inheritdoc}
+   */
+  public function getResume() {
+    return $this->hasResume() ? $this->get(Local44UserInterface::FIELD_RESUME)->referencedEntities()[0] : NULL;
+  }
+
+
   /**
    * {@inheritdoc}
    */
