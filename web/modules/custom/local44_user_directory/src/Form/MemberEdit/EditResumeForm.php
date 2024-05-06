@@ -31,6 +31,10 @@ final class EditResumeForm extends MemberEditBaseForm {
    * {@inheritdoc}
    */
   public function buildForm(array $form, FormStateInterface $form_state, $member = NULL): array {
+    $member_user = $member->loadDrupalUser();
+    $resume_id = $member_user->getResume();
+    $file = File::load($resume_id->id());
+
     // Set the theme template.
     $form['#theme'] = 'local44_user_directory_member_edit_resume_form';
 
@@ -43,7 +47,7 @@ final class EditResumeForm extends MemberEditBaseForm {
           Your file should exceed 1 KB. Your file should not exceed 5 MBs. 
           By uploading, you certify that you have the right to distribute this file.'),
       '#upload_location' => 'private://resume_files',
-      '#default_value' => NULL,
+      '#default_value' => $file ? [$file->id()] : [],
     ];
 
     $form['resume']['user_id'] = [
@@ -100,13 +104,15 @@ final class EditResumeForm extends MemberEditBaseForm {
     );
 
     $resume_upload = $data["resume_upload"];
-    $file = File::load($resume_upload[0]);
-    $file->setPermanent();
-    $file->save();
+    if (!empty($resume_upload)) {
+      $file = File::load($resume_upload[0]);
+      $file->setPermanent();
+      $file->save();
 
-    $memberUser = $this->member->loadDrupalUser();
-    $memberUser->setResume($file->id());
-    $memberUser->save();
+      $memberUser = $this->member->loadDrupalUser();
+      $memberUser->setResume($file->id());
+      $memberUser->save();
+    }
   }
 
   /**
