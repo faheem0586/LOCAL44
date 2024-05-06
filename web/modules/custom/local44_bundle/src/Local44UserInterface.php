@@ -94,6 +94,14 @@ interface Local44UserInterface {
   public function getResumeUrl(): ?string;
 
   /**
+   * Get the Resume File ID.
+   *
+   * @return object|array
+   *   The Resume File ID.
+   */
+  public function getResume();
+
+  /**
    * Check if the user has Resume.
    *
    * @return bool
