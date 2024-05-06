@@ -32,6 +32,13 @@ final class EditResumeForm extends MemberEditBaseForm {
    */
   public function buildForm(array $form, FormStateInterface $form_state, $member = NULL): array {
     $member_user = $member->loadDrupalUser();
+
+    $remove_button = $form_state->getTriggeringElement() ? $form_state->getTriggeringElement()['#parents'][1] : NULL;
+    if ($remove_button === 'remove_button') {
+      $member_user->setResume(NULL);
+      $member_user->save();
+    }
+
     $resume = $member_user->getResume();
     $file = $resume ? File::load($resume->id()) : NULL;
 
