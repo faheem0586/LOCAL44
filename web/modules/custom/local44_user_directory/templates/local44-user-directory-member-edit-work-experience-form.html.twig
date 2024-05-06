@@ -76,7 +76,7 @@
   </div>
 
 
-  <div class="text-end">
+  <div class="text-start">
     <button type="submit" class="button">{{form.work_experience.save['#value']}}</button>
   </div>
 </div>
@@ -121,7 +121,7 @@
 
             {% if item.start_date %}
               {% set startDate = item.start_date %}
-              {% set formattedStartDate = startDate|date('m-d-y') %}
+              {% set formattedStartDate = startDate|date('m-d-Y') %}
 
               <dt>Start:</dt>
               <dd>{{ formattedStartDate }}
@@ -131,7 +131,7 @@
 
             {% if item.end_date %}
               {% set endDate = item.end_date %}
-              {% set formattedEndDate = endDate|date('m-d-y') %}
+              {% set formattedEndDate = endDate|date('m-d-Y') %}
 
               <dt>End:</dt>
               <dd>{{formattedEndDate}}</dd>

@@ -27,6 +27,37 @@ class Local44User extends UserBase implements Local44UserInterface {
   /**
    * {@inheritdoc}
    */
+  public function setResume($fid): self {
+    $this->set(Local44UserInterface::FIELD_RESUME, $fid);
+    return $this;
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function hasResume(): bool {
+    return !($this->get(Local44UserInterface::FIELD_RESUME)->isEmpty()) && $this->get(Local44UserInterface::FIELD_RESUME)->referencedEntities();
+  }
+
+
+  /**
+   * {@inheritdoc}
+   */
+  public function getResume() {
+    return $this->hasResume() ? $this->get(Local44UserInterface::FIELD_RESUME)->referencedEntities()[0] : NULL;
+  }
+
+
+  /**
+   * {@inheritdoc}
+   */
+  public function getResumeUrl(): ?string {
+    return $this->hasResume() ? $this->get(Local44UserInterface::FIELD_RESUME)->referencedEntities()[0]->getFileUri() : NULL;
+  }
+
+  /**
+   * {@inheritdoc}
+   */
   public function hasMemberId(): bool {
     // For Future Use.
     return FALSE;

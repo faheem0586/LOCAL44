@@ -1,0 +1,23 @@
+uuid: 682e01ac-7409-492d-9b6b-79fa4108ae07
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_city_privacy
+  module:
+    - options
+    - user
+id: user.user.field_city_privacy
+field_name: field_city_privacy
+entity_type: user
+bundle: user
+label: City
+description: ''
+required: true
+translatable: false
+default_value:
+  -
+    value: only_me
+default_value_callback: ''
+settings: {  }
+field_type: list_string

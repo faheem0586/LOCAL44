@@ -24,24 +24,24 @@
       <ul class="list">
 
        <li>
-        <strong>{{'First Name'}}:</strong>
-        {{ member.getFirstName ?? 'NA'}}
+        <strong>{{'Name'}}:</strong>
+        {{ member.getFirstName ?? '' ~ ' ' ~ member.getLastName ?? '' ~ ' ' ~ member.middle_name ?? '' }}
 
         {# {{kint(member)}} #}
        </li>
 
-       <li>
-        <strong>{{'Middle Name'}}:</strong>
-        {{ member.middle_name ?? 'NA'}}
-       </li>
+       {# <li>
+                      <strong>{{'Middle Name'}}:</strong>
+                      {{ member.middle_name ?? 'NA'}}
+                     </li>
+
+                     <li>
+                      <strong>{{'Last Name'}}:</strong>
+                      {{ member.getLastName ?? 'NA'}}
+                     </li> #}
 
        <li>
-        <strong>{{'Last Name'}}:</strong>
-        {{ member.getLastName ?? 'NA'}}
-       </li>
-
-       <li>
-        <strong>{{'Primary Craft'}}:</strong>
+        <strong>{{'Classification'}}:</strong>
         {{ member.getCraft ?? 'NA'}}
        </li>
 
@@ -51,15 +51,21 @@
        </li>
 
        <li>
-        <strong>{{'Membership Standing'}}
+        <strong>{{'Standing'}}:
         </strong>
-        {{ member.getMembershipStanding ?? 'NA'}}
+        {{ member.getStanding ?? 'NA'}}
        </li>
 
        <li>
-        <strong>{{'Last 4 SSN Digits'}}:</strong>
-        {{ member.getLast4ssnDigits ?? 'NA'}}
+        <strong>{{'Status'}}:
+        </strong>
+        {{ member.getState ?? 'NA'}}
        </li>
+
+       {# <li>
+                      <strong>{{'Last 4 SSN Digits'}}:</strong>
+                      {{ member.getLast4ssnDigits ?? 'NA'}}
+                     </li> #}
 
        <li>
         <strong>{{'Membership Type'}}:</strong>
@@ -70,7 +76,7 @@
      </div>
      <ul class="nav nav-tabs" id="myTab" role="tablist">
       <li class="nav-item" role="presentation">
-       <button class="nav-link active" id="information-tab" data-bs-toggle="tab" data-bs-target="#information-tab-pane" type="button" role="tab" aria-controls="information-tab-pane" aria-selected="false" tabindex="-1">
+       <button class="nav-link active" id="information-tab" data-bs-toggle="tab" data-bs-target="#information-tab-pane" type="button" role="tab" aria-controls="information-tab-pane" aria-selected="false" tabindex="0">
         My Information
        </button>
       </li>
@@ -86,7 +92,7 @@
       </li>
       <li class="nav-item" role="presentation">
        <button class="nav-link" id="work-experience-tab" data-bs-toggle="tab" data-bs-target="#work-experience-tab-pane" type="button" role="tab" aria-controls="work-experience-tab-pane" aria-selected="false" tabindex="-1">
-         Craft Experience
+         Work History
        </button>
       </li>
       <li class="nav-item" role="presentation">

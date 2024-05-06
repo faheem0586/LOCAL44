@@ -5,6 +5,9 @@ dependencies:
   config:
     - core.entity_view_mode.node.full
     - field.field.node.gallery_album.field_cover_photo
+    - field.field.node.gallery_album.field_domain_access
+    - field.field.node.gallery_album.field_domain_all_affiliates
+    - field.field.node.gallery_album.field_domain_source
     - field.field.node.gallery_album.field_photo
     - node.type.gallery_album
   module:
@@ -33,4 +36,7 @@ content:
     weight: 1
     region: content
 hidden:
+  field_domain_access: true
+  field_domain_all_affiliates: true
+  field_domain_source: true
   links: true

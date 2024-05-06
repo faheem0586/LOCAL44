@@ -1,0 +1,12 @@
+uuid: f0d96518-819e-47f6-b7bf-e23ed736a1bf
+langcode: en
+status: true
+dependencies: {  }
+label: medium
+id: medium
+description: ''
+aspect_ratio: '1:1'
+soft_limit_width: 300
+soft_limit_height: 300
+hard_limit_width: 200
+hard_limit_height: 200

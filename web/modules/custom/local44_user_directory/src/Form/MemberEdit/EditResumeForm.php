@@ -4,15 +4,16 @@ declare(strict_types=1);
 
 namespace Drupal\local44_user_directory\Form\MemberEdit;
 
-use Drupal\local44_user_directory\Form\MemberEditBaseForm;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\file\Entity\File;
+use Drupal\local44_user_directory\Form\MemberEditBaseForm;
 
 /**
  * Provides a Local44 User Directory My Information form.
  */
 final class EditResumeForm extends MemberEditBaseForm {
 
- /**
+  /**
    * The member object.
    *
    * @var object
@@ -30,19 +31,27 @@ final class EditResumeForm extends MemberEditBaseForm {
    * {@inheritdoc}
    */
   public function buildForm(array $form, FormStateInterface $form_state, $member = NULL): array {
+    $member_user = $member->loadDrupalUser();
+    $resume = $member_user->getResume();
+    if ($resume) {
+      $file = File::load($resume->id());
+    }
+
     // Set the theme template.
     $form['#theme'] = 'local44_user_directory_member_edit_resume_form';
 
     // Fifth tab.Resume.
-    // $form['resume']['resume_upload'] = [
-    //   '#type' => 'file',
-    //   '#title' => $this->t('Resume File Upload'),
-    //   '#description' => $this->t('Upload your resume file here. <span class="gray-2">Please Note:</span> Your file must be of docx, doc, pdf type. Your file should exceed 1 KB. Your file should not exceed 5 MBs. By uploading, you certify that you have the right to distribute this file.'),
-    // ];
-    // $form['resume']['display_resume'] = [
-    //   '#type' => 'checkbox',
-    //   '#title' => $this->t('Display Resume to Public'),
-    // ];
+    $form['resume']['resume_upload'] = [
+      '#type' => 'managed_file',
+      '#title' => $this->t('Resume File Upload'),
+      '#description' => $this->t('Upload your resume file here. 
+          <span class="gray-2">Please Note:</span> Your file must be of docx, doc, pdf type. 
+          Your file should exceed 1 KB. Your file should not exceed 5 MBs. 
+          By uploading, you certify that you have the right to distribute this file.'),
+      '#upload_location' => 'private://resume_files',
+      '#default_value' => $file ? [$file->id()] : [],
+    ];
+
     $form['resume']['user_id'] = [
       '#type' => 'hidden',
       '#value' => $member ? $member->getUserId() : NULL,
@@ -56,11 +65,11 @@ final class EditResumeForm extends MemberEditBaseForm {
       '#title_display' => 'invisible',
       '#allowed_formats' => ['full_html'],
       '#required' => TRUE,
-      '#default_value' => $member ? $member->getResume() : '',
+      '#default_value' => $member ? $member->getResume() : NULL,
     ];
     $form['resume']['resume_update'] = [
       '#type' => 'submit',
-      '#value' => $this->t('Update'),
+      '#value' => $this->t('Save'),
     ];
 
     $this->member = $member;
@@ -96,6 +105,16 @@ final class EditResumeForm extends MemberEditBaseForm {
         $options
     );
 
+    $resume_upload = $data["resume_upload"];
+    if (!empty($resume_upload)) {
+      $file = File::load($resume_upload[0]);
+      $file->setPermanent();
+      $file->save();
+
+      $memberUser = $this->member->loadDrupalUser();
+      $memberUser->setResume($file->id());
+      $memberUser->save();
+    }
   }
 
   /**

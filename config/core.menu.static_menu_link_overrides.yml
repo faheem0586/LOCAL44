@@ -13,15 +13,15 @@ definitions:
     weight: -50
     expanded: false
   user__page:
+    weight: -45
     menu_name: account
     parent: ''
-    weight: -10
     expanded: false
     enabled: false
   user__logout:
+    weight: -46
     menu_name: account
     parent: ''
-    weight: 10
     expanded: false
     enabled: true
   local44_domain__front_page:
@@ -30,3 +30,33 @@ definitions:
     weight: 0
     expanded: false
     enabled: false
+  local44_misc__user_update_profile:
+    weight: -50
+    menu_name: my-quick-links
+    parent: ''
+    expanded: false
+    enabled: true
+  local44_misc__user_work_history:
+    weight: -49
+    menu_name: my-quick-links
+    parent: ''
+    expanded: false
+    enabled: true
+  local44_misc__user_edit_form:
+    weight: -49
+    menu_name: account
+    parent: ''
+    enabled: true
+    expanded: false
+  local44_misc__member_view:
+    weight: -50
+    menu_name: account
+    parent: ''
+    expanded: false
+    enabled: true
+  local44_misc__user_work_history_account:
+    weight: -48
+    menu_name: account
+    parent: ''
+    enabled: true
+    expanded: false

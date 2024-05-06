@@ -82,6 +82,11 @@
           </div>
           <div class="info">
            <h2 class="name">{{ member_item['#title'] }}</h2>
+           {% if logged_in %}
+          <span class="organization">
+          {{ member.field_organization.value  }}
+          </span>
+           {% endif %}
            <span class="designation">
             <div class="field field--name-field-designation field--type-string field--label-hidden field__item">{{ member.field_designation.value }}</div>
            </span>

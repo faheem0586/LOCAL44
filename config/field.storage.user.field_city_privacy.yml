@@ -1,0 +1,30 @@
+uuid: 604a0b13-3953-44e0-8047-fe4f8d40d42f
+langcode: en
+status: true
+dependencies:
+  module:
+    - options
+    - user
+id: user.field_city_privacy
+field_name: field_city_privacy
+entity_type: user
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: only_me
+      label: '🔒Only me'
+    -
+      value: local44_members
+      label: '👥 Local 44 Members'
+    -
+      value: everyone
+      label: '🌏︎ Everyone'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false
