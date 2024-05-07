@@ -764,6 +764,11 @@ ul.pager__items.js-pager__items {
 .path-search details#edit-advanced {
   display: none;
 }
+
+.resume-form .form-item-resume-upload label{
+display: none;
+}
+
 .path-search .is-active {
 background-color: #f0f0f0;
 }

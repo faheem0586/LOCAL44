@@ -40,7 +40,6 @@ final class EditResumeForm extends MemberEditBaseForm {
     }
 
     $resume = $member_user->getResume();
-    $file = $resume ? File::load($resume->id()) : NULL;
 
     // Set the theme template.
     $form['#theme'] = 'local44_user_directory_member_edit_resume_form';
@@ -53,8 +52,8 @@ final class EditResumeForm extends MemberEditBaseForm {
           <span class="gray-2">Please Note:</span> Your file must be of docx, doc, pdf type. 
           Your file should exceed 1 KB. Your file should not exceed 5 MBs. 
           By uploading, you certify that you have the right to distribute this file.'),
-      '#upload_location' => 'private://resume_files',
-      '#default_value' => $file ? [$file->id()] : [],
+      '#upload_location' => 'public://resume_files',
+      '#default_value' => $resume ? [$resume->id()] : [],
     ];
 
     $form['resume']['user_id'] = [
