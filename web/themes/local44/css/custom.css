@@ -659,6 +659,11 @@ color: #e8ad0b;
   color: #e8ad0b;
 }
 
+.item-list>ul>li.active>a{
+background-color: var(--blue-primary);
+  color: #e8ad0b;
+}
+
 ul.pager__items.js-pager__items {
   display: flex;
   list-style-type: none;
@@ -675,11 +680,11 @@ ul.pager__items.js-pager__items {
   color: #333; /* Adjust the color of the links */
   padding: 5px 10px; /* Adjust the padding inside each link */
   border: 1px solid #ccc; /* Add a border around each link */
-  border-radius: 5px; /* Add some rounded corners to the links */
+  /* border-radius: 5px; Add some rounded corners to the links */
 }
 
 .pager__item a:hover {
-  background-color: #f0f0f0; /* Change the background color on hover */
+  /*background-color: #0a0a0a;  Change the background color on hover */
 }
 
 .path-search .general-page {
@@ -762,4 +767,8 @@ ul.pager__items.js-pager__items {
 
 .resume-form .form-item-resume-upload label{
 display: none;
+}
+
+.path-search .is-active {
+background-color: #f0f0f0;
 }

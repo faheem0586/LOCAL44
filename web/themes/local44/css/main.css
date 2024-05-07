@@ -11105,6 +11105,11 @@ body.compensate-for-scrollbar {
     height: 270px;
   }
   .we-are .holder{padding: 6vh 0;}
+  .section .section-heading{font-size: 5.5vw;}
+  .section .section-heading svg{
+    width: 5.5vw;
+    height: 5.5vw;
+  }
 }
 
 @media print {
