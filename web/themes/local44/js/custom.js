@@ -1,6 +1,32 @@
 (function ($, Drupal, drupalSettings, once) {
   Drupal.behaviors.local44Custom = {
     attach: function (context, settings) {
+
+      // Handle Outside Click Functionality
+      // Execute behaviors only once
+      if (!context.once) {
+        context.once = true;
+
+        // Handle Outside Click Functionality
+        function handleOutsideClick(event) {
+          if (
+            !$(event.target).closest(".search-icon").length &&
+            !$(event.target).is(".search-icon")
+          ) {
+            $(".search-icon").removeClass("active");
+          }
+        }
+
+        // Search Icon Click Handler
+        $(".search-icon").click(function () {
+          $(this).toggleClass("active");
+        });
+
+        // Stop Propagation on Search Input Click
+        $(".search-icon form input").click(function (event) {
+          event.stopPropagation();
+        });
+
       // DON'T un-comment the below because it creates problem on
       // the News Landing Page infinite pager.
      // this.showMore(context);
@@ -9,6 +35,7 @@
       this.autoSubmit();
       // this.activeTab();
       this.sortByButton(context);
+      }
     },
 
     /**

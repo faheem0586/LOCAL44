@@ -689,6 +689,11 @@ ul.pager__items.js-pager__items {
   padding-bottom: 0px !important;
 }
 
+.path-search .search-form {
+  display: block !important;
+  padding-right: 0px;
+}
+
 .path-search .general-page .page-holder {
   padding: 0px;
 }
@@ -704,6 +709,7 @@ ul.pager__items.js-pager__items {
 
 .path-search .js-form-item.js-form-type-search.form-type-search.js-form-item-keys.form-item-keys {
   margin-top: -30px;
+  width: 100%;
 }
 
 .path-search .search-form .button {
@@ -716,10 +722,11 @@ ul.pager__items.js-pager__items {
 
 .path-search #block-local44-content h2 {
   margin-left: 15px;
-  margin-top: 12px
+  margin-top: 30px;
+  margin-bottom: 30px;
 }
 
-.path-search .committees-list h3 a {
+.path-search .committees-list h5 a {
   color: var(--blue-primary);
   display: flex;
   align-items: baseline;
@@ -740,22 +747,30 @@ ul.pager__items.js-pager__items {
   left: 35px;
 }
 
-.path-search .committees-list h3 a svg path {
+.path-search .committees-list h5 a svg path {
   fill: var(--blue-primary);
 }
 
-.path-search .committees-list h3 a svg {
+.path-search .committees-list .search-result__title {
+  margin-bottom: 10px !important;
+}
+
+.path-search .committees-list .search-result__snippet-info {
+  text-align: left;
+}
+
+.path-search .committees-list h5 a svg {
   width: 40px;
   height: auto;
   margin-left: 10px;
   flex: 0 0 auto;
 }
 
-.path-search .committees-list h3 a:hover {
+.path-search .committees-list h5 a:hover {
   color: var(--yello-secondary);
 }
 
-.path-search .committees-list h3 a:hover svg path {
+.path-search .committees-list h5 a:hover svg path {
   fill: var(--yello-secondary);
 }
 
