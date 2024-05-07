@@ -137,7 +137,7 @@ final class EditMyInfoForm extends MemberEditBaseForm {
     ];
 
     $form['my_information']['website'] = [
-      '#type' => 'textfield',
+      '#type' => 'url',
       '#title' => $this->t('Website'),
       '#default_value' => $member ? $member->getWebsite() : '',
     ];

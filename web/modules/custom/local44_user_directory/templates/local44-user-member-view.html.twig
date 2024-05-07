@@ -118,7 +118,8 @@
            </span>
           {% endif %}
         <div class="row">
-          <div class="col-lg-6">
+          {# <div class="col-lg-6"> #}
+          <div class="col-lg-12">
             <dl>
        {% if item.project_type %}
          <dt>Type:</dt>
@@ -129,10 +130,10 @@
     <dd>{{item.payroll_company}}</dd>
       {% endif %}
 
-            </dl>
+            {# </dl>
           </div>
           <div class="col-lg-6 text-lg-end">
-            <dl>
+            <dl> #}
 {% if item.start_date %}
 {% set startDate = item.start_date %}
 {% set formattedStartDate = startDate|date('m-d-Y') %}
