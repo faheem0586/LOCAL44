@@ -348,7 +348,10 @@ img {
   top: 6px;
   width: 160px;
   z-index: 1;
+  transition: all 0.3s ease-out;
 }
+
+header.sticky .logo{width: 76px;}
 
 .logo img {
   width: 100%;
@@ -831,11 +834,11 @@ img {
   align-items: flex-start;
 }
 
-.news-list h2 a:after {
+.news-list h2.arrow-icon a:after {
   font-family: var(--icomoon);
   content: "\e90e";
   font-size: 40px;
-  margin: 11px 0 0 10px;
+  margin: 16px 0 0 10px;
 }
 
 .news-list h2 a svg {
@@ -3055,6 +3058,8 @@ img {
 .events-page .news-list h2 {
   margin-bottom: 5px;
 }
+
+.events-page .news-list .text-holder{flex: 1;}
 
 .events-page .news-list .date-holder {
   margin-right: 50px;
