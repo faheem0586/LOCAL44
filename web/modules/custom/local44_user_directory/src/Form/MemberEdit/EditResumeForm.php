@@ -32,8 +32,14 @@ final class EditResumeForm extends MemberEditBaseForm {
    */
   public function buildForm(array $form, FormStateInterface $form_state, $member = NULL): array {
     $member_user = $member->loadDrupalUser();
-    $resume_id = $member_user->getResume();
-    $file = File::load($resume_id->id());
+
+    $remove_button = $form_state->getTriggeringElement() ? $form_state->getTriggeringElement()['#parents'][1] : NULL;
+    if ($remove_button === 'remove_button') {
+      $member_user->setResume(NULL);
+      $member_user->save();
+    }
+
+    $resume = $member_user->getResume();
 
     // Set the theme template.
     $form['#theme'] = 'local44_user_directory_member_edit_resume_form';
@@ -46,8 +52,8 @@ final class EditResumeForm extends MemberEditBaseForm {
           <span class="gray-2">Please Note:</span> Your file must be of docx, doc, pdf type. 
           Your file should exceed 1 KB. Your file should not exceed 5 MBs. 
           By uploading, you certify that you have the right to distribute this file.'),
-      '#upload_location' => 'private://resume_files',
-      '#default_value' => $file ? [$file->id()] : [],
+      '#upload_location' => 'public://resume_files',
+      '#default_value' => $resume ? [$resume->id()] : [],
     ];
 
     $form['resume']['user_id'] = [
