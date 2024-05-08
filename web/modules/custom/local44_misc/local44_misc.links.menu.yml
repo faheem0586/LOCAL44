@@ -34,3 +34,10 @@ local44_misc.hero_config:
   parent: system.admin_config_services
   route_name: local44_misc.hero_config
   weight: 101
+
+local44_misc.local44_settings:
+  title: 'Local44 General Settings'
+  description: 'Configure Local44 General Site Settings'
+  parent: system.admin_config_services
+  route_name: local44_misc.local44_settings
+  weight: 102
