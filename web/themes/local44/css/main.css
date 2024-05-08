@@ -348,7 +348,10 @@ img {
   top: 6px;
   width: 160px;
   z-index: 1;
+  transition: all 0.3s ease-out;
 }
+
+header.sticky .logo{width: 76px;}
 
 .logo img {
   width: 100%;
@@ -676,6 +679,7 @@ img {
   font-weight: 700;
   color: var(--blue-primary);
   margin-bottom: 48px;
+  text-transform: uppercase;
 }
 
 .about .right-icon {
@@ -828,6 +832,13 @@ img {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
+}
+
+.news-list h2.arrow-icon a:after {
+  font-family: var(--icomoon);
+  content: "\e90e";
+  font-size: 40px;
+  margin: 16px 0 0 10px;
 }
 
 .news-list h2 a svg {
@@ -1687,7 +1698,7 @@ img {
   font-weight: 500;
 }
 
-.footer-holder .col-lg-9 {
+.footer-holder > .row {
   border-top: 1px solid var(--black);
 }
 
@@ -2867,6 +2878,7 @@ img {
   font-size: 28px;
   font-weight: 700;
   margin: 0 0 10px;
+  text-transform: uppercase;
 }
 
 .newsreel-page .load-more-area {
@@ -3046,6 +3058,8 @@ img {
 .events-page .news-list h2 {
   margin-bottom: 5px;
 }
+
+.events-page .news-list .text-holder{flex: 1;}
 
 .events-page .news-list .date-holder {
   margin-right: 50px;
@@ -8897,6 +8911,11 @@ body.compensate-for-scrollbar {
     font-size: 40px;
   }
 
+  .news-list h2 a:after {
+    font-size: 30px;
+    margin-top: 5px;
+  }
+
   .left-img-section .img-area,
   .about .img-area {
     margin: 0 0 50px;
@@ -9642,6 +9661,10 @@ body.compensate-for-scrollbar {
   .left-img-section h2,
   .about h2 {
     font-size: 26px;
+  }
+
+  .news-list h2 a:after {
+    font-size: 20px;
   }
 
   .we-represent h2 {
@@ -11090,7 +11113,7 @@ body.compensate-for-scrollbar {
     font-size: 12vw;
   }
 
-  .we-are .text .icons{
+  .we-are .text .icons {
     left: 85%;
     bottom: 0;
   }
@@ -11104,9 +11127,13 @@ body.compensate-for-scrollbar {
     width: 270px;
     height: 270px;
   }
-  .we-are .holder{padding: 6vh 0;}
-  .section .section-heading{font-size: 5.5vw;}
-  .section .section-heading svg{
+  .we-are .holder {
+    padding: 6vh 0;
+  }
+  .section .section-heading {
+    font-size: 5.5vw;
+  }
+  .section .section-heading svg {
     width: 5.5vw;
     height: 5.5vw;
   }
