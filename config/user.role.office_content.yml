@@ -1,9 +1,0 @@
-uuid: f1a97e3b-fd29-4d9a-b6d1-f1b39c9f129a
-langcode: en
-status: true
-dependencies: {  }
-id: office_content
-label: 'Office content editor'
-weight: 5
-is_admin: null
-permissions: {  }
