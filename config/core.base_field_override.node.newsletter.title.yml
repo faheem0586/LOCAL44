@@ -1,0 +1,18 @@
+uuid: bde18c6a-4ec7-4403-9435-d9d562507508
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.newsletter
+id: node.newsletter.title
+field_name: title
+entity_type: node
+bundle: newsletter
+label: Subject
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string
