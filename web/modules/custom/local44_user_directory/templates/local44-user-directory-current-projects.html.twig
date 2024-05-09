@@ -77,7 +77,7 @@
                   <div class="col-md-6">
                     <dl>
                       <dt>{{ "Set Decorator:"|t }}</dt>
-                      <dd>{{ item.SetDecorator ?: "Not Available" }}</dd>
+                      <dd>{{ item.SetDecorator|replace({'**NULL**':'Not Available'}) ?: "Not Available" }}</dd>
                       <br>
                       <dt>{{ "Lead Person:"|t }}</dt>
                       <dd>{{ item.LeadPerson ?: "Not Available" }}</dd>
