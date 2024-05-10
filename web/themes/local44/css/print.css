@@ -1,12 +1,12 @@
-.section {
+.page-node-type-landing-page .section {
   display: none;
 }
 
-.text-area {
+.page-node-type-landing-page .text-area {
   display: none;
 }
 
-.shows-list {
+.page-node-type-landing-page .shows-list {
   display: none;
 }
 
@@ -29,7 +29,7 @@
     display: block;
     width: 100%;
     overflow-x: scroll;
-    font-size: small;
+    font-size: x-small;
     overflow: visible;
     height: auto;
   }
@@ -48,3 +48,32 @@
   border: none;
 }
 
+.print-view-current-shows {
+  display: block !important;
+  width: 100%;
+}
+
+.view-current-shows{
+  display: block !important;
+  width: 100%;
+  overflow-x: scroll;
+  font-size: small;
+  overflow: visible;
+  height: auto;
+}
+
+.general-page .banner h1 {
+display: none;
+}
+
+.icon-top-left {
+  display: none;
+}
+
+.icon-left-bottom {
+  display: none;
+}
+
+.Scrollable-Wrap-futre {
+  font-size: xx-small;
+}
