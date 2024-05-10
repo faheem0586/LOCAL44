@@ -807,3 +807,11 @@ background-color: #f0f0f0;
   margin-top: 0;
   margin-bottom: 0rem;
 }
+
+.login-page img{
+  filter: grayscale(100%);
+}
+
+.newsletter-section .img img {
+  height: 471px;
+}
