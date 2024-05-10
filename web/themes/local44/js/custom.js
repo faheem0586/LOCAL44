@@ -75,6 +75,8 @@
             selectField.trigger("change");
           }
         });
+        $('#local44-user-directory-future-show-filter').submit();
+        $('#local44-user-directory-current-show-filter').submit();
 
         // Remove 'selected' class from all dropdown items
         dropdownMenus.find(".dropdown-item").removeClass("selected");
