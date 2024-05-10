@@ -29,7 +29,7 @@
     display: block;
     width: 100%;
     overflow-x: scroll;
-    font-size: small;
+    font-size: x-small;
     overflow: visible;
     height: auto;
   }
@@ -72,4 +72,8 @@ display: none;
 
 .icon-left-bottom {
   display: none;
+}
+
+.Scrollable-Wrap-futre {
+  font-size: xx-small;
 }
