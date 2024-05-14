@@ -36,7 +36,7 @@ content:
     type: datetime_custom
     label: hidden
     settings:
-      timezone_override: ''
+      timezone_override: America/New_York
       date_format: 'h:i A'
     third_party_settings: {  }
     weight: 5
@@ -53,7 +53,7 @@ content:
     type: datetime_custom
     label: hidden
     settings:
-      timezone_override: ''
+      timezone_override: America/New_York
       date_format: 'h:i A'
     third_party_settings: {  }
     weight: 4
