@@ -732,6 +732,7 @@ ul.pager__items.js-pager__items {
   align-items: baseline;
   justify-content: space-between;
   text-decoration: none;
+  text-align: left;
 }
 
 .search-svg-icon::after {
