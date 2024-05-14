@@ -14,48 +14,48 @@ options:
     style: ''
 configuration_data:
   -
-    title: 'Past Events'
+    title: 'Prior Events'
     weight: 0
     type: view_content
     content:
-      block_content:
-        options:
-          bid: 'entity_view:node'
-          block_title: ''
-          display_title: false
       view_content:
         options:
           vid: events
           display: past_events
           args: ''
+      qtabs_content:
+        options:
+          machine_name: retiree_events
       node_content:
         options:
           nid: ''
           view_mode: full
           hide_title: true
-      qtabs_content:
-        options:
-          machine_name: retiree_events
-  -
-    title: 'Future Events'
-    weight: 0
-    type: view_content
-    content:
       block_content:
         options:
           bid: 'entity_view:node'
           block_title: ''
           display_title: false
+  -
+    title: 'Current Events'
+    weight: 0
+    type: view_content
+    content:
       view_content:
         options:
           vid: events
           display: future_events
           args: ''
+      qtabs_content:
+        options:
+          machine_name: retiree_events
       node_content:
         options:
           nid: ''
           view_mode: full
           hide_title: true
-      qtabs_content:
+      block_content:
         options:
-          machine_name: retiree_events
+          bid: 'entity_view:node'
+          block_title: ''
+          display_title: false

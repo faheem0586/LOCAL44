@@ -654,12 +654,12 @@ color: #e8ad0b;
 
 .item-list>ul>li>a:hover {
   background-color: var(--blue-primary);
-  color: #e8ad0b;
+  color: white;
 }
 
 .item-list>ul>li.active>a{
 background-color: var(--blue-primary);
-  color: #e8ad0b;
+  color: white;
 }
 
 ul.pager__items.js-pager__items {
@@ -806,6 +806,15 @@ background-color: #f0f0f0;
 .footer-c4 p {
   margin-top: 0;
   margin-bottom: 0rem;
+}
+
+
+.login-page img{
+  filter: grayscale(100%);
+}
+
+.newsletter-section .img img {
+  height: 471px;
 }
 
 .shows-list-area .print-view {
