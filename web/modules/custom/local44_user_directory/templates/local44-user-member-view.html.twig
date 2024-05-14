@@ -13,9 +13,19 @@
     <div class="info-holder">
       <div class="info">
        {% if profile_picture_privacy %}
+       {% if  member.avatar %}
         <div class="img">
           <img src="{{ member.avatar }}" alt="">
         </div>
+    {% else %}
+        {% set default_avatar = member.firstName|slice(0, 1) ~ member.lastName|slice(0, 1) %}
+          <div class="profile_avatar_holder">
+          <div class="default_avatar">
+            {{default_avatar}}
+          </div>
+          </div>
+    {% endif %}
+
         {% endif %}
         <div class="info-text">
 <span class="name">{{ member.firstName }} {{ member.lastName }}</span>
