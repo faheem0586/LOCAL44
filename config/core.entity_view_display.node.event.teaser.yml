@@ -31,6 +31,15 @@ content:
     settings:
       trim_length: 600
     third_party_settings: {  }
+    weight: 3
+    region: content
+  field_event_end_date:
+    type: datetime_custom
+    label: hidden
+    settings:
+      timezone_override: America/New_York
+      date_format: 'h:i A'
+    third_party_settings: {  }
     weight: 2
     region: content
   field_event_location:
@@ -42,28 +51,27 @@ content:
     weight: 0
     region: content
   field_event_start_date:
-    type: datetime_default
+    type: datetime_custom
     label: hidden
     settings:
-      timezone_override: ''
-      format_type: medium
+      timezone_override: America/New_York
+      date_format: 'h:i A'
     third_party_settings: {  }
     weight: 1
     region: content
   field_tags:
     type: entity_reference_label
-    label: above
+    label: hidden
     settings:
       link: true
     third_party_settings: {  }
-    weight: 10
+    weight: 4
     region: content
 hidden:
   field_domain_access: true
   field_domain_all_affiliates: true
   field_domain_source: true
   field_event_category: true
-  field_event_end_date: true
   field_media_image: true
   field_membership_type: true
   links: true
