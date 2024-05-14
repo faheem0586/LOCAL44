@@ -745,6 +745,7 @@ ul.pager__items.js-pager__items {
   align-items: baseline;
   justify-content: space-between;
   text-decoration: none;
+  text-align: left;
 }
 
 .search-svg-icon::after {
@@ -860,7 +861,6 @@ background-color: #f0f0f0;
 
 .dropdown {
   position: relative;
-  margin-left: 20px; /* Adjust as needed */
 }
 
 .dropdown-toggle {
@@ -924,6 +924,11 @@ background-color: #f0f0f0;
 
 
 .print-body-futre {
-display: block;
-width: 100%;
+  display: block;
+  width: 100%;
+}
+
+.navbar-nav .dropdown-menu {
+  min-width: 220px;
+  width: min-content;
 }
