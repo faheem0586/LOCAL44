@@ -35,6 +35,7 @@
       this.autoSubmit();
       // this.activeTab();
       this.sortByButton(context);
+      this.sortFutreEvents();
       }
     },
 
@@ -152,6 +153,48 @@
 
         // Call the resetCategoryFilter function
         resetCategoryFilter();
+      });
+    },
+
+    sortFutreEvents: function (event, order) {
+      document.addEventListener('DOMContentLoaded', function () {
+        var dropdownButton = document.querySelector('.future-shows-dropbtn');
+        var dropdownItems = document.querySelectorAll('.future-shows-dropdown-content a');
+
+        dropdownItems.forEach(function (item) {
+          item.addEventListener('click', function (event) {
+            event.preventDefault(); // Prevents the default anchor link behavior
+
+            var sortOrder = item.classList.contains('ascending') ? 'ascending' : 'descending';
+
+            var table = document.getElementsByClassName("future-table")[0];
+            var rows = table.rows;
+            var switching = true;
+            while (switching) {
+              switching = false;
+              for (var i = 1; i < (rows.length - 1); i++) {
+                var shouldSwitch = false;
+                var x = rows[i].getElementsByTagName("TD")[0];
+                var y = rows[i + 1].getElementsByTagName("TD")[0];
+                if (sortOrder === 'ascending') {
+                  if (x.innerHTML.toLowerCase() > y.innerHTML.toLowerCase()) {
+                    shouldSwitch = true;
+                    break;
+                  }
+                } else if (sortOrder === 'descending') {
+                  if (x.innerHTML.toLowerCase() < y.innerHTML.toLowerCase()) {
+                    shouldSwitch = true;
+                    break;
+                  }
+                }
+              }
+              if (shouldSwitch) {
+                rows[i].parentNode.insertBefore(rows[i + 1], rows[i]);
+                switching = true;
+              }
+            }
+          });
+        });
       });
     },
 
