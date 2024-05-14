@@ -464,6 +464,19 @@ span.contact {
 
 }
 
+.profile_avatar_holder {
+  background-color: var(--blue-primary);
+  width: 200px;
+  height: 200px;
+  border: 2px solid var(--yello-secondary);
+  border-radius: 100%;
+  position: relative;
+  margin-right: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
 .default_avatar {
   text-align: center;
   font-size: 48px;
