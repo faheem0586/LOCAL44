@@ -1,7 +1,13 @@
 <div class="date-holder">
-  <span class="date">{{ content.field_event_start_date['#items'][0].value|date('d') }}</span>
-  <span class="month">{{ content.field_event_start_date['#items'][0].value|date|date('M y') }}</span>
 
+  {% set current_year = "now"|date("Y") %}
+  {% set event_year = node.field_event_start_date.date.getTimestamp|date("Y") %}
+  <span class="date">{{ content.field_event_start_date['#items'][0].value|date('d') }}</span>
+  {% if event_year != current_year %}
+    <span class="month">{{ content.field_event_start_date['#items'][0].value|date|date('M y') }}</span>
+  {% else %}
+    <span class="month">{{ content.field_event_start_date['#items'][0].value|date|date('M') }}</span>
+  {% endif %}
 </div>
 <div class="text-holder">
   <h2 class="arrow-icon">
