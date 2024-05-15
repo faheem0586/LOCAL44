@@ -156,45 +156,60 @@
       });
     },
 
-    sortFutreEvents: function (event, order) {
-      document.addEventListener('DOMContentLoaded', function () {
-        var dropdownButton = document.querySelector('.future-shows-dropbtn');
-        var dropdownItems = document.querySelectorAll('.future-shows-dropdown-content a');
+    sortFutreEvents: function () {
+      // Function to handle sorting of future events table
+      function sortTable(n, dir) {
+        var table, rows, switching, i, x, y, shouldSwitch, switchcount = 0;
+        table = document.getElementById("table");
+        switching = true;
 
-        dropdownItems.forEach(function (item) {
-          item.addEventListener('click', function (event) {
-            event.preventDefault(); // Prevents the default anchor link behavior
+        // Make a loop that will continue until no switching has been done:
+        while (switching) {
+          switching = false;
+          rows = table.rows;
 
-            var sortOrder = item.classList.contains('ascending') ? 'ascending' : 'descending';
+          // Loop through all table rows (except the first, which contains table headers):
+          for (i = 1; i < (rows.length - 1); i++) {
+            shouldSwitch = false;
 
-            var table = document.getElementsByClassName("future-table")[0];
-            var rows = table.rows;
-            var switching = true;
-            while (switching) {
-              switching = false;
-              for (var i = 1; i < (rows.length - 1); i++) {
-                var shouldSwitch = false;
-                var x = rows[i].getElementsByTagName("TD")[0];
-                var y = rows[i + 1].getElementsByTagName("TD")[0];
-                if (sortOrder === 'ascending') {
-                  if (x.innerHTML.toLowerCase() > y.innerHTML.toLowerCase()) {
-                    shouldSwitch = true;
-                    break;
-                  }
-                } else if (sortOrder === 'descending') {
-                  if (x.innerHTML.toLowerCase() < y.innerHTML.toLowerCase()) {
-                    shouldSwitch = true;
-                    break;
-                  }
-                }
-              }
-              if (shouldSwitch) {
-                rows[i].parentNode.insertBefore(rows[i + 1], rows[i]);
-                switching = true;
-              }
+            // Get the two elements you want to compare, one from current row and one from the next:
+            x = rows[i].getElementsByTagName("td")[n];
+            y = rows[i + 1].getElementsByTagName("td")[n];
+
+            // Check if the two rows should switch place, based on the direction (asc or desc):
+            if (dir === "asc" ? x.innerHTML.toLowerCase() > y.innerHTML.toLowerCase() : x.innerHTML.toLowerCase() < y.innerHTML.toLowerCase()) {
+              shouldSwitch = true;
+              break;
             }
-          });
-        });
+          }
+
+          if (shouldSwitch) {
+            // If a switch has been marked, make the switch and mark that a switch has been done:
+            rows[i].parentNode.insertBefore(rows[i + 1], rows[i]);
+            switching = true;
+            switchcount++;
+          } else {
+            // If no switching has been done AND the direction is "asc", set the direction to "desc" and run the loop again:
+            if (switchcount === 0 && dir === "asc") {
+              dir = "desc";
+              switching = true;
+            }
+          }
+        }
+      }
+
+      // Event listener for table header clicks
+      $(".table-header th").on("click", function () {
+        var columnIndex = $(this).index(); // Get the column index
+        var currentDirection = $(this).data("dir") || "asc"; // Get the current direction or default to "asc"
+        var newDirection = currentDirection === "asc" ? "desc" : "asc"; // Toggle the direction
+
+        // Remove any existing direction classes and set the new direction class
+        $(this).siblings().removeClass("asc desc");
+        $(this).data("dir", newDirection).addClass(newDirection);
+
+        // Call the sorting function
+        sortTable(columnIndex, newDirection);
       });
     },
 
