@@ -73,6 +73,8 @@ class MemberEditController extends ControllerBase {
     if ($memberEntity) {
       $securityForm = $this->entityFormBuilder()->getForm($memberEntity, 'member_account');
       $privacyForm = $this->entityFormBuilder()->getForm($memberEntity, 'privacy_settings');
+      $securityForm["actions"]["submit"]["#value"] = $this->t('Submit');
+      $privacyForm["actions"]["submit"]["#value"] = $this->t('Submit');
     }
 
     $securityForm["account"]["pass"]["pass1"]["#title"] = "New Password";
