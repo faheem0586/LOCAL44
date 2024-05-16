@@ -198,16 +198,24 @@
         }
       }
 
-      // Event listener for table header clicks
       $(".table-header th").on("click", function () {
         var columnIndex = $(this).index(); // Get the column index
         var currentDirection = $(this).data("dir") || "asc"; // Get the current direction or default to "asc"
         var newDirection = currentDirection === "asc" ? "desc" : "asc"; // Toggle the direction
-
+      
         // Remove any existing direction classes and set the new direction class
-        $(this).siblings().removeClass("asc desc");
-        $(this).data("dir", newDirection).addClass(newDirection);
-
+        $(this).siblings().removeClass("asc desc is-active");
+        $(this).data("dir", newDirection).addClass("is-active " + newDirection);
+      
+        // Remove arrow classes
+        $(".table-header th").removeClass("arrow-upward");
+        $(".table-header th").removeClass("arrow-downward");
+        // Add arrow class based on direction
+        if (newDirection === "asc") {
+          $(this).addClass("arrow-upward");
+        } else {
+          $(this).addClass("arrow-downward");
+        }
         // Call the sorting function
         sortTable(columnIndex, newDirection);
       });

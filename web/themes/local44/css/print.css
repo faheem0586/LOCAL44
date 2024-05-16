@@ -81,3 +81,8 @@ display: none;
 .future-shows-dropdown {
   display: none;
 }
+
+.asc.desc.is-active {
+  color: black;
+  border-bottom: none;
+}
