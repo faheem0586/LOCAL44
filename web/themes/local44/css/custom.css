@@ -116,11 +116,11 @@ ul.local44-menu {
 .local44-menu a {
   text-decoration: none;
   color: #15234a;
-  font-weight: bold;
+  font-weight: normal;
   margin-left: 8px;
   vertical-align: middle;
   position: relative;
-  right: 33px;
+  right: 45px;
 }
 
 .local44-menu a:hover {
@@ -972,12 +972,35 @@ background-color: #f0f0f0;
 
 .path-future-page-view .container-holder {
   max-width: none !important;
-} 
+}
 
 .path-print-page-view .container-holder {
   max-width: none !important;
-} 
+}
 
 .path-future-page-view th::after{
   margin-top: -0.5rem;
 }
+
+.local44-account-menu .menu-link{
+  color: var(--blue-primary);
+  vertical-align: middle;
+  text-decoration: none;
+  font-weight: normal;
+  margin-right: 20px;
+  font-size: 20px;
+  border: none;
+  padding: 0;
+  background: none;
+}
+
+.local44-account-menu .menu-link:hover {
+  color: var(--yello-secondary);
+}
+
+.local44-account-menu {
+  border-left: 1px solid rgba(21, 35, 74, 0.25);
+  padding-left: 20px;
+  margin-left: 20px;
+}
+
