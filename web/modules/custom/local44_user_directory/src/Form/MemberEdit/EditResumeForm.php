@@ -73,7 +73,7 @@ final class EditResumeForm extends MemberEditBaseForm {
     ];
     $form['resume']['resume_update'] = [
       '#type' => 'submit',
-      '#value' => $this->t('Save'),
+      '#value' => $this->t('Submit'),
     ];
 
     $this->member = $member;
