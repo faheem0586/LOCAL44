@@ -829,6 +829,8 @@ background-color: #f0f0f0;
 
 .newsletter-section .img img {
   height: 471px;
+  object-fit: cover;
+  overflow: visible;
 }
 
 .shows-list-area .print-view {
