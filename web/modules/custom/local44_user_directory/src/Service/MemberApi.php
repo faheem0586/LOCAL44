@@ -138,16 +138,22 @@ class MemberApi implements MemberApiInterface {
    * Get Work History data.
    */
   public function getWorkHistory($userId = NULL) {
-    $response = $this->callServer('members/' . $userId . '/work_history');
-    return $response['success'] ? $response['data'] : NULL;
+    if ($userId) {
+      $response = $this->callServer('members/' . $userId . '/work_history');
+      return $response['success'] ? $response['data'] : NULL;
+    }
+    return NULL;
   }
 
   /**
    * Get Balance data.
    */
   public function getBalance($userId = NULL) {
-    $response = $this->callServer('members/' . $userId . '/balance');
-    return $response['success'] ? $response['data'] : NULL;
+    if ($userId) {
+      $response = $this->callServer('members/' . $userId . '/balance');
+      return $response['success'] ? $response['data'] : NULL;
+    }
+    return NULL;
   }
 
   /**
@@ -219,8 +225,11 @@ class MemberApi implements MemberApiInterface {
     return [];
   }
 
-  static public function mediaTypes($key = NULL) {
-    $shows = ['F' => 'Feature', 'T' => 'Television', 'P' => 'Pilot', 'N' => 'NEW' ];
+  /**
+   *
+   */
+  public static function mediaTypes($key = NULL) {
+    $shows = ['F' => 'Feature', 'T' => 'Television', 'P' => 'Pilot', 'N' => 'NEW'];
     if ($key) {
       $flip_show = array_flip($shows);
       return $flip_show[$key] ?? $key;
@@ -244,11 +253,11 @@ class MemberApi implements MemberApiInterface {
   }
 
   /**
-   * Get list of countries
+   * Get list of countries.
+   *
    * @return array|mixed
    */
-  public function getCountries()
-  {
+  public function getCountries() {
     $response = $this->callServer('countries');
     if (isset($response['success']) && $response['success'] == TRUE) {
       return $response['data'];

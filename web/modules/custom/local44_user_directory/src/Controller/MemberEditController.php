@@ -8,8 +8,10 @@ use Drupal\Core\Controller\ControllerBase;
 use Drupal\Core\Url;
 use Drupal\local44_bundle\Entity\User\Local44User;
 use Drupal\local44_bundle\Local44UserInterface;
+use Drupal\local44_domain\Utility\Local44Helper;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
  *
@@ -63,6 +65,11 @@ class MemberEditController extends ControllerBase {
    * Load edit page.
    */
   public function edit($member) {
+    // Check if public domain then redirect to 404.
+    if (!Local44Helper::isMyDomain() && !$this->currentUser->hasPermission('administer site configuration')) {
+      throw new NotFoundHttpException();
+    }
+
     // Check page access.
     $this->accessCheck($member->getUserId());
     $myInfoForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\EditMyInfoForm', $member);
