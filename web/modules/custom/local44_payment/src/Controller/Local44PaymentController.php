@@ -7,10 +7,12 @@ namespace Drupal\local44_payment\Controller;
 use Drupal\Core\Controller\ControllerBase;
 use Drupal\local44_bundle\Entity\User\Local44User;
 use Drupal\local44_bundle\Local44UserInterface;
+use Drupal\local44_domain\Utility\Local44Helper;
 use Drupal\local44_payment\Form\PaymentProcessors;
 use Drupal\local44_payment\Form\PaymentSettings;
 use Drupal\local44_user_directory\Service\MemberApiInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
  * Returns responses for Local44 payment routes.
@@ -66,6 +68,11 @@ final class Local44PaymentController extends ControllerBase {
    * @return array
    */
   public function payBill() {
+    // Check if public domain then redirect to 404.
+    if (!Local44Helper::isMyDomain() && !$this->currentUser->hasPermission('administer site configuration')) {
+      throw new NotFoundHttpException();
+    }
+
     $payment_processor_config = $this->config(PaymentProcessors::CONFIG_NAME);
     $payment_setting_config = $this->config(PaymentSettings::CONFIG_NAME);
     //$balance = $this->memberApi->getBalance($this->memberId);
@@ -163,9 +170,11 @@ final class Local44PaymentController extends ControllerBase {
     return $this->getStanding() == 'Suspended';
   }
 
-  function hasPendingPayment()
-  {
-    return trim($this->balance['payment_pending']) != '';
+  function hasPendingPayment() {
+    if ($this->balance['payment_pending']) {
+      return trim($this->balance['payment_pending']) != '';
+    }
+    return FALSE;
   }
 
   function getDeferralMinPayableAmount()
