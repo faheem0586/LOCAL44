@@ -1010,3 +1010,16 @@ background-color: #f0f0f0;
     font-size: 20px;
   }
 }
+
+.newsletter-section{
+  margin-top: 35px;
+}
+
+.newsletter-section .img{
+  left: 2%;
+  width: 30%;
+}
+
+.newsletter-section .img img{
+  height: auto;
+}
