@@ -2,6 +2,15 @@
   Drupal.behaviors.local44Custom = {
     attach: function (context, settings) {
 
+      // on scroll sticky header
+      $(window).on('scroll', function () {
+        if ($(document).scrollTop() > 99) {
+          $("#header").addClass("sticky");
+        } else {
+          $("#header").removeClass("sticky");
+        }
+      });
+
       // Handle Outside Click Functionality
       // Execute behaviors only once
       if (!context.once) {
@@ -202,11 +211,11 @@
         var columnIndex = $(this).index(); // Get the column index
         var currentDirection = $(this).data("dir") || "asc"; // Get the current direction or default to "asc"
         var newDirection = currentDirection === "asc" ? "desc" : "asc"; // Toggle the direction
-      
+
         // Remove any existing direction classes and set the new direction class
         $(this).siblings().removeClass("asc desc is-active");
         $(this).data("dir", newDirection).addClass("is-active " + newDirection);
-      
+
         // Remove arrow classes
         $(".table-header th").removeClass("arrow-upward");
         $(".table-header th").removeClass("arrow-downward");
