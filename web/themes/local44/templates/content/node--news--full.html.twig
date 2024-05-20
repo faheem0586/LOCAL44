@@ -64,6 +64,7 @@
           {% if content.field_pdf_document %}
           <div class="pdf">{{content.field_pdf_document}}</div>
           {% endif %}
+          {% if content.field_tags[0]['#title'] %}
           <div class="tags">
             <div class="tags">
               <h3>{{ content.field_tags['#title'] }}</h3>
@@ -78,6 +79,7 @@
               </ul>
             </div>
           </div>
+          {% endif %}
         </div>
       </div>
     </div>
