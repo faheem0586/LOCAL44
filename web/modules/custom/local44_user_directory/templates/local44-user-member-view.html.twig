@@ -28,7 +28,15 @@
 
         {% endif %}
         <div class="info-text">
-<span class="name">{{ member.firstName }} {{ member.lastName }}</span>
+
+    {% set DisplayAlias = member.getDisplayAlias %}
+    {% set Alias = member.getAlias %}
+
+    {% if DisplayAlias is null or DisplayAlias == false or Alias is empty %}
+      <span class="name">{{ member.firstName }} {{ member.lastName }}</span>
+    {% else %}
+       <span class="name">{{ Alias }}</span>
+    {% endif %}
 
           <span class="designation">{{ member.craft }}</span>
           <ul class="contact-list">
