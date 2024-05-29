@@ -1023,3 +1023,7 @@ background-color: #f0f0f0;
 .newsletter-section .img img{
   height: auto;
 }
+
+.newsletter-area .disabled-mail{
+  display: none;
+}
