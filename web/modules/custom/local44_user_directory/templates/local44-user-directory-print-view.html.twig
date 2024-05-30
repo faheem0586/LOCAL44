@@ -1,0 +1,57 @@
+<div class="print-view-current-shows">
+  <h3>Current Show List - Print</h3>
+  <p>These lists are intended for members of Local 44 only, as a tool to help you acquire work. Any misuse or distribution will result in your loss of privileges of this site. Please be courteous when calling, if complaints are received about harassment or abusive language we will have to remove this list from the web site.</p><br>
+  <p>
+    <strong>Printing Recommendations</strong>
+  </p><br>
+  <p>For best printing results make sure your browser is set to print in Landscape and select the settings to Print Background and Shrink to fit Page Width if your browser offers those options.</p><br>
+</div>
+<div class="view-current-shows">
+  <table class="table custom">
+    <thead>
+      <tr>
+        <th>Show</th>
+        <th>Type</th>
+        <th>Start</th>
+        <th>Wrap</th>
+        <th>Studio</th>
+        <th>Payroll</th>
+        <th>Location</th>
+        <th>Set Decorator</th>
+        <th>Lead Person</th>
+        <th>Property Master</th>
+        <th>Asst. Property Master</th>
+        <th>Construction Coordinator</th>
+        <th>General</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% set shows = {'F': 'Feature', 'T': 'Television', 'P': 'Pilot', 'N': 'NEW' } %}
+      {% for item in items %}
+        <tr>
+          <td>{{ item.ProjectName }}</td>
+          <td>{{ shows[item.ShowType] }}</td>
+          <td>
+            {% set date_string = item.StartDateString %}
+            {% set formatted_date = date_string|replace({'\/': '/'})|date('Y/m/d') %}
+            {{ formatted_date }}
+          </td>
+          <td>
+            {% set date_string_end = item.EndDateString %}
+            {% set formatted_date_end = date_string_end|replace({'\/': '/'})|date('Y/m/d') %}
+            {{ formatted_date_end }}
+          </td>
+          <td>{{ item.Studio ?: "Not Available" }}</td>
+          <td>{{ item.PayrollCompany ?: "Not Available" }}</td>
+          <td>{{ item.Location ?: "Not Available" }}</td>
+          <td>{{ item.SetDecorator ?: "Not Available" }}</td>
+          <td>{{ item.LeadPerson ?: "Not Available" }}</td>
+          <td>{{ item.PropMaster ?: "Not Available" }}</td>
+          <td>{{ item.AssistantPropMaster ?: "Not Available" }}</td>
+          <td>{{ item.ConstructionCoordinator ?: "Not Available" }}</td>
+          <td>{{ item.GeneralForeman ?: "Not Available" }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

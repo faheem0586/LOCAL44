@@ -64,3 +64,19 @@ local44_user_directory.future_show_filter:
     _form: 'Drupal\local44_user_directory\Form\FutureShowFilter'
   requirements:
     _permission: 'access content'
+
+local44_user_directory.current_projects_page:
+  path: '/print-page-view'
+  defaults:
+    _controller: '\Drupal\local44_user_directory\Controller\PrintPageController::content'
+    _title: 'Current Shows'
+  requirements:
+    _permission: 'access content'
+
+local44_user_directory.future_projects_page:
+  path: '/future-page-view'
+  defaults:
+    _controller: '\Drupal\local44_user_directory\Controller\FuturePrintController::content'
+    _title: 'Future Shows'
+  requirements:
+    _permission: 'access content'

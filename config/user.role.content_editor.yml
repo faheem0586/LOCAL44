@@ -31,6 +31,7 @@ dependencies:
   module:
     - comment
     - contextual
+    - domain_access
     - domain_config_ui
     - file
     - media
@@ -62,6 +63,7 @@ permissions:
   - 'create committee_member content'
   - 'create craft content'
   - 'create document media'
+  - 'create domain content'
   - 'create event content'
   - 'create faq_s content'
   - 'create gallery_album content'
@@ -92,6 +94,7 @@ permissions:
   - 'delete any news content'
   - 'delete any staff content'
   - 'delete any the_desk content'
+  - 'delete domain content'
   - 'delete event revisions'
   - 'delete faq_s revisions'
   - 'delete gallery_album revisions'
@@ -125,6 +128,7 @@ permissions:
   - 'delete own video media'
   - 'delete staff revisions'
   - 'delete the_desk revisions'
+  - 'edit domain content'
   - 'edit own article content'
   - 'edit own audio media'
   - 'edit own comments'
@@ -150,6 +154,8 @@ permissions:
   - 'edit own toolcrib content'
   - 'edit own video media'
   - 'edit terms in tags'
+  - 'publish to any assigned domain'
+  - 'publish to any domain'
   - 'revert all revisions'
   - 'update media'
   - 'view all revisions'
