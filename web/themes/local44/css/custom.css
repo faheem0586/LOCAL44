@@ -931,7 +931,7 @@ background-color: #f0f0f0;
 .navbar-nav .dropdown-menu {
   min-width: 220px;
   width: min-content;
-  font-size: 20px;
+  font-size: 16px;
 }
 
 .path-future-page-view th, .path-print-page-view th {
