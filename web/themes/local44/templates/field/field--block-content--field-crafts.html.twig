@@ -15,16 +15,23 @@
   label_display == 'visually_hidden' ? 'visually-hidden',
 ]
 %}
-<ul{{attributes.addClass(classes,'field__items')}}>
+<ul{{ attributes.addClass(classes, 'field__items') }}>
   {% for item in items %}
     {% set img_class = 'img' ~ loop.index %}
-    <li{{item.attributes.addClass(img_class,'field__item')}}>
+    <li{{ item.attributes.addClass(img_class, 'field__item') }}>
       <div class="img-holder">
         <div class="img">
-          <img src="{{ file_url(item.content['#entity'].field_craft_image.entity.field_media_image.entity.uri.value) }}" alt=""/>
+          <img src="{{ file_url(item.content['#entity'].field_craft_image.entity.field_media_image.entity.uri.value) }}" alt="" />
           <div class="caption">
             <h3>
+              {% set landing_url = item.content['#entity'].field_landing_page.0 %}
+              {% if landing_url is not empty %}
               <a href="{{item.content['#entity'].field_landing_page.0.getUrl}} ">{{ item.content['#entity'].title.value }}</a>
+              {% else %}
+              <a href="{{ path('entity.node.canonical', {'node': item.content['#entity'].id}) }}">
+                {{ item.content['#entity'].title.value }}
+              </a>
+            {% endif %}
             </h3>
           </div>
         </div>
