@@ -36,7 +36,7 @@ parameters:
     #
     # @default none
     # cookie_domain: '.example.com'
-    #
+    cookie_domain: '.ddev.local44.org'
     # Set the SameSite cookie attribute: 'None', 'Lax', or 'Strict'. If set,
     # this value will override the server value. See
     # https://www.php.net/manual/en/session.security.ini.php for more
