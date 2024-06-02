@@ -77,3 +77,12 @@ display: none;
 .Scrollable-Wrap-futre {
   font-size: xx-small;
 }
+
+.future-shows-dropdown {
+  display: none;
+}
+
+.asc.desc.is-active {
+  color: black;
+  border-bottom: none;
+}

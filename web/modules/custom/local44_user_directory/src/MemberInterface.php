@@ -29,6 +29,13 @@ interface MemberInterface {
   public function getEmail();
 
   /**
+   * Get the user's display alias.
+   *
+   * @return mixed
+   */
+  public function getDisplayAlias();
+
+  /**
    * Get the user's alias.
    *
    * @return mixed

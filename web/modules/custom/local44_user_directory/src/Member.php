@@ -11,6 +11,7 @@ class Member implements MemberInterface {
   protected $user_id;
   protected $member_id;
   protected $email;
+  protected $display_alias;
   protected $alias;
   protected $first_name;
   protected $middle_name;
@@ -81,6 +82,13 @@ class Member implements MemberInterface {
    */
   public function getEmail() {
     return $this->email;
+  }
+
+  /**
+   *
+   */
+  public function getDisplayAlias() {
+    return $this->display_alias;
   }
 
   /**
@@ -283,6 +291,13 @@ class Member implements MemberInterface {
    */
   public function setEmail($email) {
     $this->email = $email;
+  }
+
+  /**
+   *
+   */
+  public function setDisplayAlias($display_alias) {
+    $this->display_alias = $display_alias;
   }
 
   /**

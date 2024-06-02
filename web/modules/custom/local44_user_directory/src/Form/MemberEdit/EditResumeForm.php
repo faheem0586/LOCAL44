@@ -39,7 +39,7 @@ final class EditResumeForm extends MemberEditBaseForm {
       $member_user->save();
     }
 
-    $resume = $member_user->getResume();
+    $resume = $member_user ? $member_user->getResume() : NULL;
 
     // Set the theme template.
     $form['#theme'] = 'local44_user_directory_member_edit_resume_form';
@@ -73,7 +73,7 @@ final class EditResumeForm extends MemberEditBaseForm {
     ];
     $form['resume']['resume_update'] = [
       '#type' => 'submit',
-      '#value' => $this->t('Save'),
+      '#value' => $this->t('Submit'),
     ];
 
     $this->member = $member;
