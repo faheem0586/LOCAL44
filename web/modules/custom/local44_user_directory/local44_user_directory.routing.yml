@@ -49,7 +49,7 @@ local44_user_directory.local44_api:
     _title: 'Local44 API Configuration'
   requirements:
     _permission: 'administer site configuration'
-  _menu: 'system.admin_config'
+    _menu: 'system.admin_config'
 
 local44_user_directory.member_page:
   path: '/member'
