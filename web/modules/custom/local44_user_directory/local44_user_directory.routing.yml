@@ -19,6 +19,16 @@ local44_user_directory.member_edit:
       member:
         type: member
 
+local44_user_directory.edit_member:
+  path: '/member/edit'
+  defaults:
+    _title: 'Member Edit'
+    _controller: 'Drupal\local44_user_directory\Controller\MemberEditController:editMember'
+  requirements:
+    _role: 'member'
+    _permission: 'access content'
+
+
 local44_user_directory.member_view:
   path: '/member/{member}'
   defaults:
