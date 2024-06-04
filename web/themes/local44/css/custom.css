@@ -198,6 +198,7 @@ ul.local44-menu {
 
 .events-page .page-holder {
   padding: 0px !important;
+  min-height: 400px;
 }
 
 .placeholder {
