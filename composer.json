@@ -24,6 +24,10 @@
               "type": "zip"
             }
           }
+        },
+        {
+            "type": "composer",
+            "url": "https://asset-packagist.org"
         }
     ],
     "require": {
@@ -81,7 +85,9 @@
         "drupal/views_infinite_scroll": "^2.0",
         "drupal/webprofiler": "^10.1",
         "drush/drush": "^12.4",
-        "mozilla/pdf.js": "^4.0"
+        "mozilla/pdf.js": "^4.0",
+        "npm-asset/fonticonpicker--fonticonpicker": "^3.1",
+        "oomphinc/composer-installers-extender": "^2.0"
     },
     "conflict": {
         "drupal/drupal": "*"
@@ -95,7 +101,8 @@
             "drupal/core-project-message": true,
             "phpstan/extension-installer": true,
             "dealerdirect/phpcodesniffer-composer-installer": true,
-            "cweagans/composer-patches": true
+            "cweagans/composer-patches": true,
+            "oomphinc/composer-installers-extender": true
         },
         "sort-packages": true
     },
@@ -110,12 +117,17 @@
             "Fatal error: Type $value_value must be string DomainAccessCurrentAllFilter.php on line 0": "https://www.drupal.org/files/issues/2024-01-10/Domain-DomainAccessCurrentAllFilter-3413610-2.patch"
           }
         },
+        "installer-types": [
+            "npm-asset"
+        ],
         "installer-paths": {
             "web/core": [
                 "type:drupal-core"
             ],
             "web/libraries/{$name}": [
-                "type:drupal-library"
+                "type:drupal-library",
+                "type:npm-asset",
+                "vendor:npm-asset"
             ],
             "web/modules/contrib/{$name}": [
                 "type:drupal-module"
