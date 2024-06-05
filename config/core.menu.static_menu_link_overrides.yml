@@ -31,11 +31,11 @@ definitions:
     expanded: false
     enabled: false
   local44_misc__user_update_profile:
+    enabled: false
     menu_name: my-quick-links
     parent: ''
-    weight: -50
     expanded: false
-    enabled: true
+    weight: -50
   local44_misc__user_work_history:
     menu_name: my-quick-links
     parent: ''
