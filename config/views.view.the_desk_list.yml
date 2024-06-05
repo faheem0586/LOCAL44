@@ -159,7 +159,6 @@ display:
             vids:
               from_the_desk: from_the_desk
             anyall: ','
-          default_argument_skip_url: false
           summary_options:
             base_path: ''
             count: true

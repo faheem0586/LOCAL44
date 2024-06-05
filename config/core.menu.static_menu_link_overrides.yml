@@ -13,21 +13,21 @@ definitions:
     weight: -50
     expanded: false
   user__page:
-    weight: -48
     menu_name: account
     parent: ''
+    weight: -48
     expanded: false
     enabled: false
   user__logout:
-    weight: -49
     menu_name: account
     parent: ''
-    enabled: true
+    weight: -49
     expanded: false
+    enabled: true
   local44_domain__front_page:
-    weight: -43
     menu_name: my-main
     parent: ''
+    weight: -43
     expanded: false
     enabled: false
   local44_misc__user_update_profile:
@@ -43,20 +43,20 @@ definitions:
     expanded: false
     enabled: true
   local44_misc__user_edit_form:
-    parent: 'menu_link_content:1cc3a91c-eee2-4ff3-b704-d49b25319351'
+    enabled: false
     menu_name: my-main
-    weight: -49
+    parent: ''
     expanded: false
-    enabled: true
+    weight: -49
   local44_misc__member_view:
-    parent: 'menu_link_content:1cc3a91c-eee2-4ff3-b704-d49b25319351'
     menu_name: my-main
+    parent: 'menu_link_content:1cc3a91c-eee2-4ff3-b704-d49b25319351'
     weight: -50
     expanded: false
     enabled: true
   local44_misc__user_work_history_account:
-    parent: 'menu_link_content:1cc3a91c-eee2-4ff3-b704-d49b25319351'
     menu_name: my-main
+    parent: 'menu_link_content:1cc3a91c-eee2-4ff3-b704-d49b25319351'
     weight: -48
     expanded: false
     enabled: true
