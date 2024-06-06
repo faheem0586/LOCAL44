@@ -12,8 +12,7 @@
     {% endif %}
     <div class="info-holder">
       <div class="info">
-       {% if profile_picture_privacy %}
-       {% if  member.avatar %}
+       {% if  member.avatar and profile_picture_privacy %}
         <div class="img">
           <img src="{{ member.avatar }}" alt="">
         </div>
@@ -26,7 +25,6 @@
           </div>
     {% endif %}
 
-        {% endif %}
         <div class="info-text">
 
     {% set DisplayAlias = member.getDisplayAlias %}

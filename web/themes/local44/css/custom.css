@@ -198,6 +198,7 @@ ul.local44-menu {
 
 .events-page .page-holder {
   padding: 0px !important;
+  min-height: 400px;
 }
 
 .placeholder {
@@ -509,6 +510,10 @@ a.anchor-staff {
 
 .info a {
   text-decoration: none;
+}
+
+.path-crafts .info a {
+  color: currentColor;
 }
 
 .newsletter-form .btn-holder {

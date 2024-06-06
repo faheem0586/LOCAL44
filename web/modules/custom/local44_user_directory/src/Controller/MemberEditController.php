@@ -9,6 +9,7 @@ use Drupal\Core\Url;
 use Drupal\local44_bundle\Entity\User\Local44User;
 use Drupal\local44_bundle\Local44UserInterface;
 use Drupal\local44_domain\Utility\Local44Helper;
+use Drupal\local44_user_directory\Member;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -49,6 +50,19 @@ class MemberEditController extends ControllerBase {
   }
 
   /**
+   * Get the Member From current user.
+   */
+  private function getCurrentMember(): ?Member {
+    if ($this->currentUser->isAuthenticated()) {
+      $local44User = Local44User::load($this->currentUser->id());
+      if ($local44User instanceof Local44UserInterface) {
+        return $local44User->loadMember();
+      }
+    }
+    return NULL;
+  }
+
+  /**
    * Check page access.
    */
   public function accessCheck($memberId) {
@@ -59,6 +73,13 @@ class MemberEditController extends ControllerBase {
       return;
     }
     throw new AccessDeniedHttpException();
+  }
+
+  /**
+   * Load edit page.
+   */
+  public function editMember() {
+    return $this->edit($this->getCurrentMember());
   }
 
   /**
@@ -75,8 +96,8 @@ class MemberEditController extends ControllerBase {
     $myInfoForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\EditMyInfoForm', $member);
     $resumeForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\EditResumeForm', $member);
     $workExperienceForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\EditWorkExperienceForm', $member);
-    $route_match = \Drupal::routeMatch();
-    $memberEntity = $route_match->getParameter('member')->loadDrupalUser();
+   // $route_match = \Drupal::routeMatch();
+    $memberEntity = $member->loadDrupalUser();
     if ($memberEntity) {
       $securityForm = $this->entityFormBuilder()->getForm($memberEntity, 'member_account');
       $privacyForm = $this->entityFormBuilder()->getForm($memberEntity, 'privacy_settings');
