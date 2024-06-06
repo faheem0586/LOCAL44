@@ -1088,3 +1088,10 @@ background-color: #f0f0f0;
 .directory-search-form .member-record {
   margin-right: 70px;
 }
+
+.personal-info form .display-alias,
+.personal-info form .available-for-work {
+  font-size: 16px;
+  line-height: 112.5%;
+  color: var(--black-2);
+}
