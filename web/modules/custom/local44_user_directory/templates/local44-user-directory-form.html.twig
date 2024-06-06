@@ -45,7 +45,7 @@
   <div class="members-crafts-right">
 
   <div class="is-available">
-       {{ form.is_available }}
+       {{ form.is_available_for_work }}
   </div>
 
   <div class="select-crafts">
@@ -86,4 +86,4 @@
   {% endfor %}
 </ul>
 
-{{ form|without('alphabets', 'crafts' ,'keys', 'actions', 'is_available')}}
+{{ form|without('alphabets', 'crafts' ,'keys', 'actions', 'is_available_for_work')}}

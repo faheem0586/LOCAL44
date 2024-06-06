@@ -58,17 +58,17 @@ class MemberDirectoryForm extends FormBase {
       ],
     ];
 
-    $form['is_available'] = [
+    $form['is_available_for_work'] = [
       '#type' => 'checkbox',
       '#title' => $this->t('Show Available'),
       '#default_value' => FALSE,
-      // '#ajax' => [
-      //   'callback' => '::ajaxFormSubmit',
-      //   'progress' => [
-      //     'type' => 'throbber',
-      //     'message' => NULL,
-      //   ],
-      // ],
+      '#ajax' => [
+        'callback' => '::ajaxFormSubmit',
+        'progress' => [
+          'type' => 'throbber',
+          'message' => NULL,
+        ],
+      ],
     ];
 
     $form['crafts'] = [
