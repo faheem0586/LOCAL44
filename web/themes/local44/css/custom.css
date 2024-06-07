@@ -198,6 +198,7 @@ ul.local44-menu {
 
 .events-page .page-holder {
   padding: 0px !important;
+  min-height: 400px;
 }
 
 .placeholder {
@@ -509,6 +510,10 @@ a.anchor-staff {
 
 .info a {
   text-decoration: none;
+}
+
+.path-crafts .info a {
+  color: currentColor;
 }
 
 .newsletter-form .btn-holder {
@@ -931,7 +936,7 @@ background-color: #f0f0f0;
 .navbar-nav .dropdown-menu {
   min-width: 220px;
   width: min-content;
-  font-size: 20px;
+  font-size: 16px;
 }
 
 .path-future-page-view th, .path-print-page-view th {

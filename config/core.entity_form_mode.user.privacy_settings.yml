@@ -6,5 +6,6 @@ dependencies:
     - user
 id: user.privacy_settings
 label: 'Privacy Settings'
+description: ''
 targetEntityType: user
 cache: true

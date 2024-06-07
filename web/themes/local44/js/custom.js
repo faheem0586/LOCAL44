@@ -42,7 +42,7 @@
       this.categoryFilter();
       this.changeDirectoryView();
       this.autoSubmit();
-      // this.activeTab();
+      this.activeTab();
       this.sortByButton(context);
       this.sortFutreEvents();
       }
@@ -242,7 +242,7 @@
       $('.nav-link').on('click', function () {
         // Get the ID of the clicked tab.
         var tabId = $(this).attr('id');
-        window.location.hash = tabId;
+        history.replaceState(null, null, '#' + tabId);
       });
 
       jQuery(window.location.hash).trigger('click');
