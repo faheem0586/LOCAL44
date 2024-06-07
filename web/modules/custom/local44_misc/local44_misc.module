@@ -29,17 +29,19 @@ function local44_misc_mail_alter(&$message) {
     $message['body'] = $body;
   }
 
-  // Replace the mail Subject from Simplenews issue.
-  $title = local44_misc_get_simplenews_issue_title($message);
-  if (!empty($title)) {
-    $message['subject'] = $title;
-  }
+  if ($message['id'] == 'simplenews_node') {
+    // Replace the mail Subject from Simplenews issue.
+    $title = local44_misc_get_simplenews_issue_title($message);
+    if (!empty($title)) {
+      $message['subject'] = $title;
+    }
 
-  // Remove the title from the email body.
-  if (isset($message['body']['body']) && $message['body']['body'] instanceof Markup) {
-    $body_markup = (string) $message['body']['body'];
-    $body_markup = preg_replace('/<h2[^>]*>.*?<\/h2>/is', '', $body_markup);
-    $message['body']['body'] = Markup::create($body_markup);
+    // Remove the title from the email body.
+    if (isset($message['body']['body']) && $message['body']['body'] instanceof Markup) {
+      $body_markup = (string) $message['body']['body'];
+      $body_markup = preg_replace('/<h2[^>]*>.*?<\/h2>/is', '', $body_markup);
+      $message['body']['body'] = Markup::create($body_markup);
+    }
   }
 }
 
