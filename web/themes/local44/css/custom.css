@@ -512,6 +512,10 @@ a.anchor-staff {
   text-decoration: none;
 }
 
+.path-crafts .info a {
+  color: currentColor;
+}
+
 .newsletter-form .btn-holder {
   text-align: center !important;
 }
@@ -1025,4 +1029,75 @@ background-color: #f0f0f0;
 
 .newsletter-section .img img{
   height: auto;
+}
+
+.directory-search-form .members-crafts{
+  justify-content: normal;
+}
+
+.directory-search-form .members-crafts-left{
+  display: flex;
+  float: left;
+  flex: 1;
+}
+
+.directory-search-form .members-crafts-right{
+  display: flex;
+  justify-content: flex-end;
+  float: right;
+  flex: 1;
+}
+
+.directory-search-form .members-crafts-right .is-available{
+  margin-right: 50px;
+  padding-top: 3px; 
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.directory-search-form .members-crafts-right .is-available label{
+  color: var(--blue-primary); 
+  vertical-align: text-bottom;
+  padding-left: 3px;
+}
+
+.directory-search-form .members-crafts-right  .is-available input{
+  width: 18px;
+  height: 18px;
+  outline-style: auto;
+  color: var(--blue-primary); 
+}
+
+.directory-search-form .member-hint {
+  display: flex;
+  gap: 10px;
+  margin-left: 50px;
+}
+
+.directory-search-form .member-hint .hint-circle-icon {
+  border: 2px solid var(--blue-primary);
+  display: inline-block;
+  border-radius: 50%;
+  padding-left: 6px;
+  font-size: 15px; 
+  color: var(--blue-primary);
+  height: 25px;
+  width: 25px;
+}
+
+.directory-search-form .member-hint .hint-text{
+  vertical-align: middle; 
+  font-size: 16px;
+  color: var(--blue-primary);
+}
+
+.directory-search-form .member-record {
+  margin-right: 70px;
+}
+
+.personal-info form .display-alias,
+.personal-info form .available-for-work {
+  font-size: 16px;
+  line-height: 112.5%;
+  color: var(--black-2);
 }

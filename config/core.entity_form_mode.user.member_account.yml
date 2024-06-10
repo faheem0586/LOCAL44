@@ -6,5 +6,6 @@ dependencies:
     - user
 id: user.member_account
 label: 'Member Account'
+description: ''
 targetEntityType: user
 cache: true

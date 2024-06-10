@@ -46,6 +46,11 @@ class Member implements MemberInterface {
   protected $deferral_not_interested;
 
   /**
+   * The availability for work status of the member.
+   */
+  protected $is_available_for_work;
+
+  /**
    * Constructor.
    */
   public function __construct($data) {
@@ -68,6 +73,16 @@ class Member implements MemberInterface {
    */
   public function getUserId() {
     return $this->user_id;
+  }
+
+  /**
+   * Check if the member is available for work.
+   *
+   * @return mixed
+   *   Availability for work.
+   */
+  public function getAvailableForWork() {
+    return $this->is_available_for_work;
   }
 
   /**
