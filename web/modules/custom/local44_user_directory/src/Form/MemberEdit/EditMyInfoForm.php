@@ -73,13 +73,15 @@ final class EditMyInfoForm extends MemberEditBaseForm {
     $form['my_information']['display_alias'] = [
       '#type' => 'checkbox',
       '#title' => $this->t('Display AKA'),
-      '#description' => $this->t('Mark true you want to display aka instead of First and Last name.'),
+      '#description' => $this->t('Check the box if you want to display AKA instead of First & Last Name.'),
+      '#default_value' => $member ? $member->getDisplayAlias() : '',
     ];
 
     $form['my_information']['is_available_for_work'] = [
       '#type' => 'checkbox',
       '#title' => $this->t('Available For Work'),
-      '#description' => $this->t('Mark true if memebr is available for work.'),
+      '#description' => $this->t('Check the box if this member is available for work.'),
+      '#default_value' => $member ? $member->getAvailableForWork() : '',
     ];
 
     $form['my_information']['address'] = [
