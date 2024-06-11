@@ -1028,3 +1028,12 @@ background-color: #f0f0f0;
 .newsletter-section .img img{
   height: auto;
 }
+
+.svg-arrow {
+  display: none;
+}
+
+.page-node-type-landing-page .svg-arrow,
+.path-search .svg-arrow {
+  display: block;
+}
