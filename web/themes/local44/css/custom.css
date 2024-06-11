@@ -1102,11 +1102,11 @@ background-color: #f0f0f0;
   color: var(--black-2);
 }
 
-.name{
+.directory-list .info .name{
 display: inline-flex;
 }
 
-.info .info-circle-icon {
+.directory-list .info .info-circle-icon {
   border: 2px solid var(--blue-primary);
   display: block;
   border-radius: 50%;
@@ -1120,10 +1120,9 @@ display: inline-flex;
   margin-left: 10px;
   line-height: normal;
   font-weight: normal;
-  font-family: sans-serif;
-
+  font-family: 'Roboto';
 }
 
-.info .designation{
+.directory-list .info .designation{
   display: block;
 }
