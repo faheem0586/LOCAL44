@@ -58,7 +58,7 @@ class MemberDirectoryForm extends FormBase {
       ],
     ];
 
-    $form['is_available_for_work'] = [
+    $form['is_available'] = [
       '#type' => 'checkbox',
       '#title' => $this->t('Show Available'),
       '#default_value' => FALSE,
