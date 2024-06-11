@@ -44,7 +44,7 @@ final class EditMyInfoForm extends MemberEditBaseForm {
       '#default_value' => $member ? $member->getLastName() : '',
     ];
 
-    $form['my_information']['aka'] = [
+    $form['my_information']['alias'] = [
       '#type' => 'textfield',
       '#title' => $this->t('AKA'),
       '#required' => TRUE,
