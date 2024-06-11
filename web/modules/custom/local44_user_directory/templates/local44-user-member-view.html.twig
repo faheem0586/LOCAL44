@@ -28,12 +28,12 @@
         <div class="info-text">
 
     {% set DisplayAlias = member.getDisplayAlias %}
-    {% set Alias = member.getAlias %}
+    {% set Aka = member.getAka %}
 
-    {% if DisplayAlias is null or DisplayAlias == false or Alias is empty %}
+    {% if DisplayAlias is null or DisplayAlias == false or Aka is empty %}
       <span class="name">{{ member.firstName }} {{ member.lastName }}</span>
     {% else %}
-       <span class="name">{{ Alias }}</span>
+       <span class="name">{{ Aka }}</span>
     {% endif %}
 
           <span class="designation">{{ member.craft }}</span>
