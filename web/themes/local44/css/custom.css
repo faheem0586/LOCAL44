@@ -1048,13 +1048,13 @@ background-color: #f0f0f0;
 
 .directory-search-form .members-crafts-right .is-available{
   margin-right: 50px;
-  padding-top: 3px; 
+  padding-top: 3px;
   font-size: 16px;
   cursor: pointer;
 }
 
 .directory-search-form .members-crafts-right .is-available label{
-  color: var(--blue-primary); 
+  color: var(--blue-primary);
   vertical-align: text-bottom;
   padding-left: 3px;
 }
@@ -1063,7 +1063,7 @@ background-color: #f0f0f0;
   width: 18px;
   height: 18px;
   outline-style: auto;
-  color: var(--blue-primary); 
+  color: var(--blue-primary);
 }
 
 .directory-search-form .member-hint {
@@ -1077,14 +1077,14 @@ background-color: #f0f0f0;
   display: inline-block;
   border-radius: 50%;
   padding-left: 6px;
-  font-size: 15px; 
+  font-size: 15px;
   color: var(--blue-primary);
   height: 25px;
   width: 25px;
 }
 
 .directory-search-form .member-hint .hint-text{
-  vertical-align: middle; 
+  vertical-align: middle;
   font-size: 16px;
   color: var(--blue-primary);
 }
@@ -1123,4 +1123,7 @@ display: inline-flex;
 
 .directory-list .info .designation{
   display: block;
+}
+.path-crafts .info h2 {
+  margin-bottom: 0px;
 }
