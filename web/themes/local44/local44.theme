@@ -593,3 +593,16 @@ function local44_get_node($paragraph_ids)
     ->execute();
   return $node_ids;
 }
+/**
+ * Implements hook_preprocess_HOOK.
+ */
+function local44_preprocess_block__system_branding_block(&$variables)
+{
+  global $base_url;
+  if (Local44Helper::isMyDomain()) {
+
+    $theme = \Drupal::theme()->getActiveTheme();
+    $image_url = $base_url . '/' . $theme->getPath() . '/my-logo.png';
+    $variables['site_logo'] = $image_url;
+  }
+}
