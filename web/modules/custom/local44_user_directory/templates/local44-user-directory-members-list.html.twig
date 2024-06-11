@@ -20,10 +20,10 @@
           <div class="info">
             <h2 class="name"><a href="/member/{{item.user_id}}">
 
-            {% if item.display_alias is null or item.display_alias == false or item.alias is empty %}
+            {% if item.display_alias is null or item.display_alias == false or item.aka is empty %}
               {{ [item.first_name, item.middle_name, item.last_name]|join(' ') }}
             {% else %}
-              {{ item.alias }}
+              {{ item.aka }}
             {% endif %}
 
             </a>
