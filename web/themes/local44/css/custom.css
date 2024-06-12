@@ -1029,6 +1029,15 @@ background-color: #f0f0f0;
   height: auto;
 }
 
+.svg-arrow {
+  display: none;
+}
+
+.page-node-type-landing-page .svg-arrow,
+.path-search .svg-arrow {
+  display: block;
+}
+
 .directory-search-form .members-crafts{
   justify-content: normal;
 }
@@ -1127,3 +1136,4 @@ display: inline-flex;
 .path-crafts .info h2 {
   margin-bottom: 0px;
 }
+
