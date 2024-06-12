@@ -1138,8 +1138,14 @@ display: inline-flex;
 .path-crafts .info h2 {
   margin-bottom: 0px;
 }
+
 .path-crafts .field__item {
   margin-top: 0;
     margin-bottom: 4rem;
-  }
+}
+
+.directory-list-view .directory-page .directory-list li {
+   padding-bottom: 19px !important ;
+}
+
 
