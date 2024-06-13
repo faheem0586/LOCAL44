@@ -1141,3 +1141,10 @@ display: inline-flex;
     margin-bottom: 4rem;
   }
 
+.nav-item.dropdown:hover > .dropdown-menu {
+  display: block;
+}
+
+.dropdown-submenu:hover > .submenu {
+  display: block;
+}

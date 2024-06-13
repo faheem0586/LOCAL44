@@ -45,6 +45,7 @@
       this.activeTab();
       this.sortByButton(context);
       this.sortFutreEvents();
+      this.menuPrevent();
       }
     },
 
@@ -93,6 +94,12 @@
 
         // Add 'selected' class to the clicked item
         $(this).addClass("selected");
+      });
+    },
+
+    menuPrevent: function() {
+    $('.nav-item').mouseout(function() {
+      $('.submenu').removeClass('show');
       });
     },
 
