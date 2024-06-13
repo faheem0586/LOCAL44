@@ -13,7 +13,7 @@ local44_misc.hero_config:
     _title: 'Hero Section Configuration'
   requirements:
     _permission: 'administer site configuration'
-  _menu: 'system.admin_config'
+    _menu: 'system.admin_config'
 
 local44_misc.local44_settings:
   path: '/admin/config/local44'
@@ -22,4 +22,4 @@ local44_misc.local44_settings:
     _title: 'Local44 General Site Configuration'
   requirements:
     _permission: 'administer site configuration'
-  _menu: 'system.admin_config'
+    _ menu: 'system.admin_config'
