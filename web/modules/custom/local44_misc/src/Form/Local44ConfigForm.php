@@ -38,6 +38,15 @@ class Local44ConfigForm extends ConfigFormBase {
       '#description' => $this->t('Enter URL for the logo.'),
     ];
 
+    $form['retiree_identifier'] = [
+      '#type' => 'textfield',
+      '#title' => $this->t('Identify Retiree Field'),
+      '#default_value' => $config->get('retiree_identifier') ?? '',
+      '#placeholder' => $this->t('e.g. Retired'),
+      '#description' => $this->t("Enter the retiree field value that will identify the
+       retiree state of a member in the members list from LOCAL44's server."),
+    ];
+
     return parent::buildForm($form, $form_state);
   }
 
@@ -47,6 +56,7 @@ class Local44ConfigForm extends ConfigFormBase {
   public function submitForm(array &$form, FormStateInterface $form_state) {
     $config = $this->config('local44_misc.local44');
     $config->set('logo_url', $form_state->getValue('logo_url'));
+    $config->set('retiree_identifier', $form_state->getValue('retiree_identifier'));
     $config->save();
 
     parent::submitForm($form, $form_state);

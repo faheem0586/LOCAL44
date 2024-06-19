@@ -64,10 +64,24 @@ final class EditMyInfoForm extends MemberEditBaseForm {
       '#default_value' => $member ? $member->getEmail() : '',
     ];
 
-    $form['my_information']['email_opt_in'] = [
+    // $form['my_information']['email_opt_in'] = [
+    //   '#type' => 'checkbox',
+    //   '#title' => $this->t('Email Opt-in'),
+    //   '#description' => $this->t('Receive Local 44 emails including dues reminders, event notifications, membership meeting information, and Newsreel.'),
+    // ];
+
+    $form['my_information']['display_alias'] = [
       '#type' => 'checkbox',
-      '#title' => $this->t('Email Opt-in'),
-      '#description' => $this->t('Receive Local 44 emails including dues reminders, event notifications, membership meeting information, and Newsreel.'),
+      '#title' => $this->t('Display AKA'),
+      '#description' => $this->t('Check the box if you want to display AKA instead of First & Last Name.'),
+      '#default_value' => $member ? $member->getDisplayAlias() : '',
+    ];
+
+    $form['my_information']['is_available_for_work'] = [
+      '#type' => 'checkbox',
+      '#title' => $this->t('Available For Work'),
+      '#description' => $this->t('Check the box if this member is available for work.'),
+      '#default_value' => $member ? $member->getAvailableForWork() : '',
     ];
 
     $form['my_information']['address'] = [

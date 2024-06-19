@@ -21,12 +21,33 @@
 </div>
 {#{{ kint(form) }}#}
 <div class="members-crafts">
-  <div class="member-record">
-    <p>
-      IATSE LOCAL 44 has
-      <strong class="number">{{ form['#total'] }}</strong> registered members
-    </p>
+
+  <div class="members-crafts-left">
+    <div class="member-record">
+      <p>
+        IATSE LOCAL44
+        {# has<strong class="number">{{ form['#total'] }}</strong> registered members #}
+      </p>
+    </div>
+
+    <div class="member-hint">
+          <div class="hint-circle-icon"><span>{{ 'A' }}</span></div>
+          <span class="hint-text">{{'Available for work'}}</span>
+    </div>
+
+    <div class="member-hint">
+          <div class="hint-circle-icon"><span>{{ 'R' }}</span></div>
+          <span class="hint-text">{{'Retiree'}}</span>
+    </div>
+
   </div>
+
+  <div class="members-crafts-right">
+
+  <div class="is-available">
+       {{ form.is_available }}
+  </div>
+
   <div class="select-crafts">
     <div class="dropdown">
       <button class="dropdown-toggle" type="button" data-bs-toggle="dropdown"
@@ -52,6 +73,7 @@
       </ul>
     </div>
   </div>
+  </div>
 </div>
 <ul class="letters">
   {% for index, label in form.alphabets['#options'] %}
@@ -64,4 +86,4 @@
   {% endfor %}
 </ul>
 
-{{ form|without('alphabets', 'crafts' ,'keys', 'actions')}}
+{{ form|without('alphabets', 'crafts' ,'keys', 'actions', 'is_available')}}

@@ -58,6 +58,19 @@ class MemberDirectoryForm extends FormBase {
       ],
     ];
 
+    $form['is_available'] = [
+      '#type' => 'checkbox',
+      '#title' => $this->t('Show Available'),
+      '#default_value' => FALSE,
+      '#ajax' => [
+        'callback' => '::ajaxFormSubmit',
+        'progress' => [
+          'type' => 'throbber',
+          'message' => NULL,
+        ],
+      ],
+    ];
+
     $form['crafts'] = [
       '#type' => 'checkboxes',
       '#options' => $this->memberApi->getCrafts(),
@@ -144,7 +157,7 @@ class MemberDirectoryForm extends FormBase {
   }
 
   /**
-   *
+   * {@inheritdoc}
    */
   public static function create(ContainerInterface $container) {
     $static = parent::create($container);
@@ -155,7 +168,7 @@ class MemberDirectoryForm extends FormBase {
   }
 
   /**
-   *
+   * Set the Member API service.
    */
   protected function setMemberApi(MemberApiInterface $member_api) {
     $this->memberApi = $member_api;

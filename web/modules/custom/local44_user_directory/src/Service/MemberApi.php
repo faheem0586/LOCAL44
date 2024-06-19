@@ -85,6 +85,43 @@ class MemberApi implements MemberApiInterface {
   public function getMemberList($query = []) {
     $this->prepareQuery($query);
     $members = $this->getMembers($query);
+    if ($members) {
+      // Get the retiree_identifier value from the configuration.
+      $config = \Drupal::config('local44_misc.local44');
+      $retiree_identifiers = $config->get('retiree_identifier');
+
+      // Split the retiree_identifiers into an array by comma.
+      $retiree_identifiers_trimmed = rtrim($retiree_identifiers, ',');
+      $retiree_identifiers_array = $retiree_identifiers_trimmed ? array_map('trim', explode(',', $retiree_identifiers_trimmed)) : NULL;
+
+      if (!empty($retiree_identifiers_array)) {
+        // Loop through the items and set the retired field.
+        foreach ($members['data']['items'] as &$item) {
+          if (isset($item['activity'])) {
+            // Clean up the activity string by removing extra spaces and numeric values.
+            $cleaned_activity = preg_replace('/\d+/', '', $item['activity']);
+            $cleaned_activity = preg_replace('/\s+/', ' ', trim($cleaned_activity));
+
+            // Rejoin the final cleaned activity string.
+            $item['activity'] = $cleaned_activity;
+
+            // Check if any of the retiree_identifiers are present in the activity string.
+            $is_retired = FALSE;
+            foreach ($retiree_identifiers_array as $identifier) {
+              if (strpos($item['activity'], $identifier) !== FALSE) {
+                $is_retired = TRUE;
+                break;
+              }
+            }
+            $item['retired'] = $is_retired;
+          }
+          else {
+            $item['retired'] = FALSE;
+          }
+        }
+      }
+
+    }
     $this->total = $members['data']['meta']['total'];
     $pager_url = $this->getPagerUrl($members, $query);
     return [
