@@ -10,6 +10,7 @@ dependencies:
     - field.field.node.craft.field_domain_source
     - field.field.node.craft.field_hero_image
     - field.field.node.craft.field_landing_page
+    - field.field.node.craft.field_order
     - image.style.thumbnail
     - node.type.craft
   module:
@@ -74,6 +75,13 @@ content:
     settings:
       placeholder_url: ''
       placeholder_title: ''
+    third_party_settings: {  }
+  field_order:
+    type: number
+    weight: 17
+    region: content
+    settings:
+      placeholder: ''
     third_party_settings: {  }
   path:
     type: path
