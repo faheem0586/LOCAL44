@@ -123,6 +123,9 @@
         "patches": {
           "drupal/domain": {
             "Fatal error: Type $value_value must be string DomainAccessCurrentAllFilter.php on line 0": "https://www.drupal.org/files/issues/2024-01-10/Domain-DomainAccessCurrentAllFilter-3413610-2.patch"
+          },
+        "drupal/page_manager": {
+          "Some mandatory parameters are missing (\"machine_name\", \"step\") to generate a URL for route \"entity.page.devel_load\"":  "https://www.drupal.org/files/issues/2024-04-12/3438993-5.patch"
           }
         },
         "installer-types": [
