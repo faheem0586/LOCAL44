@@ -121,9 +121,6 @@
             }
         },
         "patches": {
-          "drupal/domain": {
-            "Fatal error: Type $value_value must be string DomainAccessCurrentAllFilter.php on line 0": "https://www.drupal.org/files/issues/2024-01-10/Domain-DomainAccessCurrentAllFilter-3413610-2.patch"
-          }
         },
         "installer-types": [
             "npm-asset"
