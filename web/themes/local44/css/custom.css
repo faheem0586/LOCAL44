@@ -1173,3 +1173,8 @@ display: inline-flex;
 .path-frontpage .section {
   padding: 0px 0px !important;
 }
+
+.directory-page .directory-list .name a   {
+font-weight: normal ;
+color: black;
+}
