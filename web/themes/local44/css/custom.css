@@ -1154,3 +1154,8 @@ display: inline-flex;
 .dropdown-submenu:hover > .submenu {
   display: block;
 }
+.directory-page .directory-list .name a   {
+font-weight: normal ;
+color: black;
+text-transform: none !important;
+}
