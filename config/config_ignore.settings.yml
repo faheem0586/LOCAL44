@@ -5,4 +5,5 @@ ignored_config_entities:
   - domain.record.my_local44
   - 'domain_alias.alias.*'
   - local44_misc.hero
+  - local44_misc.home_banner
   - local44_misc.local44

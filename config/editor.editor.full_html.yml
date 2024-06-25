@@ -17,9 +17,15 @@ settings:
       - italic
       - underline
       - strikethrough
+      - fontColor
+      - fontBackgroundColor
+      - fontFamily
+      - fontSize
       - superscript
       - subscript
       - removeFormat
+      - '|'
+      - codeBlock
       - '|'
       - link
       - '|'
@@ -32,7 +38,6 @@ settings:
       - horizontalLine
       - '|'
       - heading
-      - codeBlock
       - '|'
       - sourceEditing
   plugins:
@@ -82,6 +87,7 @@ settings:
           language: xml
     ckeditor5_heading:
       enabled_headings:
+        - heading1
         - heading2
         - heading3
         - heading4
@@ -96,6 +102,19 @@ settings:
       multiBlock: true
     ckeditor5_sourceEditing:
       allowed_tags: {  }
+    ckeditor_font_font:
+      supportAllSizeValues: false
+      supportAllFamilyValues: true
+      font_names: {  }
+      font_sizes: {  }
+    ckeditor_font_font_background_color:
+      font_backgroundcolors: "rgb(255,255,255)|Color\r\n#000000|Color\r\n#ff0000|Color\r\n#703eb0|Color"
+      columns: 5
+      documentColors: 0
+    ckeditor_font_font_color:
+      font_colors: "#000000|Color\r\n#ff0000|Color\r\n#703eb0|Color\r\n#0000FF|Color\r\n"
+      columns: 5
+      documentColors: 0
 image_upload:
   status: true
   scheme: public
