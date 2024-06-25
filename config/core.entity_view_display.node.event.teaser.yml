@@ -5,6 +5,7 @@ dependencies:
   config:
     - core.entity_view_mode.node.teaser
     - field.field.node.event.body
+    - field.field.node.event.field_all_day
     - field.field.node.event.field_domain_access
     - field.field.node.event.field_domain_all_affiliates
     - field.field.node.event.field_domain_source
@@ -37,7 +38,7 @@ content:
     type: datetime_custom
     label: hidden
     settings:
-      timezone_override: America/New_York
+      timezone_override: ''
       date_format: 'h:i A'
     third_party_settings: {  }
     weight: 2
@@ -54,7 +55,7 @@ content:
     type: datetime_custom
     label: hidden
     settings:
-      timezone_override: America/New_York
+      timezone_override: ''
       date_format: 'h:i A'
     third_party_settings: {  }
     weight: 1
@@ -68,6 +69,7 @@ content:
     weight: 4
     region: content
 hidden:
+  field_all_day: true
   field_domain_access: true
   field_domain_all_affiliates: true
   field_domain_source: true
