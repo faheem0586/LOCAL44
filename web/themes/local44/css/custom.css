@@ -1201,3 +1201,10 @@ color: black;
 .text-huge {
   font-size: 1.8em;
 }
+
+.about-us .banner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
