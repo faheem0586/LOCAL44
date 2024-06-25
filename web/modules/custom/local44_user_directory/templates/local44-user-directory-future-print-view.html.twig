@@ -1,0 +1,54 @@
+<div class="print-body-futre">
+
+  <h3>Future Show List - Print</h3>
+
+  <p>These lists are intended for members of Local 44 only, as a tool to help you acquire work. Any misuse or distribution will result in your loss of privileges of this site. Please be courteous when calling, if complaints are received about harassment or abusive language we will have to remove this list from the web site.</p><br>
+  <p>
+    <strong>Printing Recommendations</strong><br>
+  </p>
+  <p>For best printing results make sure your browser is set to print in Landscape and select the settings to Print Background and Shrink to fit Page Width if your browser offers those options.</p><br>
+</div>
+<div class="Scrollable-Wrap-futre">
+  <table class="table custom future-table" id="table">
+    <thead class="table-header">
+      <tr>
+        <th>Show</th>
+        <th>Type</th>
+        <th>Start</th>
+        <th>Studio</th>
+        <th>Company</th>
+        <th>Location</th>
+        <th>Phone</th>
+        <th>Fax No</th>
+        <th>Email</th>
+        <th>Producer</th>
+        <th>Director</th>
+        <th>Address</th>
+        <th>Union</th>
+        <th>Crew</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Loop through items -->
+      {% set shows = {'F': 'Feature', 'T': 'Television', 'P': 'Pilot', 'N': 'NEW' } %}
+      {% for item in items %}
+        <tr>
+          <td>{{ item.Title }}</td>
+          <td>{{ item.ProjectType }}</td>
+          <td>{{ item.Start ?: "Not Available" }}</td>
+          <td>{{ item.Studio ?: "Not Available" }}</td>
+          <td>{{ item.Company ?: "Not Available" }}</td>
+          <td>{{ item.Location ?: "Not Available" }}</td>
+          <td>{{ item.Phone ?: "Not Available" }}</td>
+          <td>{{ item.Fax ?: "Not Available" }}</td>
+          <td>{{ item.Email ?: "Not Available" }}</td>
+          <td>{{ item.Producer ?: "Not Available" }}</td>
+          <td>{{ item.Director ?: "Not Available" }}</td>
+          <td>{{ item.Address ?: "Not Available" }}</td>
+          <td>{{ item.UnionName ?: "Not Available" }}</td>
+          <td>{{ item.CrewFilledOrNeeded ?: "Not Available" }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

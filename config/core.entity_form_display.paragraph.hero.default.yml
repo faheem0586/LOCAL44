@@ -3,7 +3,9 @@ langcode: en
 status: true
 dependencies:
   config:
+    - field.field.paragraph.hero.field_hide_arrow
     - field.field.paragraph.hero.field_image
+    - field.field.paragraph.hero.field_size
     - field.field.paragraph.hero.field_title
     - paragraphs.paragraphs_type.hero
   module:
@@ -13,12 +15,25 @@ targetEntityType: paragraph
 bundle: hero
 mode: default
 content:
+  field_hide_arrow:
+    type: boolean_checkbox
+    weight: 3
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
   field_image:
     type: media_library_widget
     weight: 1
     region: content
     settings:
       media_types: {  }
+    third_party_settings: {  }
+  field_size:
+    type: options_select
+    weight: 2
+    region: content
+    settings: {  }
     third_party_settings: {  }
   field_title:
     type: string_textfield

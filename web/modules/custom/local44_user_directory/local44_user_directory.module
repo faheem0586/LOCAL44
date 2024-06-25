@@ -1,9 +1,16 @@
 <?php
+
+/**
+ * @file
+ */
+
 use Drupal\Core\Form\FormStateInterface;
+
 /**
  * @file
  * Primary module hooks for Local44 User Directory module.
  */
+
 /**
  * Implements hook_theme().
  */
@@ -25,51 +32,77 @@ function local44_user_directory_theme($existing, $type, $theme, $path) {
     'local44_user_directory_form' => [
       'render element' => 'form',
     ],
+    'local44_user_directory_current_show_filter_form' => [
+      'render element' => 'form',
+    ],
+    'local44_user_directory_future_show_filter_form' => [
+      'render element' => 'form',
+    ],
     'local44_user_member_view' => [
       'variables' => [
         'member' => [],
+        'current_mid' => [],
       ],
 
     ],
     'local44_user_directory_member_edit_form' => [
-     'variables' => [
-      'my_info_form' => [],
-      'security_form' => [],
-      'union_card_form' => [],
-      'time_language_form' => [],
-      'resume_form' => [],
-      'work_experience_form' => [],
-     ],
+      'variables' => [
+        'my_info_form' => [],
+        'security_form' => [],
+      // 'union_card_form' => [],
+      // 'time_language_form' => [],
+        'resume_form' => [],
+        'work_experience_form' => [],
+        'member' => NULL,
+        'privacy_form' => NULL,
+      ],
     ],
     'local44_user_directory_member_edit_my_info_form' => [
-     'render element' => 'form',
+      'render element' => 'form',
     ],
     'local44_user_directory_member_edit_security_form' => [
-     'render element' => 'form',
+      'render element' => 'form',
     ],
-    'local44_user_directory_member_edit_union_card_form' => [
-     'render element' => 'form',
-    ],
-    'local44_user_directory_member_edit_time_language_form' => [
-     'render element' => 'form',
-    ],
+    // 'local44_user_directory_member_edit_union_card_form' => [
+    //  'render element' => 'form',
+    // ],
+    // 'local44_user_directory_member_edit_time_language_form' => [
+    //  'render element' => 'form',
+    // ],
     'local44_user_directory_member_edit_resume_form' => [
-     'render element' => 'form',
+      'render element' => 'form',
     ],
     'local44_user_directory_member_edit_work_experience_form' => [
-     'render element' => 'form',
+      'render element' => 'form',
     ],
     'local44_user_directory_edit_member_account_form' => [
-     'render element' => 'form',
+      'render element' => 'form',
+    ],
+    'local44_user_directory_edit_privacy_settings_form' => [
+      'render element' => 'form',
     ],
     'local44_user_directory_future_projects' => [
       'variables' => [
         'items' => [],
+        'filter' => [],
+      ],
+    ],
+    'local44_user_directory_print_view' => [
+      'variables' => [
+        'items' => [],
+        'filter' => [],
+      ],
+    ],
+    'local44_user_directory_future_print_view' =>[
+      'variables' => [
+        'items' => [],
+        'filter' => [],
       ],
     ],
     'local44_user_directory_current_projects' => [
       'variables' => [
         'items' => [],
+        'filter' => [],
       ],
     ],
   ];
@@ -80,14 +113,20 @@ function local44_user_directory_theme($existing, $type, $theme, $path) {
  */
 function local44_user_directory_entity_type_build(array &$entity_types) {
   $entity_types['user']->setFormClass('member_account', 'Drupal\user\ProfileForm');
+  $entity_types['user']->setFormClass('privacy_settings', 'Drupal\user\ProfileForm');
 }
 
 /**
  * Implements hook_form_alter().
  */
 function local44_user_directory_form_alter(&$form, FormStateInterface $form_state, $form_id) {
- if ($form_id == 'user_member_account_form') {
- $form['#theme'] = 'local44_user_directory_edit_member_account_form';
+  if ($form_id == 'user_member_account_form') {
+    $form['#theme'] = 'local44_user_directory_edit_member_account_form';
 
- }
+  }
+
+  if ($form_id == 'user_privacy_settings_form') {
+    $form['#theme'] = 'local44_user_directory_edit_privacy_settings_form';
+  }
+
 }

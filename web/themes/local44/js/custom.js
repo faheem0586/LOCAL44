@@ -1,12 +1,106 @@
 (function ($, Drupal, drupalSettings, once) {
   Drupal.behaviors.local44Custom = {
     attach: function (context, settings) {
+
+      // on scroll sticky header
+      $(window).on('scroll', function () {
+        if ($(document).scrollTop() > 99) {
+          $("#header").addClass("sticky");
+        } else {
+          $("#header").removeClass("sticky");
+        }
+      });
+
+      // Handle Outside Click Functionality
+      // Execute behaviors only once
+      if (!context.once) {
+        context.once = true;
+
+        // Handle Outside Click Functionality
+        function handleOutsideClick(event) {
+          if (
+            !$(event.target).closest(".search-icon").length &&
+            !$(event.target).is(".search-icon")
+          ) {
+            $(".search-icon").removeClass("active");
+          }
+        }
+
+        // Search Icon Click Handler
+        $(".search-icon").click(function () {
+          $(this).toggleClass("active");
+        });
+
+        // Stop Propagation on Search Input Click
+        $(".search-icon form input").click(function (event) {
+          event.stopPropagation();
+        });
+
       // DON'T un-comment the below because it creates problem on
       // the News Landing Page infinite pager.
      // this.showMore(context);
       this.categoryFilter();
       this.changeDirectoryView();
       this.autoSubmit();
+      this.activeTab();
+      this.sortByButton(context);
+      this.sortFutreEvents();
+      this.menuPrevent();
+      }
+    },
+
+    /**
+     * Replace the sort by field with a custom one and mimic the behavoir.
+     */
+    sortByButton: function (context) {
+      // Get reference to the dropdown menu
+      const dropdownMenus = $(context).find(".local44-user-directory-current-show-filter .dropdown-menu, .local44-user-directory-future-show-filter .dropdown-menu");
+      const selectField = $("#edit-sort-by");
+
+      // Get the default value from #edit-sort-by
+      const defaultValue = selectField.val();
+
+      // If there is a already a default value, set it in dropdownMenus
+      if (defaultValue) {
+        dropdownMenus.find(".dropdown-item").removeClass("selected");
+        dropdownMenus.find(`.dropdown-item[data-value="${defaultValue}"]`).addClass("selected");
+      }
+
+      // Add event listener to each dropdown item
+      dropdownMenus.find(".dropdown-item").on("click", function (event) {
+        event.preventDefault();
+
+        // Get the data-value attribute of the clicked item
+        const selectedValue = $(this).data("value");
+
+        // Find the corresponding option in the Drupal select field
+        const selectField = $("#edit-sort-by");
+        const options = selectField.find("option");
+
+        options.each(function () {
+          if ($(this).val() === selectedValue) {
+            // Set the selected attribute for the corresponding option
+            $(this).prop("selected", true);
+
+            // Trigger change event to update Drupal select field
+            selectField.trigger("change");
+          }
+        });
+        $('#local44-user-directory-future-show-filter').submit();
+        $('#local44-user-directory-current-show-filter').submit();
+
+        // Remove 'selected' class from all dropdown items
+        dropdownMenus.find(".dropdown-item").removeClass("selected");
+
+        // Add 'selected' class to the clicked item
+        $(this).addClass("selected");
+      });
+    },
+
+    menuPrevent: function() {
+    $('.nav-item').mouseout(function() {
+      $('.submenu').removeClass('show');
+      });
     },
 
     /*
@@ -54,6 +148,12 @@
     },
 
     categoryFilter: function () {
+      // Function to reset category filter
+      function resetCategoryFilter() {
+        // Reset the category filter to show all news
+        $('.js-form-item-field-category-target-id .form-select').val('').trigger('change');
+      }
+
       // When a category link is clicked
       $('.category').on('click', function (e) {
         e.preventDefault(); // Prevent default action
@@ -61,15 +161,98 @@
         var tid = $(this).data('tag-tid'); // Get the data-tag-tid value
 
         $('.js-form-item-field-category-target-id .form-select').val(tid).trigger('change');
+      });
 
+      // Click event handler for "All News" link
+      $('.news-categories .view-header a').on('click', function (e) {
+        e.preventDefault(); // Prevent default action
+
+        // Call the resetCategoryFilter function
+        resetCategoryFilter();
       });
     },
+
+    sortFutreEvents: function () {
+      // Function to handle sorting of future events table
+      function sortTable(n, dir) {
+        var table, rows, switching, i, x, y, shouldSwitch, switchcount = 0;
+        table = document.getElementById("table");
+        switching = true;
+
+        // Make a loop that will continue until no switching has been done:
+        while (switching) {
+          switching = false;
+          rows = table.rows;
+
+          // Loop through all table rows (except the first, which contains table headers):
+          for (i = 1; i < (rows.length - 1); i++) {
+            shouldSwitch = false;
+
+            // Get the two elements you want to compare, one from current row and one from the next:
+            x = rows[i].getElementsByTagName("td")[n];
+            y = rows[i + 1].getElementsByTagName("td")[n];
+
+            // Check if the two rows should switch place, based on the direction (asc or desc):
+            if (dir === "asc" ? x.innerHTML.toLowerCase() > y.innerHTML.toLowerCase() : x.innerHTML.toLowerCase() < y.innerHTML.toLowerCase()) {
+              shouldSwitch = true;
+              break;
+            }
+          }
+
+          if (shouldSwitch) {
+            // If a switch has been marked, make the switch and mark that a switch has been done:
+            rows[i].parentNode.insertBefore(rows[i + 1], rows[i]);
+            switching = true;
+            switchcount++;
+          } else {
+            // If no switching has been done AND the direction is "asc", set the direction to "desc" and run the loop again:
+            if (switchcount === 0 && dir === "asc") {
+              dir = "desc";
+              switching = true;
+            }
+          }
+        }
+      }
+
+      $(".table-header th").on("click", function () {
+        var columnIndex = $(this).index(); // Get the column index
+        var currentDirection = $(this).data("dir") || "asc"; // Get the current direction or default to "asc"
+        var newDirection = currentDirection === "asc" ? "desc" : "asc"; // Toggle the direction
+
+        // Remove any existing direction classes and set the new direction class
+        $(this).siblings().removeClass("asc desc is-active");
+        $(this).data("dir", newDirection).addClass("is-active " + newDirection);
+
+        // Remove arrow classes
+        $(".table-header th").removeClass("arrow-upward");
+        $(".table-header th").removeClass("arrow-downward");
+        // Add arrow class based on direction
+        if (newDirection === "asc") {
+          $(this).addClass("arrow-upward");
+        } else {
+          $(this).addClass("arrow-downward");
+        }
+        // Call the sorting function
+        sortTable(columnIndex, newDirection);
+      });
+    },
+
 // Craft submit form
     autoSubmit: function(){
       $('.js-craft-submit').on('change', function () {
           $(this).closest('form').find('[type="submit"]').click();
       })
 
+    },
+// active Tab after form submit.
+    activeTab: function(){
+      $('.nav-link').on('click', function () {
+        // Get the ID of the clicked tab.
+        var tabId = $(this).attr('id');
+        history.replaceState(null, null, '#' + tabId);
+      });
+
+      jQuery(window.location.hash).trigger('click');
     },
 
     /*

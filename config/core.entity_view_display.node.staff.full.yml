@@ -1,0 +1,51 @@
+uuid: 0be08cc7-ff6c-4dff-8f27-3b7f39f8b4c4
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.full
+    - field.field.node.staff.body
+    - field.field.node.staff.field_classification
+    - field.field.node.staff.field_designation
+    - field.field.node.staff.field_domain_access
+    - field.field.node.staff.field_domain_all_affiliates
+    - field.field.node.staff.field_domain_source
+    - field.field.node.staff.field_email
+    - field.field.node.staff.field_order
+    - field.field.node.staff.field_organization
+    - field.field.node.staff.field_phone_number
+    - field.field.node.staff.field_show_on_landing_page
+    - field.field.node.staff.field_thumbnail
+    - node.type.staff
+  module:
+    - user
+id: node.staff.full
+targetEntityType: node
+bundle: staff
+mode: full
+content:
+  field_classification:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 107
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  body: true
+  field_designation: true
+  field_domain_access: true
+  field_domain_all_affiliates: true
+  field_domain_source: true
+  field_email: true
+  field_order: true
+  field_organization: true
+  field_phone_number: true
+  field_show_on_landing_page: true
+  field_thumbnail: true

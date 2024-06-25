@@ -1,0 +1,11 @@
+uuid: 047da9d8-6c83-42bd-af9d-cee65218e93a
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.public
+label: Public
+description: ''
+targetEntityType: node
+cache: true

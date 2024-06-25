@@ -7,11 +7,16 @@ dependencies:
     - field.field.node.committee_member.body
     - field.field.node.committee_member.field_craft
     - field.field.node.committee_member.field_designation
+    - field.field.node.committee_member.field_domain_access
+    - field.field.node.committee_member.field_domain_all_affiliates
+    - field.field.node.committee_member.field_domain_source
     - field.field.node.committee_member.field_email
     - field.field.node.committee_member.field_phone_number
     - field.field.node.committee_member.field_thumbnail
     - node.type.committee_member
   module:
+    - media
+    - phone_number
     - text
     - user
 id: node.committee_member.teaser
@@ -25,16 +30,56 @@ content:
     settings:
       trim_length: 600
     third_party_settings: {  }
-    weight: 101
+    weight: 2
+    region: content
+  field_craft:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_designation:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_email:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_phone_number:
+    type: phone_number_local
+    label: hidden
+    settings:
+      as_link: false
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_thumbnail:
+    type: media_thumbnail
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 1
     region: content
   links:
     settings: {  }
     third_party_settings: {  }
-    weight: 100
+    weight: 0
     region: content
 hidden:
-  field_craft: true
-  field_designation: true
-  field_email: true
-  field_phone_number: true
-  field_thumbnail: true
+  field_domain_access: true
+  field_domain_all_affiliates: true
+  field_domain_source: true

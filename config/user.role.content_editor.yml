@@ -3,17 +3,39 @@ langcode: en
 status: true
 dependencies:
   config:
+    - media.type.audio
+    - media.type.document
+    - media.type.image
+    - media.type.remote_video
+    - media.type.video
     - node.type.article
+    - node.type.committee
+    - node.type.committee_member
+    - node.type.craft
     - node.type.event
+    - node.type.faq_s
+    - node.type.gallery_album
+    - node.type.jurisdictional
+    - node.type.landing_page
+    - node.type.local_44_minutes
+    - node.type.memoriam
     - node.type.news
     - node.type.page
+    - node.type.reel
+    - node.type.simplenews_issue
+    - node.type.social_link
+    - node.type.staff
+    - node.type.the_desk
+    - node.type.toolcrib
     - taxonomy.vocabulary.tags
   module:
     - comment
     - contextual
+    - domain_access
+    - domain_config_ui
     - file
+    - media
     - node
-    - path
     - system
     - taxonomy
     - toolbar
@@ -29,33 +51,114 @@ permissions:
   - 'access content overview'
   - 'access contextual links'
   - 'access files overview'
+  - 'access media overview'
   - 'access toolbar'
   - 'access tour'
-  - 'administer url aliases'
+  - 'administer domain config ui'
+  - 'administer media types'
+  - 'administer menu'
   - 'create article content'
+  - 'create audio media'
+  - 'create committee content'
+  - 'create committee_member content'
+  - 'create craft content'
+  - 'create document media'
+  - 'create domain content'
   - 'create event content'
+  - 'create faq_s content'
+  - 'create gallery_album content'
+  - 'create image media'
+  - 'create jurisdictional content'
+  - 'create landing_page content'
+  - 'create local_44_minutes content'
+  - 'create media'
+  - 'create memoriam content'
+  - 'create news content'
   - 'create page content'
+  - 'create reel content'
+  - 'create remote_video media'
+  - 'create simplenews_issue content'
+  - 'create social_link content'
+  - 'create staff content'
   - 'create terms in tags'
-  - 'create url aliases'
+  - 'create the_desk content'
+  - 'create toolcrib content'
+  - 'create video media'
+  - 'delete any audio media'
+  - 'delete any document media'
   - 'delete any event content'
+  - 'delete any faq_s content'
+  - 'delete any gallery_album content'
+  - 'delete any jurisdictional content'
+  - 'delete any memoriam content'
   - 'delete any news content'
-  - 'delete article revisions'
+  - 'delete any staff content'
+  - 'delete any the_desk content'
+  - 'delete domain content'
   - 'delete event revisions'
+  - 'delete faq_s revisions'
+  - 'delete gallery_album revisions'
+  - 'delete jurisdictional revisions'
+  - 'delete media'
+  - 'delete memoriam revisions'
   - 'delete own article content'
+  - 'delete own audio media'
+  - 'delete own committee content'
+  - 'delete own committee_member content'
+  - 'delete own craft content'
+  - 'delete own document media'
   - 'delete own event content'
+  - 'delete own faq_s content'
   - 'delete own files'
+  - 'delete own gallery_album content'
+  - 'delete own image media'
+  - 'delete own jurisdictional content'
+  - 'delete own landing_page content'
+  - 'delete own local_44_minutes content'
+  - 'delete own memoriam content'
   - 'delete own news content'
   - 'delete own page content'
-  - 'delete page revisions'
-  - 'edit any event content'
-  - 'edit any news content'
+  - 'delete own reel content'
+  - 'delete own remote_video media'
+  - 'delete own simplenews_issue content'
+  - 'delete own social_link content'
+  - 'delete own staff content'
+  - 'delete own the_desk content'
+  - 'delete own toolcrib content'
+  - 'delete own video media'
+  - 'delete staff revisions'
+  - 'delete the_desk revisions'
+  - 'edit domain content'
   - 'edit own article content'
+  - 'edit own audio media'
   - 'edit own comments'
+  - 'edit own committee content'
+  - 'edit own committee_member content'
+  - 'edit own craft content'
+  - 'edit own document media'
   - 'edit own event content'
+  - 'edit own faq_s content'
+  - 'edit own gallery_album content'
+  - 'edit own image media'
+  - 'edit own jurisdictional content'
+  - 'edit own landing_page content'
+  - 'edit own memoriam content'
   - 'edit own news content'
   - 'edit own page content'
+  - 'edit own reel content'
+  - 'edit own remote_video media'
+  - 'edit own simplenews_issue content'
+  - 'edit own social_link content'
+  - 'edit own staff content'
+  - 'edit own the_desk content'
+  - 'edit own toolcrib content'
+  - 'edit own video media'
   - 'edit terms in tags'
+  - 'publish to any assigned domain'
+  - 'publish to any domain'
   - 'revert all revisions'
+  - 'update media'
   - 'view all revisions'
   - 'view own unpublished content'
+  - 'view own unpublished media'
   - 'view the administration theme'

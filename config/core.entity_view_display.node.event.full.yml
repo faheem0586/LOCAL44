@@ -13,6 +13,8 @@ dependencies:
     - field.field.node.event.field_event_location
     - field.field.node.event.field_event_start_date
     - field.field.node.event.field_media_image
+    - field.field.node.event.field_membership_type
+    - field.field.node.event.field_tags
     - node.type.event
   module:
     - datetime
@@ -34,10 +36,10 @@ content:
     type: datetime_custom
     label: hidden
     settings:
-      timezone_override: ''
+      timezone_override: America/New_York
       date_format: 'h:i A'
     third_party_settings: {  }
-    weight: 4
+    weight: 5
     region: content
   field_event_location:
     type: string
@@ -45,16 +47,16 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 5
+    weight: 6
     region: content
   field_event_start_date:
     type: datetime_custom
     label: hidden
     settings:
-      timezone_override: ''
+      timezone_override: America/New_York
       date_format: 'h:i A'
     third_party_settings: {  }
-    weight: 3
+    weight: 4
     region: content
   field_media_image:
     type: entity_reference_entity_view
@@ -64,6 +66,14 @@ content:
       link: false
     third_party_settings: {  }
     weight: 1
+    region: content
+  field_tags:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 3
     region: content
   links:
     settings: {  }
@@ -75,3 +85,4 @@ hidden:
   field_domain_all_affiliates: true
   field_domain_source: true
   field_event_category: true
+  field_membership_type: true

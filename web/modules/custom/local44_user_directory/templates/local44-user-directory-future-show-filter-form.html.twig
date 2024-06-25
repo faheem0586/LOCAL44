@@ -1,0 +1,50 @@
+<div action="#" class="shows-search-form">
+
+ <div class="search-ico">
+  <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewbox="0 0 48 48" fill="none">
+   <path d="M42 42L30 30M6 20C6 21.8385 6.36212 23.659 7.06569 25.3576C7.76925 27.0561 8.80048 28.5995 10.1005 29.8995C11.4005 31.1995 12.9439 32.2307 14.6424 32.9343C16.341 33.6379 18.1615 34 20 34C21.8385 34 23.659 33.6379 25.3576 32.9343C27.0561 32.2307 28.5995 31.1995 29.8995 29.8995C31.1995 28.5995 32.2307 27.0561 32.9343 25.3576C33.6379 23.659 34 21.8385 34 20C34 18.1615 33.6379 16.341 32.9343 14.6424C32.2307 12.9439 31.1995 11.4005 29.8995 10.1005C28.5995 8.80048 27.0561 7.76925 25.3576 7.06569C23.659 6.36212 21.8385 6 20 6C18.1615 6 16.341 6.36212 14.6424 7.06569C12.9439 7.76925 11.4005 8.80048 10.1005 10.1005C8.80048 11.4005 7.76925 12.9439 7.06569 14.6424C6.36212 16.341 6 18.1615 6 20Z" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+  </svg>
+ </div>
+
+ <div class="input-holder">
+  {{form.container.search_value}}
+ </div>
+
+ {{form.container.search_by}}
+ <span class="search-by-icon">
+  <i class="fa fa-angle-down"></i>
+ </span>
+
+ <button type="submit" class="button">Search</button>
+
+</div>
+
+<div class="d-flex justify-content-end align-items-center">
+ <a href="/future-page-view" class="print-view-future">Landscape View</a>
+ <a href="javascript:if(window.print)window.print()" class="btn-print">
+  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewbox="0 0 32 32" fill="none">
+   <path d="M22.6667 22.6667H25.3333C26.0406 22.6667 26.7189 22.3857 27.219 21.8856C27.719 21.3855 28 20.7072 28 20V14.6667C28 13.9594 27.719 13.2811 27.219 12.781C26.7189 12.281 26.0406 12 25.3333 12H6.66667C5.95942 12 5.28115 12.281 4.78105 12.781C4.28095 13.2811 4 13.9594 4 14.6667V20C4 20.7072 4.28095 21.3855 4.78105 21.8856C5.28115 22.3857 5.95942 22.6667 6.66667 22.6667H9.33333M22.6667 12V6.66667C22.6667 5.95942 22.3857 5.28115 21.8856 4.78105C21.3855 4.28095 20.7072 4 20 4H12C11.2928 4 10.6145 4.28095 10.1144 4.78105C9.61428 5.28115 9.33333 5.95942 9.33333 6.66667V12M9.33333 20C9.33333 19.2928 9.61428 18.6145 10.1144 18.1144C10.6145 17.6143 11.2928 17.3333 12 17.3333H20C20.7072 17.3333 21.3855 17.6143 21.8856 18.1144C22.3857 18.6145 22.6667 19.2928 22.6667 20V25.3333C22.6667 26.0406 22.3857 26.7189 21.8856 27.219C21.3855 27.719 20.7072 28 20 28H12C11.2928 28 10.6145 27.719 10.1144 27.219C9.61428 26.7189 9.33333 26.0406 9.33333 25.3333V20Z" stroke="#15234A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+  </svg>
+  Print
+ </a>
+
+ {{form.container.sort_by}}
+
+ <div class="dropdown">
+
+  <button type="button" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside">
+   Sort by
+  </button>
+
+  <ul class="dropdown-menu">
+   {% for key, value in form.container.sort_by['#options'] %}
+    {% if key != '' %}
+     <li>
+      <a href="#" class="dropdown-item" data-value="{{ key }}">{{ value }}</a>
+     </li>
+    {% endif %}
+   {% endfor %}
+  </ul>
+
+ </div>
+</div>

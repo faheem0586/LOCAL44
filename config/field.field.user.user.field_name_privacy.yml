@@ -1,0 +1,23 @@
+uuid: d18076ed-35b9-462f-b8a3-f89933aa29b2
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_name_privacy
+  module:
+    - options
+    - user
+id: user.user.field_name_privacy
+field_name: field_name_privacy
+entity_type: user
+bundle: user
+label: 'My Listing Name'
+description: ''
+required: true
+translatable: false
+default_value:
+  -
+    value: only_me
+default_value_callback: ''
+settings: {  }
+field_type: list_string

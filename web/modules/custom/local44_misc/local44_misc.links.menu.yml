@@ -1,5 +1,51 @@
 local44_misc.user_edit_form:
-  title: 'Edit Profile'
+  title: 'Update Profile'
   weight: -10
   class: Drupal\local44_misc\Plugin\Menu\Local44MiscMenuLink
-  menu_name: account
+  menu_name: my-main
+
+local44_misc.member_view:
+  title: 'View Profile'
+  weight: -10
+  class: Drupal\local44_misc\Plugin\Menu\Local44MiscProfileViewLink
+  menu_name: my-main
+
+local44_misc.user_update_profile:
+  title: 'Update Profile'
+  weight: -10
+  class: Drupal\local44_misc\Plugin\Menu\Local44MiscMenuLink
+  menu_name: my-quick-links
+
+local44_misc.user_work_history:
+  title: 'Work History'
+  weight: -12
+  class: Drupal\local44_misc\Plugin\Menu\Local44MiscMenuWork
+  menu_name: my-quick-links
+
+local44_misc.user_work_history_account:
+  title: 'Work History'
+  weight: -12
+  class: Drupal\local44_misc\Plugin\Menu\Local44MiscMenuWork
+  menu_name: my-main
+
+local44_misc.hero_config:
+  title: 'Hero Section Settings'
+  description: 'Configure the Hero Section in custom LOCAL44 template'
+  parent: system.admin_config_services
+  route_name: local44_misc.hero_config
+  weight: 101
+
+local44_misc.local44_settings:
+  title: 'Local44 General Settings'
+  description: 'Configure Local44 General Site Settings'
+  parent: system.admin_config_services
+  route_name: local44_misc.local44_settings
+  weight: 102
+
+
+local44_misc.home_banner:
+  title: 'Home Banner'
+  description: 'Configure the Home Banner Section in custom LOCAL44 template'
+  parent: system.admin_config_services
+  route_name: local44_misc.home_banner
+  weight: 103

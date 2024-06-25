@@ -10,18 +10,19 @@
  * Available variables:
  * - site_logo: Logo for site as defined in Appearance or theme settings.
  * - site_name: Name for site as defined in Site information settings.
+ * - logo_url: Logo Url is defined in Local44 General settings.
  * - site_slogan: Slogan for site as defined in Site information settings.
  */
 #}
 {% block content %}
   {% if site_logo %}
-    <a href="{{ path('<front>') }}" rel="home" class="logo">
+    <a href="{{ logo_url }}" rel="home" class="logo">
       <img src="{{ site_logo }}" alt="{{ 'Home'|t }}" />
     </a>
   {% endif %}
   {% if site_name %}
     <div class="site-name">
-      <a href="{{ path('<front>') }}" rel="home">{{ site_name }}</a>
+      <a href="{{ logo_url }}" rel="home">{{ site_name }}</a>
     </div>
   {% endif %}
   {% if site_slogan %}

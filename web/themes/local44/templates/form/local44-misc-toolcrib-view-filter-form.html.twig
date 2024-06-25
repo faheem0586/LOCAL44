@@ -1,0 +1,53 @@
+<div
+  class="toolcrib-page ad">
+  {# <section class="section banner" style="background-image: url('{{hero_image_url}}');">
+        <h1 class="section-heading">
+          <a href="{{landing_page_url}}">
+            <svg xmlns="http://www.w3.org/2000/svg" width="87" height="87" viewbox="0 0 87 87" fill="none">
+              <path d="M48.6887 11.8608L48.6863 11.8584L44.9174 8.08949C43.5748 6.74687 41.409 6.75044 40.0866 8.08702L40.084 8.08961L7.08098 41.0757C5.73837 42.4183 5.74194 44.5841 7.07851 45.9064L7.08098 45.9089L40.0841 78.9121C41.4268 80.2547 43.5926 80.2511 44.9149 78.9145L44.9174 78.9121L48.6863 75.1432C50.0392 73.7902 50.0125 71.5793 48.6285 70.252C48.6284 70.2519 48.6283 70.2518 48.6281 70.2516L28.1724 50.7636L26.9927 49.6396H28.6221H77.4138C79.3117 49.6396 80.8364 48.115 80.8364 46.2171V40.7845C80.8364 38.8866 79.3117 37.3619 77.4138 37.3619H28.6221H26.9927L28.1724 36.238L48.6296 16.7485L48.6306 16.7476C50.0288 15.4208 50.0554 13.2133 48.6887 11.8608Z" stroke="#E8AD0B" stroke-width="1.30383"></path>
+            </svg>
+            {{ landing_page_title|t}}
+          </a>
+        </h1>
+        <h2>{{ label }}</h2>
+      </section> #}
+  <div class="toolcrib-top">
+    <div class="search-form">
+      <div class="search-ico">
+        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewbox="0 0 48 48" fill="none">
+          <path d="M42 42L30 30M6 20C6 21.8385 6.36212 23.659 7.06569 25.3576C7.76925 27.0561 8.80048 28.5995 10.1005 29.8995C11.4005 31.1995 12.9439 32.2307 14.6424 32.9343C16.341 33.6379 18.1615 34 20 34C21.8385 34 23.659 33.6379 25.3576 32.9343C27.0561 32.2307 28.5995 31.1995 29.8995 29.8995C31.1995 28.5995 32.2307 27.0561 32.9343 25.3576C33.6379 23.659 34 21.8385 34 20C34 18.1615 33.6379 16.341 32.9343 14.6424C32.2307 12.9439 31.1995 11.4005 29.8995 10.1005C28.5995 8.80048 27.0561 7.76925 25.3576 7.06569C23.659 6.36212 21.8385 6 20 6C18.1615 6 16.341 6.36212 14.6424 7.06569C12.9439 7.76925 11.4005 8.80048 10.1005 10.1005C8.80048 11.4005 7.76925 12.9439 7.06569 14.6424C6.36212 16.341 6 18.1615 6 20Z" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </div>
+      <div
+        class="input-holder">
+        {# <input type="search" placeholder="Type to search"> #}
+        <input
+        type="search" placeholder="Type to search" name=" {{form.title['#name']}}" value="">
+      {# {{form.title}} #}
+      </div>
+      <button type="submit" class="button">Search</button>
+    </div>
+    {% if logged_in %}
+    <div class="btns">
+      {% if form['#id'] is not same as("views-exposed-form-toolcrib-page-3") %}
+        <a href="/toolcrib/my/adds" class="button">My Ads</a>
+      {% endif %}
+      <a href="{{ path('local44_misc.public') }}" class="button">Post ad</a>
+    </div>
+    {% endif %}
+  </div>
+  <section class="toolcrib-ads-list-section  no-bottom-padding">
+    <div class="top">
+        <a href="{{form['#toolcrib_url']}}">
+          <h3>All ads</h3>
+        </a>
+
+      {# <select>
+                      <option value="sort-by">Sort by</option>
+                    </select> #}
+      {# {{ form.sort_bef_combine|without('#title') }} #}
+
+    </div>
+  </section>
+</div>
+{{form|without('title','sort_bef_combine', 'actions')}}

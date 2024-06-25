@@ -6,23 +6,27 @@
  */
 
 use Drupal\Core\Form\FormStateInterface;
-use Drupal\local44_domain\Utility\Local44Helper;
-use Drupal\Core\Messenger\MessengerInterface;
 use Drupal\Core\Url;
+use Drupal\local44_domain\Utility\Local44Helper;
+use Drupal\node\Entity\Node;
+use Drupal\taxonomy\Entity\Term;
 
 /**
  * Implements hook_preprocessor_html().
  */
-function local44_preprocess_html(array &$variables) {
-  $user_edit = \Drupal::routeMatch()->getParameter('member');
-  if ($user_edit){
-  $variables['attributes']['class'][]  = 'edit-profile-page';
+function local44_preprocess_html(array &$variables)
+{
+  if (Local44Helper::isMyDomain() && \Drupal::currentUser()->isAnonymous()) {
+    $variables['attributes']['class'][] = 'my-domain-logged-out';
   }
 
-  if(Local44Helper::isMyDomain()) {
-    $variables['attributes']['class'][]  = 'my-domain-page';
+  // If it is desk list page then change page title accordingly.
+  $desk_title = local44_get_desk_title();
+  if ($desk_title) {
+    $variables["head_title"] = $desk_title;
   }
 }
+
 
 /**
  * Implements hook_preprocessor_page().
@@ -38,46 +42,147 @@ function local44_preprocess_page(array &$variables)
   // Add a flag "is_general_page" for general pages only.
   $variables['is_general_page'] = local44_is_general_page();
 
+  // Add hero_image_size configuration value.
+  $config = \Drupal::config('local44_misc.hero');
+  $variables['hero_size'] = $config->get('hero_image_size') ?: '1';
+
   // Add page title variable.
   $request = \Drupal::request();
   $route_match = \Drupal::routeMatch();
-  $variables['title'] = \Drupal::service('title_resolver')->getTitle($request, $route_match->getRouteObject());
+  $variables['title'] = \Drupal::service('title_resolver')
+    ->getTitle($request, $route_match->getRouteObject());
+
+
+  $current_path = \Drupal::service('path.current')->getPath();
+
+    $desk_title = local44_get_desk_title();
+    if ($desk_title) {
+      $variables["page"]["#title"] = $desk_title;
+      $variables["title"] = $desk_title;
+    }
+
+  $toolcrib_paths = ['/toolcrib/wanted/all', '/toolcrib/sale/all', '/toolcrib/my/adds', '/toolcrib/post-ad'];
+  if (in_array($current_path, $toolcrib_paths)) {
+    $paragraph_id = local44_get_paragraph('local44_misc_toolcrib');
+    $node_ids = local44_get_node($paragraph_id);
+    $nodes = Node::loadMultiple($node_ids);
+    $node = reset($nodes);
+    $title = $node->getTitle();
+    $node->toUrl();
+    $url = Url::fromRoute('entity.node.canonical', ['node' => $node->id()]);
+    $path = $url->toString();
+
+    if ($title && $path) {
+      $variables['page']['#title'] = $title;
+      $variables['title'] = [
+        '#type' => 'link',
+        '#title' => $title,
+        '#url' => $url,
+      ];
+    }
+  }
+
+}
+
+/**
+ * Implements hook_preprocess_block().
+ */
+function local44_preprocess_block(&$variables) {
+  // Check if the block is the system branding block.
+  if ($variables['plugin_id'] == 'system_branding_block') {
+    $variables['logo_url'] = local44_get_logo_url();
+  }
+}
+
+/**
+ * Get the the logo URL.
+ */
+function local44_get_logo_url() {
+  // Get the configuration value for the logo URL.
+  $logo_url = \Drupal::service('config.factory')->get('local44_misc.local44')->get('logo_url');
+
+  // Check if the logo URL is null then return the front page URL instead.
+  if (empty($logo_url)) {
+    return Url::fromRoute('<front>')->toString();
+  }
+  return $logo_url;
+}
+
+/**
+ * Get the title for the desk list page only.
+ */
+function local44_get_desk_title()
+{
+  $route_match = \Drupal::routeMatch();
+  if ($route_match->getRouteName() == "view.the_desk_list.page_1") {
+    $taxonomy_term = Term::load($route_match->getParameter('taxonomy_term'));
+    if ($taxonomy_term) {
+      return $taxonomy_term->getName() ?? NULL;
+    }
+  }
+  return NULL;
 }
 
 /**
  * Implements hook_theme_suggestions_page().
  */
-function local44_theme_suggestions_page_alter(array &$suggestions, array $variables) {
- if (Local44Helper::isMyDomain() && Drupal::currentUser()->isAnonymous() && Drupal::routeMatch()->getRouteName() == 'user.login') {
-  $suggestions[] = 'page__my__user__login';
- }
+function local44_theme_suggestions_page_alter(array &$suggestions, array $variables)
+{
+  if (
+    Local44Helper::isMyDomain() && Drupal::currentUser()
+    ->isAnonymous() && Drupal::routeMatch()->getRouteName() == 'user.login'
+  ) {
+    $suggestions[] = 'page__my__user__login';
+  }
 }
 
 /**
  * Check if it's a general page or not.
  */
-function local44_is_general_page() {
- // Return false if it's the front page.
- if (\Drupal::service('path.matcher')->isFrontPage()) {
-  return FALSE;
- }
+function local44_is_general_page()
+{
+  // Return false if it's the front page.
+  if (\Drupal::service('path.matcher')->isFrontPage()) {
+    return FALSE;
+  }
 
- // Return false if it's the user page.
- $route_name = \Drupal::routeMatch()->getRouteName();
- if (in_array($route_name, ['entity.user.canonical', 'local44_domain.my', 'local44_user_directory.member_edit', 'local44_user_directory.member_view', 'local44_payment.pay_bill'])) {
-  return FALSE;
- }
+  // Return false if it's the user page.
+  $route_name = \Drupal::routeMatch()->getRouteName();
+  if (in_array($route_name, [
+    'entity.user.canonical',
+    'local44_domain.my',
+    'local44_user_directory.member_edit',
+    'local44_user_directory.edit_member',
+    'local44_user_directory.member_view',
+    'local44_payment.pay_bill',
+    'local44_user_directory.member_page',
+    'entity.node.preview',
+  ])) {
+    return FALSE;
+  }
 
- // Return false if it's "landing_page", "news", or "event" page.
- if ($node = \Drupal::routeMatch()->getParameter('node')) {
-   $node_type = $node->getType();
-   if (in_array($node_type, ['news', 'event', 'landing_page', 'craft'])) {
-     return FALSE;
-   }
- }
- return TRUE;
+  // Return false if it's "landing_page", "news", or "event" page.
+  if ($node = \Drupal::routeMatch()->getParameter('node')) {
+    $node_type = $node->getType();
+    if (in_array($node_type, [
+      'news',
+      'event',
+      'landing_page',
+      'craft',
+      'committee',
+      'faq_s',
+      'in_memory_of',
+      'jurisdictional',
+      'staff',
+      'memoriam',
+      'gallery_album',
+      'the_desk',
+    ])) {
+      return FALSE;
+    }
+  }
+  return TRUE;
 }
-
 
 /**
  * Implements hook_preprocess_image_widget().
@@ -96,7 +201,7 @@ function local44_preprocess_image_widget(array &$variables)
 }
 
 /**
- *Implements hook_theme().
+ * Implements hook_theme().
  */
 function local44_theme($existing, $type, $theme, $path)
 {
@@ -104,21 +209,31 @@ function local44_theme($existing, $type, $theme, $path)
     'local44_user_login_form' => [
       'render element' => 'form',
       'template' => 'local44-user-login-form',
-      'path' => $path . '/templates/form'
+      'path' => $path . '/templates/form',
     ],
     'local44_user_dropdown_login_form' => [
       'render element' => 'form',
       'template' => 'local44-user-dropdown-login-form',
-      'path' => $path . '/templates/form'
+      'path' => $path . '/templates/form',
     ],
     'local44_search_form' => [
       'render element' => 'form',
-      'template' => 'local44-search-form'
+      'template' => 'local44-search-form',
     ],
     'local44_directory_filter_form' => [
       'render element' => 'form',
       'template' => 'local44-directory-filter-form',
-      'path' => $path . '/templates/form'
+      'path' => $path . '/templates/form',
+    ],
+    'local44_misc_toolcrib_view_filter_form' => [
+      'render element' => 'form',
+      'template' => 'local44-misc-toolcrib-view-filter-form',
+      'path' => $path . '/templates/form',
+    ],
+    'local44_contact_us_form' => [
+      'render element' => 'form',
+      'template' => 'local44-contact-us-form',
+      'path' => $path . '/templates/form',
     ],
   ];
 }
@@ -129,6 +244,27 @@ function local44_theme($existing, $type, $theme, $path)
 function local44_form_alter(&$form, FormStateInterface $form_state, $form_id)
 {
   switch ($form_id) {
+    case 'user_privacy_settings_form':
+      $fields = [
+        'field_name_privacy',
+        'field_resume_privacy',
+        'field_email_privacy',
+        'field_mobile_privacy',
+        'field_profile_picture_privacy',
+        'field_website_privacy',
+        'field_city_privacy',
+        'field_work_history_privacy',
+      ];
+
+      $default_value = 'only_me';
+
+      foreach ($fields as $field) {
+        if (empty($form[$field]['widget']['#default_value'])) {
+          $form[$field]['widget']['#default_value'] = $default_value;
+        }
+      }
+      break;
+
     case 'user_login_form':
       $form['#theme'] = 'local44_user_login_form';
       $form['actions']['submit']['#value'] = t('LOGIN');
@@ -139,6 +275,7 @@ function local44_form_alter(&$form, FormStateInterface $form_state, $form_id)
       // Add a custom validation for the user login form.
       $form['#validate'][] = 'local44_user_login_form_validate';
       break;
+
     case 'local44_misc_user_login_form':
       $form['#theme'] = 'local44_user_dropdown_login_form';
       $form['actions']['submit']['#value'] = t('LOGIN');
@@ -147,18 +284,37 @@ function local44_form_alter(&$form, FormStateInterface $form_state, $form_id)
       unset($form['name']['#description']);
       unset($form['pass']['#description']);
       break;
+
     case 'search_block_form':
       $form['#theme'] = 'local44_search_form';
       $form['keys']['#attributes']['placeholder'] = t('Search');
       break;
+
     case 'simplenews_subscriptions_block_news':
-      $form['actions']['manage']['#title'] = t('SIGN Up');
-      $form['actions']['manage']['#attributes']['class'][] = 'button';
+      $form['actions']['submit']['#attributes']['disabled'] = FALSE;
+      $form['actions']['submit']['#title'] = t('SUBSCRIBE');
+      $form['mail']['#attributes']['class'][] = 'input-holder';
+      $form['actions']['submit']['#attributes']['class'][] = 'btn-holder';
+
       $form['mail']['widget'][0]['value']['#placeholder'] = t('Enter your e-mail address');
       unset($form['mail']['widget'][0]['value']['#description']);
-      unset($form['actions']['submit']);
+      unset($form['actions']['manage']);
+      unset($form["actions"]["cancel"]);
       unset($form['mail']['widget'][0]['value']['#title']);
+      unset($form['message']);
+
+      $form['container'] = [
+        '#type' => 'container',
+        '#attributes' => ['class' => ['newsletter-form']],
+        'mail' => $form['mail'],
+        'submit' => $form['actions']['submit'],
+      ];
+
+      unset($form["mail"]);
+      unset($form["actions"]["submit"]);
+
       break;
+
     case 'views_exposed_form':
       $storage = $form_state->getStorage();
       if (isset($storage['view'])) {
@@ -167,17 +323,61 @@ function local44_form_alter(&$form, FormStateInterface $form_state, $form_id)
           $form['#theme'] = 'local44_directory_filter_form';
         }
       }
+
+      if ($view->id() == 'toolcrib' && in_array($view->current_display, [
+        'page_1',
+        'page_2',
+        'page_3',
+      ])) {
+        $form['#theme'] = 'local44_misc_toolcrib_view_filter_form';
+        $form['#toolcrib_url'] = local44_get_toolcrib_url();
+      }
       break;
+
     case 'user_form':
       $form['#attached']['library'][] = 'local44/editprofile';
+      break;
+
+    case 'contact_message_feedback_form':
+      $form['#theme'] = 'local44_contact_us_form';
+      if (isset($form['field_phone'])) {
+        $form['field_phone']['widget']['0']['value']['#type'] = 'tel';
+      }
+      break;
+    case 'search_form':
+        $form['#attributes']['class'][] = 'search-svg-icon';
       break;
   }
 }
 
 /**
+ * Get the toolcrib landing page url.
+ */
+function local44_get_toolcrib_url()
+{
+  $paragraph_ids = local44_get_paragraph('local44_misc_toolcrib');
+  if (!empty($paragraph_ids)) {
+    $node_ids = local44_get_node($paragraph_ids);
+    if (!empty($node_ids)) {
+      $landing_nodes = Node::loadMultiple($node_ids);
+      if ($landing_node = reset($landing_nodes)) {
+        $field_sections = $landing_node->get('field_section')->referencedEntities();
+        foreach ($field_sections as $field_section) {
+          if ($field_section->getType() == 'hero') {
+            return $landing_node->toUrl()->toString();
+          }
+        }
+      }
+    }
+  }
+  return NULL;
+}
+
+/**
  * Custom validation handler for the user login form.
  */
-function local44_user_login_form_validate(&$form, FormStateInterface $form_state) {
+function local44_user_login_form_validate(&$form, FormStateInterface $form_state)
+{
   $name = $form_state->getValue('name');
   $pass = $form_state->getValue('pass');
 
@@ -185,7 +385,10 @@ function local44_user_login_form_validate(&$form, FormStateInterface $form_state
   $user = user_load_by_name($name);
 
   // Check if the user exists and the password is correct.
-  if ($user && \Drupal::service('password')->check($pass, $user->getPassword())) {
+  if (
+    $user && \Drupal::service('password')
+    ->check($pass, $user->getPassword())
+  ) {
     // Successful login, display a success message.
     \Drupal::messenger()->addMessage(t('Login successful'), 'status');
   }
@@ -194,7 +397,8 @@ function local44_user_login_form_validate(&$form, FormStateInterface $form_state
 /**
  * Implements hook_preprocess_status_messages().
  */
-function local44_preprocess_status_messages(&$variables) {
+function local44_preprocess_status_messages(&$variables)
+{
   $variables['#attached']['library'][] = 'local44/notifyjs';
   $messages = [];
   foreach ($variables['message_list'] as $type => $msgs) {
@@ -206,8 +410,203 @@ function local44_preprocess_status_messages(&$variables) {
   unset($variables['message_list']);
 }
 
-
-function local44_preprocess_block__system_menu_block__account(&$variables) {
+/**
+ * Implements hook_preprocess_HOOK().
+ */
+function local44_preprocess_block__system_menu_block__account(&$variables)
+{
   $domainNegotiator = \Drupal::service('domain.negotiator');
   $variables['domain_id'] = $domainNegotiator->getActiveId();
+}
+
+/**
+ * Implements hook_preprocess_HOOK().
+ */
+function local44_preprocess_node(&$variables)
+{
+  if ($variables['view_mode'] != 'full') {
+    return;
+  }
+  $name = NULL;
+  $node = $variables['node'];
+  switch ($node->getType()) {
+    case 'committee':
+      $name = 'views_block:committees-block_1';
+      break;
+
+    case 'faq_s':
+      $name = 'views_block:faq_s-block_1';
+      break;
+
+    case 'in_memory_of':
+      $name = 'views_block:in_memory_of-block_1';
+      break;
+
+    case 'jurisdictional':
+      $name = 'views_block:jurisdictional-block_1';
+      break;
+
+    case 'news':
+      $name = 'views_block:news-block_1';
+      break;
+
+    case 'event':
+      $name = 'quicktabs_block:events';
+      break;
+
+    case 'staff':
+      $name = 'views_block:staff-block_1';
+      break;
+
+    case 'memoriam':
+      $name = 'views_block:memoriam-block_1';
+      break;
+
+    case 'toolcrib':
+      $name = 'local44_misc_toolcrib';
+      break;
+
+    case 'the_desk':
+      $name = 'local44_misc_latest_from_desk';
+      break;
+
+    case 'gallery_album':
+      $name = 'views_block:photo_albums-block_photo_albums';
+      break;
+  }
+  if ($name) {
+    $paragraph_ids = local44_get_paragraph($name);
+    if (empty($paragraph_ids)) {
+      // Add hero_image_size configuration value.
+      $config = \Drupal::config('local44_misc.hero');
+      $variables['hero_image_size'] = $config->get('hero_image_size') ?: '1';
+      return;
+    }
+    $node_ids = local44_get_node($paragraph_ids);
+
+    if (!empty($node_ids)) {
+      $landing_nodes = Node::loadMultiple($node_ids);
+      if ($landing_node = reset($landing_nodes)) {
+        $field_sections = $landing_node->get('field_section')
+          ->referencedEntities();
+        foreach ($field_sections as $field_section) {
+          if ($field_section->getType() == 'hero') {
+            $hero_image = $field_section->get('field_image');
+            $hero_image_size = $field_section->get('field_size');
+            $variables['hero_image_url'] = $hero_image->entity->field_media_image->entity->createFileUrl(FALSE);
+            $variables['hero_image_size'] = $hero_image_size->value;
+            $variables['landing_page_url'] = $landing_node->toUrl()->toString();
+            $variables['landing_page_title'] = $landing_node->label();
+            break;
+          }
+        }
+      }
+    }
+  }
+
+  // Add hero_size configuration value (for craft node page).
+  $config = \Drupal::config('local44_misc.hero');
+  $variables['hero_size'] = $config->get('hero_image_size') ?: '1';
+
+}
+
+/**
+ * Implements hook_preprocess_HOOK().
+ */
+function local44_preprocess_local44_user_member_view(&$variables)
+{
+  $name = 'local44_user_directory_member_directory';
+  $paragraph_id = local44_get_paragraph($name);
+  $node_ids = local44_get_node($paragraph_id);
+  $nodes = Node::loadMultiple($node_ids);
+  $node = reset($nodes);
+  $url = Url::fromRoute('entity.node.canonical', ['node' => $node->id()]);
+  // $url = $node->toUrl('canonical', ['absolute' => TRUE]);
+  $variables['node_url'] = $url->toString();
+
+  // Load user entity with the member id.
+  $users = local44_get_member_user($variables["member"]->getUserId());
+  foreach ($users as $user) {
+    $variables['name_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_name_privacy')->value);
+    $variables['resume_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_resume_privacy')->value);
+    $variables['email_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_email_privacy')->value);
+    $variables['mobile_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_mobile_privacy')->value);
+    $variables['profile_picture_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_profile_picture_privacy')->value);
+    $variables['website_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_website_privacy')->value);
+    $variables['city_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_city_privacy')->value);
+    $variables['work_history_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_work_history_privacy')->value);
+  }
+}
+
+/**
+ * Load user entity with the member id.
+ */
+function local44_get_member_user($member_id)
+{
+  $entity_type_manager = \Drupal::service('entity_type.manager');
+  $user_storage = $entity_type_manager->getStorage('user');
+  $query = $user_storage->getQuery();
+  $query->condition('field_member_id', $member_id);
+  $query->accessCheck(FALSE);
+  $user_ids = $query->execute();
+  $users = $user_storage->loadMultiple($user_ids);
+  return $users;
+}
+
+/**
+ * Check user fields privacy.
+ */
+function local44_user_fields_privacy($userId, $field_value)
+{
+  $current_user = \Drupal::currentUser();
+  $roles = $current_user->getRoles();
+
+  if ($field_value == 'everyone') {
+    return TRUE;
+  } elseif ($field_value == 'local44_members' && in_array('member', $roles)) {
+    return TRUE;
+  } elseif (($field_value == 'only_me' || $field_value == '') && (in_array('administrator', $roles) || $current_user->id() == $userId)) {
+    return TRUE;
+  }
+
+  return FALSE;
+}
+
+/**
+ * Get the paragraph id in a block.
+ */
+function local44_get_paragraph($name)
+{
+  $paragraph_ids = \Drupal::entityQuery('paragraph')
+    ->condition('type', 'pull_content')
+    ->condition('field_block', $name)
+    ->accessCheck(FALSE)
+    ->execute();
+  return $paragraph_ids;
+}
+
+/**
+ * Get the node ID of landing page out of Paragraph id.
+ */
+function local44_get_node($paragraph_ids)
+{
+  $node_ids = \Drupal::entityQuery('node')
+    ->condition('type', 'landing_page')
+    ->condition('field_section', $paragraph_ids, 'IN')
+    ->accessCheck(FALSE)
+    ->execute();
+  return $node_ids;
+}
+/**
+ * Implements hook_preprocess_HOOK.
+ */
+function local44_preprocess_block__system_branding_block(&$variables)
+{
+  global $base_url;
+  if (Local44Helper::isMyDomain()) {
+
+    $theme = \Drupal::theme()->getActiveTheme();
+    $image_url = $base_url . '/' . $theme->getPath() . '/my-logo.png';
+    $variables['site_logo'] = $image_url;
+  }
 }

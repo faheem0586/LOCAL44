@@ -1,14 +1,16 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 namespace Drupal\local44_user_directory\Form;
 
 use Drupal\Core\Ajax\AjaxResponse;
+use Drupal\Core\Ajax\HtmlCommand;
+use Drupal\Core\Ajax\InvokeCommand;
 use Drupal\Core\Form\FormBase;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\local44_user_directory\Service\MemberApiInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
-use \Drupal\Core\Ajax\InvokeCommand;
-use \Drupal\Core\Ajax\HtmlCommand;
 
 /**
  * Provides a Local44 User Directory form.
@@ -48,74 +50,87 @@ class MemberDirectoryForm extends FormBase {
       '#type' => 'submit',
       '#value' => $this->t('Search'),
       '#ajax' => [
-       'callback' => '::ajaxFormSubmit',
-       'progress' => [
-        'type' => 'throbber',
-        'message' => NULL,
+        'callback' => '::ajaxFormSubmit',
+        'progress' => [
+          'type' => 'throbber',
+          'message' => NULL,
+        ],
       ],
-      ]
+    ];
+
+    $form['is_available'] = [
+      '#type' => 'checkbox',
+      '#title' => $this->t('Show Available'),
+      '#default_value' => FALSE,
+      '#ajax' => [
+        'callback' => '::ajaxFormSubmit',
+        'progress' => [
+          'type' => 'throbber',
+          'message' => NULL,
+        ],
+      ],
     ];
 
     $form['crafts'] = [
       '#type' => 'checkboxes',
       '#options' => $this->memberApi->getCrafts(),
       '#ajax' => [
-       'callback' => '::ajaxFormSubmit',
-       'progress' => [
-        'type' => 'throbber',
-        'message' => NULL,
-      ],
-      ]
-    ];
-    $form['alphabets'] = [
-     '#type' => 'radios',
-     '#options' => array_combine(range('a', 'z'), range('A', 'Z')),
-     '#ajax' => [
-         'callback' => '::ajaxFormSubmit',
-         'progress' => [
+        'callback' => '::ajaxFormSubmit',
+        'progress' => [
           'type' => 'throbber',
           'message' => NULL,
         ],
-     ],
- ];
-  $form['#total'] = $this->memberApi->getTotal();
+      ],
+    ];
+    $form['alphabets'] = [
+      '#type' => 'radios',
+      '#options' => array_combine(range('a', 'z'), range('A', 'Z')),
+      '#ajax' => [
+        'callback' => '::ajaxFormSubmit',
+        'progress' => [
+          'type' => 'throbber',
+          'message' => NULL,
+        ],
+      ],
+    ];
+    $form['#total'] = $this->memberApi->getTotal();
     return $form;
   }
 
-/**
- * Ajax callback for updating the form based on the selected alphabet.
- */
-public function ajaxFormSubmit(array &$form, FormStateInterface $form_state) {
- $form_state->cleanValues();
- $values = array_filter($form_state->getValues());
- $values['crafts'] = array_filter($values['crafts']);
- $memberList = $this->memberApi->getMemberList($values);
+  /**
+   * Ajax callback for updating the form based on the selected alphabet.
+   */
+  public function ajaxFormSubmit(array &$form, FormStateInterface $form_state) {
+    $form_state->cleanValues();
+    $values = array_filter($form_state->getValues());
+    $values['crafts'] = array_filter($values['crafts']);
+    $memberList = $this->memberApi->getMemberList($values);
 
- $response = new AjaxResponse();
- $response->addCommand(
-   new HtmlCommand('.directory-list', $memberList['#members_list'])
- );
+    $response = new AjaxResponse();
+    $response->addCommand(
+     new HtmlCommand('.directory-list', $memberList['#members_list'])
+    );
 
- $response->addCommand(
-  new InvokeCommand('.member-record .number', 'text' , [$this->memberApi->getTotal()])
-);
+    $response->addCommand(
+    new InvokeCommand('.member-record .number', 'text', [$this->memberApi->getTotal()])
+    );
 
- if ($memberList['#pager_url']) {
-  $response->addCommand(
-   new InvokeCommand('.js-load-more', 'show' , [])
- );
-  $response->addCommand(
-   new InvokeCommand('.js-load-more', 'attr' , ['href', $memberList['#pager_url']])
- );
- } else {
-  $response->addCommand(
-   new InvokeCommand('.js-load-more', 'hide' , [])
- );
- }
+    if ($memberList['#pager_url']) {
+      $response->addCommand(
+      new InvokeCommand('.js-load-more', 'show', [])
+      );
+      $response->addCommand(
+      new InvokeCommand('.js-load-more', 'attr', ['href', $memberList['#pager_url']])
+      );
+    }
+    else {
+      $response->addCommand(
+      new InvokeCommand('.js-load-more', 'hide', [])
+        );
+    }
 
- return $response;
-}
-
+    return $response;
+  }
 
   /**
    * {@inheritdoc}
@@ -141,6 +156,9 @@ public function ajaxFormSubmit(array &$form, FormStateInterface $form_state) {
     $form_state->setRedirect('<front>');
   }
 
+  /**
+   * {@inheritdoc}
+   */
   public static function create(ContainerInterface $container) {
     $static = parent::create($container);
     $static->setMemberApi($container->get('local44_user_directory.member_api'));
@@ -149,7 +167,11 @@ public function ajaxFormSubmit(array &$form, FormStateInterface $form_state) {
     return $static;
   }
 
+  /**
+   * Set the Member API service.
+   */
   protected function setMemberApi(MemberApiInterface $member_api) {
     $this->memberApi = $member_api;
   }
+
 }

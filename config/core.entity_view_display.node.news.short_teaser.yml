@@ -13,6 +13,7 @@ dependencies:
     - field.field.node.news.field_media_image
     - field.field.node.news.field_pdf_document
     - field.field.node.news.field_tags
+    - field.field.node.news.field_video
     - image.style.news_short_teaser
     - node.type.news
   module:
@@ -54,7 +55,7 @@ content:
     type: datetime_default
     label: hidden
     settings:
-      timezone_override: ''
+      timezone_override: America/New_York
       format_type: olivero_medium
     third_party_settings: {  }
     weight: 2
@@ -81,3 +82,4 @@ hidden:
   field_domain_source: true
   field_pdf_document: true
   field_tags: true
+  field_video: true

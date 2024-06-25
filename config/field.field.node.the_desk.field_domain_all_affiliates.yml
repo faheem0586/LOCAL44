@@ -1,0 +1,21 @@
+uuid: 89d73bda-4011-4996-bf67-60c23ccb2ad8
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_domain_all_affiliates
+    - node.type.the_desk
+id: node.the_desk.field_domain_all_affiliates
+field_name: field_domain_all_affiliates
+entity_type: node
+bundle: the_desk
+label: 'Send to all affiliates'
+description: 'Make this content available on all domains.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

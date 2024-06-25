@@ -8,12 +8,14 @@ dependencies:
     - field.field.user.user.field_cell_phone
     - field.field.user.user.field_certification
     - field.field.user.user.field_city
+    - field.field.user.user.field_city_privacy
     - field.field.user.user.field_cover_image
     - field.field.user.user.field_craft
     - field.field.user.user.field_crafts_skills
     - field.field.user.user.field_domain_access
     - field.field.user.user.field_domain_admin
     - field.field.user.user.field_domain_all_affiliates
+    - field.field.user.user.field_email_privacy
     - field.field.user.user.field_emergency_phone
     - field.field.user.user.field_facebook
     - field.field.user.user.field_first_name
@@ -24,9 +26,14 @@ dependencies:
     - field.field.user.user.field_member_id
     - field.field.user.user.field_membership_standing
     - field.field.user.user.field_membership_status
+    - field.field.user.user.field_mobile_privacy
     - field.field.user.user.field_name
+    - field.field.user.user.field_name_pattern
+    - field.field.user.user.field_name_privacy
     - field.field.user.user.field_nick_name
+    - field.field.user.user.field_profile_picture_privacy
     - field.field.user.user.field_recognition
+    - field.field.user.user.field_resume_privacy
     - field.field.user.user.field_selected_portfolio
     - field.field.user.user.field_ssn
     - field.field.user.user.field_state
@@ -36,14 +43,15 @@ dependencies:
     - field.field.user.user.field_union_card_number
     - field.field.user.user.field_upload_resume
     - field.field.user.user.field_website
+    - field.field.user.user.field_website_privacy
     - field.field.user.user.field_work_experience
+    - field.field.user.user.field_work_history_privacy
     - field.field.user.user.field_work_phone
     - field.field.user.user.field_zip
     - field.field.user.user.user_picture
-    - image.style.thumbnail
   module:
+    - advanced_text_formatter
     - field_group
-    - image
     - user
 third_party_settings:
   field_group:
@@ -51,11 +59,10 @@ third_party_settings:
       children:
         - field_member_id
         - account
-        - user_picture
       label: Tabs
       region: hidden
       parent_name: ''
-      weight: 5
+      weight: 8
       format_type: tabs
       format_settings:
         classes: ''
@@ -72,7 +79,7 @@ third_party_settings:
       label: Profile
       region: hidden
       parent_name: ''
-      weight: 6
+      weight: 10
       format_type: tab
       format_settings:
         classes: ''
@@ -88,11 +95,10 @@ third_party_settings:
         - contact
         - simplenews
         - language
-        - timezone
       label: Settings
       region: hidden
       parent_name: ''
-      weight: 12
+      weight: 16
       format_type: tab
       format_settings:
         classes: ''
@@ -111,7 +117,7 @@ third_party_settings:
       label: 'Social Links'
       region: hidden
       parent_name: ''
-      weight: 7
+      weight: 11
       format_type: tab
       format_settings:
         classes: ''
@@ -131,10 +137,11 @@ third_party_settings:
         - field_nick_name
         - field_ssn
         - field_union_card_number
+        - user_picture
       label: Account
       region: hidden
       parent_name: ''
-      weight: 13
+      weight: 17
       format_type: tab
       format_settings:
         classes: ''
@@ -149,7 +156,7 @@ third_party_settings:
       label: 'Work Experiences'
       region: hidden
       parent_name: ''
-      weight: 8
+      weight: 12
       format_type: tab
       format_settings:
         classes: ''
@@ -164,7 +171,7 @@ third_party_settings:
       label: Recognitions
       region: hidden
       parent_name: ''
-      weight: 9
+      weight: 13
       format_type: tab
       format_settings:
         classes: ''
@@ -179,7 +186,7 @@ third_party_settings:
       label: Certifications
       region: hidden
       parent_name: ''
-      weight: 10
+      weight: 14
       format_type: tab
       format_settings:
         classes: ''
@@ -194,7 +201,7 @@ third_party_settings:
       label: 'Portfolio Gallery'
       region: hidden
       parent_name: ''
-      weight: 11
+      weight: 15
       format_type: tab
       format_settings:
         classes: ''
@@ -213,7 +220,7 @@ third_party_settings:
       label: 'Contact Details'
       region: hidden
       parent_name: ''
-      weight: 5
+      weight: 9
       format_type: tab
       format_settings:
         classes: ''
@@ -268,7 +275,7 @@ content:
     third_party_settings: {  }
   field_name:
     type: string_textfield
-    weight: 1
+    weight: 0
     region: content
     settings:
       size: 60
@@ -281,6 +288,13 @@ content:
     settings:
       progress_indicator: throbber
       preview_image_style: thumbnail
+    third_party_settings:
+      advanced_text_formatter:
+        show_token_tree: 0
+  timezone:
+    weight: 1
+    region: content
+    settings: {  }
     third_party_settings: {  }
 hidden:
   contact: true
@@ -288,12 +302,14 @@ hidden:
   field_cell_phone: true
   field_certification: true
   field_city: true
+  field_city_privacy: true
   field_cover_image: true
   field_craft: true
   field_crafts_skills: true
   field_domain_access: true
   field_domain_admin: true
   field_domain_all_affiliates: true
+  field_email_privacy: true
   field_emergency_phone: true
   field_facebook: true
   field_first_name: true
@@ -303,8 +319,13 @@ hidden:
   field_location: true
   field_membership_standing: true
   field_membership_status: true
+  field_mobile_privacy: true
+  field_name_pattern: true
+  field_name_privacy: true
   field_nick_name: true
+  field_profile_picture_privacy: true
   field_recognition: true
+  field_resume_privacy: true
   field_selected_portfolio: true
   field_ssn: true
   field_state: true
@@ -314,10 +335,12 @@ hidden:
   field_union_card_number: true
   field_upload_resume: true
   field_website: true
+  field_website_privacy: true
   field_work_experience: true
+  field_work_history_privacy: true
   field_work_phone: true
   field_zip: true
   language: true
   path: true
   simplenews: true
-  timezone: true
+  user_picture: true

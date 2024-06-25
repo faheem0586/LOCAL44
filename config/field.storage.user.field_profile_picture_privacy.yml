@@ -1,0 +1,30 @@
+uuid: bb884bb9-4860-4996-b3bf-341519763ac7
+langcode: en
+status: true
+dependencies:
+  module:
+    - options
+    - user
+id: user.field_profile_picture_privacy
+field_name: field_profile_picture_privacy
+entity_type: user
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: only_me
+      label: 'Private 🔒'
+    -
+      value: local44_members
+      label: 'Member 👥'
+    -
+      value: everyone
+      label: 'Everyone 🌏︎'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

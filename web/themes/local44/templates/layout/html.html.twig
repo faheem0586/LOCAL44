@@ -29,6 +29,7 @@
     not root_path ? 'path-frontpage' : 'path-' ~ root_path|clean_class,
     node_type ? 'page-node-type-' ~ node_type|clean_class,
     db_offline ? 'db-offline',
+    'directory-list-view'
   ]
 %}
 <!DOCTYPE html>
@@ -47,30 +48,9 @@
     <a href="#main-content" class="visually-hidden focusable skip-link">
       {{ 'Skip to main content'|t }}
     </a>
-
     {{ page_top }}
     {{ page }}
     {{ page_bottom }}
     <js-bottom-placeholder token="{{ placeholder_token }}">
-
-      <script>
-        jQuery(document).ready(function ($) {
-          function handleOutsideClick(event) {
-            if (
-              !$(event.target).closest(".search-icon").length &&
-              !$(event.target).is(".search-icon")
-            ) {
-              $(".search-icon").removeClass("active");
-            }
-          }
-          $(".search-icon").click(function () {
-            $(this).toggleClass("active");
-          });
-          $(document).on("click", handleOutsideClick);
-          $(".search-icon form input").click(function (event) {
-            event.stopPropagation();
-          });
-        });
-      </script>
   </body>
 </html>

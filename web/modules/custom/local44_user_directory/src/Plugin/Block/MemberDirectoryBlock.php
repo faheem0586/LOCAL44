@@ -1,13 +1,13 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 namespace Drupal\local44_user_directory\Plugin\Block;
 
-use Drupal\Component\Utility\UrlHelper;
 use Drupal\Core\Block\BlockBase;
 use Drupal\Core\Form\FormBuilderInterface;
 use Drupal\Core\Logger\LoggerChannelFactoryInterface;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
-use Drupal\Core\Url;
 use Drupal\local44_user_directory\Form\MemberDirectoryForm;
 use Drupal\local44_user_directory\Service\MemberApiInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
@@ -29,11 +29,11 @@ final class MemberDirectoryBlock extends BlockBase implements ContainerFactoryPl
    * Constructs the plugin instance.
    */
   public function __construct(
-    array                                            $configuration,
+    array $configuration,
                                                      $plugin_id,
                                                      $plugin_definition,
-    private readonly MemberApiInterface              $memberApi,
-    private readonly FormBuilderInterface            $formBuilder,
+    private readonly MemberApiInterface $memberApi,
+    private readonly FormBuilderInterface $formBuilder,
     protected readonly LoggerChannelFactoryInterface $logger_factory
   ) {
     $this->logger = $logger_factory->get('local44_user_directory');
@@ -70,11 +70,11 @@ final class MemberDirectoryBlock extends BlockBase implements ContainerFactoryPl
 
   /**
    * {@inheritdoc}
+   *
    * @return int|void
    */
   public function getCacheMaxAge() {
     return 0;
   }
-
 
 }

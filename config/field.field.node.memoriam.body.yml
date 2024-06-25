@@ -1,0 +1,24 @@
+uuid: 42961cbc-59eb-405e-b429-103ac3fe985e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - node.type.memoriam
+  module:
+    - text
+id: node.memoriam.body
+field_name: body
+entity_type: node
+bundle: memoriam
+label: Body
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: true
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

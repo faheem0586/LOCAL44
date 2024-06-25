@@ -5,6 +5,7 @@ dependencies:
   config:
     - taxonomy.vocabulary.news_categories
   module:
+    - domain_access
     - node
     - taxonomy
     - user
@@ -356,6 +357,44 @@ display:
             default_group: All
             default_group_multiple: {  }
             group_items: {  }
+        current_all:
+          id: current_all
+          table: node__field_domain_access
+          field: current_all
+          relationship: reverse__node__field_category
+          group_type: group
+          admin_label: ''
+          plugin_id: domain_access_current_all_filter
+          operator: '='
+          value: '1'
+          group: 1
+          exposed: false
+          expose:
+            operator_id: ''
+            label: ''
+            description: ''
+            use_operator: false
+            operator: ''
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: ''
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+          is_grouped: false
+          group_info:
+            label: ''
+            description: ''
+            identifier: ''
+            optional: true
+            widget: select
+            multiple: false
+            remember: false
+            default_group: All
+            default_group_multiple: {  }
+            group_items: {  }
       style:
         type: html_list
         options:
@@ -378,7 +417,7 @@ display:
         options:
           query_comment: ''
           disable_sql_rewrite: false
-          distinct: false
+          distinct: true
           replica: false
           query_tags: {  }
       relationships:
@@ -393,7 +432,25 @@ display:
           plugin_id: entity_reverse
           required: true
       group_by: true
-      header: {  }
+      use_more: false
+      use_more_always: false
+      use_more_text: 'All News'
+      link_display: custom_url
+      link_url: '#'
+      header:
+        area:
+          id: area
+          table: views
+          field: area
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: text
+          empty: false
+          content:
+            value: '<a class="all-news" > All News</a>'
+            format: full_html
+          tokenize: false
       footer: {  }
       display_extenders: {  }
     cache_metadata:
@@ -401,6 +458,7 @@ display:
       contexts:
         - 'languages:language_content'
         - 'languages:language_interface'
+        - url.site
         - user.permissions
       tags: {  }
   block_1:
@@ -415,5 +473,6 @@ display:
       contexts:
         - 'languages:language_content'
         - 'languages:language_interface'
+        - url.site
         - user.permissions
       tags: {  }

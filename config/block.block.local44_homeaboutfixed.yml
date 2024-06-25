@@ -13,7 +13,7 @@ dependencies:
 id: local44_homeaboutfixed
 theme: local44
 region: content
-weight: -18
+weight: -17
 provider: null
 plugin: 'fixed_block_content:home_about_fixed'
 settings:

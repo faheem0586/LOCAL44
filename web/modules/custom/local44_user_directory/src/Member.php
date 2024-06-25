@@ -1,240 +1,622 @@
 <?php
+
 namespace Drupal\local44_user_directory;
 
 use Drupal\local44_bundle\Entity\User\Local44User;
 
-class Member {
-    protected $user_id;
-    protected $member_id;
-    protected $email;
-    protected $alias;
-    protected $first_name;
-    protected $avatar;
-    protected $resume;
-    protected $craft;
-    protected $cell_phone;
-    protected $website;
-    protected $address;
-    protected $last_name;
-    protected $aka;
-    protected $city;
-    protected $state;
-    protected $zip;
-    protected $home_phone;
-    protected $work_phone;
-    protected $emergency_phone;
-    protected $other_phone;
-    protected $pager;
-    protected $fax;
+/**
+ *
+ */
+class Member implements MemberInterface {
+  protected $user_id;
+  protected $member_id;
+  protected $email;
+  protected $display_alias;
+  protected $name_pattern;
+  protected $alias;
+  protected $first_name;
+  protected $middle_name;
+  protected $last_name;
+  protected $avatar;
+  protected $resume;
+  protected $resumeFile;
+  protected $craft;
+  protected $cell_phone;
+  protected $website;
+  protected $address;
+  protected $aka;
+  protected $city;
+  protected $state;
+  protected $zip;
+  protected $home_phone;
+  protected $work_phone;
+  protected $emergency_phone;
+  protected $other_phone;
+  protected $pager;
+  protected $fax;
+  protected $union_number;
+  protected $standing;
+  protected $membership_type;
+  protected $last_4ssn_digits;
+  protected $projects;
+  protected $principal_craft_id;
+  protected $percapita_billing_flag;
+  protected $deferral_dues_offered;
+  protected $deferral_dues_optin;
+  protected $deferral_optin_source;
+  protected $deferral_not_interested;
 
+  /**
+   * The availability for work status of the member.
+   */
+  protected $is_available_for_work;
 
-    // Constructor
-    public function __construct($data) {
-        $this->setData($data);
-    }
+  /**
+   * Constructor.
+   */
+  public function __construct($data) {
+    $this->setData($data);
+  }
 
-    // Setter method to set data
-    public function setData($data) {
-        foreach ($data as $key => $value) {
-            if (property_exists($this, $key)) {
-                $this->{$key} = $value;
-            }
-        }
-    }
-
-    // Getter methods for each property
-    public function getUserId() {
-        return $this->user_id;
-    }
-
-    public function getMemberId() {
-        return $this->member_id;
-    }
-
-    public function getEmail() {
-        return $this->email;
-    }
-
-    public function getAlias() {
-        return $this->alias;
-    }
-
-    public function getAvatar() {
-      $user = $this->loadDrupalUser();
-      if($user && $user->getUserPicture()){
-        return $user->getUserPicture();
+  /**
+   * Setter method to set data.
+   */
+  public function setData($data) {
+    foreach ($data as $key => $value) {
+      if (property_exists($this, $key)) {
+        $this->{$key} = $value;
       }
-      $moduleBasePath = \Drupal::service('extension.list.module')->getPath('local44_user_directory');
-        return '/' . $moduleBasePath . '/assets/img/member-default-pic.jpg';
+    }
+  }
+
+  /**
+   * Getter methods for each property.
+   */
+  public function getUserId() {
+    return $this->user_id;
+  }
+
+  /**
+   * Check if the member is available for work.
+   *
+   * @return mixed
+   *   Availability for work.
+   */
+  public function getAvailableForWork() {
+    return $this->is_available_for_work;
+  }
+
+  /**
+   *
+   */
+  public function getMemberId() {
+    return $this->member_id;
+  }
+
+  /**
+   *
+   */
+  public function getEmail() {
+    return $this->email;
+  }
+
+  /**
+   *
+   */
+  public function getDisplayAlias() {
+    return $this->display_alias;
+  }
+
+  /**
+   * Get Name Pattern.
+   */
+  public function getNamePattern() {
+    return $this->name_pattern;
+  }
+
+  /**
+   *
+   */
+  public function getAlias() {
+    return $this->alias;
+  }
+
+  /**
+   *
+   */
+  public function getAvatar() {
+    $user = $this->loadDrupalUser();
+    if ($user && $user->getUserPicture()) {
+      return $user->getUserPicture();
+    }
+    // $moduleBasePath = \Drupal::service('extension.list.module')->getPath('local44_user_directory');
+    // return '/' . $moduleBasePath . '/assets/img/member-default-pic.jpg';
+    return NULL;
+  }
+
+  /**
+   *
+   */
+  public function getFirstName() {
+    return $this->first_name;
+  }
+
+  /**
+   *
+   */
+  public function getCellPhone() {
+    return $this->cell_phone;
+  }
+
+  /**
+   *
+   */
+  public function getResume() {
+    return $this->resume;
+  }
+
+  /**
+   *
+   */
+  public function getWebsite() {
+    return $this->website;
+  }
+
+  /**
+   *
+   */
+  public function getCraft() {
+    return $this->craft;
+  }
+
+  /**
+   *
+   */
+  public function getAddress() {
+    return $this->address;
+  }
+
+  /**
+   * @return mixed
+   */
+  public function getMiddleName() {
+    return $this->middle_name;
+  }
+
+  /**
+   *
+   */
+  public function getLastName() {
+    return $this->last_name;
+  }
+
+  /**
+   *
+   */
+  public function getAka() {
+    return $this->aka;
+  }
+
+  /**
+   *
+   */
+  public function getCity() {
+    return $this->city;
+  }
+
+  /**
+   *
+   */
+  public function getState() {
+    return $this->state;
+  }
+
+  /**
+   *
+   */
+  public function getZip() {
+    return $this->zip;
+  }
+
+  /**
+   *
+   */
+  public function getHomePhone() {
+    return $this->home_phone;
+  }
+
+  /**
+   *
+   */
+  public function getWorkPhone() {
+    return $this->work_phone;
+  }
+
+  /**
+   *
+   */
+  public function getEmergencyPhone() {
+    return $this->emergency_phone;
+  }
+
+  /**
+   *
+   */
+  public function getOtherPhone() {
+    return $this->other_phone;
+  }
+
+  /**
+   *
+   */
+  public function getPager() {
+    return $this->pager;
+  }
+
+  /**
+   *
+   */
+  public function getFax() {
+    return $this->fax;
+  }
+
+  /**
+   *
+   */
+  public function getUnionNumber() {
+    return $this->union_number;
+  }
+
+  /**
+   *
+   */
+  public function getStanding() {
+    return $this->standing;
+  }
+
+  /**
+   *
+   */
+  public function getLast4ssnDigits() {
+    return $this->last_4ssn_digits;
+  }
+
+  /**
+   *
+   */
+  public function getMembershipType() {
+    return $this->membership_type;
+  }
+
+  /**
+   *
+   */
+  public function getProjects() {
+    return $this->projects;
+  }
+
+  /**
+   * Setter methods for each property.
+   */
+  public function setUserId($user_id) {
+    $this->user_id = $user_id;
+  }
+
+  /**
+   *
+   */
+  public function setMemberId($member_id) {
+    $this->member_id = $member_id;
+  }
+
+  /**
+   *
+   */
+  public function setEmail($email) {
+    $this->email = $email;
+  }
+
+  /**
+   *
+   */
+  public function setDisplayAlias($display_alias) {
+    $this->display_alias = $display_alias;
+  }
+
+
+  /**
+   * Set the user's name pattern.
+   */
+  public function setNamePattern($name_pattern) {
+    $this->name_pattern = $name_pattern;
+  }
+
+  /**
+   *
+   */
+  public function setAlias($alias) {
+    $this->alias = $alias;
+  }
+
+  /**
+   *
+   */
+  public function setAvatar($avatar) {
+    $this->avatar = $avatar;
+  }
+
+  /**
+   *
+   */
+  public function setFirstName($first_name) {
+    $this->first_name = $first_name;
+  }
+
+  /**
+   * Get Resume File.
+   */
+  public function getResumeFile() {
+    $user = $this->loadDrupalUser();
+    if ($user) {
+      if ($file_uri = $user->getResumeUrl()) {
+        $url = \Drupal::service('file_url_generator')->generate($file_uri);
+        return $url->toString();
+      }
+    }
+    return NULL;
+  }
+
+  /**
+   *
+   */
+  public function setResume($resume) {
+    $this->resume = $resume;
+  }
+
+  /**
+   *
+   */
+  public function setCellPhone($cell_phone) {
+    $this->cell_phone = $cell_phone;
+  }
+
+  /**
+   *
+   */
+  public function setWebsite($website) {
+    $this->website = $website;
+  }
+
+  /**
+   *
+   */
+  public function setCraft($craft) {
+    $this->craft = $craft;
+  }
+
+  /**
+   *
+   */
+  public function setAddress($address) {
+    $this->address = $address;
+  }
+
+  /**
+   *
+   */
+  public function setLastName($last_name) {
+    $this->last_name = $last_name;
+  }
+
+  /**
+   * @param mixed $middle_name
+   */
+  public function setMiddleName($middle_name): void {
+    $this->middle_name = $middle_name;
+  }
+
+  /**
+   *
+   */
+  public function setAka($aka) {
+    $this->aka = $aka;
+  }
+
+  /**
+   *
+   */
+  public function setCity($city) {
+    $this->city = $city;
+  }
+
+  /**
+   *
+   */
+  public function setState($state) {
+    $this->state = $state;
+  }
+
+  /**
+   *
+   */
+  public function setZip($zip) {
+    $this->zip = $zip;
+  }
+
+  /**
+   *
+   */
+  public function setHomePhone($home_phone) {
+    $this->home_phone = $home_phone;
+  }
+
+  /**
+   *
+   */
+  public function setWorkPhone($work_phone) {
+    $this->work_phone = $work_phone;
+  }
+
+  /**
+   *
+   */
+  public function setEmergencyPhone($emergency_phone) {
+    $this->emergency_phone = $emergency_phone;
+  }
+
+  /**
+   *
+   */
+  public function setOtherPhone($other_phone) {
+    $this->other_phone = $other_phone;
+  }
+
+  /**
+   *
+   */
+  public function setPager($pager) {
+    $this->pager = $pager;
+  }
+
+  /**
+   *
+   */
+  public function setFax($fax) {
+    $this->fax = $fax;
+  }
+
+  /**
+   *
+   */
+  public function setUnionNumber($union_number) {
+    $this->union_number = $union_number;
+  }
+
+  /**
+   *
+   */
+  public function setStanding($standing) {
+    $this->standing = $standing;
+  }
+
+  /**
+   *
+   */
+  public function setLast4ssnDigits($last_4ssn_digits) {
+    $this->last_4ssn_digits = $last_4ssn_digits;
+  }
+
+  /**
+   *
+   */
+  public function setMembershipType($membership_type) {
+    $this->membership_type = $membership_type;
+  }
+
+  /**
+   *
+   */
+  public function setProjects($projects) {
+    $this->projects = $projects;
+  }
+
+  /**
+   * @return mixed
+   */
+  public function getPrincipalCraftId() {
+    return $this->principal_craft_id;
+  }
+
+  /**
+   * @param mixed $principal_craft_id
+   */
+  public function setPrincipalCraftId($principal_craft_id): void {
+    $this->principal_craft_id = $principal_craft_id;
+  }
+
+  /**
+   * @return mixed
+   */
+  public function getPercapitaBillingFlag() {
+    return $this->percapita_billing_flag;
+  }
+
+  /**
+   * @param mixed $percapita_billing_flag
+   */
+  public function setPercapitaBillingFlag($percapita_billing_flag): void {
+    $this->percapita_billing_flag = $percapita_billing_flag;
+  }
+
+  /**
+   * @return mixed
+   */
+  public function getDeferralDuesOffered() {
+    return $this->deferral_dues_offered;
+  }
+
+  /**
+   * @param mixed $deferral_dues_offered
+   */
+  public function setDeferralDuesOffered($deferral_dues_offered): void {
+    $this->deferral_dues_offered = $deferral_dues_offered;
+  }
+
+  /**
+   * @return mixed
+   */
+  public function getDeferralDuesOptin() {
+    return $this->deferral_dues_optin;
+  }
+
+  /**
+   * @param mixed $deferral_dues_optin
+   */
+  public function setDeferralDuesOptin($deferral_dues_optin): void {
+    $this->deferral_dues_optin = $deferral_dues_optin;
+  }
+
+  /**
+   * @return mixed
+   */
+  public function getDeferralOptinSource() {
+    return $this->deferral_optin_source;
+  }
+
+  /**
+   * @param mixed $deferral_optin_source
+   */
+  public function setDeferralOptinSource($deferral_optin_source): void {
+    $this->deferral_optin_source = $deferral_optin_source;
+  }
+
+  /**
+   * @return mixed
+   */
+  public function getDeferralNotInterested() {
+    return $this->deferral_not_interested;
+  }
+
+  /**
+   * @param mixed $deferral_not_interested
+   */
+  public function setDeferralNotInterested($deferral_not_interested): void {
+    $this->deferral_not_interested = $deferral_not_interested;
+  }
+
+  /**
+   *
+   */
+  public function loadDrupalUser() {
+    if ($this->getUserId()) {
+      $query = \Drupal::entityQuery('user');
+      $query->condition(Local44User::FIELD_MEMBER_UID, $this->getUserId(), '=');
+      $query->accessCheck(FALSE);
+      $result = $query->execute();
+      $id = array_shift($result);
+      return empty($id) ? NULL : Local44User::load($id);
     }
 
-    public function getFirstName() {
-        return $this->first_name;
-    }
+  }
 
-    public function getCellPhone() {
-        return $this->cell_phone;
-    }
-
-    public function getResume() {
-        return $this->resume;
-    }
-
-    public function getWebsite() {
-        return $this->website;
-    }
-
-    public function getCraft() {
-        return $this->craft;
-    }
-
-    public function getAddress() {
-        return $this->address;
-    }
-
-    public function getLastName() {
-        return $this->last_name;
-    }
-
-    public function getAka() {
-        return $this->aka;
-    }
-
-    public function getCity() {
-        return $this->city;
-    }
-
-    public function getState() {
-        return $this->state;
-    }
-
-    public function getZip() {
-        return $this->zip;
-    }
-
-    public function getHomePhone() {
-        return $this->home_phone;
-    }
-
-    public function getWorkPhone() {
-        return $this->work_phone;
-    }
-
-    public function getEmergencyPhone() {
-        return $this->emergency_phone;
-    }
-
-    public function getOtherPhone() {
-        return $this->other_phone;
-    }
-
-    public function getPager() {
-        return $this->pager;
-    }
-
-    public function getFax() {
-        return $this->fax;
-    }
-
-    // Setter methods for each property
-    public function setUserId($user_id) {
-        $this->user_id = $user_id;
-    }
-
-
-    public function setMemberId($member_id) {
-        $this->member_id = $member_id;
-    }
-
-    public function setEmail($email) {
-        $this->email = $email;
-    }
-
-    public function setAlias($alias) {
-        $this->alias = $alias;
-    }
-
-    public function setAvatar($avatar) {
-        $this->avatar = $avatar;
-    }
-
-     public function setFirstName($first_name) {
-        $this->first_name = $first_name;
-    }
-
-    public function setResume($resume) {
-        $this->resume = $resume;
-    }
-
-    public function setCellPhone($cell_phone) {
-        $this->cell_phone = $cell_phone;
-    }
-
-    public function setWebsite($website) {
-        $this->website = $website;
-    }
-
-    public function setCraft($craft) {
-        $this->craft = $craft;
-    }
-
-    public function setAddress($address) {
-        $this->address = $address;
-    }
-
-    public function setLastName($last_name) {
-        $this->last_name = $last_name;
-    }
-
-    public function setAka($aka) {
-        $this->aka = $aka;
-    }
-
-    public function setCity($city) {
-        $this->city = $city;
-    }
-
-     public function setState($state) {
-        $this->state = $state;
-    }
-
-    public function setZip($zip) {
-        $this->zip = $zip;
-    }
-
-    public function setHomePhone($home_phone) {
-        $this->home_phone = $home_phone;
-    }
-
-    public function setWorkPhone($work_phone) {
-        $this->work_phone = $work_phone;
-    }
-
-    public function setEmergencyPhone($emergency_phone) {
-        $this->emergency_phone = $emergency_phone;
-    }
-
-    public function setOtherPhone($other_phone) {
-        $this->other_phone = $other_phone;
-    }
-
-    public function setPager($pager) {
-        $this->pager = $pager;
-    }
-
-     public function setFax($fax) {
-        $this->fax = $fax;
-    }
-
-    public function loadDrupalUser() {
-        if($this->getUserId()) {
-    $query = \Drupal::entityQuery('user');
-    $query->condition(Local44User::FIELD_MEMBER_UID, $this->getUserId(), '=');
-    $query->accessCheck(FALSE);
-    $result = $query->execute();
-    $id = array_shift($result);
-    return empty($id) ? null : Local44User::load($id);
-        }
-
-    }
 }

@@ -1,0 +1,34 @@
+local44_misc.public:
+  path: '/toolcrib/post-ad'
+  defaults:
+    _title: 'Toolcrib'
+    _controller: '\Drupal\local44_misc\Controller\Local44MiscController'
+  requirements:
+    _user_is_logged_in: 'TRUE'
+
+local44_misc.hero_config:
+  path: '/admin/config/hero'
+  defaults:
+    _form: '\Drupal\local44_misc\Form\HeroSectionConfigForm'
+    _title: 'Hero Section Configuration'
+  requirements:
+    _permission: 'administer site configuration'
+    _menu: 'system.admin_config'
+
+local44_misc.home_banner:
+  path: '/admin/config/banner'
+  defaults:
+    _form: '\Drupal\local44_misc\Form\HomeBannerConfigForm'
+    _title: 'Home Banner Configuration'
+  requirements:
+    _permission: 'administer site configuration'
+    _menu: 'system.admin_config'
+
+local44_misc.local44_settings:
+  path: '/admin/config/local44'
+  defaults:
+    _form: '\Drupal\local44_misc\Form\Local44ConfigForm'
+    _title: 'Local44 General Site Configuration'
+  requirements:
+    _permission: 'administer site configuration'
+    _ menu: 'system.admin_config'

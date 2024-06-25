@@ -24,6 +24,10 @@
               "type": "zip"
             }
           }
+        },
+        {
+            "type": "composer",
+            "url": "https://asset-packagist.org"
         }
     ],
     "require": {
@@ -33,26 +37,36 @@
         "drupal/advanced_text_formatter": "^3.0@RC",
         "drupal/ajax_loader": "^2.1",
         "drupal/backup_migrate": "^5.0",
-        "drupal/better_exposed_filters": "^6.0",
+        "drupal/better_exposed_filters": "^7.0@beta",
         "drupal/block_field": "^1.0@RC",
+        "drupal/cancel_button": "^1.4",
         "drupal/chosen": "^4.0",
+        "drupal/ckeditor_font": "^2.0@beta",
         "drupal/conditional_fields": "^4.0@alpha",
-        "drupal/config_ignore": "^3.2",
+        "drupal/config_ignore": "^3.3",
         "drupal/config_split": "^2.0",
         "drupal/content_access": "^2.0",
         "drupal/core-composer-scaffold": "^10.1",
         "drupal/core-project-message": "^10.1",
         "drupal/core-recommended": "^10.1",
-        "drupal/devel": "^5.1",
+        "drupal/devel": "5.2.1",
         "drupal/domain": "^2.0@beta",
         "drupal/domain_menu_access": "^2.0@alpha",
         "drupal/domain_menus": "^3.6",
         "drupal/entity_clone": "^2.0@beta",
         "drupal/entity_reference_exposed_filters": "^2.0@alpha",
+        "drupal/entity_reference_revisions": "^1.11",
         "drupal/field_group": "^3.4",
+        "drupal/file_resup": "^2.0",
         "drupal/fixed_block_content": "^1.3",
+        "drupal/focal_point": "^2.1",
         "drupal/fontawesome": "^2.26",
         "drupal/fullcalendar_view": "^5.1",
+        "drupal/jquery_ui": "^1.7",
+        "drupal/jquery_ui_datepicker": "^2.1",
+        "drupal/jquery_ui_draggable": "^2.1",
+        "drupal/jquery_ui_slider": "^2.1",
+        "drupal/jquery_ui_touch_punch": "^1.1",
         "drupal/mail_login": "^3.0",
         "drupal/menu_export": "^1.4",
         "drupal/menu_item_role_access": "^2.1",
@@ -63,19 +77,26 @@
         "drupal/migrate_tools": "^6.0",
         "drupal/page_manager": "^4.0@RC",
         "drupal/panels": "^4.7",
-        "drupal/paragraphs": "^1.16",
+        "drupal/paragraphs": "^1.17",
         "drupal/pathauto": "^1.12",
         "drupal/pdf": "^1.2",
         "drupal/phone_number": "^2.0@alpha",
+        "drupal/quicktabs": "^3.0@alpha",
         "drupal/readonly_field_widget": "^1.5",
         "drupal/redirect_after_login": "^3.0",
         "drupal/require_login": "^3.0",
-        "drupal/simplenews": "^4.0@beta",
-        "drupal/twig_tweak": "^3.2",
+        "drupal/simplenews": "^4.0",
+        "drupal/smtp": "^1.2",
+        "drupal/textfield_counter": "^2.3",
+        "drupal/token": "^1.14",
+        "drupal/tracer": "^1.0",
+        "drupal/twig_tweak": "^3.3",
         "drupal/views_infinite_scroll": "^2.0",
         "drupal/webprofiler": "^10.1",
-        "drush/drush": "^12.4",
-        "mozilla/pdf.js": "^4.0"
+        "drush/drush": "12.5.2",
+        "mozilla/pdf.js": "^4.0",
+        "npm-asset/fonticonpicker--fonticonpicker": "^3.1",
+        "oomphinc/composer-installers-extender": "^2.0"
     },
     "conflict": {
         "drupal/drupal": "*"
@@ -89,7 +110,8 @@
             "drupal/core-project-message": true,
             "phpstan/extension-installer": true,
             "dealerdirect/phpcodesniffer-composer-installer": true,
-            "cweagans/composer-patches": true
+            "cweagans/composer-patches": true,
+            "oomphinc/composer-installers-extender": true
         },
         "sort-packages": true
     },
@@ -100,13 +122,24 @@
             }
         },
         "patches": {
+          "drupal/domain": {
+            "Fatal error: Type $value_value must be string DomainAccessCurrentAllFilter.php on line 0": "https://www.drupal.org/files/issues/2024-01-10/Domain-DomainAccessCurrentAllFilter-3413610-2.patch"
+          },
+        "drupal/page_manager": {
+          "Some mandatory parameters are missing (\"machine_name\", \"step\") to generate a URL for route \"entity.page.devel_load\"":  "https://www.drupal.org/files/issues/2024-04-12/3438993-5.patch"
+          }
         },
+        "installer-types": [
+            "npm-asset"
+        ],
         "installer-paths": {
             "web/core": [
                 "type:drupal-core"
             ],
             "web/libraries/{$name}": [
-                "type:drupal-library"
+                "type:drupal-library",
+                "type:npm-asset",
+                "vendor:npm-asset"
             ],
             "web/modules/contrib/{$name}": [
                 "type:drupal-module"
@@ -151,5 +184,14 @@
                 "      composer remove drupal/core-project-message"
             ]
         }
+    },
+    "require-dev": {
+        "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+        "drupal/coder": "^8.3"
+    },
+    "scripts": {
+        "phpcs": "phpcs",
+        "phpcbf": "phpcbf"
     }
+
 }

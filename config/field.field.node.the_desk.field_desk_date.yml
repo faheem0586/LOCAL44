@@ -1,0 +1,21 @@
+uuid: 44c0f1c3-bdcb-4066-8262-95ea8f4e5a51
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_desk_date
+    - node.type.the_desk
+  module:
+    - datetime
+id: node.the_desk.field_desk_date
+field_name: field_desk_date
+entity_type: node
+bundle: the_desk
+label: Date
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

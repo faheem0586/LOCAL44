@@ -31,10 +31,13 @@
   {% if items %}
     {% if menu_level == 0 %}
       <ul class="navbar-nav">
-    {% else %}
+    {% elseif menu_level == 1%}
       <ul class="dropdown-menu">
+    {% elseif menu_level == 2 or menu_level == 3 %}
+      <ul class="submenu dropdown-menu">
     {% endif %}
     {% for item in items %}
+      {% set menu_attributes = menus_attribute(items|keys[loop.index0]) %}
       {%
         set classes = [
           'nav-item',
@@ -42,17 +45,23 @@
           not item.below and menu_level > 0 ? 'dropdown-item',
           item.is_expanded ? 'menu-item--expanded show',
           item.is_collapsed ? 'menu-item--collapsed',
-          item.in_active_trail ? 'menu-item--active-trail'
+          item.in_active_trail ? 'menu-item--active-trail',
+          menu_attributes.item.class ? menu_attributes.item.class
         ]
       %}
       {%
         set link_classes = [
           menu_level == 0 ? 'nav-link',
           menu_level > 0 ? 'dropdown-item',
-          item.below ? 'dropdown-toggle'
+          item.below and menu_level == 0 ? 'dropdown-toggle',
+          item.below and menu_level >= 1 ? 'dropdown'
         ]
       %}
-      <li{{ item.attributes.addClass(classes) }}>
+      {% if menu_level == 0 %}
+          <li{{item.attributes.addClass('nav-item dropdown')}}>
+      {% else %}
+          <li>
+      {% endif %}
         <a
           class="{{ link_classes|join(' ') }}"
           href="{{ item.url }}"

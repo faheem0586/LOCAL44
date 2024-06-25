@@ -14,9 +14,20 @@ local44_user_directory.member_edit:
     _role: 'authenticated'
     _permission: 'access content'
   options:
+    no_cache: TRUE
     parameters:
       member:
         type: member
+
+local44_user_directory.edit_member:
+  path: '/member/edit'
+  defaults:
+    _title: 'Member Edit'
+    _controller: 'Drupal\local44_user_directory\Controller\MemberEditController:editMember'
+  requirements:
+    _role: 'member'
+    _permission: 'access content'
+
 
 local44_user_directory.member_view:
   path: '/member/{member}'
@@ -26,6 +37,7 @@ local44_user_directory.member_view:
   requirements:
     _permission: 'access content'
   options:
+    no_cache: TRUE
     parameters:
       member:
         type: member
@@ -37,4 +49,44 @@ local44_user_directory.local44_api:
     _title: 'Local44 API Configuration'
   requirements:
     _permission: 'administer site configuration'
-  _menu: 'system.admin_config'
+    _menu: 'system.admin_config'
+
+local44_user_directory.member_page:
+  path: '/member'
+  defaults:
+    _controller: '\Drupal\local44_user_directory\Controller\MemberViewController:memberPage'
+    _title: 'My account'
+  requirements:
+    _user_is_logged_in: 'TRUE'
+
+local44_user_directory.current_show_filter:
+  path: '/local44-user-directory/current-show-filter'
+  defaults:
+    _title: 'Current Show Filter'
+    _form: 'Drupal\local44_user_directory\Form\CurrentShowFilter'
+  requirements:
+    _permission: 'access content'
+
+local44_user_directory.future_show_filter:
+  path: '/local44-user-directory/future-show-filter'
+  defaults:
+    _title: 'Future Show Filter'
+    _form: 'Drupal\local44_user_directory\Form\FutureShowFilter'
+  requirements:
+    _permission: 'access content'
+
+local44_user_directory.current_projects_page:
+  path: '/print-page-view'
+  defaults:
+    _controller: '\Drupal\local44_user_directory\Controller\PrintPageController::content'
+    _title: 'Current Shows'
+  requirements:
+    _permission: 'access content'
+
+local44_user_directory.future_projects_page:
+  path: '/future-page-view'
+  defaults:
+    _controller: '\Drupal\local44_user_directory\Controller\FuturePrintController::content'
+    _title: 'Future Shows'
+  requirements:
+    _permission: 'access content'

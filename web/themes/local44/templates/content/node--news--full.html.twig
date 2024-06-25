@@ -1,18 +1,20 @@
 <div class="news-detail-page">
-
+{# {{kint(content)}} #}
   {% if content.field_media_image %}
     {% set media_entity = content.field_media_image.0['#media'] %}
 
     {% set image_url = file_url(media_entity.field_media_image.entity.fileuri) %}
-    <section class="section banner" style="background: url('{{ image_url }}') no-repeat var(--blue-primary)">
+    <section class="section banner {% if hero_image_size == '2' %} medium-img{% elseif hero_image_size == '3' %} small-img {% elseif hero_image_size == '1' %}large-img{% endif %}" style="background-image: url('{{hero_image_url}}');">
     {% else %}
-      <section class="section banner">
+      <section class="section banner {% if hero_image_size == '2' %} medium-img{% elseif hero_image_size == '3' %} small-img {% elseif hero_image_size == '1' %}large-img{% endif %}">
       {% endif %}
       <h1 class="section-heading">
+        <a href="{{landing_page_url}}">
         <svg xmlns="http://www.w3.org/2000/svg" width="87" height="87" viewbox="0 0 87 87" fill="none">
-          <path d="M48.6887 11.8608L48.6863 11.8584L44.9174 8.08949C43.5748 6.74687 41.409 6.75044 40.0866 8.08702L40.084 8.08961L7.08098 41.0757C5.73837 42.4183 5.74194 44.5841 7.07851 45.9064L7.08098 45.9089L40.0841 78.9121C41.4268 80.2547 43.5926 80.2511 44.9149 78.9145L44.9174 78.9121L48.6863 75.1432C50.0392 73.7902 50.0125 71.5793 48.6285 70.252C48.6284 70.2519 48.6283 70.2518 48.6281 70.2516L28.1724 50.7636L26.9927 49.6396H28.6221H77.4138C79.3117 49.6396 80.8364 48.115 80.8364 46.2171V40.7845C80.8364 38.8866 79.3117 37.3619 77.4138 37.3619H28.6221H26.9927L28.1724 36.238L48.6296 16.7485L48.6306 16.7476C50.0288 15.4208 50.0554 13.2133 48.6887 11.8608Z" stroke="#E8AD0B" stroke-width="1.30383"/>
+          <path d="M48.6887 11.8608L48.6863 11.8584L44.9174 8.08949C43.5748 6.74687 41.409 6.75044 40.0866 8.08702L40.084 8.08961L7.08098 41.0757C5.73837 42.4183 5.74194 44.5841 7.07851 45.9064L7.08098 45.9089L40.0841 78.9121C41.4268 80.2547 43.5926 80.2511 44.9149 78.9145L44.9174 78.9121L48.6863 75.1432C50.0392 73.7902 50.0125 71.5793 48.6285 70.252C48.6284 70.2519 48.6283 70.2518 48.6281 70.2516L28.1724 50.7636L26.9927 49.6396H28.6221H77.4138C79.3117 49.6396 80.8364 48.115 80.8364 46.2171V40.7845C80.8364 38.8866 79.3117 37.3619 77.4138 37.3619H28.6221H26.9927L28.1724 36.238L48.6296 16.7485L48.6306 16.7476C50.0288 15.4208 50.0554 13.2133 48.6887 11.8608Z" stroke="#E8AD0B" stroke-width="1.30383"></path>
         </svg>
-        {{ node.bundle }}
+        {{ landing_page_title|t}}
+      </a>
       </h1>
       <div class="info">
         <div class="time-tag">
@@ -24,13 +26,13 @@
         </h2>
         <ul class="social-network">
           <li>
-            <a href="#" class="icon-facebook"></a>
+             <a href="https://facebook.com/sharer/sharer.php?u={{ url('<current>') }}" target="_blank" class="icon-facebook"></a>
           </li>
           <li>
-            <a href="#" class="icon-x"></a>
+             <a href="https://twitter.com/intent/tweet?url={{ url('<current>') }}" target="_blank" class="icon-x"></a>
           </li>
           <li>
-            <a href="#" class="icon-threads"></a>
+            <a href="https://www.threads.net/intent/post?text={{ url('<current>')|render|url_encode }}" target="_blank" class="icon-threads"></a>
           </li>
         </ul>
       </div>
@@ -45,9 +47,24 @@
       <div class="container">
         <div class="container-holder">
           <div class="text">{{ content.body }}</div>
+        {% if content.field_video %}
+            {% set media_entity = content.field_video['#items'].entity %}
+            {% if media_entity %}
+                {% set file_entity = media_entity.field_media_video_file.entity %}
+                {% if file_entity %}
+                    <video controls >
+                        <source src="{{ file_url(file_entity.uri.value) }}" type="{{ file_entity.mimetype }}">
+                        Your browser does not support the video.
+                    </video>
+                {% endif %}
+            {% endif %}
+        {% endif %}
+        <br>
+        <br>
           {% if content.field_pdf_document %}
           <div class="pdf">{{content.field_pdf_document}}</div>
           {% endif %}
+          {% if content.field_tags[0]['#title'] %}
           <div class="tags">
             <div class="tags">
               <h3>{{ content.field_tags['#title'] }}</h3>
@@ -62,6 +79,7 @@
               </ul>
             </div>
           </div>
+          {% endif %}
         </div>
       </div>
     </div>

@@ -15,17 +15,48 @@ definitions:
   user__page:
     menu_name: account
     parent: ''
-    weight: -10
-    enabled: true
+    weight: -48
+    expanded: false
+    enabled: false
   user__logout:
     menu_name: account
     parent: ''
-    weight: 10
+    weight: -49
     expanded: false
     enabled: true
   local44_domain__front_page:
     menu_name: my-main
     parent: ''
-    weight: 0
+    weight: -43
     expanded: false
     enabled: false
+  local44_misc__user_update_profile:
+    enabled: false
+    menu_name: my-quick-links
+    parent: ''
+    expanded: false
+    weight: -50
+  local44_misc__user_work_history:
+    menu_name: my-quick-links
+    parent: ''
+    weight: -49
+    expanded: false
+    enabled: true
+  local44_misc__user_edit_form:
+    enabled: false
+    menu_name: my-main
+    parent: ''
+    expanded: false
+    weight: -49
+  local44_misc__member_view:
+    menu_name: my-main
+    parent: 'menu_link_content:1cc3a91c-eee2-4ff3-b704-d49b25319351'
+    weight: -50
+    expanded: false
+    enabled: true
+  local44_misc__user_work_history_account:
+    menu_name: my-main
+    parent: 'menu_link_content:1cc3a91c-eee2-4ff3-b704-d49b25319351'
+    weight: -48
+    expanded: false
+    enabled: true

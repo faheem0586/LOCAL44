@@ -27,3 +27,5 @@ my_home:
       label: Box 3
     box4:
       label: Box 4  
+    box5:
+      label: Box 5

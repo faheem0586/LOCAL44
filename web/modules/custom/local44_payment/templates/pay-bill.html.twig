@@ -1,6 +1,10 @@
+
+{{ attach_library('local44_payment/vue') }}
+{{ attach_library('local44_payment/axios') }}
+
 <main id="main" style="padding-top:0!important">
  <div class="bill-page">
-  <section class="section banner" style="background: url('../themes/local44/images/bg-bill-banner.jpg') center bottom/cover no-repeat var(--blue-primary)">
+  <section class="section banner {% if hero_size == '2' %}medium-img{% elseif hero_size == '3' %}small-img{% endif %}" style="background: url('../themes/local44/images/bg-bill-banner.jpg') center bottom/cover no-repeat var(--blue-primary)">
    <h1 class="section-heading">
     Pay My Bill
     <svg xmlns="http://www.w3.org/2000/svg" width="88" height="87" viewbox="0 0 88 87" fill="none">
@@ -16,20 +20,30 @@
     <img src="{{ drupal_url(active_theme_path() ~ '/images/img3.png', {absolute: true}) }}" alt=""/>
    </div>
    <div class="container" >
-    <div class="container-holder">
+    <div class="container-holder" id="app">
+
+
+      {% if error %}
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+          <p><b>{{ error.heading }}</b></p>
+          <p>{{ error.message | raw }}</p>
+        </div>
+      {% else %}
+
      <div class="alert alert-warning alert-dismissible fade show" role="alert">
       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" class="bi bi-exclamation-triangle-fill flex-shrink-0 me-2" viewbox="0 0 16 16" role="img" aria-label="Warning:">
        <path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
       </svg>
-      Your standing is currently.
+      Your standing is currently {{ standing }}
       <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
        <span class="icon-cross"></span>
       </button>
      </div>
+
+
      <div class="paid-through">
       <p>
-       You are paid through the
-       <strong>
+       You are paid through the <strong>
         {% set quarter = balance.paid_through_quarter %}
 
         {% if quarter == 1 %}{{quarter}}st
@@ -37,213 +51,837 @@
          {% elseif quarter == 3 %}{{quarter}}rd
          {% else %}{{quarter}}th
         {% endif %}
-
+        </strong>
         Quarter of
         <strong>{{balance.paid_through_year}}.</strong>
        </p>
-      </p>
      </div>
-     <form class="billing-form">
-      <div class="row">
-       <div class="col-md-7">
-        <div class="billing-summary">
-         <h2>Billing Summary</h2>
-         <table class="billing-summary-table">
-          <tbody>
-           <tr>
-            <td>Reinstatement Fees</td>
-            <td class="medium">${{balance.reinstfees_bal}}</td>
-           </tr>
-           <tr>
-            <td>Membership Dues Q4 2022</td>
-            <td class="medium">${{balance.next_dues4_quarters}}</td>
-            {# <td class="medium">$243.00</td> #}
-           </tr>
-           <tr>
-            <td>Membership Dues Q1 2023</td>
-            <td class="medium">${{balance.next_dues1_quarter}}</td>
-            {# <td class="medium">$248.00</td> #}
-           </tr>
-           <tr>
-            <td>Declined Payment Fees</td>
-            <td class="medium">${{balance.reinstfees_bal}}</td>
-            {# <td class="medium">$15.00</td> #}
-           </tr>
-           <tr>
-            <td>Day Fines ({{balance.day_fine_days}}
-             days)</td>
-            <td class="medium">${{balance.day_fine_amount}}</td>
-           </tr>
-           <tr>
-            <td>CREDIT: Deposit Balance</td>
-            <td class="medium">${{balance.deposits_bal}}</td>
-           </tr>
-           <tr>
-            <td>CREDIT: Holding Funds</td>
-            <td class="medium">${{balance.holdingfund_bal}}</td>
-           </tr>
-           <tr>
-            <td>
-             PENDING DUES
-             <div class="radio-holder">
-              <input type="radio" name="billing-summary" id="none"/>
-              <label for="none">None</label>
-             </div>
-            </td>
-            <td class="medium">${{balance.reinstfees_bal}}</td>
-            {# <td class="medium">$0.00</td> #}
-           </tr>
-          </tbody>
-          <tfoot>
-           <tr>
-            <td>
-             <strong>Sub Total</strong>
-            </td>
-            <td>
-             <strong>${{balance.deferral_total}}</strong>
-             {# <strong>$559.25</strong> #}
-            </td>
-           </tr>
-           <tr>
-            <td>Processing Fee</td>
-            <td>Enter payment method to calculate</td>
-           </tr>
-           <tr>
-            <td>
-             <strong>Total Payment</strong>
-            </td>
-            <td>
-             <strong>Enter payment method to calculate</strong>
-            </td>
-           </tr>
-          </tfoot>
-         </table>
-         <div class="text">
-          <p>
-           <strong>Payment Processing:</strong>
-           Total payment
-                                                                        include $1.95 debit card fee or 2.90% for credit
-                                                                        card payments. Payments received after 5:00PM
-                                                                        processed on the next business day.
-          </p>
-         </div>
-        </div>
-       </div>
-       <div class="col-md-5">
-        <div class="form-area">
-         <fieldset>
-          <h3>Payment Card</h3>
-          <div class="row">
-           <div class="col-12">
-            <div class="field">
-             <input type="text" placeholder="Card Number"/>
-             <svg class="credit-card" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none">
-              <path d="M3 10H21M7 15H7.01M11 15H13M3 8C3 7.20435 3.31607 6.44129 3.87868 5.87868C4.44129 5.31607 5.20435 5 6 5H18C18.7956 5 19.5587 5.31607 20.1213 5.87868C20.6839 6.44129 21 7.20435 21 8V16C21 16.7956 20.6839 17.5587 20.1213 18.1213C19.5587 18.6839 18.7956 19 18 19H6C5.20435 19 4.44129 18.6839 3.87868 18.1213C3.31607 17.5587 3 16.7956 3 16V8Z" stroke="#4F4F4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-             </svg>
-             <div class="invalid">
-              Not a valid card number
-             </div>
-            </div>
-           </div>
-          </div>
-          <div class="row justify-content-between">
-           <div class="col-4 col-xl-3">
-            <div class="field">
-             <input type="text" placeholder="MM"/>
-             <div class="invalid">Not a valid MM</div>
-            </div>
-           </div>
-           <div class="col-4 col-xl-3">
-            <div class="field">
-             <input type="text" placeholder="YY"/>
-             <div class="invalid">Not a valid YY</div>
-            </div>
-           </div>
-           <div class="col-4 col-xl-5">
-            <div class="field">
-             <input type="text" placeholder="CVV"/>
-             <div class="invalid">Not a valid CVV</div>
-            </div>
-           </div>
-          </div>
-          <div class="row">
-           <div class="col-12">
-            <div class="field">
-             <input type="text" placeholder="Name on Card"/>
-             <div class="invalid">Not a valid Name</div>
-            </div>
-           </div>
-          </div>
-         </fieldset>
-         <fieldset>
-          <h3>Billing Address</h3>
-          <div class="row">
-           <div class="col-12">
-            <div class="field">
-             <input type="text" placeholder="Address Line 1"/>
-            </div>
-           </div>
-          </div>
-          <div class="row">
-           <div class="col-12">
-            <div class="field">
-             <input type="text" placeholder="Address Line 2"/>
-            </div>
-           </div>
-          </div>
-          <div class="row justify-content-between">
-           <div class="col-5">
-            <div class="field">
-             <input type="text" placeholder="City"/>
-            </div>
-           </div>
-           <div class="col-4">
-            <div class="field">
-             <input type="text" placeholder="State"/>
-            </div>
-           </div>
-           <div class="col-3">
-            <div class="field">
-             <input type="text" placeholder="Zip"/>
-            </div>
-           </div>
-          </div>
-          <div class="row">
-           <div class="col-12">
-            <div class="field">
-             <input type="text" placeholder="Country"/>
-            </div>
-           </div>
-          </div>
-         </fieldset>
-         <fieldset>
-          <h3>Contact Information</h3>
-          <div class="row">
-           <div class="col-12">
-            <div class="field">
-             <input type="email" placeholder="Email"/>
-            </div>
-           </div>
-          </div>
-          <div class="row">
-           <div class="col-12">
-            <div class="field">
-             <input type="tel" placeholder="Phone Number"/>
-            </div>
-           </div>
-          </div>
-         </fieldset>
-         <div class="text-end">
-          <button class="button" type="submit">
-           Submit payment
-          </button>
-         </div>
-        </div>
-       </div>
+
+      {% endif %}
+
+      <div v-show="submittingPayment">
+        <h4>Please wait! We are processing your payment ....</h4>
       </div>
-     </form>
+
+      <div v-show="paymentSuccess" class="alert alert-success">
+        <h4>Payment was successful!</h4>
+        <p>Your dues payment has been received and will be processed shortly.</p>
+        <p>If you have questions about your dues payment, please contact the Business Office or 818-769-2500.</p>
+      </div>
+
+      <div v-show="error.payment.happen" class="alert alert-danger">
+        <h6>${ error.payment.message }$</h6>
+        <div v-if="error.payment.errors">
+          <b>Please correct the following errors and try again</b>
+          <ul>
+            <li v-for="e in error.payment.errors">${ e[0] }$</li>
+            <li v-for="e in error.payment.authorize_net_errors">${ e.errorText }$</li>
+          </ul>
+        </div>
+      </div>
+
+
+      {% if show_payment_form == true %}
+
+        <form class="billing-form" id="app2">
+
+          <input type="hidden" name="payout_description" v-model="payoutDescription" id="payout_description" value="" />
+          <input type="hidden" name="description" id="description" v-model="description" />
+          <input type="hidden" name="union_card_num" value="{{ union_number }}" />
+          <input type="hidden" name="sub_total" v-model="subTotal" />
+          <input type="hidden" name="pay_total_amount" v-model="payTotalAmount" />
+          <input type="hidden" name="processing_fee" v-model="processingFee" />
+          <input type="hidden" name="batch_cutoff_time" v-model="batchCutoffTime" />
+          <input type="hidden" name="card_scheme" v-model="card.scheme" />
+          <input type="hidden" name="card_brand" v-model="card.brand" />
+          <input type="hidden" name="card_type" v-model="card.type" />
+          <input type="hidden" name="memberid" value="{{ member_id }}">
+          <input type="hidden" name="deferral_total" value="{{ balance.deferral_total }}"/>
+          <input type="hidden" name="deferral_pay_amount" v-model="deferralPayAmount" />
+
+          <div class="row" v-show="!hideForm">
+           <div class="col-md-7">
+            <div class="billing-summary"  >
+             <h2>Billing Summary</h2>
+             <table class="billing-summary-table">
+              <tbody>
+              {% if balance.initfees_bal != 0 %}
+                <tr>
+                  <td>Initiation Fees</td>
+                  <td class="medium">${{balance.initfees_bal}}</td>
+                </tr>
+              {% endif %}
+              {% if balance.reinstfees_bal != 0 %}
+               <tr>
+                <td>Reinstatement Fees</td>
+                <td class="medium">${{balance.reinstfees_bal}}</td>
+               </tr>
+              {% endif %}
+              {% if balance.prior_quarter_dues_amount != 0 %}
+                {%
+                  set priorQuarterdDuesLabel = (balance.prior_quarter_dues_description != "") ? balance.prior_quarter_dues_description : "Prior Quarter Dues"
+                %}
+                <tr>
+                  <td>{{ priorQuarterdDuesLabel }}</td>
+                  <td class="medium">${{balance.prior_quarter_dues_amount}}</td>
+                </tr>
+              {% endif %}
+              {% if balance.current_quarter_dues_amount != 0 %}
+                {%
+                  set currentQuarterdDuesLabel = (balance.current_quarter_dues_description != "") ? balance.current_quarter_dues_description : "Current Quarter Dues"
+                %}
+                <tr>
+                  <td>{{ currentQuarterdDuesLabel }}</td>
+                  <td class="medium">${{balance.current_quarter_dues_amount}}</td>
+                </tr>
+              {% endif %}
+              {% if balance.nsf_bal != 0 %}
+                <tr>
+                  <td>Declined Payment Fees</td>
+                  <td class="medium">${{balance.nsf_bal}}</td>
+                </tr>
+              {% endif %}
+              {% if balance.day_fine_days != 0 %}
+                <tr>
+                  <td>Day Fines {{ balance.day_fine_days }} days</td>
+                  <td class="medium">${{balance.day_fine_amount}}</td>
+                </tr>
+              {% endif %}
+              {% if balance.ViolationFine_Bal != 0 %}
+                <tr>
+                  <td>Violation Fine</td>
+                  <td class="medium">${{balance.ViolationFine_Bal}}</td>
+                </tr>
+              {% endif %}
+              {% if balance.deposits_bal != 0 %}
+                <tr>
+                  <td>CREDIT : Deposit Balance</td>
+                  <td class="medium">${{balance.deposits_bal}}</td>
+                </tr>
+              {% endif %}
+              {% if balance.holdingfund_bal != 0 %}
+                <tr>
+                  <td>CREDIT : Holding Funds</td>
+                  <td class="medium">${{balance.holdingfund_bal}}</td>
+                </tr>
+              {% endif %}
+              {% if deferral_min_payable_amount > 0 %}
+                <tr>
+                  <td>Minimum Deferral Pay Amount</td>
+                  <td class="medium">${{deferral_min_payable_amount}}</td>
+                </tr>
+              {% endif %}
+
+              <tr>
+                <td>
+                  PENDING DUES
+                  {% if next_dues_1 != 0 %}
+                  <div class="radio-holder">
+                    <input type="radio" name="optionalAmount" v-model.number="optionalAmount"
+                           :disabled="isDefferedApplicable && (this.deferralOptin == '1' || isDeferralAccepted)"
+                            value="{{ next_dues_1 }}"
+                           @click="payoutDescription = '{{ balance.optional_payment_description1 }}'; payQuarter=nextQuarter1;"
+                           id="pay_quater_1_dues"/>
+                    <label for="pay_quater_1_dues">{{ next_dues_1 }} - {{ balance.optional_payment_description1 }}  <span v-html="deferredLabel"></span></label>
+                  </div>
+                  {% endif %}
+                  {% if next_dues_2 != 0 %}
+                    <div class="radio-holder">
+                      <input type="radio" name="optionalAmount" v-model.number="optionalAmount"
+                             :disabled="isDefferedApplicable && (this.deferralOptin == '1' || isDeferralAccepted)"
+                              value="{{ next_dues_2 }}"
+                             @click="payoutDescription = '{{ balance.optional_payment_description2 }}'; payQuarter=nextQuarter1+1;"
+                             id="pay_quater_2_dues"/>
+                      <label for="pay_quater_2_dues">{{ next_dues_2 }} - {{ balance.optional_payment_description2 }}  <span v-html="deferredLabel"></span></label>
+                    </div>
+                  {% endif %}
+                  {% if next_dues_3 != 0 %}
+                    <div class="radio-holder">
+                      <input type="radio" name="optionalAmount" v-model.number="optionalAmount"
+                             :disabled="isDefferedApplicable && (this.deferralOptin == '1' || isDeferralAccepted)"
+                             value="{{ next_dues_3 }}"
+                             @click="payoutDescription = '{{ balance.optional_payment_description3 }}'; payQuarter=nextQuarter1+2;"
+                             id="pay_quater_3_dues"/>
+                      <label for="pay_quater_3_dues">{{ next_dues_3 }} - {{ balance.optional_payment_description3 }}  <span v-html="deferredLabel"></span></label>
+                    </div>
+                  {% endif %}
+                  {% if next_dues_4 != 0 %}
+                    <div class="radio-holder">
+                      <input type="radio" name="optionalAmount" v-model.number="optionalAmount"
+                             :disabled="isDefferedApplicable && (this.deferralOptin == '1' || isDeferralAccepted)"
+                             value="{{ next_dues_4 }}"
+                             @click="payoutDescription = '{{ balance.optional_payment_description4 }}'; payQuarter=nextQuarter1+3;"
+                             id="pay_quater_4_dues"/>
+                      <label for="pay_quater_4_dues">{{ next_dues_4 }} - {{ balance.optional_payment_description4 }}  <span v-html="deferredLabel"></span></label>
+                    </div>
+                  {% endif %}
+                  <div class="radio-holder">
+                    <input type="radio" name="optionalAmount" v-model.number="optionalAmount" checked
+                           value="0"
+                           @click="payoutDescription='Pay Current Dues'; payQuarter=currentQuarter;"
+                           id="pay_quater_minimum_dues"/>
+                    <label for="pay_quater_minimum_dues"><b>None</b></label>
+                  </div>
+                </td>
+                <td class="medium">$${ optionalAmountValue }$</td>
+              </tr>
+              </tbody>
+              <tfoot>
+               <tr>
+                <td>
+                 <strong>Sub Total</strong>
+                </td>
+                <td>
+                 <strong>$${ subTotalValue }$</strong>
+                </td>
+               </tr>
+               <tr>
+                <td>Processing Fee</td>
+                <td v-html="processingFeeLabel"></td>
+               </tr>
+               <tr>
+                <td>
+                 <strong>Total Payment</strong>
+                </td>
+                <td>
+                 <strong><span id="total_due_today" v-html="payTotalAmountValue"></span></strong>
+                </td>
+               </tr>
+              </tfoot>
+             </table>
+             <div class="text">
+               <div class="feeNotice" v-html="paymentDisclosure"></div>
+             </div>
+            </div>
+           </div>
+           <div class="col-md-5">
+            <div class="form-area">
+             <fieldset>
+              <h3>Payment Card</h3>
+              <div class="row">
+               <div class="col-12">
+                <div class="field">
+                  <div class="input-group">
+                   <input type="text" name="card_number" v-model="card.number" id="card_number" placeholder="Card Number"
+                          @input="dirty.card.number = true"
+                          :disabled="subTotal <= 0" required  aria-describedby="basic-addon2">
+                    <div class="input-group-append">
+                      <span class="input-group-text h-100" id="basic-addon2"><i :class="card.icon_class" aria-hidden="true"></i></span>
+                    </div>
+                  </div>
+                 <div class="invalid" id="invalid-card" v-show="!validCardNumber">
+                  Not a valid card number
+                 </div>
+                </div>
+               </div>
+              </div>
+              <div class="row justify-content-between">
+               <div class="col-4 col-xl-3">
+                <div class="field">
+                 <input type="text" name="card_month" id="card_month" v-model="card.month" placeholder="MM"
+                        @input="dirty.card.month = true"
+                        :disabled="subTotal <= 0" required maxlength="2"/>
+                 <div class="invalid" id="invalid-month" v-show="!validCardMonth">Not a valid MM</div>
+                </div>
+               </div>
+               <div class="col-4 col-xl-3">
+                <div class="field">
+                 <input type="text" name="card_year" id="card_year" v-model="card.year" placeholder="YYYY"
+                        @input="dirty.card.year = true"
+                        @blur="formatYear" :disabled="subTotal <= 0" required maxlength="4"/>
+                 <div class="invalid" id="invalid-year" v-show="!validCardYear">Not a valid YY</div>
+                </div>
+               </div>
+               <div class="col-4 col-xl-5">
+                <div class="field">
+                 <input type="text" name="card_cvv" v-model="card.cvv" size="3" placeholder="CVV"
+                        @input="dirty.card.cvv = true"
+                        :disabled="subTotal <= 0" required maxlength="4"/>
+                 <div class="invalid" id="invalid-cvv" v-show="!validCardCvv">Not a valid CVV</div>
+                </div>
+               </div>
+              </div>
+              <div class="row">
+               <div class="col-12">
+                <div class="field">
+                 <input type="text" name="name" v-model="card.name_on_card" placeholder="Name on Card"
+                        @input="dirty.card.name_on_card = true"
+                        :disabled="subTotal <= 0" required />
+                 <div class="invalid" v-show="!validCardName">Not a valid Name</div>
+                </div>
+               </div>
+              </div>
+             </fieldset>
+             <fieldset>
+              <h3>Billing Address</h3>
+              <div class="row">
+               <div class="col-12">
+                <div class="field">
+                 <input type="text" name="billaddress" placeholder="Address Line 1" v-model="billing_address.address_line1"
+                        @input="dirty.billing_address.address_line1 = true"
+                        :disabled="subTotal <= 0" />
+                  <div class="invalid"  v-show="!validBillingAddressLine1">Not a valid billing address</div>
+                </div>
+               </div>
+              </div>
+              <div class="row">
+               <div class="col-12">
+                <div class="field">
+                 <input type="text" name="billaddress2" placeholder="Address Line 2 (optional)"
+                        @input="dirty.billing_address.address_line2 = true"
+                        v-model="billing_address.address_line2" :disabled="subTotal <= 0" />
+                  <div class="invalid"  v-show="!validBillingAddressLine2">Not a valid billing address</div>
+                </div>
+               </div>
+              </div>
+              <div class="row justify-content-between">
+               <div class="col-5">
+                <div class="field">
+                 <input type="text" name="city" v-model="billing_address.city"
+                        @input="dirty.billing_address.city = true"
+                        placeholder="City" :disabled="subTotal <= 0" required />
+                  <div class="invalid"  v-show="!validBillingCity">Not a valid billing city</div>
+                </div>
+               </div>
+               <div class="col-4">
+                <div class="field">
+                 <input type="text" name="state" v-model="billing_address.state"
+                        @input="dirty.billing_address.state = true"
+                        placeholder="State" :disabled="subTotal <= 0" />
+                  <div class="invalid"  v-show="!validBillingState">Not a valid billing state</div>
+                </div>
+               </div>
+               <div class="col-3">
+                <div class="field">
+                 <input type="text" type="text" name="zip" v-model="billing_address.zip"
+                        @input="dirty.billing_address.zip = true"
+                        placeholder="Zip"
+                        :disabled="subTotal <= 0" required/>
+                  <div class="invalid"  v-show="!validBillingZip">Not a valid zip code</div>
+                </div>
+               </div>
+              </div>
+              <div class="row">
+               <div class="col-12">
+                <div class="field">
+{#                 <input type="text" name="country" id="country" v-model="billing_address.country"#}
+{#                        @input="dirty.billing_address.country = true"#}
+{#                        :disabled="subTotal <= 0" required/>#}
+                  <select name="country" id="country" v-model="billing_address.country"
+                          @input="dirty.billing_address.country = true"
+                          :disabled="subTotal <= 0" required>
+                    {% for value,name in countries %}
+                      <option value="{{ value }}">{{ name }}</option>
+                    {% endfor %}
+                  </select>
+                  <div class="invalid"  v-show="!validBillingCountry">Not a valid billing country</div>
+                </div>
+               </div>
+              </div>
+             </fieldset>
+             <fieldset>
+              <h3>Contact Information</h3>
+              <div class="row">
+               <div class="col-12">
+                <div class="field">
+                 <input  type="email" name="email" v-model="billing_address.email"
+                         @input="dirty.billing_address.email = true"
+                         placeholder="Email" :disabled="subTotal <= 0" required />
+                  <div class="invalid"  v-show="!validBillingEmail">Not a valid email</div>
+                </div>
+               </div>
+              </div>
+              <div class="row">
+               <div class="col-12">
+                <div class="field">
+                 <input type="tel" name="phone" v-model="billing_address.phone"
+                        @input="dirty.billing_address.phone = true"
+                        placeholder="Phone Number (optional)" :disabled="subTotal <= 0" />
+                  <div class="invalid"  v-show="!validBillingPhone">Not a valid phone number</div>
+                </div>
+               </div>
+              </div>
+             </fieldset>
+             <div class="text-end">
+              <button class="button btn" name="submit" type="submit" value="Submit Payment"
+                      :disabled="!canSubmitPayment" @click.prevent="submitPayment">
+               Submit payment
+              </button>
+             </div>
+            </div>
+           </div>
+          </div>
+         </form>
+
+      {% endif %}
     </div>
    </div>
   </div>
  </div>
 </main>
+
+
+<script>
+
+
+  var app = Vue.createApp({
+    delimiters: ["${", "}$"],
+    data() {
+      return {
+        testMode: false,
+        userId : {{ user_id }},
+        miscDues: {{ misc_dues }},
+        currentQuarterDues: {{ balance.prior_quarter_dues_amount }},
+        currentDues: {{ balance.prior_quarter_dues_amount }},
+        description : '{{ description }}',
+        unionCardNumber: {{ union_number }},
+        payoutDescription: 'Pay Current Dues',
+        prepaidBalance: {{ prepaid_balance }},
+        initialTotal : {{ sub_total + deferral_min_payable_amount }},
+        subTotal: {{ sub_total + deferral_min_payable_amount }},
+        optionalAmount: 0.00,
+        processingFeeValue: 0,
+        processingFeeType: '',
+        processingFee: 0,
+        payTotalAmount: 0,
+        batchCutoffTime: '',
+        paymentProcessors: {{ payment_processors|json_encode|raw }},
+        paymentDisclosure: '{{ payment_disclosure | raw }}',
+        deferralOptin: 0,
+        currentPendingQuarter : {{ pending_quarter }},
+        deferredAmount : 0,
+        canOfferDeferral : false,
+        isDeferralAccepted : false, //todo ,
+        isDirectlyEligible : false,
+        card: {
+          number: '',
+          month: '',
+          year: '',
+          cvv: '',
+          name_on_card: '',
+          identified: false,
+          icon_class: 'fa fa-credit-card fa-lg',
+          scheme: '',
+          type: '',
+          brand: '',
+          bank_name: '',
+          country: ''
+        },
+        billing_address: {
+          email: '',
+          phone: '',
+          country: 'US',
+          address_line1: '',
+          address_line2: '',
+          city: '',
+          zip: '',
+          state: ''
+        },
+        deferralMakePayment : true,
+        deferredBalance : {{ balance.deferral_balance * 1 }},
+        deferralTotal : {{ balance.deferral_total }},
+        deferralPayAmount: {{ deferral_min_payable_amount }},
+        initialDeferralMinPayableAmount : {{ deferral_min_payable_amount }},
+        deferralMaxPayableAmount : {{ balance.deferral_balance * 1 }},
+        currentQuarter : {{ current_quarter }},
+        payQuarter : 1,
+        dirty: {
+          card : {
+            number : false,
+            month: false,
+            year: false,
+            cvv: false,
+            name_on_card : false
+          },
+          billing_address: {
+            email: false,
+            phone: false,
+            country: false,
+            address_line1: false,
+            address_line2: false,
+            city: false,
+            zip: false,
+            state: false
+          },
+        },
+        hideForm : false,
+        submittingPayment : false,
+        paymentSuccess : false,
+        error : {
+          payment : {
+            happen: false,
+            message : '',
+            errors : [],
+            authorize_net_errors : [],
+          }
+        }
+      }
+    },
+    computed: {
+      totalDueToday() {
+        return this.subTotal + this.processingFee;
+      },
+      subTotalValue() {
+        var subTotal = (this.subTotal >= 0) ? this.subTotal.toFixed(2) : (this.subTotal * -1).toFixed(2) + " CREDIT";
+        return subTotal;
+      },
+      currentDuesValue() {
+        return parseFloat(this.currentDues).toFixed(2);
+      },
+      optionalAmountValue() {
+        return parseFloat(this.optionalAmount).toFixed(2);
+      },
+      payTotalAmountValue() {
+        return (this.payTotalAmount > 0) ? '<b>$' + parseFloat(this.payTotalAmount).toFixed(2) + "</b>" : "<small>Enter payment method to calculate</small>";
+      },
+      processingFeeLabel() {
+        return (this.processingFee == 0) ? "<small>Enter payment method to calculate</small>" : '$' + parseFloat(this.processingFee).toFixed(2);
+      },
+      validateBillingAddress() {
+        if (this.billing_address.country == 'US') {
+          return (this.billing_address.email.length > 2 && this.billing_address.country.length > 2 && this.billing_address.address_line1.length > 0 && this.billing_address.city.length > 2 && this.billing_address.zip.length > 2 && this.billing_address.state.length > 2);
+        } else {
+          return (this.billing_address.email.length > 2 && this.billing_address.country.length > 2 && this.billing_address.city.length > 2 && this.billing_address.zip.length > 2);
+        }
+      },
+      validateCardDetails() {
+        return (this.card.identified && this.card.name_on_card.length >= 1 && this.card.month >= 1 && this.card.month <= 12 && this.card.year > 2022 && this.card.cvv.length >= 3 && this.card.cvv.length <= 4)
+        //return (this.card.identified)
+      },
+      validCardNumber() {
+        if(!this.dirty.card.number) return true;
+        return this.card.number.length >= 8 && this.card.number.length <=19;
+      },
+      validCardMonth() {
+        if(!this.dirty.card.month) return true;
+        return this.card.month >= 1 && this.card.month <= 12;
+      },
+      validCardYear() {
+        if(!this.dirty.card.year) return true;
+        return this.card.year > 2023;
+      },
+      validCardCvv() {
+        if(!this.dirty.card.cvv) return true;
+        return this.card.cvv >= 1 && this.card.cvv.length <= 4;
+      },
+      validCardName() {
+        if(!this.dirty.card.name_on_card) return true;
+        return this.card.name_on_card.length >= 3;
+      },
+      validBillingAddressLine1() {
+        if(!this.dirty.billing_address.address_line1) return true;
+        return this.billing_address.address_line1.length >= 3;
+      },
+      validBillingAddressLine2() {
+        return true;
+      },
+      validBillingCity() {
+        if(!this.dirty.billing_address.city) return true;
+        return this.billing_address.city.length >= 3;
+      },
+      validBillingState() {
+        if(!this.dirty.billing_address.state) return true;
+        return this.billing_address.state.length >= 3;
+      },
+      validBillingZip() {
+        if(!this.dirty.billing_address.zip) return true;
+        return this.billing_address.zip.length >= 3;
+      },
+      validBillingCountry() {
+        if(!this.dirty.billing_address.country) return true;
+        return this.billing_address.country.length >= 3;
+      },
+      validBillingEmail() {
+        if(!this.dirty.billing_address.email) return true;
+        return /^[^@]+@\w+(\.\w+)+\w$/.test(this.billing_address.email);
+        return this.billing_address.email.length >= 3;
+      },
+      validBillingPhone() {
+        if(!this.dirty.billing_address.phone) return true;
+        return this.billing_address.phone.length >= 3;
+      },
+      canSubmitPayment() {
+        return (this.subTotal > 0 && this.processingFee > 0 && this.validateCardDetails && this.validateBillingAddress && this.validateDeferralAmount);
+      },
+      isDeferralOptin() {
+        return this.deferralOptin == '1';
+      },
+      isDefferedApplicable() {
+        //2024 started, deferring no more applicable
+        return false;
+      },
+      canEnrollDeferralWithoutPayment() {
+        return (this.subTotal <=0 && this.deferralOptin == '1');
+      },
+      deferredLabel() {
+        //2024 year started, nothing deferred
+        return '';
+        //2023 deferral logic
+        if(this.isDeferralAccepted == '1') return ' - <b>deferred</b>';
+        if(!this.isDirectlyEligible && this.canOfferDeferral && this.deferralOptin == 1) return ' - <b style="color:yellow">deferred after payment</b>';
+        if(this.canOfferDeferral) return ' - <b>deferrable</b>';
+        return '';
+      },
+      currentDeferralAmountLabel() {
+        if(this.isDeferralAccepted == '1' || this.deferralOptin == 1) return " - $"+parseFloat(this.currentQuarterDues).toFixed(2);
+      },
+      pendingDuesWarning() {
+        return (this.deferralOptin == 1 && !this.isDirectlyEligible);
+      },
+      validateDeferralAmount() {
+        return (this.deferralPayAmount >= this.deferralMinPayableAmount && this.deferralPayAmount <= this.deferralMaxPayableAmount);
+      },
+      deferralMinPayableAmount() {
+        var currDuesMinDeferralPayment =  (this.deferredBalance > 0) ? (1/4) * this.deferredBalance * this.payQuarter : 0;
+        return (currDuesMinDeferralPayment <= this.deferredBalance) ? currDuesMinDeferralPayment : this.deferredBalance;
+        //Old buggy logic. Keep for now
+        var currDuesMinDeferralPayment = (this.deferredBalance > 0) ? (1/4) * this.deferredBalance : 0;
+        return (this.deferredBalance > 0)  ? ((1/4) * this.optionalAmount) +  currDuesMinDeferralPayment : currDuesMinDeferralPayment ;
+      },
+      nextQuarter1() {
+        return (this.currentQuarter >= 4) ? 1 : this.currentQuarter + 1;
+      }
+
+    },
+    methods: {
+      calculateProcessingFee() {
+        if (this.card.type == 'debit') {
+          this.processingFeeValue = parseFloat(this.paymentProcessors.debit.fee_factor).toFixed(2) * 1;
+          this.processingFeeType = this.paymentProcessors.debit.fee_method;
+          this.batchCutoffTime = this.paymentProcessors.debit.batch_cutoff_time;
+        } else if (this.card.type == 'credit') {
+          this.processingFeeValue = parseFloat(this.paymentProcessors.credit.fee_factor).toFixed(2) * 1;
+          this.processingFeeType = this.paymentProcessors.credit.fee_method;
+          this.batchCutoffTime = this.paymentProcessors.credit.batch_cutoff_time;
+        } else {
+          this.processingFeeValue = 0;
+          this.processingFeeType = '';
+          this.batchCutoffTime = '';
+          return 0;
+        }
+        if (this.processingFeeType == 'Percentage') {
+          //return parseFloat(((this.subTotal)/100 * this.processingFeeValue)).toFixed(2);
+          return parseFloat((((this.subTotal) / (1 - (this.processingFeeValue / 100))) - this.subTotal));
+        } else if (this.processingFeeType == 'Value') {
+          return parseFloat(this.processingFeeValue).toFixed(2) * 1;
+        } else return 0;
+
+      },
+      clearCardIdentifiers() {
+        this.card.identified = false;
+        this.card.icon_class = 'fa fa-credit-card fa-lg';
+        this.card.scheme = '';
+        this.card.type = '';
+        this.card.brand = '';
+        this.card.bank_name = '';
+        this.card.country = '';
+      },
+      setCardIdentitiers(card) {
+        var type = (this.testMode) ? 'debit' : card.type;
+        this.card.identified = true;
+        this.card.scheme = card.scheme;
+        this.card.type = type;
+        this.card.brand = card.brand;
+        this.card.bank_name = card.bank.name;
+        this.card.country = card.country.name;
+      },
+      setCardIinIdentitiers(card) {
+        this.card.identified = true;
+        this.card.scheme = card.scheme.name;
+        this.card.type = card.account.funding;
+        this.card.brand = card.product.name;
+        this.card.bank_name = card.issuer.name;
+        this.card.country = card.account.country.code;
+      },
+      setCardIdentitiersNeutrino(card) {
+        this.card.identified = true;
+        this.card.scheme = card.card_brand.toLowerCase();
+        this.card.type = card.card_type.toLowerCase();
+        this.card.brand = card.card_brand;
+        this.card.bank_name = card.issuer;
+        this.card.country = card.country;
+      },
+      formatYear()
+      {
+        if(this.card.year.length <= 2) {
+          this.card.year = parseInt("20"+this.card.year)
+        }
+      },
+      payToEnrollAlert()
+      {
+        this.payToEnrolAlertModal.show();
+        //this.showPayToEnrollAlertBox = true;
+        //jQuery('#payToEnrollAlertBox').modal('show');
+      },
+      closePayToEnrollAlert : function()
+      {
+        this.payToEnrolAlertModal.hide();
+        //this.showPayToEnrollAlertBox = false;
+        // console.log("closing mdoel");
+        // alert('closing');
+        j//Query('#payToEnrollAlertBox').modal('hide');
+      },
+      validateCard() {
+        var valid = true;
+
+        jQuery("#error-message").html("").hide();
+
+        if (this.card.number == "") valid = false;
+        if (this.card.month == "") valid = false;
+        if (this.card.year == "") valid = false;
+
+        if (valid == false) {
+          jQuery("#error-message").html("All Fields are required").show();
+        }
+        fillPayDescription();
+        return valid;
+      },
+      paymentError(message, errorBag)
+      {
+        this.error.payment.happen = true;
+        this.error.payment.message = message;
+        this.error.payment.errors = errorBag;
+      },
+      paymentErrorAuthorizeNet(message, errorBag)
+      {
+        this.error.payment.happen = true;
+        this.error.payment.message = message;
+        this.error.payment.authorize_net_errors = errorBag;
+      },
+      submitPayment()
+      {
+        this.hideForm = true;
+        this.submittingPayment = true;
+        this.error.payment.happen = false;
+        let formData = {
+          card_number : this.card.number,
+          card_month : this.card.month,
+          card_year : this.card.year,
+          card_cvv : this.card.cvv,
+          name : this.card.name_on_card,
+          billing_address : this.billing_address.address_line1+', '+this.billing_address.address_line2,
+          city : this.billing_address.city,
+          state : this.billing_address.state,
+          zip : this.billing_address.zip,
+          country : this.billing_address.country,
+          email : this.billing_address.email,
+          phone : this.billing_address.phone,
+          pay_total_amount : this.payTotalAmount,
+          sub_total : this.subTotal,
+          payout_description : this.payoutDescription,
+          description : this.description,
+          processing_fee : this.processingFee,
+          batch_cutoff_time : this.batchCutoffTime,
+          card_scheme : this.card.scheme,
+          card_type : this.card.type,
+          card_brand : this.card.brand,
+          union_card_num : this.unionCardNumber,
+          deferral_optin : this.deferralOptin,
+          deferral_total : this.deferralTotal,
+          deferral_pay_amount : this.deferralPayAmount,
+        }
+        console.log("Submitting data : ");
+        console.log(formData);
+        var url = '{{ api_url }}/members/'+this.userId+'/payment';
+        axios.post(url,formData)
+        .then(function (response) {
+          this.submittingPayment = false;
+          this.paymentSuccess = true;
+            console.log(response)
+        }.bind(this))
+        .catch(function(error) {
+          this.submittingPayment = false;
+          this.hideForm = false;
+          if(error.response.status == 422) {
+            this.error.payment.errors = error.response.data.data;
+            this.paymentError("We were unable to process your payment",error.response.data.data)
+          }else if(error.response.status == 423) {
+            console.log("Error 423",error);
+            this.error.payment.message = error.response.data.message;
+            this.paymentErrorAuthorizeNet("We were unable to process your payment",error.response.data.data)
+          }
+          else {
+            this.paymentError("We were unable to process your payment",[])
+          }
+        }.bind(this));
+      }
+    },
+    watch: {
+      'card.number'(value, oldValue) {
+        // if (oldValue.length < 8 && value.length >= 8) {
+        if (value.length >= 8) {
+          var iin = value.substring(0, 8);
+          //var url = 'https://<?php echo $hostname; ?>/component/com_paydues/card_number,' + iin + '/task,getCardInfoNutrino/';
+          var url = '/local44-payment/card_info/'+iin;
+          axios.get(url)
+            .then(function(response) {
+              //console.log(response.data);
+              this.setCardIdentitiersNeutrino(response.data);
+
+            }.bind(this))
+            .catch(function(error) {
+              this.clearCardIdentifiers();
+            }.bind(this))
+            .finally(function() {
+              // always executed
+            });
+        } else if (oldValue.length >= 8 && value.length < 8) {
+          this.clearCardIdentifiers();
+          //console.log(this.card);
+        }
+
+      },
+      'card.scheme'(value, oldValue) {
+        if (value == 'visa') this.card.icon_class = 'fa fa-cc-visa fa-lg';
+        else if (value == 'mastercard') this.card.icon_class = 'fa fa-cc-mastercard fa-lg';
+        else if (value == 'amex' || value == 'acme') this.card.icon_class = 'fa fa-cc-amex fa-lg';
+        else if (value == 'discover') this.card.icon_class = 'fab fa-cc-discover';
+        else this.card.icon_class = 'fa fa-credit-card fa-lg';
+      },
+      'card.type'(value, oldValue) {
+        this.processingFee = parseFloat(this.calculateProcessingFee()).toFixed(2) * 1;
+      },
+      optionalAmount(value, oldValue) {
+        this.subTotal = parseFloat(this.initialTotal) * 1 + parseFloat(value);
+        /**
+        var deferralPayAmount = isNaN(this.deferralPayAmount) ? 0 : parseFloat(this.deferralPayAmount);
+        var subTotal = parseFloat(this.miscDues) + parseFloat(this.currentDues) + parseFloat(value)
+          + deferralPayAmount  - parseFloat(this.prepaidBalance);
+
+        this.subTotal = parseFloat(subTotal).toFixed(2) * 1;
+         **/
+      },
+      subTotal(value, oldValue) {
+        this.processingFee = parseFloat(this.calculateProcessingFee()).toFixed(2) * 1;
+        if (this.processingFee <= 0) this.payTotalAmount = 0;
+        else this.payTotalAmount = (parseFloat(value) + parseFloat(this.processingFee)).toFixed(2) * 1;
+      },
+      processingFee(value, oldValue) {
+        if (value <= 0) this.payTotalAmount = 0;
+        else this.payTotalAmount = (parseFloat(this.subTotal) + parseFloat(value)).toFixed(2) * 1;
+      },
+      deferralOptin(value) {
+        if(value == '1') {
+          this.optionalAmount = this.currentDues = 0;
+          this.deferredAmount = parseFloat(this.currentDues) + parseFloat(this.optionalAmount);
+          var subTotal = parseFloat(this.miscDues) + parseFloat(this.currentDues) + parseFloat(this.optionalAmount)  - parseFloat(this.prepaidBalance);
+          this.subTotal = subTotal - parseFloat(this.deferredAmount);
+        } else {
+          this.currentDues = parseFloat(this.currentQuarterDues);
+          this.deferredAmount =  parseFloat(this.optionalAmount);
+          var subTotal = parseFloat(this.miscDues) + parseFloat(this.currentDues) + parseFloat(this.optionalAmount)  - parseFloat(this.prepaidBalance);
+          this.subTotal = subTotal + parseFloat(this.deferredAmount);
+        }
+      },
+      deferralMakePayment(enabled) {
+        if(!enabled) this.deferralPayAmount = 0;
+      },
+      deferralPayAmount(value, oldValue) {
+        var deferralPayAmount = isNaN(value) ? 0 : parseFloat(value);
+        var subTotal = parseFloat(this.miscDues) + parseFloat(this.currentDues) + parseFloat(this.optionalAmount)
+          + deferralPayAmount  - parseFloat(this.prepaidBalance);
+        this.subTotal = parseFloat(subTotal).toFixed(2) * 1;
+      }
+    },
+  }).mount('#app');
+</script>

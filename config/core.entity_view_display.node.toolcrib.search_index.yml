@@ -1,0 +1,55 @@
+uuid: de6b0abf-946e-475d-b2df-28258231c3bf
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.search_index
+    - field.field.node.toolcrib.body
+    - field.field.node.toolcrib.field_ad_description
+    - field.field.node.toolcrib.field_category
+    - field.field.node.toolcrib.field_category_list
+    - field.field.node.toolcrib.field_city
+    - field.field.node.toolcrib.field_domain_access
+    - field.field.node.toolcrib.field_domain_all_affiliates
+    - field.field.node.toolcrib.field_domain_source
+    - field.field.node.toolcrib.field_email
+    - field.field.node.toolcrib.field_name
+    - field.field.node.toolcrib.field_phone_number
+    - field.field.node.toolcrib.field_price
+    - field.field.node.toolcrib.field_upload
+    - field.field.node.toolcrib.field_zip_code
+    - node.type.toolcrib
+  module:
+    - user
+id: node.toolcrib.search_index
+targetEntityType: node
+bundle: toolcrib
+mode: search_index
+content:
+  field_category:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  body: true
+  field_ad_description: true
+  field_category_list: true
+  field_city: true
+  field_domain_access: true
+  field_domain_all_affiliates: true
+  field_domain_source: true
+  field_email: true
+  field_name: true
+  field_phone_number: true
+  field_price: true
+  field_upload: true
+  field_zip_code: true

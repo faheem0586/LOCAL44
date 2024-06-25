@@ -1,0 +1,11 @@
+uuid: f9bfb957-c7ce-42bf-95f9-bfe65b20375b
+langcode: en
+status: true
+dependencies:
+  module:
+    - user
+id: user.privacy_settings
+label: 'Privacy Settings'
+description: ''
+targetEntityType: user
+cache: true

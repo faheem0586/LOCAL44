@@ -1,0 +1,15 @@
+uuid: 9661798b-d2f2-4114-b68a-9d341576b911
+langcode: en
+status: true
+dependencies: {  }
+name: the_desk_image
+label: 'The Desk Image'
+effects:
+  0455fdc2-405e-45be-9aa4-e99fc3801995:
+    uuid: 0455fdc2-405e-45be-9aa4-e99fc3801995
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 85
+      height: 85
+      anchor: center-center

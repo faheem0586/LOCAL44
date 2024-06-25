@@ -1,0 +1,57 @@
+uuid: 3b021df6-45d3-4277-a9a5-1ba0ed4c667b
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.memoriam.body
+    - field.field.node.memoriam.field_born_date
+    - field.field.node.memoriam.field_classification
+    - field.field.node.memoriam.field_domain_access
+    - field.field.node.memoriam.field_domain_all_affiliates
+    - field.field.node.memoriam.field_domain_source
+    - field.field.node.memoriam.field_member_since_date
+    - field.field.node.memoriam.field_passed_away_date
+    - field.field.node.memoriam.field_thumbnail
+    - node.type.memoriam
+  module:
+    - media
+    - text
+    - user
+id: node.memoriam.teaser
+targetEntityType: node
+bundle: memoriam
+mode: teaser
+content:
+  body:
+    type: text_summary_or_trimmed
+    label: hidden
+    settings:
+      trim_length: 600
+    third_party_settings: {  }
+    weight: 101
+    region: content
+  field_thumbnail:
+    type: media_thumbnail
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_born_date: true
+  field_classification: true
+  field_domain_access: true
+  field_domain_all_affiliates: true
+  field_domain_source: true
+  field_member_since_date: true
+  field_passed_away_date: true

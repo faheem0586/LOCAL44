@@ -1,0 +1,7 @@
+#!/bin/bash
+
+## Description: ssh into web container using phpcs
+## Usage: phpcs [flags] [args]
+## Example: "ddev phpcs"
+
+phpcs $@

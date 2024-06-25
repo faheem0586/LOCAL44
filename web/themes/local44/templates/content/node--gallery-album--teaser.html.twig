@@ -1,0 +1,21 @@
+<div class="img-holder">
+ <div class="img">
+  <a href="{{ path('entity.node.canonical', {'node': node.id}) }}"> 
+   {% if content.field_cover_photo %}
+    {{ content.field_cover_photo }}
+   {% endif %}
+  </a> 
+ </div>
+</div>
+<h3>
+ <a href="{{ path('entity.node.canonical', {'node': node.id}) }}">{{ node.title[0].value }}</a>
+</h3>
+<span class="items">
+ {% if content.field_photo %}
+  {% set photo_count = content.field_photo['#items']|length %}
+  <p>{{ photo_count }}
+   {{ photo_count == 1 ? 'item' : 'items' }}</p>
+ {% else %}
+  0 item
+ {% endif %}
+</span>
