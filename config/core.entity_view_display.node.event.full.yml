@@ -5,6 +5,7 @@ dependencies:
   config:
     - core.entity_view_mode.node.full
     - field.field.node.event.body
+    - field.field.node.event.field_all_day
     - field.field.node.event.field_domain_access
     - field.field.node.event.field_domain_all_affiliates
     - field.field.node.event.field_domain_source
@@ -32,12 +33,22 @@ content:
     third_party_settings: {  }
     weight: 2
     region: content
+  field_all_day:
+    type: boolean
+    label: hidden
+    settings:
+      format: boolean
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 7
+    region: content
   field_event_end_date:
     type: datetime_custom
     label: hidden
     settings:
-      timezone_override: America/New_York
-      date_format: 'h:i A'
+      timezone_override: ''
+      date_format: 'Y-m-d\TH:i:s'
     third_party_settings: {  }
     weight: 5
     region: content
@@ -53,8 +64,8 @@ content:
     type: datetime_custom
     label: hidden
     settings:
-      timezone_override: America/New_York
-      date_format: 'h:i A'
+      timezone_override: ''
+      date_format: 'Y-m-d\TH:i:s'
     third_party_settings: {  }
     weight: 4
     region: content
