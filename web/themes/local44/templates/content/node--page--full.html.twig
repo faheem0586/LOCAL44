@@ -1,0 +1,29 @@
+{{ attach_library('local44/node') }}
+{{content.field_section}}
+<div class="general-page">
+
+  <div class="page-holder">
+
+    <div class="icon-top-left">
+      <img src="{{ drupal_url(active_theme_path() ~ '/images/img10.png', {absolute: true}) }}">
+    </div>
+
+    <div class="icon-center-right">
+      <img src="{{ drupal_url(active_theme_path() ~ '/images/img3.png', {absolute: true}) }}">
+    </div>
+
+    <div class="icon-left-bottom">
+      <img src="{{ drupal_url(active_theme_path() ~ '/images/img8.png', {absolute: true}) }}">
+    </div>
+
+    <div class="container">
+      <div class="container-holder">
+        <div class="section info">
+          {{content.body}}
+          {{content.field_documents}}
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

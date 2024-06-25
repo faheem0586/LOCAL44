@@ -177,6 +177,7 @@ function local44_is_general_page()
       'memoriam',
       'gallery_album',
       'the_desk',
+      'page',
     ])) {
       return FALSE;
     }
