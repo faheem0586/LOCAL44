@@ -1,0 +1,67 @@
+uuid: 7cf58a8f-fe74-4c25-b1a4-58637b127f4e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_section
+    - node.type.page
+    - paragraphs.paragraphs_type.hero
+  module:
+    - entity_reference_revisions
+id: node.page.field_section
+field_name: field_section
+entity_type: node
+bundle: page
+label: Section
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      hero: hero
+    negate: 0
+    target_bundles_drag_drop:
+      certification:
+        weight: 9
+        enabled: false
+      hero:
+        weight: 4
+        enabled: true
+      image_with_content:
+        weight: 5
+        enabled: false
+      promoted_news:
+        weight: 12
+        enabled: false
+      pull_content:
+        weight: 7
+        enabled: false
+      recognition:
+        weight: 14
+        enabled: false
+      representative:
+        weight: 20
+        enabled: false
+      section_dark_background:
+        weight: 19
+        enabled: false
+      section_left_image:
+        weight: 17
+        enabled: false
+      section_light_background:
+        weight: 21
+        enabled: false
+      section_right_image:
+        weight: 18
+        enabled: false
+      text:
+        weight: 6
+        enabled: false
+      work_experience:
+        weight: 16
+        enabled: false
+field_type: entity_reference_revisions
