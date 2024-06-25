@@ -1,0 +1,30 @@
+uuid: c776dfab-9f1f-4799-9945-21e68d8d2962
+langcode: en
+status: true
+dependencies:
+  module:
+    - options
+    - user
+id: user.field_name_pattern
+field_name: field_name_pattern
+entity_type: user
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: full_name
+      label: 'Full Name'
+    -
+      value: aka
+      label: AKA
+    -
+      value: aka_full_name
+      label: 'AKA + Full Name'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

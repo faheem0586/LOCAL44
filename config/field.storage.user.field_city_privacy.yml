@@ -13,13 +13,13 @@ settings:
   allowed_values:
     -
       value: only_me
-      label: '🔒Only me'
+      label: 'Private 🔒'
     -
       value: local44_members
-      label: '👥 Local 44 Members'
+      label: 'Member 👥'
     -
       value: everyone
-      label: '🌏︎ Everyone'
+      label: 'Everyone 🌏︎'
   allowed_values_function: ''
 module: options
 locked: false

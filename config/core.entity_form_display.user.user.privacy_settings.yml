@@ -28,9 +28,12 @@ dependencies:
     - field.field.user.user.field_membership_status
     - field.field.user.user.field_mobile_privacy
     - field.field.user.user.field_name
+    - field.field.user.user.field_name_pattern
+    - field.field.user.user.field_name_privacy
     - field.field.user.user.field_nick_name
     - field.field.user.user.field_profile_picture_privacy
     - field.field.user.user.field_recognition
+    - field.field.user.user.field_resume_privacy
     - field.field.user.user.field_selected_portfolio
     - field.field.user.user.field_ssn
     - field.field.user.user.field_state
@@ -56,7 +59,7 @@ third_party_settings:
       label: Tabs
       region: hidden
       parent_name: ''
-      weight: 38
+      weight: 43
       format_type: tabs
       format_settings:
         classes: ''
@@ -75,7 +78,7 @@ third_party_settings:
       label: Settings
       region: hidden
       parent_name: ''
-      weight: 40
+      weight: 45
       format_type: tab
       format_settings:
         classes: ''
@@ -93,7 +96,7 @@ third_party_settings:
       label: Account
       region: hidden
       parent_name: ''
-      weight: 39
+      weight: 44
       format_type: tab
       format_settings:
         classes: ''
@@ -111,37 +114,55 @@ mode: privacy_settings
 content:
   field_city_privacy:
     type: options_select
-    weight: 4
+    weight: 3
     region: content
     settings: {  }
     third_party_settings: {  }
   field_email_privacy:
     type: options_select
-    weight: 0
+    weight: 6
     region: content
     settings: {  }
     third_party_settings: {  }
   field_mobile_privacy:
     type: options_select
-    weight: 2
+    weight: 5
     region: content
     settings: {  }
     third_party_settings: {  }
-  field_profile_picture_privacy:
+  field_name_pattern:
     type: options_select
     weight: 1
     region: content
     settings: {  }
     third_party_settings: {  }
+  field_name_privacy:
+    type: options_select
+    weight: 0
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_profile_picture_privacy:
+    type: options_select
+    weight: 4
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_resume_privacy:
+    type: options_select
+    weight: 9
+    region: content
+    settings: {  }
+    third_party_settings: {  }
   field_website_privacy:
     type: options_select
-    weight: 3
+    weight: 7
     region: content
     settings: {  }
     third_party_settings: {  }
   field_work_history_privacy:
     type: options_select
-    weight: 5
+    weight: 8
     region: content
     settings: {  }
     third_party_settings: {  }
