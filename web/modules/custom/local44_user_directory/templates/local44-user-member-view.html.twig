@@ -26,15 +26,17 @@
     {% endif %}
 
     <div class="info-text">
+     {% if name_privacy %}
 
-     {% set DisplayAlias = member.getDisplayAlias %}
-     {% set Aka = member.getAka %}
+      {% set DisplayAlias = member.getDisplayAlias %}
+      {% set Aka = member.getAka %}
 
-     {% if DisplayAlias is null or DisplayAlias == false or Aka is empty %}
-      <span class="name">{{ member.firstName }}
-       {{ member.lastName }}</span>
-     {% else %}
-      <span class="name">{{ Aka }}</span>
+      {% if DisplayAlias is null or DisplayAlias == false or Aka is empty %}
+       <span class="name">{{ member.firstName }}
+        {{ member.lastName }}</span>
+      {% else %}
+       <span class="name">{{ Aka }}</span>
+      {% endif %}
      {% endif %}
 
      <span class="designation">{{ member.craft }}</span>
@@ -62,15 +64,14 @@
        </li>
       {% endif %}
       {# {% if member.city and city_privacy %}
-       <li>
-        <a href="#">
-         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none">
-          <path d="M12 1.49976C9.81276 1.50236 7.71586 2.37239 6.16925 3.919C4.62264 5.46561 3.75261 7.56252 3.75 9.74976C3.75 16.8089 11.25 22.1409 11.5693 22.3643C11.6956 22.4525 11.8459 22.4998 12 22.4998C12.1541 22.4998 12.3044 22.4525 12.4307 22.3643C12.75 22.1409 20.25 16.8089 20.25 9.74976C20.2474 7.56252 19.3774 5.46561 17.8308 3.919C16.2841 2.37239 14.1872 1.50236 12 1.49976ZM12.0006 6.75004C12.5939 6.75004 13.1739 6.92598 13.6673 7.25563C14.1606 7.58527 14.5451 8.05381 14.7722 8.60199C14.9993 9.15017 15.0587 9.75337 14.9429 10.3353C14.8272 10.9173 14.5414 11.4518 14.1219 11.8714C13.7023 12.2909 13.1678 12.5766 12.5858 12.6924C12.0039 12.8081 11.4007 12.7487 10.8525 12.5217C10.3043 12.2946 9.8358 11.9101 9.50615 11.4167C9.17651 10.9234 9.00056 10.3434 9.00056 9.75004C9.00056 8.95439 9.31663 8.19133 9.87924 7.62872C10.4419 7.06611 11.2049 6.75004 12.0006 6.75004Z" fill="white"></path>
-         </svg>
-         {{ member.city }}</a>
-
-       </li>
-      {% endif %} #}
+             <li>
+              <a href="#">
+               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none">
+                <path d="M12 1.49976C9.81276 1.50236 7.71586 2.37239 6.16925 3.919C4.62264 5.46561 3.75261 7.56252 3.75 9.74976C3.75 16.8089 11.25 22.1409 11.5693 22.3643C11.6956 22.4525 11.8459 22.4998 12 22.4998C12.1541 22.4998 12.3044 22.4525 12.4307 22.3643C12.75 22.1409 20.25 16.8089 20.25 9.74976C20.2474 7.56252 19.3774 5.46561 17.8308 3.919C16.2841 2.37239 14.1872 1.50236 12 1.49976ZM12.0006 6.75004C12.5939 6.75004 13.1739 6.92598 13.6673 7.25563C14.1606 7.58527 14.5451 8.05381 14.7722 8.60199C14.9993 9.15017 15.0587 9.75337 14.9429 10.3353C14.8272 10.9173 14.5414 11.4518 14.1219 11.8714C13.7023 12.2909 13.1678 12.5766 12.5858 12.6924C12.0039 12.8081 11.4007 12.7487 10.8525 12.5217C10.3043 12.2946 9.8358 11.9101 9.50615 11.4167C9.17651 10.9234 9.00056 10.3434 9.00056 9.75004C9.00056 8.95439 9.31663 8.19133 9.87924 7.62872C10.4419 7.06611 11.2049 6.75004 12.0006 6.75004Z" fill="white"></path>
+               </svg>
+               {{ member.city }}</a>
+             </li>
+            {% endif %} #}
       {% if member.website and website_privacy %}
        <li>
         <a href="#">{{ member.website }}</a>
@@ -81,7 +82,7 @@
     </div>
    </div>
    <div class="info-right">
-    {% if member.getResumeFile() %}
+    {% if member.getResumeFile() and resume_privacy %}
      <ul class="profile-list">
       <li>
        <a href="{{member.getResumeFile()}}">PDF Resume</a>
@@ -113,70 +114,59 @@
 
 
        {#
-       {% if work_history_privacy %}
-        <ul class="profile-info-list">
-
-         <li>
-          <h2>Work History</h2>
-
-          {% for item in member.projects %}
-           {% if item.member_project_id %}
-            <h3>{{item.project_name}}</h3>
-
-            {% if item.state != TRUE %}
-             <span class="disapproved">
-              <span class="icon" data-bs-toggle="tooltip" data-bs-title="Due to conflicting documentation, the Local 44 Callboard has disapproved this project submission. Please contact the Callboard directly for further assistance with this submission.">
-               <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewbox="0 0 32 32" fill="none">
-                <path d="M16 13V18" stroke="#FF0000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                <path d="M14.2719 5.00032L3.27186 24.0003C3.09662 24.3038 3.00422 24.6481 3.00391 24.9986C3.0036 25.349 3.09539 25.6934 3.27009 25.9973C3.4448 26.3011 3.69627 26.5537 3.99933 26.7297C4.30239 26.9058 4.64639 26.9991 4.99686 27.0003H26.9969C27.3473 26.9991 27.6913 26.9058 27.9944 26.7297C28.2974 26.5537 28.5489 26.3011 28.7236 25.9973C28.8983 25.6934 28.9901 25.349 28.9898 24.9986C28.9895 24.6481 28.8971 24.3038 28.7219 24.0003L17.7219 5.00032C17.5479 4.6964 17.2968 4.44383 16.9939 4.26817C16.691 4.09251 16.347 4 15.9969 4C15.6467 4 15.3027 4.09251 14.9998 4.26817C14.6969 4.44383 14.4458 4.6964 14.2719 5.00032V5.00032Z" stroke="#FF0000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                <path d="M16 24C16.8284 24 17.5 23.3284 17.5 22.5C17.5 21.6716 16.8284 21 16 21C15.1716 21 14.5 21.6716 14.5 22.5C14.5 23.3284 15.1716 24 16 24Z" fill="#FF0000"></path>
-               </svg>
-              </span>
-              <span>Disapproved</span>
-             </span>
-            {% endif %}
-            <div
-             class="row">
-             <div class="col-lg-12">
-              <dl>
-               {% if item.project_type %}
-                <dt>Type:</dt>
-                <dd>{{item.project_type}}</dd>
-               {% endif %}
-               {% if item.payroll_company %}
-                <dt>Payroll:</dt>
-                <dd>{{item.payroll_company}}</dd>
-               {% endif %}
-
-
-               {% if item.start_date %}
-                {% set startDate = item.start_date %}
-                {% set formattedStartDate = startDate|date('m-d-Y') %}
-
-                <dt>Start:</dt>
-                <dd>{{ formattedStartDate }}
-                </dd>
-
-               {% endif %}
-
-               {% if item.end_date %}
-                {% set endDate = item.end_date %}
-                {% set formattedEndDate = endDate|date('m-d-Y') %}
-
-                <dt>End:</dt>
-                <dd>{{formattedEndDate}}</dd>
-
-               {% endif %}
-
-              </dl>
-             </div>
-            </div>
-           {% endif %}
-          {% endfor %}
-         </li>
-        </ul>
-       {% endif %}
-#}
+              {% if work_history_privacy %}
+               <ul class="profile-info-list">
+                <li>
+                 <h2>Work History</h2>
+                 {% for item in member.projects %}
+                  {% if item.member_project_id %}
+                   <h3>{{item.project_name}}</h3>
+                   {% if item.state != TRUE %}
+                    <span class="disapproved">
+                     <span class="icon" data-bs-toggle="tooltip" data-bs-title="Due to conflicting documentation, the Local 44 Callboard has disapproved this project submission. Please contact the Callboard directly for further assistance with this submission.">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewbox="0 0 32 32" fill="none">
+                       <path d="M16 13V18" stroke="#FF0000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                       <path d="M14.2719 5.00032L3.27186 24.0003C3.09662 24.3038 3.00422 24.6481 3.00391 24.9986C3.0036 25.349 3.09539 25.6934 3.27009 25.9973C3.4448 26.3011 3.69627 26.5537 3.99933 26.7297C4.30239 26.9058 4.64639 26.9991 4.99686 27.0003H26.9969C27.3473 26.9991 27.6913 26.9058 27.9944 26.7297C28.2974 26.5537 28.5489 26.3011 28.7236 25.9973C28.8983 25.6934 28.9901 25.349 28.9898 24.9986C28.9895 24.6481 28.8971 24.3038 28.7219 24.0003L17.7219 5.00032C17.5479 4.6964 17.2968 4.44383 16.9939 4.26817C16.691 4.09251 16.347 4 15.9969 4C15.6467 4 15.3027 4.09251 14.9998 4.26817C14.6969 4.44383 14.4458 4.6964 14.2719 5.00032V5.00032Z" stroke="#FF0000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                       <path d="M16 24C16.8284 24 17.5 23.3284 17.5 22.5C17.5 21.6716 16.8284 21 16 21C15.1716 21 14.5 21.6716 14.5 22.5C14.5 23.3284 15.1716 24 16 24Z" fill="#FF0000"></path>
+                      </svg>
+                     </span>
+                     <span>Disapproved</span>
+                    </span>
+                   {% endif %}
+                   <div
+                    class="row">
+                    <div class="col-lg-12">
+                     <dl>
+                      {% if item.project_type %}
+                       <dt>Type:</dt>
+                       <dd>{{item.project_type}}</dd>
+                      {% endif %}
+                      {% if item.payroll_company %}
+                       <dt>Payroll:</dt>
+                       <dd>{{item.payroll_company}}</dd>
+                      {% endif %}
+                      {% if item.start_date %}
+                       {% set startDate = item.start_date %}
+                       {% set formattedStartDate = startDate|date('m-d-Y') %}
+                       <dt>Start:</dt>
+                       <dd>{{ formattedStartDate }}
+                       </dd>
+                      {% endif %}
+                      {% if item.end_date %}
+                       {% set endDate = item.end_date %}
+                       {% set formattedEndDate = endDate|date('m-d-Y') %}
+                       <dt>End:</dt>
+                       <dd>{{formattedEndDate}}</dd>
+                      {% endif %}
+                     </dl>
+                    </div>
+                   </div>
+                  {% endif %}
+                 {% endfor %}
+                </li>
+               </ul>
+              {% endif %}
+       #}
       {% endif %}
      {% endif %}
 

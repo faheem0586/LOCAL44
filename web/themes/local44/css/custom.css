@@ -1111,6 +1111,13 @@ background-color: #f0f0f0;
   color: var(--black-2);
 }
 
+.personal-info form .pattern-description {
+  font-size: 16px;
+  line-height: 112.5%;
+  color: var(--black-2);
+  margin-top: 10px;
+}
+
 .directory-list .info .name{
 display: inline-flex;
 }
