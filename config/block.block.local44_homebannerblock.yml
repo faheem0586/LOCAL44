@@ -1,0 +1,25 @@
+uuid: f0044f83-d64e-4808-8f1a-082ea619562f
+langcode: en
+status: true
+dependencies:
+  module:
+    - local44_misc
+    - system
+  theme:
+    - local44
+id: local44_homebannerblock
+theme: local44
+region: content
+weight: -19
+provider: null
+plugin: home_banner_block
+settings:
+  id: home_banner_block
+  label: 'Home Banner Block'
+  label_display: visible
+  provider: local44_misc
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '<front>'

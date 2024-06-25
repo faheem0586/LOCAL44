@@ -1161,3 +1161,27 @@ display: inline-flex;
 .dropdown-submenu:hover > .submenu {
   display: block;
 }
+
+.centered-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 16px;
+}
+
+#block-local44-homebannerblock {
+  border: 2px solid red;
+  background-color: white;
+  padding: 20px;
+  text-align: center;
+  width: 70%;
+}
+
+.path-frontpage .section {
+  padding: 0px 0px !important;
+}
+
+.directory-page .directory-list .name a   {
+font-weight: normal ;
+color: black;
+}

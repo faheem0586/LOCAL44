@@ -2,10 +2,6 @@ uuid: 1b8125f5-5f4b-4779-b12c-6a6654c24d71
 langcode: en
 status: true
 dependencies:
-  content:
-    - 'block_content:basic:912161e2-82c4-4e0d-81be-0803af98459e'
-  module:
-    - block_content
   theme:
     - local44
 id: local44_footer

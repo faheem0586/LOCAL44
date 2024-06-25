@@ -13,7 +13,7 @@ dependencies:
 id: local44_homecraftsfixed
 theme: local44
 region: content
-weight: -16
+weight: -15
 provider: null
 plugin: 'fixed_block_content:home_crafts_fixed'
 settings:

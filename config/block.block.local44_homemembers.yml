@@ -13,7 +13,7 @@ dependencies:
 id: local44_homemembers
 theme: local44
 region: content
-weight: -13
+weight: -12
 provider: null
 plugin: 'block_content:ae9ad4de-bb56-40a7-9488-c43be2c4ceae'
 settings:
