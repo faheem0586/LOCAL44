@@ -22,9 +22,9 @@
 
             {% if item.display_alias is null or item.display_alias == false or item.aka is empty %}
               {# {{ [item.first_name, item.middle_name, item.last_name]|join(' ') }} #}
-              {{ [item.last_name, item.first_name|slice(0, 1)]|join(', ') }}
+              {{ [item.first_name, item.last_name]|join(' ') }}
             {% else %}
-              {{ item.aka }}
+             {{ item.aka ~ ' (' ~ [item.first_name, item.last_name]|join(' ') ~ ')' }}
             {% endif %}
 
             </a>
