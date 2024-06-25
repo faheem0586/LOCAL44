@@ -246,6 +246,8 @@ function local44_form_alter(&$form, FormStateInterface $form_state, $form_id)
   switch ($form_id) {
     case 'user_privacy_settings_form':
       $fields = [
+        'field_name_privacy',
+        'field_resume_privacy',
         'field_email_privacy',
         'field_mobile_privacy',
         'field_profile_picture_privacy',
@@ -525,6 +527,8 @@ function local44_preprocess_local44_user_member_view(&$variables)
   // Load user entity with the member id.
   $users = local44_get_member_user($variables["member"]->getUserId());
   foreach ($users as $user) {
+    $variables['name_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_name_privacy')->value);
+    $variables['resume_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_resume_privacy')->value);
     $variables['email_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_email_privacy')->value);
     $variables['mobile_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_mobile_privacy')->value);
     $variables['profile_picture_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_profile_picture_privacy')->value);

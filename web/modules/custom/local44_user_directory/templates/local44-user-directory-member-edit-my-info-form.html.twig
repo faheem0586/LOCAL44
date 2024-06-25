@@ -52,7 +52,8 @@
       {{form.my_information.email_opt_in['#description']}}
      </p>
     </div> #}
-    <div class="col-md-6">
+
+    {# <div class="col-md-6">
      <div class="input-holder">
       <div class="checkbox-holder">
        {{form.my_information.display_alias|without('#title', '#theme_wrappers')}}
@@ -70,6 +71,14 @@
      </div>
      <p class="display-alias">
       {{form.my_information.display_alias['#description']}}
+     </p>
+    </div> #}
+
+    <div class="col-md-6">
+      <label for="edit-name-pattern">{{form.my_information.name_pattern['#title']}}</label>
+       {{form.my_information.name_pattern|without('#title', '#theme_wrappers')}}
+     <p class="pattern-description">
+       {{form.my_information.name_pattern['#description']}}
      </p>
     </div>
 

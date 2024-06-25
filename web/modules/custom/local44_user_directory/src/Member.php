@@ -12,6 +12,7 @@ class Member implements MemberInterface {
   protected $member_id;
   protected $email;
   protected $display_alias;
+  protected $name_pattern;
   protected $alias;
   protected $first_name;
   protected $middle_name;
@@ -104,6 +105,13 @@ class Member implements MemberInterface {
    */
   public function getDisplayAlias() {
     return $this->display_alias;
+  }
+
+  /**
+   * Get Name Pattern.
+   */
+  public function getNamePattern() {
+    return $this->name_pattern;
   }
 
   /**
@@ -313,6 +321,14 @@ class Member implements MemberInterface {
    */
   public function setDisplayAlias($display_alias) {
     $this->display_alias = $display_alias;
+  }
+
+
+  /**
+   * Set the user's name pattern.
+   */
+  public function setNamePattern($name_pattern) {
+    $this->name_pattern = $name_pattern;
   }
 
   /**
