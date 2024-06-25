@@ -258,6 +258,14 @@ content:
     region: content
     settings: {  }
     third_party_settings: {  }
+  user_picture:
+    type: image_image
+    weight: 1
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    third_party_settings: {  }
   field_member_id:
     type: number
     weight: 2
@@ -272,6 +280,14 @@ content:
     settings:
       size: 60
       placeholder: ''
+    third_party_settings: {  }
+  user_picture:
+    type: image_image
+    weight: 1
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
     third_party_settings:
       advanced_text_formatter:
         show_token_tree: 0
