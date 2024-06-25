@@ -87,7 +87,6 @@ final class EditMyInfoForm extends MemberEditBaseForm {
       ],
       '#default_value' => $member ? $member->getNamePattern() : 'full_name',
       '#description' => $this->t('Above field show how the name will look like on profile page.'),
-      '#required' => TRUE,
     ];
 
     $form['my_information']['is_available_for_work'] = [
