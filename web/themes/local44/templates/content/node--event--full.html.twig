@@ -24,12 +24,11 @@
           <li>
             {% set start_time = content.field_event_start_date[0]['#markup']|date('h:i a') %}
             {% set end_time = content.field_event_end_date[0]['#markup']|date('h:i a') %}
-
-            {% if start_time is not empty and end_time is not empty %}
+            {% if start_time is not empty and end_time is not empty and content.field_all_day.0['#markup'] != 1 %}
             <span class="icon-Timer"></span>
-            {% endif %}
             {% set full_date = start_time ~ ' - ' ~ end_time %}
             {{ full_date }}
+            {% endif %}
 
 
           </li>

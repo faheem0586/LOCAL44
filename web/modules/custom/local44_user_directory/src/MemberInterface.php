@@ -36,6 +36,14 @@ interface MemberInterface {
   public function getDisplayAlias();
 
   /**
+   * Get the user's name pattern.
+   *
+   * @return string
+   *   Name pattern key.
+   */
+  public function getNamePattern();
+
+  /**
    * Get the user's alias.
    *
    * @return mixed

@@ -28,9 +28,12 @@ dependencies:
     - field.field.user.user.field_membership_status
     - field.field.user.user.field_mobile_privacy
     - field.field.user.user.field_name
+    - field.field.user.user.field_name_pattern
+    - field.field.user.user.field_name_privacy
     - field.field.user.user.field_nick_name
     - field.field.user.user.field_profile_picture_privacy
     - field.field.user.user.field_recognition
+    - field.field.user.user.field_resume_privacy
     - field.field.user.user.field_selected_portfolio
     - field.field.user.user.field_ssn
     - field.field.user.user.field_state
@@ -263,8 +266,11 @@ hidden:
   field_membership_status: true
   field_mobile_privacy: true
   field_name: true
+  field_name_pattern: true
+  field_name_privacy: true
   field_nick_name: true
   field_profile_picture_privacy: true
+  field_resume_privacy: true
   field_ssn: true
   field_state: true
   field_street_address: true
