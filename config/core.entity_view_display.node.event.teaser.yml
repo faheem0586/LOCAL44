@@ -34,6 +34,16 @@ content:
     third_party_settings: {  }
     weight: 3
     region: content
+  field_all_day:
+    type: boolean
+    label: hidden
+    settings:
+      format: boolean
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 5
+    region: content
   field_event_end_date:
     type: datetime_custom
     label: hidden
@@ -69,7 +79,6 @@ content:
     weight: 4
     region: content
 hidden:
-  field_all_day: true
   field_domain_access: true
   field_domain_all_affiliates: true
   field_domain_source: true
