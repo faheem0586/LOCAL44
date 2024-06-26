@@ -1184,6 +1184,7 @@ display: inline-flex;
 .directory-page .directory-list .name a   {
 font-weight: normal ;
 color: black;
+text-transform: none !important;
 }
 
 .text-tiny {
