@@ -2,6 +2,22 @@
   <section class="section banner{% if paragraph.field_size.value == '2' %} medium-img{% elseif paragraph.field_size.value == '3' %} small-img{% endif %}">
   <img src="{{ file_url(paragraph.field_image.entity.field_media_image.entity.fileuri) }}" width="1920" height="1069" alt="{{ file_url(paragraph.field_image.entity.field_media_image.entity.alt) }}"/>
   <div class="caption">
+
+{% if content.field_enable_back_button.0['#markup'] == 1 and content.field_back_button.0['#url'] is defined  %}
+<h1 class="section-heading back-button">
+    {% set url = content.field_back_button.0['#url'] %}
+    {% set uri = url.uri %}
+    <a href="{{ uri }}">
+      <svg xmlns="http://www.w3.org/2000/svg" width="87" height="87" viewbox="0 0 87 87" fill="none">
+        <path d="M48.6887 11.8608L48.6863 11.8584L44.9174 8.08949C43.5748 6.74687 41.409 6.75044 40.0866 8.08702L40.084 8.08961L7.08098 41.0757C5.73837 42.4183 5.74194 44.5841 7.07851 45.9064L7.08098 45.9089L40.0841 78.9121C41.4268 80.2547 43.5926 80.2511 44.9149 78.9145L44.9174 78.9121L48.6863 75.1432C50.0392 73.7902 50.0125 71.5793 48.6285 70.252C48.6284 70.2519 48.6283 70.2518 48.6281 70.2516L28.1724 50.7636L26.9927 49.6396H28.6221H77.4138C79.3117 49.6396 80.8364 48.115 80.8364 46.2171V40.7845C80.8364 38.8866 79.3117 37.3619 77.4138 37.3619H28.6221H26.9927L28.1724 36.238L48.6296 16.7485L48.6306 16.7476C50.0288 15.4208 50.0554 13.2133 48.6887 11.8608Z" stroke="#E8AD0B" stroke-width="1.30383" />
+      </svg>
+      {{ content.field_back_button.0['#title'] }}
+    </a>
+  </h1>
+<h2 class="landing-page-heading">
+  {{ paragraph.field_title.value }}
+</h2>
+{% else %}
    <h1 class="section-heading">
     {{ paragraph.field_title.value }}
     {% if paragraph.field_hide_arrow.value != '1' %}
@@ -10,6 +26,7 @@
     </svg>
     {% endif %}
     </h1>
+{% endif %}
    </div>
   </section>
  </div>
