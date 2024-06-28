@@ -39,3 +39,7 @@ example_3:
 date_picker:
   js:
     js/date_picker.js: {}
+
+back_button:
+  js:
+    js/back_button.js: {}
