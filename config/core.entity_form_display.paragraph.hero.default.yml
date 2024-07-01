@@ -3,18 +3,36 @@ langcode: en
 status: true
 dependencies:
   config:
+    - field.field.paragraph.hero.field_back_button
+    - field.field.paragraph.hero.field_enable_back_button
     - field.field.paragraph.hero.field_hide_arrow
     - field.field.paragraph.hero.field_image
     - field.field.paragraph.hero.field_size
     - field.field.paragraph.hero.field_title
     - paragraphs.paragraphs_type.hero
   module:
+    - link
     - media_library
 id: paragraph.hero.default
 targetEntityType: paragraph
 bundle: hero
 mode: default
 content:
+  field_back_button:
+    type: link_default
+    weight: 6
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_enable_back_button:
+    type: boolean_checkbox
+    weight: 4
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
   field_hide_arrow:
     type: boolean_checkbox
     weight: 3
@@ -43,6 +61,12 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
+  group_back_button:
+    weight: 7
+    region: content
+    settings: {  }
+    third_party_settings:
+      conditional_fields: {  }
 hidden:
   created: true
   status: true

@@ -111,6 +111,9 @@ function local44_misc_form_alter(array &$form, FormStateInterface $form_state, $
     unset($form['field_all_day']);
     $form['#attached']['library'][] = 'local44_misc/date_picker';
   }
+  if (in_array($form_id, ['node_landing_page_form', 'node_landing_page_edit_form'])) {
+    $form['#attached']['library'][] = 'local44_misc/back_button';
+  }
 }
 
 /**

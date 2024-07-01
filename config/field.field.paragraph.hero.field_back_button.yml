@@ -1,0 +1,23 @@
+uuid: 58c2e2d6-2b56-4f87-8501-247350b7f5d6
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_back_button
+    - paragraphs.paragraphs_type.hero
+  module:
+    - link
+id: paragraph.hero.field_back_button
+field_name: field_back_button
+entity_type: paragraph
+bundle: hero
+label: 'Back Button'
+description: 'Enter the url and text label for the back button.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 2
+  link_type: 17
+field_type: link
