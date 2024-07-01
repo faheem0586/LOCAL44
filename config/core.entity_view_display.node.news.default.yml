@@ -13,6 +13,7 @@ dependencies:
     - field.field.node.news.field_pdf_document
     - field.field.node.news.field_tags
     - field.field.node.news.field_video
+    - field.field.node.news.simplenews_issue
     - node.type.news
   module:
     - datetime
@@ -91,3 +92,4 @@ hidden:
   field_domain_access: true
   field_domain_all_affiliates: true
   field_domain_source: true
+  simplenews_issue: true
