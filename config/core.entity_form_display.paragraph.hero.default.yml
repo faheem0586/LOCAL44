@@ -11,7 +11,6 @@ dependencies:
     - field.field.paragraph.hero.field_title
     - paragraphs.paragraphs_type.hero
   module:
-    - conditional_fields
     - link
     - media_library
 id: paragraph.hero.default
@@ -26,24 +25,21 @@ content:
     settings:
       placeholder_url: ''
       placeholder_title: ''
-    third_party_settings:
-      conditional_fields: {  }
+    third_party_settings: {  }
   field_enable_back_button:
     type: boolean_checkbox
     weight: 4
     region: content
     settings:
       display_label: true
-    third_party_settings:
-      conditional_fields: {  }
+    third_party_settings: {  }
   field_hide_arrow:
     type: boolean_checkbox
     weight: 3
     region: content
     settings:
       display_label: true
-    third_party_settings:
-      conditional_fields: {  }
+    third_party_settings: {  }
   field_image:
     type: media_library_widget
     weight: 1
