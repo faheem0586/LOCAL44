@@ -9,6 +9,7 @@ use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Url;
 use Drupal\local44_domain\Utility\Local44Helper;
 use Drupal\node\Entity\Node;
+use Drupal\node\NodeInterface;
 use Drupal\simplenews\Entity\Subscriber;
 use Drupal\taxonomy\Entity\Term;
 
@@ -402,7 +403,10 @@ function local44_unsubscribe_news() {
  */
 function local44_get_newsletter_id() {
   $node = \Drupal::routeMatch()->getParameter('node');
-  return $node->get('simplenews_issue')->target_id ?? '';
+  if ($node instanceof NodeInterface && $node->getType() === 'news') {
+    return $node->get('simplenews_issue')->target_id ?? '';
+  }
+  return '';
 }
 
 /**

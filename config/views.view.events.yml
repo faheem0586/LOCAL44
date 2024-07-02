@@ -309,8 +309,10 @@ display:
           end: field_event_end_date
           title: title
           left_buttons: 'prev,next today'
-          right_buttons: 'dayGridMonth,timeGridWeek,timeGridDay,listYear'
+          right_buttons: dayGridMonth
           default_view: dayGridMonth
+          default_mobile_view: dayGridMonth
+          mobile_width: '768'
           firstDay: '0'
           nav_links: 1
           timeFormat: 'hh:mm a'
@@ -327,20 +329,34 @@ display:
           vocabularies: ''
           color_bundle:
             article: '#3a87ad'
+            committee: '#3a87ad'
+            committee_member: '#3a87ad'
             craft: '#3a87ad'
             event: '#3a87ad'
+            faq_s: '#3a87ad'
+            gallery_album: '#3a87ad'
+            jurisdictional: '#3a87ad'
+            landing_page: '#3a87ad'
+            local_44_minutes: '#3a87ad'
+            memoriam: '#3a87ad'
             news: '#3a87ad'
+            newsletter: '#3a87ad'
             page: '#3a87ad'
+            reel: '#3a87ad'
+            simplenews_issue: '#3a87ad'
+            social_link: '#3a87ad'
+            staff: '#3a87ad'
+            the_desk: '#3a87ad'
+            toolcrib: '#3a87ad'
           rrule: ''
+          dialogModal: false
+          dialogCanvas: false
           duration: ''
-          bundle_type: event
-          classes: ''
-          default_mobile_view: listYear
-          mobile_width: '768'
+          slotDuration: '00:30:00'
           minTime: '00:00:00'
           maxTime: '23:59:59'
-          dialogModal: 0
-          slotDuration: '00:30:00'
+          bundle_type: event
+          classes: ''
       row:
         type: fields
       query:
@@ -976,6 +992,32 @@ display:
         - user.permissions
       tags:
         - 'config:field.storage.node.field_event_location'
+        - 'config:field.storage.node.field_event_start_date'
+  event_calendar:
+    id: event_calendar
+    display_title: 'Event Calendar'
+    display_plugin: block
+    position: 10
+    display_options:
+      title: ''
+      pager:
+        type: none
+        options:
+          offset: 0
+      defaults:
+        title: false
+        pager: false
+      display_description: ''
+      display_extenders: {  }
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_content'
+        - 'languages:language_interface'
+        - 'user.node_grants:view'
+        - user.permissions
+      tags:
+        - 'config:field.storage.node.field_event_end_date'
         - 'config:field.storage.node.field_event_start_date'
   future_events:
     id: future_events
