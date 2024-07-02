@@ -46,6 +46,84 @@
       this.sortByButton(context);
       this.sortFutreEvents();
       this.menuPrevent();
+      this.eventCalendarTab();
+      }
+    },
+
+    eventCalendarTab: function () {
+      var self = this;
+      if (!this.eventCalendarTabSetupDone) {
+        document.querySelectorAll('#quicktabs-tab-events-2 a').forEach(function (anchor) {
+          anchor.innerHTML = '<i class="fa fa-calendar" aria-hidden="true"></i>';
+          $(anchor).on("click", function (event) {
+            event.preventDefault(); // Prevent default behavior
+            event.stopImmediatePropagation(); // Stop other click handlers
+            self.toggleEventCalendar(anchor);
+          });
+        });
+
+        // Mark setup as done
+        this.eventCalendarTabSetupDone = true;
+      }
+    },
+
+    toggleEventCalendar: function (anchor) {
+      var event_tab_1 = document.getElementById("quicktabs-tab-events-0");
+      var event_tab_2 = document.getElementById("quicktabs-tab-events-1");
+      var calendar_tab = document.getElementById("quicktabs-tab-events-2");
+      var event_tabpage_1 = document.getElementById("quicktabs-tabpage-events-0");
+      var event_tabpage_2 = document.getElementById("quicktabs-tabpage-events-1");
+      var calendar_tabpage = document.getElementById("quicktabs-tabpage-events-2");
+
+      if (event_tab_1 && event_tab_2 && calendar_tab && event_tabpage_1 && event_tabpage_2 && calendar_tabpage) {
+        if (event_tab_1.getAttribute("aria-selected") === "true" || event_tab_2.getAttribute("aria-selected") === "true") {
+          drupalSettings.calendar[0].destroy();
+          drupalSettings.calendar[0].render();
+
+          anchor.innerHTML = '<i class="fa fa-list" aria-hidden="true"></i>';
+
+          // Change tabs display style
+          calendar_tab.style.display = "inline-block";
+          event_tab_1.style.display = "none";
+          event_tab_2.style.display = "none";
+
+          // Change aria-selected property
+          calendar_tab.setAttribute("aria-selected", "true");
+          event_tab_1.setAttribute("aria-selected", "false");
+          event_tab_2.setAttribute("aria-selected", "false");
+
+          // Add/Remove active class from tab
+          calendar_tab.classList.add("active");
+          event_tab_1.classList.remove("active");
+          event_tab_2.classList.remove("active");
+
+          // Add/Remove hide class from models
+          calendar_tabpage.classList.remove("quicktabs-hide");
+          event_tabpage_1.classList.add("quicktabs-hide");
+          event_tabpage_2.classList.add("quicktabs-hide");
+        } else {
+          anchor.innerHTML = '<i class="fa fa-calendar" aria-hidden="true"></i>';
+
+          // Change tabs display style
+          calendar_tab.style.display = "inline-block";
+          event_tab_1.style.display = "inline-block";
+          event_tab_2.style.display = "inline-block";
+
+          // Change aria-selected property
+          calendar_tab.setAttribute("aria-selected", "false");
+          event_tab_1.setAttribute("aria-selected", "false");
+          event_tab_2.setAttribute("aria-selected", "true");
+
+          // Add/Remove active class from tab
+          calendar_tab.classList.remove("active");
+          event_tab_1.classList.remove("active");
+          event_tab_2.classList.add("active");
+
+          // Add/Remove hide class from models
+          calendar_tabpage.classList.add("quicktabs-hide");
+          event_tabpage_1.classList.add("quicktabs-hide");
+          event_tabpage_2.classList.remove("quicktabs-hide");
+        }
       }
     },
 
