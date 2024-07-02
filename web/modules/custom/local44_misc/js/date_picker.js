@@ -3,6 +3,7 @@
     attach: function (context, settings) {
       this.eventTimeRemove();
       this.setEndDate();
+      this.enableBackButton();
     },
     eventTimeRemove: function () {
       const $this = this;

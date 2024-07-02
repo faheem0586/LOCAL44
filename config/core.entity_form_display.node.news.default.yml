@@ -13,11 +13,13 @@ dependencies:
     - field.field.node.news.field_pdf_document
     - field.field.node.news.field_tags
     - field.field.node.news.field_video
+    - field.field.node.news.simplenews_issue
     - node.type.news
   module:
     - datetime
     - media_library
     - path
+    - simplenews
     - text
 id: node.news.default
 targetEntityType: node
@@ -114,6 +116,12 @@ content:
     region: content
     settings:
       display_label: true
+    third_party_settings: {  }
+  simplenews_issue:
+    type: simplenews_issue
+    weight: 44
+    region: content
+    settings: {  }
     third_party_settings: {  }
   status:
     type: boolean_checkbox
