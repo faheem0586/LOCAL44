@@ -1247,7 +1247,7 @@ ul.pager__items.js-pager__items {
 .js-drupal-fullcalendar {
   border: solid 2px #2c3e507d;
   border-radius: 5px;
-  margin: 100px;
+  margin: 10px 100px 70px 100px;
   padding: 10px;
 }
 
@@ -1277,10 +1277,17 @@ ul.pager__items.js-pager__items {
   text-decoration: none;
 }
 
+.js-drupal-fullcalendar {
+  display: inline-block;
+}
+
+.quicktabs-tabs{
+  position: relative;
+  margin: 0px 91px;
+}
+
 .quicktabs-tabs #quicktabs-tab-events-2 {
-  position: absolute;
-  right: 25px;
-  top: 830px;
+float: right;
 }
 
 .quicktabs-tabs #quicktabs-tab-events-2 a {
