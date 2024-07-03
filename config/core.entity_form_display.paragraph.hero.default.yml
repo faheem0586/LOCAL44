@@ -11,6 +11,7 @@ dependencies:
     - field.field.paragraph.hero.field_title
     - paragraphs.paragraphs_type.hero
   module:
+    - conditional_fields
     - link
     - media_library
 id: paragraph.hero.default
@@ -25,7 +26,25 @@ content:
     settings:
       placeholder_url: ''
       placeholder_title: ''
-    third_party_settings: {  }
+    third_party_settings:
+      conditional_fields:
+        b9c049df-d548-4c10-bf37-67868c01bc9c:
+          entity_type: paragraph
+          bundle: hero
+          dependee: field_enable_back_button
+          settings:
+            state: visible
+            reset: false
+            condition: checked
+            grouping: AND
+            values_set: 1
+            value: ''
+            values: {  }
+            value_form:
+              value: false
+            effect: show
+            effect_options: {  }
+            selector: ''
   field_enable_back_button:
     type: boolean_checkbox
     weight: 4

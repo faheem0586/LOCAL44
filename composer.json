@@ -128,6 +128,9 @@
           },
         "drupal/page_manager": {
           "Some mandatory parameters are missing (\"machine_name\", \"step\") to generate a URL for route \"entity.page.devel_load\"":  "https://www.drupal.org/files/issues/2024-04-12/3438993-5.patch"
+          },
+        "drupal/conditional_fields": {
+           "Controlled-by fields inside a Paragraph don't work": "https://www.drupal.org/files/issues/2024-07-02/2902164-189.patch"
           }
         },
         "installer-types": [
