@@ -1,0 +1,21 @@
+diff --git a/src/ConditionalFieldsFormHelper.php b/src/ConditionalFieldsFormHelper.php
+index ee267ec..b68a78b 100644
+--- a/src/ConditionalFieldsFormHelper.php
++++ b/src/ConditionalFieldsFormHelper.php
+@@ -401,7 +472,14 @@ class ConditionalFieldsFormHelper {
+     }
+ 
+     $entity_type_id = $form_state->getFormObject()->getEntity()->getEntityTypeId();
+-    $dependent = $form['#conditional_fields'][reset($element['#array_parents'])];
++     $dependent = isset($form['#conditional_fields'][reset($element['#array_parents'])])
++        ? $form['#conditional_fields'][reset($element['#array_parents'])]
++        : [];
++
++    // Check if this field's dependencies were triggered.
++    if (!$dependent) {
++      return;
++    }
+ 
+     // Check if this field's dependencies were triggered.
+     $triggered = self::evaluateDependencies($dependent, $form, $form_state);
+
