@@ -93,7 +93,6 @@
         "drupal/token": "^1.14",
         "drupal/tracer": "^1.0",
         "drupal/twig_tweak": "^3.3",
-        "drupal/upgrade_status": "^4.3",
         "drupal/views_infinite_scroll": "^2.0",
         "drupal/webprofiler": "^10.1",
         "drush/drush": "12.5.2",
