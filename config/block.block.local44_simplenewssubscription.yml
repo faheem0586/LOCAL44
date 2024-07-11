@@ -10,7 +10,7 @@ dependencies:
 id: local44_simplenewssubscription
 theme: local44
 region: content
-weight: -3
+weight: -4
 provider: null
 plugin: simplenews_subscription_block
 settings:
@@ -18,8 +18,10 @@ settings:
   label: 'SUBSCRIBE NEWSLETTER'
   label_display: visible
   provider: simplenews
-  newsletters: {  }
-  default_newsletters: {  }
+  newsletters:
+    local44_newsletters: local44_newsletters
+  default_newsletters:
+    local44_newsletters: local44_newsletters
   message: 'Stay informed - subscribe to our newsletter.'
   show_manage: false
   unique_id: news1

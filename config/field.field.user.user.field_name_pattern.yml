@@ -1,0 +1,23 @@
+uuid: 1d1c2897-f1bb-4381-a025-00aad2f49915
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_name_pattern
+  module:
+    - options
+    - user
+id: user.user.field_name_pattern
+field_name: field_name_pattern
+entity_type: user
+bundle: user
+label: 'Name Pattern'
+description: 'Above field show how the name will look like.'
+required: true
+translatable: false
+default_value:
+  -
+    value: full_name
+default_value_callback: ''
+settings: {  }
+field_type: list_string

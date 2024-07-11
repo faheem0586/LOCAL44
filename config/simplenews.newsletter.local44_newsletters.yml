@@ -1,0 +1,21 @@
+uuid: b2b7064a-4e27-4bf7-ba71-6cb83b484c5a
+langcode: en
+status: true
+dependencies: {  }
+name: 'Local44 Newsletters'
+id: local44_newsletters
+description: 'Local44 Newsletters'
+format: plain
+priority: 0
+receipt: true
+from_name: 'Local44 Sender'
+subject: 'Local44 Newsletters'
+from_address: local44@gmail.com
+hyperlinks: true
+allowed_handlers:
+  0: '0'
+  simplenews_all: '0'
+new_account: none
+access: default
+reason: ''
+weight: 0

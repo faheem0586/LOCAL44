@@ -70,11 +70,23 @@ final class EditMyInfoForm extends MemberEditBaseForm {
     //   '#description' => $this->t('Receive Local 44 emails including dues reminders, event notifications, membership meeting information, and Newsreel.'),
     // ];
 
-    $form['my_information']['display_alias'] = [
-      '#type' => 'checkbox',
-      '#title' => $this->t('Display AKA'),
-      '#description' => $this->t('Check the box if you want to display AKA instead of First & Last Name.'),
-      '#default_value' => $member ? $member->getDisplayAlias() : '',
+    // $form['my_information']['display_alias'] = [
+    //   '#type' => 'checkbox',
+    //   '#title' => $this->t('Display AKA'),
+    //   '#description' => $this->t('Check the box if you want to display AKA instead of First & Last Name.'),
+    //   '#default_value' => $member ? $member->getDisplayAlias() : '',
+    // ];
+
+    $form['my_information']['name_pattern'] = [
+      '#type' => 'select',
+      '#title' => $this->t('Name Pattern'),
+      '#options' => [
+        'full_name' => $this->t('Full Name'),
+        'aka' => $this->t('AKA'),
+        'aka_full_name' => $this->t('AKA + Full Name'),
+      ],
+      '#default_value' => $member ? $member->getNamePattern() : 'full_name',
+      '#description' => $this->t('Above field show how the name will look like on profile page.'),
     ];
 
     $form['my_information']['is_available_for_work'] = [

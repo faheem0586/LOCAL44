@@ -9,6 +9,8 @@ use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Url;
 use Drupal\local44_domain\Utility\Local44Helper;
 use Drupal\node\Entity\Node;
+use Drupal\node\NodeInterface;
+use Drupal\simplenews\Entity\Subscriber;
 use Drupal\taxonomy\Entity\Term;
 
 /**
@@ -177,6 +179,7 @@ function local44_is_general_page()
       'memoriam',
       'gallery_album',
       'the_desk',
+      'page',
     ])) {
       return FALSE;
     }
@@ -246,6 +249,8 @@ function local44_form_alter(&$form, FormStateInterface $form_state, $form_id)
   switch ($form_id) {
     case 'user_privacy_settings_form':
       $fields = [
+        'field_name_privacy',
+        'field_resume_privacy',
         'field_email_privacy',
         'field_mobile_privacy',
         'field_profile_picture_privacy',
@@ -289,8 +294,6 @@ function local44_form_alter(&$form, FormStateInterface $form_state, $form_id)
       break;
 
     case 'simplenews_subscriptions_block_news':
-      $form['actions']['submit']['#attributes']['disabled'] = FALSE;
-      $form['actions']['submit']['#title'] = t('SUBSCRIBE');
       $form['mail']['#attributes']['class'][] = 'input-holder';
       $form['actions']['submit']['#attributes']['class'][] = 'btn-holder';
 
@@ -301,16 +304,50 @@ function local44_form_alter(&$form, FormStateInterface $form_state, $form_id)
       unset($form['mail']['widget'][0]['value']['#title']);
       unset($form['message']);
 
+      $newsletter_id = local44_get_newsletter_id();
+      $subscriber = local44_get_subscriber();
+      $is_subscriber = ($subscriber && $newsletter_id) ? $subscriber->isSubscribed($newsletter_id) : FALSE;
+
+      // If already subscriber then dont show the mail field.
+      if ($is_subscriber) {
+        $mail = [
+          '#markup' => t('You are already subscribed.'),
+          '#attributes' => ['class' => ['subscribed-message']],
+        ];
+
+        $form['actions']['submit'] = [
+          '#type' => 'submit',
+          '#value' => t('UNSUBSCRIBE'),
+          '#submit' => ['local44_unsubscribe_news'],
+          '#attributes' => ['class' => ['unsubscribe-button']],
+        ];
+
+        $form['mail']["#attributes"]["class"][] = 'disabled-mail';
+      }
+      else {
+        // Modify Submit action Accordingly.
+        $form['actions']['submit']['#attributes']['disabled'] = FALSE;
+        $form["actions"]["submit"]["#value"] = t('SUBSCRIBE');
+
+        // Modify Mail input field Accordingly.
+        $form["mail"]["widget"][0]["value"]["#default_value"] = NULL;
+        $form["mail"]["#access"] = TRUE;
+        $mail = $form["mail"];
+        unset($form["mail"]);
+
+        // Set newsletter to save along subscription.
+        $form["subscriptions"]["widget"]["#default_value"] = [$newsletter_id];
+      }
+
+      $submit = $form['actions']['submit'];
+      unset($form["actions"]["submit"]);
+
       $form['container'] = [
         '#type' => 'container',
         '#attributes' => ['class' => ['newsletter-form']],
-        'mail' => $form['mail'],
-        'submit' => $form['actions']['submit'],
+        'mail' => $mail,
+        'submit' => $submit,
       ];
-
-      unset($form["mail"]);
-      unset($form["actions"]["submit"]);
-
       break;
 
     case 'views_exposed_form':
@@ -346,6 +383,37 @@ function local44_form_alter(&$form, FormStateInterface $form_state, $form_id)
         $form['#attributes']['class'][] = 'search-svg-icon';
       break;
   }
+}
+
+/**
+ * Unsubsribe News.
+ */
+function local44_unsubscribe_news() {
+  $newsletter_id = local44_get_newsletter_id();
+  $subscriber = local44_get_subscriber();
+  $subscriber->unsubscribe($newsletter_id);
+  if ($subscriber->save()) {
+    \Drupal::messenger()->addMessage(t('You have been unsubscribed.'));
+
+  }
+}
+
+/**
+ * Get newsletter ID.
+ */
+function local44_get_newsletter_id() {
+  $node = \Drupal::routeMatch()->getParameter('node');
+  if ($node instanceof NodeInterface && $node->getType() === 'news') {
+    return $node->get('simplenews_issue')->target_id ?? '';
+  }
+  return '';
+}
+
+/**
+ * Get subscriber.
+ */
+function local44_get_subscriber() {
+  return Subscriber::loadByUid(\Drupal::currentUser()->id());
 }
 
 /**
@@ -525,6 +593,8 @@ function local44_preprocess_local44_user_member_view(&$variables)
   // Load user entity with the member id.
   $users = local44_get_member_user($variables["member"]->getUserId());
   foreach ($users as $user) {
+    $variables['name_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_name_privacy')->value);
+    $variables['resume_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_resume_privacy')->value);
     $variables['email_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_email_privacy')->value);
     $variables['mobile_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_mobile_privacy')->value);
     $variables['profile_picture_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_profile_picture_privacy')->value);

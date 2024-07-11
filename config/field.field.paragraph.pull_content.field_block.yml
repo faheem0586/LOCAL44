@@ -27,6 +27,7 @@ settings:
       local44_misc_toolcrib: local44_misc_toolcrib
       'views_block:committees-block_1': 'views_block:committees-block_1'
       'views_block:directory-directory_block': 'views_block:directory-directory_block'
+      'views_block:events-event_calendar': 'views_block:events-event_calendar'
       'views_block:faq_s-block_1': 'views_block:faq_s-block_1'
       'views_block:jurisdictional-block_1': 'views_block:jurisdictional-block_1'
       'views_block:events-block_1': 'views_block:events-block_1'

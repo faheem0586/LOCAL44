@@ -33,7 +33,7 @@
       <ul class="navbar-nav">
     {% elseif menu_level == 1%}
       <ul class="dropdown-menu">
-    {% elseif menu_level == 2 or menu_level == 3 %}
+    {% elseif menu_level >= 2 %}
       <ul class="submenu dropdown-menu">
     {% endif %}
     {% for item in items %}

@@ -2,7 +2,10 @@ _core:
   default_config_hash: IgOVnECx6lbVt6JVFnadoEEugneDf3UblPZnOzov43Q
 mode: simple
 ignored_config_entities:
+  - core.menu.static_menu_link_overrides
+  - domain.config.local44.local44_misc.local44
+  - domain.config.my_local44.local44_misc.local44
   - domain.record.my_local44
   - 'domain_alias.alias.*'
   - local44_misc.hero
-  - local44_misc.local44
+  - local44_misc.home_banner

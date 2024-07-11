@@ -1,0 +1,23 @@
+uuid: 17641e54-7e35-4de8-abe6-6569d6b55e0e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_enable_back_button
+    - paragraphs.paragraphs_type.hero
+id: paragraph.hero.field_enable_back_button
+field_name: field_enable_back_button
+entity_type: paragraph
+bundle: hero
+label: 'Enable Back Button'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean
