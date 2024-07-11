@@ -412,6 +412,38 @@ display:
     display_plugin: page
     position: 1
     display_options:
+      sorts:
+        field_order_value:
+          id: field_order_value
+          table: node__field_order
+          field: field_order_value
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: standard
+          order: ASC
+          expose:
+            label: 'Order (field_order)'
+            field_identifier: field_order_value
+          exposed: false
+        created:
+          id: created
+          table: node_field_data
+          field: created
+          relationship: none
+          group_type: group
+          admin_label: ''
+          entity_type: node
+          entity_field: created
+          plugin_id: date
+          order: DESC
+          expose:
+            label: ''
+            field_identifier: ''
+          exposed: false
+          granularity: second
+      defaults:
+        sorts: false
       display_extenders: {  }
       path: crafts
     cache_metadata:
