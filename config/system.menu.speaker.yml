@@ -1,0 +1,8 @@
+uuid: 9725c34b-2268-4874-8abd-ba1b8c686749
+langcode: en
+status: true
+dependencies: {  }
+id: speaker
+label: Speaker
+description: Testinggg
+locked: false

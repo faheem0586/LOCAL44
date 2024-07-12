@@ -71,6 +71,8 @@
         >
           {{ item.title }}
         </a>
+        {% if item.entity.field_horizontal_line.0.value == 1 %}
+          <hr class = " no-margin"> {% endif %}
 {#        {{ link(item.title, item.url) }}#}
         {% if item.below %}
           {{ menus.menu_links(item.below, attributes, menu_level + 1) }}

@@ -1334,3 +1334,6 @@ h1, .section .section-heading {
   }
 }
 
+.no-margin {
+  margin: 0;
+}
