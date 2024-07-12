@@ -55,3 +55,4 @@ cloneable_entities:
   - rest_resource_config
   - file_resup
   - quicktabs_instance
+  - entity_extra_field

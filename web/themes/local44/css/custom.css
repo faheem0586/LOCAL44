@@ -1323,3 +1323,6 @@ float: right;
 .events-page .date-holder {
   width: 108px;
 }
+.no-margin {
+  margin: 0;
+}
