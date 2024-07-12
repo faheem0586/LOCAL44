@@ -14,16 +14,16 @@
             "url": "https://packages.drupal.org/8"
         },
         {
-          "type": "package",
-          "package": {
-            "name": "mozilla/pdf.js",
-            "version": "4.0.379",
-            "type": "drupal-library",
-            "dist": {
-              "url": "https://github.com/mozilla/pdf.js/releases/download/v2.6.347/pdfjs-2.6.347-dist.zip",
-              "type": "zip"
+            "type": "package",
+            "package": {
+                "name": "mozilla/pdf.js",
+                "version": "4.0.379",
+                "type": "drupal-library",
+                "dist": {
+                    "url": "https://github.com/mozilla/pdf.js/releases/download/v2.6.347/pdfjs-2.6.347-dist.zip",
+                    "type": "zip"
+                }
             }
-          }
         },
         {
             "type": "composer",
@@ -124,16 +124,19 @@
             }
         },
         "patches": {
-          "drupal/domain": {
-            "Fatal error: Type $value_value must be string DomainAccessCurrentAllFilter.php on line 0": "https://www.drupal.org/files/issues/2024-01-10/Domain-DomainAccessCurrentAllFilter-3413610-2.patch"
-          },
-        "drupal/page_manager": {
-          "Some mandatory parameters are missing (\"machine_name\", \"step\") to generate a URL for route \"entity.page.devel_load\"":  "https://www.drupal.org/files/issues/2024-04-12/3438993-5.patch"
-          },
-        "drupal/conditional_fields": {
-           "Controlled-by fields inside a Paragraph don't work": "https://www.drupal.org/files/issues/2024-07-02/2902164-189.patch",
-           "Warning message": "web/modules/patches/condition_fields-controled-by-fields-error.patch"
-          }
+            "drupal/domain": {
+                "Fatal error: Type $value_value must be string DomainAccessCurrentAllFilter.php on line 0": "https://www.drupal.org/files/issues/2024-01-10/Domain-DomainAccessCurrentAllFilter-3413610-2.patch"
+            },
+            "drupal/page_manager": {
+                "Some mandatory parameters are missing (\"machine_name\", \"step\") to generate a URL for route \"entity.page.devel_load\"": "https://www.drupal.org/files/issues/2024-04-12/3438993-5.patch"
+            },
+            "drupal/conditional_fields": {
+                "Controlled-by fields inside a Paragraph don't work": "https://www.drupal.org/files/issues/2024-07-02/2902164-189.patch",
+                "Warning message": "web/modules/patches/condition_fields-controled-by-fields-error.patch"
+            },
+            "drupal/entity_clone": {
+                "Fix the Unknown Field status issue": "web/modules/patches/entity_clone-fix-field-status-issue.patch"
+            }
         },
         "installer-types": [
             "npm-asset"
@@ -199,5 +202,4 @@
         "phpcs": "phpcs",
         "phpcbf": "phpcbf"
     }
-
 }
