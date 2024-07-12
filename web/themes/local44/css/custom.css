@@ -1323,3 +1323,14 @@ float: right;
 .events-page .date-holder {
   width: 108px;
 }
+
+h1, .section .section-heading {
+  font-size: 5.5vw !important;
+}
+
+@media (max-width: 767px) {
+  .page-node-type-landing-page h1, .section .section-heading {
+    font-size: 42px !important;
+  }
+}
+
