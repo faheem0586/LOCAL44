@@ -42,9 +42,9 @@
                   <div class="col-md-6">
                     <dl>
                       <dt>{{ "Studio:"|t }}</dt>
-                      <dd>{{ item.Studio ?: "Not Available" }}</dd>
+                      <dd>{{ item.Studio ?: "" }}</dd>
                       <dt>{{ "Location:"|t }}</dt>
-                      <dd>{{ item.Location ?: "Not Available" }}</dd>
+                      <dd>{{ item.Location ?: "" }}</dd>
                       <br>
                       <dt>{{ "Start:"|t }}</dt>
                       {% set date_string = item.StartDateString %}
@@ -56,19 +56,19 @@
                       <dd>{{ formatted_date_end }}</dd>
                       <br>
                       <dt>{{ "Payroll:"|t }}</dt>
-                      <dd>{{ item.PayrollCompany ?: "Not Available" }}</dd>
+                      <dd>{{ item.PayrollCompany ?: "" }}</dd>
                     </dl>
                   </div>
                   <div class="col md-6 text-md-end">
                     <dl>
                       <dt>{{ "Production No:"|t }}</dt>
-                      <dd>{{ item.ProductionPhone ?: "Not Available" }}</dd>
+                      <dd>{{ item.ProductionPhone ?: "" }}</dd>
                       <br>
                       <dt>{{ "Alternate No:"|t }}</dt>
-                      <dd>{{ item.AltProductionPhone ?: "Not Available" }}</dd>
+                      <dd>{{ item.AltProductionPhone ?: "" }}</dd>
                       <br>
                       <dt>{{ "Construction No:"|t }}</dt>
-                      <dd>{{ item.ConstructionPhone ?: "Not Available" }}</dd>
+                      <dd>{{ item.ConstructionPhone ?: "" }}</dd>
                     </dl>
                   </div>
                 </div>
@@ -77,28 +77,37 @@
                   <div class="col-md-6">
                     <dl>
                       <dt>{{ "Set Decorator:"|t }}</dt>
-                      <dd>{{ item.SetDecorator|replace({'**NULL**':'Not Available'}) ?: "Not Available" }}</dd>
+                      <dd>{{ item.SetDecorator|replace({'**NULL**':''}) ?: "" }}</dd>
                       <br>
                       <dt>{{ "Lead Person:"|t }}</dt>
-                      <dd>{{ item.LeadPerson ?: "Not Available" }}</dd>
+                      <dd>{{ item.LeadPerson ?: "" }}</dd>
                       <br>
                       <dt>{{ "Property Master:"|t }}</dt>
-                      <dd>{{ item.PropMaster ?: "Not Available" }}</dd>
+                      <dd>{{ item.PropMaster ?: "" }}</dd>
                       <br>
                       <dt>{{ "Asst. Property Master:"|t }}</dt>
-                      <dd>{{ item.AssistantPropMaster ?: "Not Available" }}</dd>
+                      <dd>{{ item.AssistantPropMaster ?: "" }}</dd>
+                      <br>
+                      <dt>{{ "Special Effects:"|t }}</dt>
+                      <dd>{{ item.SpecialEffects ?: "" }}</dd>
+                      <br>
+                      <dt>{{ "Production #:"|t }}</dt>
+                      <dd>{{ item.ProductionPhone ?: "" }}</dd>
                     </dl>
                   </div>
                   <div class="col-md-6 text-md-end">
                     <dl>
                       <dt>{{ "Construction Coordinator:"|t }}</dt>
-                      <dd>{{ item.ConstructionCoordinator ?: "Not Available" }}</dd>
+                      <dd>{{ item.ConstructionCoordinator ?: "" }}</dd>
                       <br>
-                      <dt>{{ "General Foreman:"|t }}</dt>
-                      <dd>{{ item.GeneralForeman ?: "Not Available" }}</dd>
+                      <dt>{{ "General:"|t }}</dt>
+                      <dd>{{ item.GeneralForeman ?: "" }}</dd>
                       <br>
-                      <dt>{{ "Special Effects:"|t }}</dt>
-                      <dd>{{ item.SpecialEffects ?: "Not Available" }}</dd>
+                      <dt>{{ "Alt. Prod. #:"|t }}</dt>
+                      <dd>{{ item.AltProductionPhone ?: "" }}</dd>
+                      <br>
+                      <dt>{{ "Const. #:"|t }}</dt>
+                      <dd>{{ item.ConstructionPhone ?: "" }}</dd>
                     </dl>
                   </div>
                 </div>
@@ -135,6 +144,10 @@
         <th>Asst. Property Master</th>
         <th>Construction Coordinator</th>
         <th>General</th>
+        <th>Special Effects</th>
+        <th>Production #</th>
+        <th>Alt. Prod. #</th>
+        <th>Const. #</th>
       </tr>
     </thead>
     <tbody>
@@ -153,15 +166,20 @@
             {% set formatted_date_end = date_string_end|replace({'\/': '/'})|date('Y/m/d') %}
             {{ formatted_date_end }}
           </td>
-          <td>{{ item.Studio ?: "Not Available" }}</td>
-          <td>{{ item.PayrollCompany ?: "Not Available" }}</td>
-          <td>{{ item.Location ?: "Not Available" }}</td>
-          <td>{{ item.SetDecorator ?: "Not Available" }}</td>
-          <td>{{ item.LeadPerson ?: "Not Available" }}</td>
-          <td>{{ item.PropMaster ?: "Not Available" }}</td>
-          <td>{{ item.AssistantPropMaster ?: "Not Available" }}</td>
-          <td>{{ item.ConstructionCoordinator ?: "Not Available" }}</td>
-          <td>{{ item.GeneralForeman ?: "Not Available" }}</td>
+          <td>{{ item.Studio ?: "" }}</td>
+          <td>{{ item.PayrollCompany ?: "" }}</td>
+          <td>{{ item.Location ?: "" }}</td>
+          <td>{{ item.SetDecorator ?: "" }}</td>
+          <td>{{ item.LeadPerson ?: "" }}</td>
+          <td>{{ item.PropMaster ?: "" }}</td>
+          <td>{{ item.AssistantPropMaster ?: "" }}</td>
+          <td>{{ item.ConstructionCoordinator ?: "" }}</td>
+          <td>{{ item.GeneralForeman ?: "" }}</td>
+
+          <td>{{ item.SpecialEffects ?: "" }}</td>
+          <td>{{ item.ProductionPhone ?: "" }}</td>
+          <td>{{ item.AltProductionPhone ?: "" }}</td>
+          <td>{{ item.ConstructionPhone ?: "" }}</td>
         </tr>
       {% endfor %}
     </tbody>
