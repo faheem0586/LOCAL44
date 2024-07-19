@@ -106,7 +106,7 @@ display:
           reset_button: false
           reset_button_label: Reset
           exposed_sorts_label: 'Sort by'
-          expose_sort_order: true
+          expose_sort_order: false
           sort_asc_label: Asc
           sort_desc_label: Desc
       access:
@@ -443,7 +443,7 @@ display:
           entity_type: media
           entity_field: created
           plugin_id: date
-          order: ASC
+          order: DESC
           expose:
             label: 'Newest first'
             field_identifier: created
@@ -474,7 +474,7 @@ display:
           entity_type: media
           entity_field: name
           plugin_id: standard
-          order: ASC
+          order: DESC
           expose:
             label: Name(Z-A)
             field_identifier: name_1
@@ -625,7 +625,6 @@ display:
         - url
         - url.query_args
         - 'url.query_args:sort_by'
-        - 'url.query_args:sort_order'
         - user.permissions
       tags:
         - 'config:core.entity_view_display.media.audio.default'
@@ -757,7 +756,7 @@ display:
           entity_type: media
           entity_field: created
           plugin_id: date
-          order: ASC
+          order: DESC
           expose:
             label: 'Newest first'
             field_identifier: created
@@ -788,7 +787,7 @@ display:
           entity_type: media
           entity_field: name
           plugin_id: standard
-          order: ASC
+          order: DESC
           expose:
             label: Name(Z-A)
             field_identifier: name_1
@@ -939,7 +938,6 @@ display:
         - url
         - url.query_args
         - 'url.query_args:sort_by'
-        - 'url.query_args:sort_order'
         - user.permissions
       tags:
         - 'config:core.entity_view_display.media.audio.default'
@@ -1071,7 +1069,7 @@ display:
           entity_type: media
           entity_field: created
           plugin_id: date
-          order: ASC
+          order: DESC
           expose:
             label: 'Newest first'
             field_identifier: created
@@ -1102,7 +1100,7 @@ display:
           entity_type: media
           entity_field: name
           plugin_id: standard
-          order: ASC
+          order: DESC
           expose:
             label: Name(Z-A)
             field_identifier: name_1
@@ -1253,7 +1251,6 @@ display:
         - url
         - url.query_args
         - 'url.query_args:sort_by'
-        - 'url.query_args:sort_order'
         - user.permissions
       tags:
         - 'config:core.entity_view_display.media.audio.default'
