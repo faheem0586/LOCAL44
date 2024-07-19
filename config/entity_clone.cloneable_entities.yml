@@ -56,3 +56,6 @@ cloneable_entities:
   - file_resup
   - quicktabs_instance
   - entity_extra_field
+  - embed_button
+  - entity_browser
+  - entity_embed_fake_entity

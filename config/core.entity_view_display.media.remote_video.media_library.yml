@@ -9,6 +9,7 @@ dependencies:
     - media.type.remote_video
   module:
     - image
+    - media
 _core:
   default_config_hash: PGGoP-hVkXe_S-GiJRAub4PHDu0KhMExylclrqjdJb4
 id: media.remote_video.media_library
@@ -16,6 +17,17 @@ targetEntityType: media
 bundle: remote_video
 mode: media_library
 content:
+  field_media_oembed_video:
+    type: oembed
+    label: above
+    settings:
+      max_width: 100
+      max_height: 100
+      loading:
+        attribute: eager
+    third_party_settings: {  }
+    weight: 0
+    region: content
   thumbnail:
     type: image
     label: hidden
@@ -25,10 +37,9 @@ content:
       image_loading:
         attribute: lazy
     third_party_settings: {  }
-    weight: 0
+    weight: 1
     region: content
 hidden:
   created: true
-  field_media_oembed_video: true
   name: true
   uid: true

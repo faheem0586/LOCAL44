@@ -7,9 +7,15 @@ dependencies:
     - media.type.document
   module:
     - file
+    - file_resup
   enforced:
     module:
       - media
+third_party_settings:
+  file_resup:
+    enabled: 0
+    max_upload_size: ''
+    auto_upload: 0
 _core:
   default_config_hash: DY5HtJTxUjFRGU_PaY6ifo2nhR-nAZ0y0s6kLmUbv5g
 id: media.document.field_media_document
@@ -27,6 +33,6 @@ settings:
   handler_settings: {  }
   file_directory: '[date:custom:Y]-[date:custom:m]'
   file_extensions: 'txt rtf doc docx ppt pptx xls xlsx pdf odf odg odp ods odt fodt fods fodp fodg key numbers pages'
-  max_filesize: ''
+  max_filesize: '512 MB'
   description_field: false
 field_type: file
