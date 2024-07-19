@@ -1222,13 +1222,26 @@ ul.pager__items.js-pager__items {
   height: 100%;
   object-fit: cover;
 }
+
 .fc-day-grid-event .fc-content {
   text-decoration: none;
-  padding: 10px 10px;
-  margin: 3px;
+  padding: 5px 5px;
+  margin: 0px;
   white-space: normal;
-  font-size: 20px;
   transition: all 0.5s ease;
+}
+
+/* .fc-unthemed .fc-content,
+.fc-unthemed .fc-divider,
+.fc-unthemed .fc-list-heading td,
+.fc-unthemed .fc-list-view,
+.fc-unthemed .fc-popover,
+.fc-unthemed .fc-row,
+.fc-unthemed tbody, */
+.fc-unthemed td,
+.fc-unthemed th,
+.fc-unthemed thead {
+  border-color: #2c3e507d;
 }
 
 .fc-event {
@@ -1245,10 +1258,7 @@ ul.pager__items.js-pager__items {
 
 
 .js-drupal-fullcalendar {
-  border: solid 2px #2c3e507d;
-  border-radius: 5px;
   margin: 10px 100px 70px 100px;
-  padding: 10px;
 }
 
 .fc-ltr .fc-h-event.fc-not-end,
