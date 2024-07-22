@@ -29,6 +29,7 @@ settings:
       - '|'
       - sourceEditing
   plugins:
+    N1ED-editor: {  }
     ckeditor5_heading:
       enabled_headings:
         - heading2
@@ -58,6 +59,8 @@ settings:
         - '<h4 id>'
         - '<h5 id>'
         - '<h6 id>'
+    n1ed_flmngr_ckeditor5:
+      enableN1EDEcoSystem: 'false'
 image_upload:
   status: true
   scheme: public

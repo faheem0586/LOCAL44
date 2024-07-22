@@ -34,6 +34,7 @@ settings:
       - '|'
       - sourceEditing
   plugins:
+    N1ED-editor: {  }
     ckeditor5_alignment:
       enabled_alignments:
         - center
@@ -56,6 +57,8 @@ settings:
       multiBlock: true
     ckeditor5_sourceEditing:
       allowed_tags: {  }
+    n1ed_flmngr_ckeditor5:
+      enableN1EDEcoSystem: 'true'
 image_upload:
   status: true
   scheme: public

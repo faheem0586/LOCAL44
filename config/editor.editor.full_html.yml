@@ -23,11 +23,13 @@ settings:
       - fontSize
       - superscript
       - subscript
+      - flmngr
       - removeFormat
       - '|'
       - codeBlock
       - '|'
       - link
+      - drupalInsertImage
       - image
       - document
       - '|'
@@ -95,6 +97,8 @@ settings:
         - heading4
         - heading5
         - heading6
+    ckeditor5_imageResize:
+      allow_resize: true
     ckeditor5_list:
       properties:
         reversed: true
@@ -117,6 +121,8 @@ settings:
       documentColors: 0
     media_media:
       allow_view_mode_override: false
+    n1ed_flmngr_ckeditor5:
+      enableN1EDEcoSystem: 'true'
 image_upload:
   status: true
   scheme: public
