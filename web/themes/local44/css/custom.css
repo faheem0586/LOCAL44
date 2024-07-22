@@ -1348,3 +1348,32 @@ h1, .section .section-heading {
   position: relative;
   z-index: 0;
 }
+
+@media  (min-width: 1300px) {
+  .section.about .section-heading {
+    z-index: 1000;
+    margin-bottom: 30px;
+    margin-top: 40px;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1300px) {
+  .section.about .section-heading {
+    margin-bottom: -61px;
+    margin-top: 0px;
+  }
+}
+
+@media (min-width: 990px) and (max-width: 1200px) {
+  .section.about .section-heading {
+    margin-bottom: 5px;
+    margin-top: 0px;
+  }
+}
+
+@media (max-width: 990px) {
+  .section.about .section-heading {
+    margin-bottom: 40px;
+    margin-top: 0px;
+  }
+}
