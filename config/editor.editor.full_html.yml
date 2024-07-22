@@ -28,12 +28,14 @@ settings:
       - codeBlock
       - '|'
       - link
+      - image
+      - document
       - '|'
       - bulletedList
       - numberedList
       - '|'
       - blockQuote
-      - drupalInsertImage
+      - video
       - insertTable
       - horizontalLine
       - '|'
@@ -93,8 +95,6 @@ settings:
         - heading4
         - heading5
         - heading6
-    ckeditor5_imageResize:
-      allow_resize: true
     ckeditor5_list:
       properties:
         reversed: true
@@ -115,6 +115,8 @@ settings:
       font_colors: "#000000|Color\r\n#ff0000|Color\r\n#703eb0|Color\r\n#0000FF|Color\r\n"
       columns: 5
       documentColors: 0
+    media_media:
+      allow_view_mode_override: false
 image_upload:
   status: true
   scheme: public

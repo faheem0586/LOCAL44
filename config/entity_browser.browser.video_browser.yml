@@ -1,0 +1,52 @@
+uuid: fda1f4e3-9e83-484b-aa0a-65f66a924c5d
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.media_entity_browser
+  module:
+    - entity_browser_entity_form
+    - views
+name: video_browser
+label: 'Video Browser'
+display: iframe
+display_configuration:
+  width: '1070'
+  height: '500'
+  link_text: 'Select Video'
+  auto_open: true
+selection_display: no_display
+selection_display_configuration: {  }
+widget_selector: tabs
+widget_selector_configuration: {  }
+widgets:
+  760b6c1a-7024-4e9b-b2a1-ceed962bcf7d:
+    id: entity_form
+    uuid: 760b6c1a-7024-4e9b-b2a1-ceed962bcf7d
+    label: 'Remote Video'
+    weight: 1
+    settings:
+      submit_text: 'Save entity'
+      entity_type: media
+      bundle: remote_video
+      form_mode: media_library
+  6f4285d9-0ebc-4a81-b1b9-76857ff6cdf5:
+    id: view
+    uuid: 6f4285d9-0ebc-4a81-b1b9-76857ff6cdf5
+    label: 'Choose existing media'
+    weight: 2
+    settings:
+      submit_text: 'Select Video'
+      auto_select: false
+      view: media_entity_browser
+      view_display: entity_browser_2
+  3b57e428-fc0c-4c66-ad11-b8fe73d5dcd1:
+    id: entity_form
+    uuid: 3b57e428-fc0c-4c66-ad11-b8fe73d5dcd1
+    label: 'Local Video'
+    weight: 3
+    settings:
+      submit_text: 'Save entity'
+      entity_type: media
+      bundle: video
+      form_mode: media_library

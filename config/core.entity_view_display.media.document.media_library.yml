@@ -9,7 +9,6 @@ dependencies:
     - media.type.document
   module:
     - image
-    - pdf
 _core:
   default_config_hash: YcWqjhIlo-2RZUM5ogvRsrKB7M3voF2XB3lVLwgOlLU
 id: media.document.media_library
@@ -17,20 +16,6 @@ targetEntityType: media
 bundle: document
 mode: media_library
 content:
-  field_media_document:
-    type: pdf_default
-    label: hidden
-    settings:
-      keep_pdfjs: '1'
-      width: 100%
-      height: 700px
-      page: ''
-      zoom: ''
-      custom_zoom: ''
-      pagemode: ''
-    third_party_settings: {  }
-    weight: 0
-    region: content
   thumbnail:
     type: image
     label: hidden
@@ -40,9 +25,10 @@ content:
       image_loading:
         attribute: lazy
     third_party_settings: {  }
-    weight: 1
+    weight: 0
     region: content
 hidden:
   created: true
+  field_media_document: true
   name: true
   uid: true

@@ -273,6 +273,11 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
+  timezone:
+    weight: 1
+    region: content
+    settings: {  }
+    third_party_settings: {  }
   user_picture:
     type: image_image
     weight: 1
@@ -283,11 +288,6 @@ content:
     third_party_settings:
       advanced_text_formatter:
         show_token_tree: 0
-  timezone:
-    weight: 1
-    region: content
-    settings: {  }
-    third_party_settings: {  }
 hidden:
   contact: true
   field_about: true
