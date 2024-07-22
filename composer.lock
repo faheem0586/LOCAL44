@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "c5d2c5855940950558800191ba09e202",
+    "content-hash": "2c33d373396aa67ff29130c9fa856a09",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -5646,6 +5646,58 @@
             "support": {
                 "source": "https://git.drupalcode.org/project/smtp",
                 "issues": "https://www.drupal.org/project/issues/smtp"
+            }
+        },
+        {
+            "name": "drupal/tab_toolbar",
+            "version": "1.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://git.drupalcode.org/project/tab_toolbar.git",
+                "reference": "8.x-1.0"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/tab_toolbar-8.x-1.0.zip",
+                "reference": "8.x-1.0",
+                "shasum": "5be89573e8b06bd947c9028369dc0c8976cb552c"
+            },
+            "require": {
+                "drupal/core": "^8 || ^9 || ^10"
+            },
+            "type": "drupal-module",
+            "extra": {
+                "drupal": {
+                    "version": "8.x-1.0",
+                    "datestamp": "1694702957",
+                    "security-coverage": {
+                        "status": "covered",
+                        "message": "Covered by Drupal's security advisory policy"
+                    }
+                }
+            },
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "Daniel Korte",
+                    "homepage": "https://www.drupal.org/user/453668"
+                },
+                {
+                    "name": "Leon Kessler",
+                    "homepage": "https://www.drupal.org/user/595374"
+                },
+                {
+                    "name": "nirbhasa",
+                    "homepage": "https://www.drupal.org/user/151770"
+                }
+            ],
+            "description": "Moves the tabs into their own toolbar",
+            "homepage": "https://www.drupal.org/project/tab_toolbar",
+            "support": {
+                "source": "https://git.drupalcode.org/project/tab_toolbar"
             }
         },
         {
