@@ -1386,3 +1386,16 @@ h1, .section .section-heading {
     margin-top: 0px;
   }
 }
+
+.profile-settings {
+  background-color: var(--white);
+  border: 1px solid var(--gray-3);
+  border-radius: 0px 0px 4px 4px;
+  padding: 35px 30px 50px;
+}
+
+.my-info-hr {
+  padding-bottom: 0px !important;
+  margin-bottom: 0px !important;
+  margin-top: 40px !important;
+}

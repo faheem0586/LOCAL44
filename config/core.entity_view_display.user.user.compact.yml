@@ -8,14 +8,12 @@ dependencies:
     - field.field.user.user.field_cell_phone
     - field.field.user.user.field_certification
     - field.field.user.user.field_city
-    - field.field.user.user.field_city_privacy
     - field.field.user.user.field_cover_image
     - field.field.user.user.field_craft
     - field.field.user.user.field_crafts_skills
     - field.field.user.user.field_domain_access
     - field.field.user.user.field_domain_admin
     - field.field.user.user.field_domain_all_affiliates
-    - field.field.user.user.field_email_privacy
     - field.field.user.user.field_emergency_phone
     - field.field.user.user.field_facebook
     - field.field.user.user.field_first_name
@@ -26,14 +24,10 @@ dependencies:
     - field.field.user.user.field_member_id
     - field.field.user.user.field_membership_standing
     - field.field.user.user.field_membership_status
-    - field.field.user.user.field_mobile_privacy
     - field.field.user.user.field_name
     - field.field.user.user.field_name_pattern
-    - field.field.user.user.field_name_privacy
     - field.field.user.user.field_nick_name
-    - field.field.user.user.field_profile_picture_privacy
     - field.field.user.user.field_recognition
-    - field.field.user.user.field_resume_privacy
     - field.field.user.user.field_selected_portfolio
     - field.field.user.user.field_ssn
     - field.field.user.user.field_state
@@ -43,9 +37,7 @@ dependencies:
     - field.field.user.user.field_union_card_number
     - field.field.user.user.field_upload_resume
     - field.field.user.user.field_website
-    - field.field.user.user.field_website_privacy
     - field.field.user.user.field_work_experience
-    - field.field.user.user.field_work_history_privacy
     - field.field.user.user.field_work_phone
     - field.field.user.user.field_zip
     - field.field.user.user.user_picture
@@ -81,14 +73,12 @@ hidden:
   field_cell_phone: true
   field_certification: true
   field_city: true
-  field_city_privacy: true
   field_cover_image: true
   field_craft: true
   field_crafts_skills: true
   field_domain_access: true
   field_domain_admin: true
   field_domain_all_affiliates: true
-  field_email_privacy: true
   field_emergency_phone: true
   field_facebook: true
   field_first_name: true
@@ -99,14 +89,10 @@ hidden:
   field_member_id: true
   field_membership_standing: true
   field_membership_status: true
-  field_mobile_privacy: true
   field_name: true
   field_name_pattern: true
-  field_name_privacy: true
   field_nick_name: true
-  field_profile_picture_privacy: true
   field_recognition: true
-  field_resume_privacy: true
   field_selected_portfolio: true
   field_ssn: true
   field_state: true
@@ -116,9 +102,7 @@ hidden:
   field_union_card_number: true
   field_upload_resume: true
   field_website: true
-  field_website_privacy: true
   field_work_experience: true
-  field_work_history_privacy: true
   field_work_phone: true
   field_zip: true
   member_for: true

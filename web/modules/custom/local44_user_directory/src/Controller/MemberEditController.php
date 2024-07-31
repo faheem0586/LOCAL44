@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Drupal\local44_user_directory\Controller;
 
 use Drupal\Core\Controller\ControllerBase;
-use Drupal\Core\Url;
 use Drupal\local44_bundle\Entity\User\Local44User;
 use Drupal\local44_bundle\Local44UserInterface;
 use Drupal\local44_domain\Utility\Local44Helper;
@@ -96,59 +95,14 @@ class MemberEditController extends ControllerBase {
     $myInfoForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\EditMyInfoForm', $member);
     $resumeForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\EditResumeForm', $member);
     $workExperienceForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\EditWorkExperienceForm', $member);
-   // $route_match = \Drupal::routeMatch();
-    $memberEntity = $member->loadDrupalUser();
-    if ($memberEntity) {
-      $securityForm = $this->entityFormBuilder()->getForm($memberEntity, 'member_account');
-      $privacyForm = $this->entityFormBuilder()->getForm($memberEntity, 'privacy_settings');
-      $securityForm["actions"]["submit"]["#value"] = $this->t('Submit');
-      $privacyForm["actions"]["submit"]["#value"] = $this->t('Submit');
-    }
-
-    $securityForm["account"]["pass"]["pass1"]["#title"] = "New Password";
-    $securityForm["account"]["pass"]["pass2"]["#title"] = "Confirm New Password";
-
-    if ($member) {
-      $privacyForm['#action'] = $this->getPrivacyTabUrl($member);
-
-      $options = [
-        'fragment' => 'security-tab',
-      ];
-
-      if ($member->getUserId()) {
-        $url = Url::fromRoute('local44_user_directory.member_edit',
-        ['member' => $member->getUserId()],
-        $options
-        )->toString();
-        $securityForm['#action'] = $url;
-      }
-    }
 
     return [
       '#theme' => 'local44_user_directory_member_edit_form',
       '#my_info_form' => $myInfoForm,
-      '#security_form' => $securityForm,
-      '#privacy_form' => $privacyForm,
       '#resume_form' => $resumeForm,
       '#work_experience_form' => $workExperienceForm,
       '#member' => $member,
     ];
-  }
-
-  /**
-   * Get Privacy Tab Url for a member edit page.
-   */
-  public function getPrivacyTabUrl($member) {
-    $privacy_tab_url_options = [
-      'fragment' => 'privacy-tab',
-    ];
-    if ($member->getUserId()) {
-      $privacy_tab_url = Url::fromRoute('local44_user_directory.member_edit',
-        ['member' => $member->getUserId()],
-        $privacy_tab_url_options
-      )->toString();
-      return $privacy_tab_url ?? NULL;
-    }
   }
 
 }

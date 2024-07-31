@@ -159,6 +159,8 @@ function local44_is_general_page()
     'local44_payment.pay_bill',
     'local44_user_directory.member_page',
     'entity.node.preview',
+    'local44_user_directory.member_settings',
+    'local44_user_directory.member_settings_only',
   ])) {
     return FALSE;
   }
@@ -247,26 +249,26 @@ function local44_theme($existing, $type, $theme, $path)
 function local44_form_alter(&$form, FormStateInterface $form_state, $form_id)
 {
   switch ($form_id) {
-    case 'user_privacy_settings_form':
-      $fields = [
-        'field_name_privacy',
-        'field_resume_privacy',
-        'field_email_privacy',
-        'field_mobile_privacy',
-        'field_profile_picture_privacy',
-        'field_website_privacy',
-        'field_city_privacy',
-        'field_work_history_privacy',
-      ];
+    // case 'user_privacy_settings_form':
+    //   $fields = [
+    //     'field_name_privacy',
+    //     'field_resume_privacy',
+    //     'field_email_privacy',
+    //     'field_mobile_privacy',
+    //     'field_profile_picture_privacy',
+    //     'field_website_privacy',
+    //     'field_city_privacy',
+    //     'field_work_history_privacy',
+    //   ];
 
-      $default_value = 'only_me';
+    //   $default_value = 'only_me';
 
-      foreach ($fields as $field) {
-        if (empty($form[$field]['widget']['#default_value'])) {
-          $form[$field]['widget']['#default_value'] = $default_value;
-        }
-      }
-      break;
+    //   foreach ($fields as $field) {
+    //     if (empty($form[$field]['widget']['#default_value'])) {
+    //       $form[$field]['widget']['#default_value'] = $default_value;
+    //     }
+    //   }
+    //   break;
 
     case 'user_login_form':
       $form['#theme'] = 'local44_user_login_form';
@@ -576,33 +578,33 @@ function local44_preprocess_node(&$variables)
 
 }
 
-/**
- * Implements hook_preprocess_HOOK().
- */
-function local44_preprocess_local44_user_member_view(&$variables)
-{
-  $name = 'local44_user_directory_member_directory';
-  $paragraph_id = local44_get_paragraph($name);
-  $node_ids = local44_get_node($paragraph_id);
-  $nodes = Node::loadMultiple($node_ids);
-  $node = reset($nodes);
-  $url = Url::fromRoute('entity.node.canonical', ['node' => $node->id()]);
-  // $url = $node->toUrl('canonical', ['absolute' => TRUE]);
-  $variables['node_url'] = $url->toString();
+// /**
+//  * Implements hook_preprocess_HOOK().
+//  */
+// function local44_preprocess_local44_user_member_view(&$variables)
+// {
+//   $name = 'local44_user_directory_member_directory';
+//   $paragraph_id = local44_get_paragraph($name);
+//   $node_ids = local44_get_node($paragraph_id);
+//   $nodes = Node::loadMultiple($node_ids);
+//   $node = reset($nodes);
+//   $url = Url::fromRoute('entity.node.canonical', ['node' => $node->id()]);
+//   // $url = $node->toUrl('canonical', ['absolute' => TRUE]);
+//   $variables['node_url'] = $url->toString();
 
-  // Load user entity with the member id.
-  $users = local44_get_member_user($variables["member"]->getUserId());
-  foreach ($users as $user) {
-    $variables['name_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_name_privacy')->value);
-    $variables['resume_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_resume_privacy')->value);
-    $variables['email_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_email_privacy')->value);
-    $variables['mobile_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_mobile_privacy')->value);
-    $variables['profile_picture_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_profile_picture_privacy')->value);
-    $variables['website_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_website_privacy')->value);
-    $variables['city_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_city_privacy')->value);
-    $variables['work_history_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_work_history_privacy')->value);
-  }
-}
+//   // Load user entity with the member id.
+//   $users = local44_get_member_user($variables["member"]->getUserId());
+//   foreach ($users as $user) {
+//     $variables['name_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_name_privacy')->value);
+//     $variables['resume_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_resume_privacy')->value);
+//     $variables['email_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_email_privacy')->value);
+//     $variables['mobile_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_mobile_privacy')->value);
+//     $variables['profile_picture_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_profile_picture_privacy')->value);
+//     $variables['website_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_website_privacy')->value);
+//     $variables['city_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_city_privacy')->value);
+//     $variables['work_history_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_work_history_privacy')->value);
+//   }
+// }
 
 /**
  * Load user entity with the member id.

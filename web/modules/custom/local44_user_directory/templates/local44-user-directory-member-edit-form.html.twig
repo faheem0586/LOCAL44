@@ -26,19 +26,7 @@
        <li>
         <strong>{{'Name'}}:</strong>
         {{ member.getFirstName ?? '' ~ ' ' ~ member.getLastName ?? '' ~ ' ' ~ member.middle_name ?? '' }}
-
-        {# {{kint(member)}} #}
        </li>
-
-       {# <li>
-                      <strong>{{'Middle Name'}}:</strong>
-                      {{ member.middle_name ?? 'NA'}}
-                     </li>
-
-                     <li>
-                      <strong>{{'Last Name'}}:</strong>
-                      {{ member.getLastName ?? 'NA'}}
-                     </li> #}
 
        <li>
         <strong>{{'Classification'}}:</strong>
@@ -62,11 +50,6 @@
         {{ member.getState ?? 'NA'}}
        </li>
 
-       {# <li>
-                      <strong>{{'Last 4 SSN Digits'}}:</strong>
-                      {{ member.getLast4ssnDigits ?? 'NA'}}
-                     </li> #}
-
        <li>
         <strong>{{'Membership Type'}}:</strong>
         {{ member.getMembershipType ?? 'NA'}}
@@ -81,11 +64,6 @@
        </button>
       </li>
       <li class="nav-item" role="presentation">
-       <button class="nav-link " id="security-tab" data-bs-toggle="tab" data-bs-target="#security-tab-pane" type="button" role="tab" aria-controls="security-tab-pane" aria-selected="true">
-        Settings
-       </button>
-      </li>
-      <li class="nav-item" role="presentation">
        <button class="nav-link" id="resume-tab" data-bs-toggle="tab" data-bs-target="#resume-tab-pane" type="button" role="tab" aria-controls="resume-tab-pane" aria-selected="false" tabindex="-1">
         Resume
        </button>
@@ -95,20 +73,11 @@
          Work History
        </button>
       </li>
-      <li class="nav-item" role="presentation">
-       <button class="nav-link" id="privacy-tab" data-bs-toggle="tab" data-bs-target="#privacy-tab-pane" type="button" role="tab" aria-controls="privacy-tab-pane" aria-selected="false" tabindex="-1">
-        Privacy Settings
-       </button>
-      </li>
      </ul>
      <div class="tab-content" id="myTabContent">
 
       <div class="tab-pane active show fade" id="information-tab-pane" role="tabpanel" aria-labelledby="information-tab" tabindex="0">
        {{ my_info_form }}
-      </div>
-
-      <div class="tab-pane fade " id="security-tab-pane" role="tabpanel" aria-labelledby="security-tab" tabindex="0">
-       {{ security_form }}
       </div>
 
       <div class="tab-pane fade" id="resume-tab-pane" role="tabpanel" aria-labelledby="resume-tab" tabindex="0">
@@ -119,15 +88,10 @@
        {{ work_experience_form }}
       </div>
 
-      <div class="tab-pane fade" id="privacy-tab-pane" role="tabpanel" aria-labelledby="privacy-tab" tabindex="0">
-       {{ privacy_form }}
-      </div>
-
      </div>
     </div>
    </div>
   </div>
-
 
   {{form.form_token}}
   {{form.form_id}}

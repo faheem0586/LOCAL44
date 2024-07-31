@@ -19,6 +19,31 @@ local44_user_directory.member_edit:
       member:
         type: member
 
+local44_user_directory.member_settings:
+  path: '/member/{member}/settings'
+  defaults:
+    _title: 'Member Settings'
+    _controller: 'Drupal\local44_user_directory\Controller\MemberSettingsController:edit'
+  requirements:
+    _role: 'authenticated'
+    _permission: 'access content'
+  options:
+    no_cache: TRUE
+    parameters:
+      member:
+        type: member
+
+local44_user_directory.member_settings_only:
+  path: '/member/settings'
+  defaults:
+    _title: 'Member Settings'
+    _controller: 'Drupal\local44_user_directory\Controller\MemberSettingsController:edit'
+  requirements:
+    _role: 'member'
+    _permission: 'access content'
+  options:
+    no_cache: TRUE
+
 local44_user_directory.edit_member:
   path: '/member/edit'
   defaults:
