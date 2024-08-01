@@ -1,0 +1,103 @@
+<div action="#" class="privacy-form">
+ <div class="fieldset">
+  <div class="row">
+
+   <div class="col-md-6">
+    <label>
+     Who should be able to see my:
+    </label>
+    <div class="input-holder">
+     {{ form.field_name_privacy.widget }}
+    </div>
+   </div>
+
+   <div class="col-md-6">
+    <div class="input-holder">
+     <br>
+    </div>
+   </div>
+
+   <div class="col-md-6">
+    <div class="input-holder">
+     {{ form.field_profile_picture_privacy.widget }}
+    </div>
+   </div>
+
+   <div class="col-md-6">
+    <div class="input-holder">
+     <br>
+    </div>
+   </div>
+
+   <div class="col-md-6">
+    <div class="input-holder">
+     {{ form.field_mobile_privacy.widget }}
+    </div>
+   </div>
+
+   <div class="col-md-6">
+    <div class="input-holder">
+     <br>
+    </div>
+   </div>
+
+   <div class="col-md-6">
+    <div class="input-holder">
+     {{ form.field_email_privacy.widget }}
+    </div>
+   </div>
+
+   <div class="col-md-6">
+    <div class="input-holder">
+     <br>
+    </div>
+   </div>
+
+   <div class="col-md-6">
+    <div class="input-holder">
+     {{ form.field_website_privacy.widget }}
+    </div>
+   </div>
+
+   <div class="col-md-6">
+    <div class="input-holder">
+     <br>
+    </div>
+   </div>
+
+   <div class="col-md-6">
+    <div class="input-holder">
+     {{ form.field_resume_privacy.widget }}
+    </div>
+   </div>
+
+   <div class="col-md-6">
+    <div class="input-holder">
+     <br>
+    </div>
+   </div>
+   {# <div class="col-md-6">
+       <div class="input-holder">
+        {{ form.field_city_privacy.widget }}
+       </div>
+      </div> #}
+
+  {# <div class="col-md-6">
+      <div class="input-holder">
+       <br>
+      </div>
+     </div> #}
+   {#
+      <div class="col-md-6">
+       <div class="input-holder">
+        {{ form.field_work_history_privacy.widget }}
+       </div>
+      </div> #}
+
+  </div>
+ </div>
+ {{ form.actions.submit }}
+</div>
+{{ form.form_build_id }}
+{{ form.form_token }}
+{{ form.form_id }}

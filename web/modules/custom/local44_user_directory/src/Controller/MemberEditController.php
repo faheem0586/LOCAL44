@@ -95,10 +95,17 @@ class MemberEditController extends ControllerBase {
     $myInfoForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\EditMyInfoForm', $member);
     $resumeForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\EditResumeForm', $member);
     $workExperienceForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\EditWorkExperienceForm', $member);
+    // $memberEntity = $member->loadDrupalUser();
+    // if ($memberEntity) {
+    //   $privacyForm = $this->entityFormBuilder()->getForm($memberEntity, 'privacy_settings');
+    //   $privacyForm["actions"]["submit"]["#value"] = $this->t('Submit');
+    // }
+
 
     return [
       '#theme' => 'local44_user_directory_member_edit_form',
       '#my_info_form' => $myInfoForm,
+      // '#privacy_form' => $privacyForm,
       '#resume_form' => $resumeForm,
       '#work_experience_form' => $workExperienceForm,
       '#member' => $member,
