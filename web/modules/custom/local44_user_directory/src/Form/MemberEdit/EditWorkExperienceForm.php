@@ -117,14 +117,14 @@ final class EditWorkExperienceForm extends MemberEditBaseForm {
     else {
       $this->messenger()->addError($this->t('Failed to update Work Experience. Please check your input and try again..!'));
     }
-    $options = [
-      'fragment' => 'work-experience-tab',
-    ];
+    // $options = [
+    //   'fragment' => 'work-experience-tab',
+    // ];
 
-    $form_state->setRedirect('local44_user_directory.member_edit',
-       ['member' => $data['user_id']],
-       $options
-     );
+    // $form_state->setRedirect('local44_user_directory.member_edit',
+    //    ['member' => $data['user_id']],
+    //    $options
+    //  );
 
   }
 

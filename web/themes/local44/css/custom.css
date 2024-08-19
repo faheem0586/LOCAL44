@@ -1387,15 +1387,68 @@ h1, .section .section-heading {
   }
 }
 
-.profile-settings {
-  background-color: var(--white);
-  border: 1px solid var(--gray-3);
-  border-radius: 0px 0px 4px 4px;
-  padding: 35px 30px 50px;
-}
-
 .my-info-hr {
   padding-bottom: 0px !important;
   margin-bottom: 0px !important;
   margin-top: 40px !important;
+}
+
+.container-holder-1 label {
+  display: inline-block;
+  vertical-align: top;
+  color: var(--blue-primary);
+  margin-bottom: 8px;
+}
+.container-holder-1 .align-items-end   {
+  padding-left: 120px;
+  padding-right: 120px;
+}
+
+.container-holder-1 .col-md-12  {
+  padding-left: 132px;
+    padding-right: 132px;
+    padding-bottom: 30px;
+}
+
+.container-holder-1 .file-uploading-instruction  {
+    padding-left: 120px;
+    padding-right: 120px;
+}
+
+.container-holder-1 #edit-resume-details-format-help{
+  display: none;
+}
+
+.container-holder-1 .word-limit {
+  color: var(--black-2);
+  font-size: 14px;
+  line-height: normal;
+}
+
+.container-holder-2 input{
+  width: 100%;
+  height: 52px;
+  border-radius: 8px !important;
+  border: 1px solid #cfd3d4;
+  line-height: 26px;
+  padding: 10px;
+}
+.container-holder-2 .work-experience-form{
+  padding-left: 120px;
+  padding-right: 120px;
+}
+.container-holder-2 .work-experience-form button {
+  margin: 0;
+}
+.container-holder-2 .col-md-12 .please-note{
+  margin: 0;
+}
+
+
+.container-holder-2 .input-holder select {
+  -ms-progress-appearance: none;
+  appearance: none;
+  background-image: url(../images/arrow-down2.svg);
+  background-repeat: no-repeat;
+  background-position: calc(100% - 15px) center;
 }

@@ -100,6 +100,60 @@ local44_user_directory.future_show_filter:
   requirements:
     _permission: 'access content'
 
+local44_user_directory.edit_work_experience_form_admin:
+  path: '/member/{member}/work-experience/edit'
+  defaults:
+    _form: '\Drupal\local44_user_directory\Form\MemberEdit\EditWorkExperienceForm'
+    _title: 'Update Work Experience'
+  requirements:
+    _permission: 'administer site configuration'
+  options:
+    no_cache: TRUE
+    parameters:
+      member:
+        type: member
+
+local44_user_directory.edit_resume_form_admin:
+  path: '/member/{member}/resume/edit'
+  defaults:
+    _form: '\Drupal\local44_user_directory\Form\MemberEdit\EditResumeForm'
+    _title: 'Update Resume'
+  requirements:
+    _permission: 'administer site configuration'
+  options:
+    no_cache: TRUE
+    parameters:
+      member:
+        type: member
+
+local44_user_directory.edit_resume_form:
+  path: '/member/resume/edit'
+  defaults:
+    _title: 'Update Resume'
+    _controller: 'Drupal\local44_user_directory\Controller\MemberEditController:editResumeForm'
+  requirements:
+    _role: 'member'
+    _permission: 'access content'
+  options:
+    no_cache: TRUE
+    parameters:
+      member:
+        type: member
+
+local44_user_directory.edit_work_experience_form:
+  path: '/member/work-experience/edit'
+  defaults:
+    _title: 'Update Work Experience'
+    _controller: 'Drupal\local44_user_directory\Controller\MemberEditController:editWorkExperianceForm'
+  requirements:
+    _role: 'member'
+    _permission: 'access content'
+  options:
+    no_cache: TRUE
+    parameters:
+      member:
+        type: member
+
 local44_user_directory.current_projects_page:
   path: '/print-page-view'
   defaults:
