@@ -1452,3 +1452,22 @@ h1, .section .section-heading {
   background-repeat: no-repeat;
   background-position: calc(100% - 15px) center;
 }
+
+button.fc-dayGridMonth-button.fc-button.fc-button-primary.fc-button-active {
+  display: none;
+}
+.fc-button:disabled {
+  opacity: 100%;
+}
+.js-drupal-fullcalendar
+{
+  display: block;
+}
+.item-list>ul>li> .quicktabs-loaded {
+  margin-top: 0px;
+}
+
+.fc-button{
+font-size: 0.9em !important;
+
+}

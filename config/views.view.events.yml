@@ -308,7 +308,7 @@ display:
           start: field_event_start_date
           end: field_event_end_date
           title: title
-          left_buttons: 'prev,next today'
+          left_buttons: 'today  ,prev  ,next '
           right_buttons: dayGridMonth
           default_view: dayGridMonth
           default_mobile_view: dayGridMonth
