@@ -1452,3 +1452,19 @@ h1, .section .section-heading {
   background-repeat: no-repeat;
   background-position: calc(100% - 15px) center;
 }
+
+.tab-content .personal-info #user-member-account-form .security-form .fieldset hr{
+  margin-top: 30px !important;
+}
+
+#user-member-account-form .fieldset .input-holder .image-widget .image-widget-data input{
+  padding-top: 16px !important;
+}
+
+#user-member-account-form .fieldset .input-holder .description{
+  margin-top: 10px !important;
+}
+
+#user-member-account-form .fieldset .please-note {
+  margin-top: 10px !important;
+}
