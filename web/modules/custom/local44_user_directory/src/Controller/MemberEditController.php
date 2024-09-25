@@ -121,17 +121,17 @@ class MemberEditController extends ControllerBase {
     $myInfoForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\EditMyInfoForm', $member);
     // $resumeForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\EditResumeForm', $member);
     // $workExperienceForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\EditWorkExperienceForm', $member);
-   // $route_match = \Drupal::routeMatch();
-    // $memberEntity = $member->loadDrupalUser();
-    // if ($memberEntity) {
-    //   $securityForm = $this->entityFormBuilder()->getForm($memberEntity, 'member_account');
-    //   $privacyForm = $this->entityFormBuilder()->getForm($memberEntity, 'privacy_settings');
-    //   $securityForm["actions"]["submit"]["#value"] = $this->t('Submit');
-    //   $privacyForm["actions"]["submit"]["#value"] = $this->t('Submit');
-    // }
+    // $route_match = \Drupal::routeMatch();
+    $memberEntity = $member->loadDrupalUser();
+    if ($memberEntity) {
+      $securityForm = $this->entityFormBuilder()->getForm($memberEntity, 'member_account');
+      // $privacyForm = $this->entityFormBuilder()->getForm($memberEntity, 'privacy_settings');
+      $securityForm["actions"]["submit"]["#value"] = $this->t('Submit');
+      // $privacyForm["actions"]["submit"]["#value"] = $this->t('Submit');
+    }
 
-    // $securityForm["account"]["pass"]["pass1"]["#title"] = "New Password";
-    // $securityForm["account"]["pass"]["pass2"]["#title"] = "Confirm New Password";
+    $securityForm["account"]["pass"]["pass1"]["#title"] = "New Password";
+    $securityForm["account"]["pass"]["pass2"]["#title"] = "Confirm New Password";
 
     // if ($member) {
     //   $privacyForm['#action'] = $this->getPrivacyTabUrl($member);
@@ -140,7 +140,7 @@ class MemberEditController extends ControllerBase {
     return [
       '#theme' => 'local44_user_directory_member_edit_form',
       '#my_info_form' => $myInfoForm,
-      // '#security_form' => $securityForm,
+      '#security_form' => $securityForm,
       // '#privacy_form' => $privacyForm,
       // '#resume_form' => $resumeForm,
       // '#work_experience_form' => $workExperienceForm,

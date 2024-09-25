@@ -48,6 +48,7 @@ function local44_user_directory_theme($existing, $type, $theme, $path) {
     'local44_user_directory_member_edit_form' => [
       'variables' => [
         'my_info_form' => [],
+        'security_form' => [],
         'resume_form' => [],
         'work_experience_form' => [],
         'member' => NULL,
@@ -88,7 +89,7 @@ function local44_user_directory_theme($existing, $type, $theme, $path) {
         'filter' => [],
       ],
     ],
-    'local44_user_directory_future_print_view' =>[
+    'local44_user_directory_future_print_view' => [
       'variables' => [
         'items' => [],
         'filter' => [],
@@ -120,8 +121,7 @@ function local44_user_directory_form_alter(&$form, FormStateInterface $form_stat
 
   }
 
-  // if ($form_id == 'user_privacy_settings_form') {
+  // If ($form_id == 'user_privacy_settings_form') {
   //   $form['#theme'] = 'local44_user_directory_edit_privacy_settings_form';
-  // }
-
+  // }.
 }
