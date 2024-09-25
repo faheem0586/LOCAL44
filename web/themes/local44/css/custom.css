@@ -1469,5 +1469,19 @@ button.fc-dayGridMonth-button.fc-button.fc-button-primary.fc-button-active {
 
 .fc-button{
 font-size: 0.9em !important;
+}
+.tab-content .personal-info #user-member-account-form .security-form .fieldset hr{
+  margin-top: 30px !important;
+}
 
+#user-member-account-form .fieldset .input-holder .image-widget .image-widget-data input{
+  padding-top: 16px !important;
+}
+
+#user-member-account-form .fieldset .input-holder .description{
+  margin-top: 10px !important;
+}
+
+#user-member-account-form .fieldset .please-note {
+  margin-top: 10px !important;
 }
