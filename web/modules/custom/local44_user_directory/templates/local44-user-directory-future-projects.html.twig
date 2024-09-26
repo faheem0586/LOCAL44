@@ -41,27 +41,27 @@
                   <div class="col-md-6">
                     <dl>
                       <dt>{{ "Studio:"|t }}</dt>
-                      <dd>{{ item.Studio ?: "Not Available" }}</dd>
+                      <dd>{{ item.Studio ?: "" }}</dd>
                       <dt>{{ "Location:"|t }}</dt>
-                      <dd>{{ item.Location ?: "Not Available" }}</dd>
+                      <dd>{{ item.Location ?: "" }}</dd>
                       <br>
                       <dt>{{ "Start:"|t }}</dt>
-                      <dd>{{ item.Start ?: "Not Available" }}</dd>
+                      <dd>{{ item.Start ?: "" }}</dd>
                       <br>
                       <dt>{{ "Company:"|t }}</dt>
-                      <dd>{{ item.Company ?: "Not Available" }}</dd>
+                      <dd>{{ item.Company ?: "" }}</dd>
                     </dl>
                   </div>
                   <div class="col md-6 text-md-end">
                     <dl>
                       <dt>{{ "Phone:"|t }}</dt>
-                      <dd>{{ item.Phone ?: "Not Available" }}</dd>
+                      <dd>{{ item.Phone ?: "" }}</dd>
                       <br>
                       <dt>{{ "Fax No:"|t }}</dt>
-                      <dd>{{ item.Fax ?: "Not Available" }}</dd>
+                      <dd>{{ item.Fax ?: "" }}</dd>
                       <br>
                       <dt>{{ "Email:"|t }}</dt>
-                      <dd>{{ item.Email ?: "Not Available" }}</dd>
+                      <dd>{{ item.Email ?: "" }}</dd>
                     </dl>
                   </div>
                 </div>
@@ -70,22 +70,22 @@
                   <div class="col-md-6">
                     <dl>
                       <dt>{{ "Producer:"|t }}</dt>
-                      <dd>{{ item.Producer ?: "Not Available" }}</dd>
+                      <dd>{{ item.Producer ?: "" }}</dd>
                       <br>
                       <dt>{{ "Director:"|t }}</dt>
-                      <dd>{{ item.Director ?: "Not Available" }}</dd>
+                      <dd>{{ item.Director ?: "" }}</dd>
                       <br>
                       <dt>{{ "Address:"|t }}</dt>
-                      <dd>{{ item.Address ?: "Not Available" }}</dd>
+                      <dd>{{ item.Address ?: "" }}</dd>
                     </dl>
                   </div>
                   <div class="col-md-6 text-md-end">
                     <dl>
                       <dt>{{ "Union:"|t }}</dt>
-                      <dd>{{ item.UnionName ?: "Not Available" }}</dd>
+                      <dd>{{ item.UnionName ?: "" }}</dd>
                       <br>
                       <dt>{{ "Crew:"|t }}</dt>
-                      <dd>{{ item.CrewFilledOrNeeded ?: "Not Available" }}</dd>
+                      <dd>{{ item.CrewFilledOrNeeded ?: "" }}</dd>
                     </dl>
                   </div>
                 </div>
@@ -135,18 +135,18 @@
         <tr>
           <td>{{ item.Title }}</td>
           <td>{{ item.ProjectType }}</td>
-          <td>{{ item.Start ?: "Not Available" }}</td>
-          <td>{{ item.Studio ?: "Not Available" }}</td>
-          <td>{{ item.Company ?: "Not Available" }}</td>
-          <td>{{ item.Location ?: "Not Available" }}</td>
-          <td>{{ item.Phone ?: "Not Available" }}</td>
-          <td>{{ item.Fax ?: "Not Available" }}</td>
-          <td>{{ item.Email ?: "Not Available" }}</td>
-          <td>{{ item.Producer ?: "Not Available" }}</td>
-          <td>{{ item.Director ?: "Not Available" }}</td>
-          <td>{{ item.Address ?: "Not Available" }}</td>
-          <td>{{ item.UnionName ?: "Not Available" }}</td>
-          <td>{{ item.CrewFilledOrNeeded ?: "Not Available" }}</td>
+          <td>{{ item.Start ?: "" }}</td>
+          <td>{{ item.Studio ?: "" }}</td>
+          <td>{{ item.Company ?: "" }}</td>
+          <td>{{ item.Location ?: "" }}</td>
+          <td>{{ item.Phone ?: "" }}</td>
+          <td>{{ item.Fax ?: "" }}</td>
+          <td>{{ item.Email ?: "" }}</td>
+          <td>{{ item.Producer ?: "" }}</td>
+          <td>{{ item.Director ?: "" }}</td>
+          <td>{{ item.Address ?: "" }}</td>
+          <td>{{ item.UnionName ?: "" }}</td>
+          <td>{{ item.CrewFilledOrNeeded ?: "" }}</td>
         </tr>
       {% endfor %}
     </tbody>

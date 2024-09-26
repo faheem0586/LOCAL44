@@ -48,9 +48,9 @@ final class EditResumeForm extends MemberEditBaseForm {
     $form['resume']['resume_upload'] = [
       '#type' => 'managed_file',
       '#title' => $this->t('Resume File Upload'),
-      '#description' => $this->t('Upload your resume file here. 
-          <span class="gray-2">Please Note:</span> Your file must be of docx, doc, pdf type. 
-          Your file should exceed 1 KB. Your file should not exceed 5 MBs. 
+      '#description' => $this->t('Upload your resume file here.
+          <span class="gray-2">Please Note:</span> Your file must be of docx, doc, pdf type.
+          Your file should exceed 1 KB. Your file should not exceed 5 MBs.
           By uploading, you certify that you have the right to distribute this file.'),
       '#upload_location' => 'public://resume_files',
       '#default_value' => $resume ? [$resume->id()] : [],
@@ -100,14 +100,6 @@ final class EditResumeForm extends MemberEditBaseForm {
     else {
       $this->messenger()->addError($this->t('Failed to update resume. Please check your input and try again..!'));
     }
-    $options = [
-      'fragment' => 'resume-tab',
-    ];
-
-    $form_state->setRedirect('local44_user_directory.member_edit',
-       ['member' => $data['user_id']],
-        $options
-    );
 
     $resume_upload = $data["resume_upload"];
     if (!empty($resume_upload)) {

@@ -23,17 +23,21 @@ settings:
       - fontSize
       - superscript
       - subscript
+      - flmngr
       - removeFormat
       - '|'
       - codeBlock
       - '|'
       - link
+      - drupalInsertImage
+      - image
+      - document
       - '|'
       - bulletedList
       - numberedList
       - '|'
       - blockQuote
-      - drupalInsertImage
+      - video
       - insertTable
       - horizontalLine
       - '|'
@@ -115,6 +119,10 @@ settings:
       font_colors: "#000000|Color\r\n#ff0000|Color\r\n#703eb0|Color\r\n#0000FF|Color\r\n"
       columns: 5
       documentColors: 0
+    media_media:
+      allow_view_mode_override: false
+    n1ed_flmngr_ckeditor5:
+      enableN1EDEcoSystem: 'true'
 image_upload:
   status: true
   scheme: public

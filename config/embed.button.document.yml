@@ -1,0 +1,27 @@
+uuid: bf7df607-94f4-44b2-9926-408844a51ca1
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.media.full
+    - entity_browser.browser.document_browser
+    - media.type.document
+  module:
+    - entity_embed
+    - media
+label: Document
+id: document
+type_id: entity
+type_settings:
+  entity_type: media
+  bundles:
+    - document
+  display_plugins:
+    - 'view_mode:media.full'
+  entity_browser: document_browser
+  entity_browser_settings:
+    display_review: false
+icon:
+  uri: 'public://embed_buttons/folder-add-svgrepo-com_0.svg'
+  data: PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz48IS0tIFVwbG9hZGVkIHRvOiBTVkcgUmVwbywgd3d3LnN2Z3JlcG8uY29tLCBHZW5lcmF0b3I6IFNWRyBSZXBvIE1peGVyIFRvb2xzIC0tPgo8c3ZnIHdpZHRoPSI4MDBweCIgaGVpZ2h0PSI4MDBweCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPg0KPHBhdGggZD0iTTE5LjUgMTRWMTIuNUMxOS41IDEwLjYxNDQgMTkuNSA5LjY3MTU3IDE4LjkxNDIgOS4wODU3OUMxOC4zMjg0IDguNSAxNy4zODU2IDguNSAxNS41IDguNUgxNC4xNTY5QzEzLjMzOTQgOC41IDEyLjkzMDYgOC41IDEyLjU2MzEgOC4zNDc3NkMxMi4xOTU1IDguMTk1NTIgMTEuOTA2NSA3LjkwNjQ5IDExLjMyODQgNy4zMjg0M0wxMC42NzE2IDYuNjcxNTdDMTAuMDkzNSA2LjA5MzUxIDkuODA0NDggNS44MDQ0OCA5LjQzNjk0IDUuNjUyMjRDOS4wNjk0IDUuNSA4LjY2MDY1IDUuNSA3Ljg0MzE1IDUuNUg3LjVDNS42MTQzOCA1LjUgNC42NzE1NyA1LjUgNC4wODU3OSA2LjA4NTc5QzMuNSA2LjY3MTU3IDMuNSA3LjYxNDM4IDMuNSA5LjVWMTQuNUMzLjUgMTYuMzg1NiAzLjUgMTcuMzI4NCA0LjA4NTc5IDE3LjkxNDJDNC42NzE1NyAxOC41IDUuNjE0MzggMTguNSA3LjUgMTguNUgxNSIgc3Ryb2tlPSIjMjIyMjIyIi8+DQo8cGF0aCBkPSJNMTcgMTguNUgxOS41TTE5LjUgMTguNUgyMk0xOS41IDE4LjVWMjFNMTkuNSAxOC41VjE2IiBzdHJva2U9IiMyMjIyMjIiLz4NCjwvc3ZnPg==
+icon_uuid: null

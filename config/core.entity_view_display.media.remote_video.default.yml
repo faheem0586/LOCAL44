@@ -18,10 +18,10 @@ content:
     type: oembed
     label: hidden
     settings:
-      max_width: 0
-      max_height: 0
+      max_width: 700
+      max_height: 420
       loading:
-        attribute: lazy
+        attribute: eager
     third_party_settings: {  }
     weight: 0
     region: content

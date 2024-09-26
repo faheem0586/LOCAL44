@@ -36,6 +36,31 @@ class MemberEditController extends ControllerBase {
     );
   }
 
+
+  private function checkAllPermissions($member) {
+    // Check if public domain then redirect to 404.
+    if (!Local44Helper::isMyDomain() && !$this->currentUser->hasPermission('administer site configuration')) {
+      throw new NotFoundHttpException();
+    }
+
+    // Check page access.
+    $this->accessCheck($member->getUserId());
+  }
+
+  public function editResumeForm() {
+    $member = $this->getCurrentMember();
+    $this->checkAllPermissions($member);
+    $resumeForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\EditResumeForm', $member);
+    return $resumeForm;
+  }
+
+  public function editWorkExperianceForm() {
+    $member = $this->getCurrentMember();
+    $this->checkAllPermissions($member);
+    $workExperienceForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\EditWorkExperienceForm', $member);
+    return $workExperienceForm;
+  }
+
   /**
    * Get the Member Id From current user.
    */
@@ -94,43 +119,31 @@ class MemberEditController extends ControllerBase {
     // Check page access.
     $this->accessCheck($member->getUserId());
     $myInfoForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\EditMyInfoForm', $member);
-    $resumeForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\EditResumeForm', $member);
-    $workExperienceForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\EditWorkExperienceForm', $member);
-   // $route_match = \Drupal::routeMatch();
+    // $resumeForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\EditResumeForm', $member);
+    // $workExperienceForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\EditWorkExperienceForm', $member);
+    // $route_match = \Drupal::routeMatch();
     $memberEntity = $member->loadDrupalUser();
     if ($memberEntity) {
       $securityForm = $this->entityFormBuilder()->getForm($memberEntity, 'member_account');
-      $privacyForm = $this->entityFormBuilder()->getForm($memberEntity, 'privacy_settings');
+      // $privacyForm = $this->entityFormBuilder()->getForm($memberEntity, 'privacy_settings');
       $securityForm["actions"]["submit"]["#value"] = $this->t('Submit');
-      $privacyForm["actions"]["submit"]["#value"] = $this->t('Submit');
+      // $privacyForm["actions"]["submit"]["#value"] = $this->t('Submit');
     }
 
     $securityForm["account"]["pass"]["pass1"]["#title"] = "New Password";
     $securityForm["account"]["pass"]["pass2"]["#title"] = "Confirm New Password";
 
-    if ($member) {
-      $privacyForm['#action'] = $this->getPrivacyTabUrl($member);
-
-      $options = [
-        'fragment' => 'security-tab',
-      ];
-
-      if ($member->getUserId()) {
-        $url = Url::fromRoute('local44_user_directory.member_edit',
-        ['member' => $member->getUserId()],
-        $options
-        )->toString();
-        $securityForm['#action'] = $url;
-      }
-    }
+    // if ($member) {
+    //   $privacyForm['#action'] = $this->getPrivacyTabUrl($member);
+    // }
 
     return [
       '#theme' => 'local44_user_directory_member_edit_form',
       '#my_info_form' => $myInfoForm,
       '#security_form' => $securityForm,
-      '#privacy_form' => $privacyForm,
-      '#resume_form' => $resumeForm,
-      '#work_experience_form' => $workExperienceForm,
+      // '#privacy_form' => $privacyForm,
+      // '#resume_form' => $resumeForm,
+      // '#work_experience_form' => $workExperienceForm,
       '#member' => $member,
     ];
   }
@@ -138,12 +151,14 @@ class MemberEditController extends ControllerBase {
   /**
    * Get Privacy Tab Url for a member edit page.
    */
-  public function getPrivacyTabUrl($member) {
+  public function getPrivacyTabUrl($member)
+  {
     $privacy_tab_url_options = [
       'fragment' => 'privacy-tab',
     ];
     if ($member->getUserId()) {
-      $privacy_tab_url = Url::fromRoute('local44_user_directory.member_edit',
+      $privacy_tab_url = Url::fromRoute(
+        'local44_user_directory.member_edit',
         ['member' => $member->getUserId()],
         $privacy_tab_url_options
       )->toString();
