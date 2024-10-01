@@ -1476,12 +1476,26 @@ font-size: 0.9em !important;
 
 #user-member-account-form .fieldset .input-holder .image-widget .image-widget-data input{
   padding-top: 16px !important;
+  margin-left: 0px !important;
 }
 
 #user-member-account-form .fieldset .input-holder .description{
   margin-top: 10px !important;
 }
 
+#user-member-account-form .fieldset .input-holder .form-text{
+  margin-top: 0px !important;
+}
+
 #user-member-account-form .fieldset .please-note {
   margin-top: 10px !important;
+}
+
+.account-info{
+  font-weight: bolder;
+  font-size: larger;
+}
+
+#user-member-account-form .fieldset .input-holder .image-widget .image-widget-data .button {
+  margin-top: 10px;
 }
