@@ -1499,3 +1499,13 @@ font-size: 0.9em !important;
 #user-member-account-form .fieldset .input-holder .image-widget .image-widget-data .button {
   margin-top: 10px;
 }
+
+.my-domain-logged-in .navbar-expand-lg .navbar-nav .nav-link{
+      color: white
+}
+.my-domain-logged-in #header {
+  background-color: #15234a
+}
+.my-domain-logged-in .local44-account-menu .menu-link{
+  color: white;
+}
