@@ -1,6 +1,6 @@
 uuid: 7ae039b7-94eb-4f37-9c9d-fab9bf9dda68
 langcode: en
-status: true
+status: false
 dependencies:
   config:
     - core.entity_form_mode.user.privacy_settings

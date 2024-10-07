@@ -44,6 +44,65 @@ interface MemberInterface {
   public function getNamePattern();
 
   /**
+   * Get the user's name Visibility.
+   *
+   * @return string
+   *   Name Visibility key.
+   */
+  public function getNameVisibility();
+
+
+  /**
+   * Get the user's Profile Picture Visibility.
+   *
+   * @return string
+   *   Profile Picture Visibility key.
+   */
+  public function getProfilePictureVisibility();
+
+
+  /**
+   * Get the user's Cell Visibility.
+   *
+   * @return string
+   *   Cell Visibility key.
+   */
+  public function getCellVisibility();
+
+
+  /**
+   * Get the user's Email Visibility.
+   *
+   * @return string
+   *   Email Visibility key.
+   */
+  public function getEmailVisibility();
+
+  /**
+   * Get the user's Website Visibility.
+   *
+   * @return string
+   *   Website Visibility key.
+   */
+  public function getWebsiteVisibility();
+
+  /**
+   * Get the user's Resume Visibility.
+   *
+   * @return string
+   *   Resume Visibility key.
+   */
+  public function getResumeVisibility();
+
+  /**
+   * Get the user's Availability Visibility.
+   *
+   * @return string
+   *   Availability Visibility key.
+   */
+  public function getAvailabilityVisibility();
+
+  /**
    * Get the user's alias.
    *
    * @return mixed

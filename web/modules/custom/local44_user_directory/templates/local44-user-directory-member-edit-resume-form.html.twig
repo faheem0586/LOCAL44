@@ -1,43 +1,50 @@
- <div action="#" class="resume-form">
-  <div class="fieldset">
-   <div class="row align-items-end">
-    <div class="col-md-6">
-     <label for="resume-file-upload">{{form.resume.resume_upload['#title']}}</label>
-     <div class="input-holder">
-      {{form.resume.resume_upload|without('#title', '#theme_wrappers')}}
-     </div>
-    </div>
-    {# <div class="col-md-6">
-     <div class="input-holder">
-      <div class="checkbox-holder">
-       {{form.resume.display_resume|without('#title', '#theme_wrappers')}}
-       <label for="display-resume-to-public">{{form.resume.display_resume['#title']}}</label>
+<div class="container-holder-1">
+  <div class="personal-info">
+    <div class="tab-content" id="myTabContent">
+      <div class="resume-form">
+        <div class="fieldset">
+          <div class="row align-items-end">
+            <div class="col-md-6">
+              <label for="resume-file-upload">
+                {{ form.resume.resume_upload['#title'] }}
+              </label>
+              <div class="input-holder">
+                {{ form.resume.resume_upload|without('#title', '#theme_wrappers') }}
+              </div>
+            </div>
+          </div>
+          <div class="file-uploading-instruction">
+            <p>
+              {{ form.resume.resume_upload['#description'] }}
+            </p>
+          </div>
+          <div class="row">
+            <div class="col-md-12">
+              <label for="resume">
+                {{ form.resume.resume_details['#title'] }}
+              </label>
+              <div class="input-holder">
+                {{ form.resume.resume_details|without('#title', '#theme_wrappers') }}
+                <span class="word-limit">
+                  <span class="word">
+                    {{ form.resume.resume_details['#minlength'] }}
+                  </span>
+                  <span class="total-words">
+                    {{ form.resume.resume_details['#maxlength'] }}
+                  </span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="text-start">
+          {{ form.resume.resume_update }}
+        </div>
+        {{ form.form_build_id }}
+        {{ form.form_token }}
+        {{ form.form_id }}
       </div>
-     </div>
-    </div> #}
-   </div>
-   <div class="file-uploading-instruction">
-    <p>
-     {{form.resume.resume_upload['#description']}}
-    </p>
-   </div>
-   <div class="row">
-    <div class="col-md-12">
-     <label for="resume">{{form.resume.resume_details['#title']}}</label>
-     <div class="input-holder">
-      {{form.resume.resume_details|without('#title', '#theme_wrappers')}}
-      <span class="word-limit">
-       <span class="word">{{form.resume.resume_details['#minlength']}}</span>/<span class="total-words">{{form.resume.resume_details['#maxlength']}}</span>
-      </span>
-     </div>
-    </div>
-   </div>
-  </div>
-  <div class="text-start">
-   {{ form.resume.resume_update }}
-  </div>
- </div> 
 
-{{ form.form_build_id }}
-{{ form.form_token }}
-{{ form.form_id }}
+    </div>
+  </div>
+</div>

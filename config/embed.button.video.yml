@@ -1,0 +1,27 @@
+uuid: ff9d8414-f4f3-4510-af5d-fc8bb6b644b2
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.media.full
+    - entity_browser.browser.video_browser
+    - media.type.video
+  module:
+    - entity_embed
+    - media
+label: Video
+id: video
+type_id: entity
+type_settings:
+  entity_type: media
+  bundles:
+    - video
+  display_plugins:
+    - 'view_mode:media.full'
+  entity_browser: video_browser
+  entity_browser_settings:
+    display_review: false
+icon:
+  uri: 'public://embed_buttons/media-svgrepo-com_0.svg'
+  data: PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz48IS0tIFVwbG9hZGVkIHRvOiBTVkcgUmVwbywgd3d3LnN2Z3JlcG8uY29tLCBHZW5lcmF0b3I6IFNWRyBSZXBvIE1peGVyIFRvb2xzIC0tPg0KPHN2ZyBmaWxsPSIjMDAwMDAwIiB3aWR0aD0iODAwcHgiIGhlaWdodD0iODAwcHgiIHZpZXdCb3g9IjAgMCAxOTIwIDE5MjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+DQogICAgPHBhdGggZD0iTTE4MTMuMzMzIDE1NTcuMTk1Yy01NTcuNzYgMTI2LjgyNi0xMTQ4LjQ4IDEyNi44MjYtMTcwNi42NjYgMFY0NjguNDQ4YzU1Ny43Ni0xMjYuODI3IDExNDguNDgtMTI2LjkzMyAxNzA2LjY2NiAwdjEwODguNzQ3Wk0xODc5LjA0IDM3NC4yNmMtNjAwLjMyLTE0My41NzMtMTIzOC40LTE0My40NjYtMTgzOC4wOCAwTDAgMzg0LjA3NXYxMjU3LjQ5M2w0MC45NiA5LjgxM2MzMDAuMDUzIDcxLjc4NyA2MDkuMjggMTA4LjA1NCA5MTkuMDQgMTA4LjA1NCAzMDkuODY3IDAgNjE5LjItMzYuMjY3IDkxOS4wNC0xMDguMDU0bDQwLjk2LTkuODEzVjM4NC4wNzVsLTQwLjk2LTkuODE0Wk04NTMuMzMzIDc4Ni45ODdsMzc2LjMyIDIyNS44MTMtMzc2LjMyIDIyNS44MTNWNzg2Ljk4N1ptLTEwNi42NjYgNjQwIDY5MC4zNDYtNDE0LjE4Ny02OTAuMzQ2LTQxNC4xODd2ODI4LjM3NFoiIGZpbGwtcnVsZT0iZXZlbm9kZCIvPg0KPC9zdmc+
+icon_uuid: null

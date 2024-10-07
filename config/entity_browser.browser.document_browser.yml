@@ -1,0 +1,42 @@
+uuid: 8a60d5c2-0e77-4dd5-96bd-ff12c1306cd4
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.media_entity_browser
+  module:
+    - entity_browser_entity_form
+    - views
+name: document_browser
+label: 'Document Browser'
+display: iframe
+display_configuration:
+  width: '1070'
+  height: '500'
+  link_text: 'Select document'
+  auto_open: true
+selection_display: no_display
+selection_display_configuration: {  }
+widget_selector: tabs
+widget_selector_configuration: {  }
+widgets:
+  667b80c4-d620-4a9c-ab7c-67ea96bc39ac:
+    id: entity_form
+    uuid: 667b80c4-d620-4a9c-ab7c-67ea96bc39ac
+    label: 'Upload new document'
+    weight: 1
+    settings:
+      submit_text: 'Save document'
+      entity_type: media
+      bundle: document
+      form_mode: media_library
+  d518fa44-7b56-4a26-b66f-7eb75162a6ab:
+    id: view
+    uuid: d518fa44-7b56-4a26-b66f-7eb75162a6ab
+    label: 'Choose existing document'
+    weight: 2
+    settings:
+      submit_text: 'Select documents'
+      auto_select: false
+      view: media_entity_browser
+      view_display: entity_browser_3

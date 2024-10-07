@@ -1192,7 +1192,7 @@ ul.pager__items.js-pager__items {
 }
 
 .path-frontpage .section {
-  padding: 0px 0px !important;
+  padding: 30px 0px !important;
 }
 
 
@@ -1224,13 +1224,26 @@ ul.pager__items.js-pager__items {
   height: 100%;
   object-fit: cover;
 }
+
 .fc-day-grid-event .fc-content {
   text-decoration: none;
-  padding: 10px 10px;
-  margin: 3px;
+  padding: 5px 5px;
+  margin: 0px;
   white-space: normal;
-  font-size: 20px;
   transition: all 0.5s ease;
+}
+
+/* .fc-unthemed .fc-content,
+.fc-unthemed .fc-divider,
+.fc-unthemed .fc-list-heading td,
+.fc-unthemed .fc-list-view,
+.fc-unthemed .fc-popover,
+.fc-unthemed .fc-row,
+.fc-unthemed tbody, */
+.fc-unthemed td,
+.fc-unthemed th,
+.fc-unthemed thead {
+  border-color: #2c3e507d;
 }
 
 .fc-event {
@@ -1247,10 +1260,7 @@ ul.pager__items.js-pager__items {
 
 
 .js-drupal-fullcalendar {
-  border: solid 2px #2c3e507d;
-  border-radius: 5px;
   margin: 10px 100px 70px 100px;
-  padding: 10px;
 }
 
 .fc-ltr .fc-h-event.fc-not-end,
@@ -1324,4 +1334,180 @@ float: right;
 
 .events-page .date-holder {
   width: 108px;
+}
+
+h1, .section .section-heading {
+  font-size: 5.5vw !important;
+}
+
+@media (max-width: 767px) {
+  .page-node-type-landing-page h1, .section .section-heading {
+    font-size: 42px !important;
+  }
+}
+
+.no-margin {
+  margin: 0;
+}
+
+.section.we-are .section-heading {
+  font-size: 12vw !important;
+}
+
+.section.about .section-heading {
+  margin-bottom: -40px;
+  position: relative;
+  z-index: 0;
+}
+
+@media  (min-width: 1300px) {
+  .section.about .section-heading {
+    z-index: 1000;
+    margin-bottom: 30px;
+    margin-top: 40px;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1300px) {
+  .section.about .section-heading {
+    margin-bottom: -61px;
+    margin-top: 0px;
+  }
+}
+
+@media (min-width: 990px) and (max-width: 1200px) {
+  .section.about .section-heading {
+    margin-bottom: 5px;
+    margin-top: 0px;
+  }
+}
+
+@media (max-width: 990px) {
+  .section.about .section-heading {
+    margin-bottom: 40px;
+    margin-top: 0px;
+  }
+}
+
+.my-info-hr {
+  padding-bottom: 0px !important;
+  margin-bottom: 0px !important;
+  margin-top: 40px !important;
+}
+
+.container-holder-1 label {
+  display: inline-block;
+  vertical-align: top;
+  color: var(--blue-primary);
+  margin-bottom: 8px;
+}
+.container-holder-1 .align-items-end   {
+  padding-left: 120px;
+  padding-right: 120px;
+}
+
+.container-holder-1 .col-md-12  {
+  padding-left: 132px;
+    padding-right: 132px;
+    padding-bottom: 30px;
+}
+
+.container-holder-1 .file-uploading-instruction  {
+    padding-left: 120px;
+    padding-right: 120px;
+}
+
+.container-holder-1 #edit-resume-details-format-help{
+  display: none;
+}
+
+.container-holder-1 .word-limit {
+  color: var(--black-2);
+  font-size: 14px;
+  line-height: normal;
+}
+
+.container-holder-2 input{
+  width: 100%;
+  height: 52px;
+  border-radius: 8px !important;
+  border: 1px solid #cfd3d4;
+  line-height: 26px;
+  padding: 10px;
+}
+.container-holder-2 .work-experience-form{
+  padding-left: 120px;
+  padding-right: 120px;
+}
+.container-holder-2 .work-experience-form button {
+  margin: 0;
+}
+.container-holder-2 .col-md-12 .please-note{
+  margin: 0;
+}
+
+
+.container-holder-2 .input-holder select {
+  -ms-progress-appearance: none;
+  appearance: none;
+  background-image: url(../images/arrow-down2.svg);
+  background-repeat: no-repeat;
+  background-position: calc(100% - 15px) center;
+}
+
+button.fc-dayGridMonth-button.fc-button.fc-button-primary.fc-button-active {
+  display: none;
+}
+.fc-button:disabled {
+  opacity: 100%;
+}
+.js-drupal-fullcalendar
+{
+  display: block;
+}
+.item-list>ul>li> .quicktabs-loaded {
+  margin-top: 0px;
+}
+
+.fc-button{
+font-size: 0.9em !important;
+}
+.tab-content .personal-info #user-member-account-form .security-form .fieldset hr{
+  margin-top: 30px !important;
+}
+
+#user-member-account-form .fieldset .input-holder .image-widget .image-widget-data input{
+  padding-top: 16px !important;
+  margin-left: 0px !important;
+}
+
+#user-member-account-form .fieldset .input-holder .description{
+  margin-top: 10px !important;
+}
+
+#user-member-account-form .fieldset .input-holder .form-text{
+  margin-top: 0px !important;
+}
+
+#user-member-account-form .fieldset .please-note {
+  margin-top: 10px !important;
+}
+
+.account-info{
+  font-weight: bolder;
+  font-size: larger;
+}
+
+#user-member-account-form .fieldset .input-holder .image-widget .image-widget-data .button {
+  margin-top: 10px;
+}
+
+.my-domain-logged-in .navbar-expand-lg .navbar-nav .nav-link{
+      color: white
+}
+.my-domain-logged-in #header {
+  background-color: #15234a
+}
+.my-domain-logged-in .local44-account-menu .menu-link{
+  color: white;
 }

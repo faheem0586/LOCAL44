@@ -21,7 +21,9 @@ function local44_preprocess_html(array &$variables)
   if (Local44Helper::isMyDomain() && \Drupal::currentUser()->isAnonymous()) {
     $variables['attributes']['class'][] = 'my-domain-logged-out';
   }
-
+  if (Local44Helper::isMyDomain()){
+    $variables['attributes']['class'][] = 'my-domain-logged-in';
+  }
   // If it is desk list page then change page title accordingly.
   $desk_title = local44_get_desk_title();
   if ($desk_title) {
@@ -159,6 +161,8 @@ function local44_is_general_page()
     'local44_payment.pay_bill',
     'local44_user_directory.member_page',
     'entity.node.preview',
+    'local44_user_directory.member_settings',
+    'local44_user_directory.member_settings_only',
   ])) {
     return FALSE;
   }
@@ -247,26 +251,26 @@ function local44_theme($existing, $type, $theme, $path)
 function local44_form_alter(&$form, FormStateInterface $form_state, $form_id)
 {
   switch ($form_id) {
-    case 'user_privacy_settings_form':
-      $fields = [
-        'field_name_privacy',
-        'field_resume_privacy',
-        'field_email_privacy',
-        'field_mobile_privacy',
-        'field_profile_picture_privacy',
-        'field_website_privacy',
-        'field_city_privacy',
-        'field_work_history_privacy',
-      ];
+    // case 'user_privacy_settings_form':
+    //   $fields = [
+    //     'field_name_privacy',
+    //     'field_resume_privacy',
+    //     'field_email_privacy',
+    //     'field_mobile_privacy',
+    //     'field_profile_picture_privacy',
+    //     'field_website_privacy',
+    //     'field_city_privacy',
+    //     'field_work_history_privacy',
+    //   ];
 
-      $default_value = 'only_me';
+    //   $default_value = 'only_me';
 
-      foreach ($fields as $field) {
-        if (empty($form[$field]['widget']['#default_value'])) {
-          $form[$field]['widget']['#default_value'] = $default_value;
-        }
-      }
-      break;
+    //   foreach ($fields as $field) {
+    //     if (empty($form[$field]['widget']['#default_value'])) {
+    //       $form[$field]['widget']['#default_value'] = $default_value;
+    //     }
+    //   }
+    //   break;
 
     case 'user_login_form':
       $form['#theme'] = 'local44_user_login_form';
@@ -593,14 +597,23 @@ function local44_preprocess_local44_user_member_view(&$variables)
   // Load user entity with the member id.
   $users = local44_get_member_user($variables["member"]->getUserId());
   foreach ($users as $user) {
-    $variables['name_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_name_privacy')->value);
-    $variables['resume_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_resume_privacy')->value);
-    $variables['email_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_email_privacy')->value);
-    $variables['mobile_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_mobile_privacy')->value);
-    $variables['profile_picture_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_profile_picture_privacy')->value);
-    $variables['website_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_website_privacy')->value);
-    $variables['city_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_city_privacy')->value);
-    $variables['work_history_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_work_history_privacy')->value);
+    $variables['visibility_name'] = local44_user_fields_privacy($user->id(), $variables["member"]->getNameVisibility());
+    $variables['visibility_resume'] = TRUE;
+    $variables['visibility_email'] = local44_user_fields_privacy($user->id(), $variables["member"]->getEmailVisibility());
+    $variables['visibility_cell'] = local44_user_fields_privacy($user->id(), $variables["member"]->getCellVisibility());
+    $variables['visibility_profile_picture'] = local44_user_fields_privacy($user->id(), $variables["member"]->getProfilePictureVisibility());
+    $variables['visibility_website'] = local44_user_fields_privacy($user->id(), $variables["member"]->getWebsiteVisibility());
+    $variables['city_privacy'] = TRUE;
+    $variables['work_history_privacy'] = TRUE;
+
+    // $variables['name_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_name_privacy')->value);
+    // $variables['resume_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_resume_privacy')->value);
+    // $variables['email_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_email_privacy')->value);
+    // $variables['mobile_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_mobile_privacy')->value);
+    // $variables['profile_picture_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_profile_picture_privacy')->value);
+    // $variables['website_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_website_privacy')->value);
+    // $variables['city_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_city_privacy')->value);
+    // $variables['work_history_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_work_history_privacy')->value);
   }
 }
 
@@ -627,11 +640,11 @@ function local44_user_fields_privacy($userId, $field_value)
   $current_user = \Drupal::currentUser();
   $roles = $current_user->getRoles();
 
-  if ($field_value == 'everyone') {
+  if ($field_value == "public" ) {
     return TRUE;
-  } elseif ($field_value == 'local44_members' && in_array('member', $roles)) {
+  } elseif ($field_value == 'members' && in_array('member', $roles)) {
     return TRUE;
-  } elseif (($field_value == 'only_me' || $field_value == '') && (in_array('administrator', $roles) || $current_user->id() == $userId)) {
+  } elseif (($field_value == 'private' || $field_value == '') && (in_array('administrator', $roles) || $current_user->id() == $userId)) {
     return TRUE;
   }
 

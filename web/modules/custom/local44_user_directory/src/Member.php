@@ -13,6 +13,13 @@ class Member implements MemberInterface {
   protected $email;
   protected $display_alias;
   protected $name_pattern;
+  protected $visibility_name;
+  protected $visibility_profile_picture;
+  protected $visibility_cell;
+  protected $visibility_email;
+  protected $visibility_website;
+  protected $visibility_resume;
+  protected $visibility_availability;
   protected $alias;
   protected $first_name;
   protected $middle_name;
@@ -112,6 +119,56 @@ class Member implements MemberInterface {
    */
   public function getNamePattern() {
     return $this->name_pattern;
+  }
+
+  /**
+   * Get Name Visibility.
+   */
+  public function getNameVisibility() {
+    return $this->visibility_name;
+  }
+
+/**
+   * Get Profile Picture Visibility.
+   */
+  public function getProfilePictureVisibility() {
+    return $this->visibility_profile_picture;
+  }
+
+/**
+   * Get Cell Visibility.
+   */
+  public function getCellVisibility() {
+    return $this->visibility_cell;
+  }
+
+/**
+   * Get Email Visibility.
+   */
+  public function getEmailVisibility() {
+    return $this->visibility_email;
+  }
+
+
+/**
+   * Get Website Visibility.
+   */
+  public function getWebsiteVisibility() {
+    return $this->visibility_website;
+  }
+
+/**
+   * Get Resume Visibility.
+   */
+  public function getResumeVisibility() {
+    return $this->visibility_resume;
+  }
+
+/**
+   * Get Availability Visibility.
+   */
+  public function getAvailabilityVisibility() {
+    return $this->visibility_availability;
   }
 
   /**
@@ -329,6 +386,54 @@ class Member implements MemberInterface {
    */
   public function setNamePattern($name_pattern) {
     $this->name_pattern = $name_pattern;
+  }
+
+  /**
+   * Set the user's name Visibility.
+   */
+  public function setNameVisibility($visibility_name) {
+    $this->visibility_name = $visibility_name;
+  }
+
+  /**
+   * Set the user's profile picture Visibility.
+   */
+  public function setProfilePictureVisibility($visibility_profile_picture) {
+    $this->visibility_profile_picture = $visibility_profile_picture;
+  }
+
+  /**
+   * Set the user's cell Visibility.
+   */
+  public function setCellVisibility($visibility_cell) {
+    $this->visibility_cell = $visibility_cell;
+  }
+
+  /**
+   * Set the user's email Visibility.
+   */
+  public function setEmailVisibility($visibility_email) {
+    $this->visibility_email = $visibility_email;
+  }
+
+  /**
+   * Set the user's website Visibility.
+   */
+  public function setWebsiteVisibility($visibility_website) {
+    $this->visibility_website = $visibility_website;
+  }
+
+  /**
+   * Set the user's Resume Visibility.
+   */
+  public function setResumeVisibility($visibility_resume) {
+    $this->visibility_resume = $visibility_resume;
+  }
+  /**
+   * Set the user's Availability Visibility.
+   */
+  public function setAvailabilityVisibility($visibility_availability) {
+    $this->visibility_availability = $visibility_availability;
   }
 
   /**

@@ -1,0 +1,47 @@
+uuid: 24c02864-5dc9-40b6-90ff-ee0973169e27
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.menu_link_content.main.field_horizontal_line
+    - system.menu.main
+  module:
+    - user
+id: menu_link_content.main.default
+targetEntityType: menu_link_content
+bundle: main
+mode: default
+content:
+  children:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_horizontal_line:
+    type: boolean
+    label: above
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  menu_item_override_children:
+    type: boolean
+    label: hidden
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  menu_item_roles:
+    type: author
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }

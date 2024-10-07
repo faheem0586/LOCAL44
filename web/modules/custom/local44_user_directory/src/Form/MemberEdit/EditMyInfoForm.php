@@ -64,19 +64,6 @@ final class EditMyInfoForm extends MemberEditBaseForm {
       '#default_value' => $member ? $member->getEmail() : '',
     ];
 
-    // $form['my_information']['email_opt_in'] = [
-    //   '#type' => 'checkbox',
-    //   '#title' => $this->t('Email Opt-in'),
-    //   '#description' => $this->t('Receive Local 44 emails including dues reminders, event notifications, membership meeting information, and Newsreel.'),
-    // ];
-
-    // $form['my_information']['display_alias'] = [
-    //   '#type' => 'checkbox',
-    //   '#title' => $this->t('Display AKA'),
-    //   '#description' => $this->t('Check the box if you want to display AKA instead of First & Last Name.'),
-    //   '#default_value' => $member ? $member->getDisplayAlias() : '',
-    // ];
-
     $form['my_information']['name_pattern'] = [
       '#type' => 'select',
       '#title' => $this->t('Name Pattern'),
@@ -166,6 +153,83 @@ final class EditMyInfoForm extends MemberEditBaseForm {
       '#type' => 'url',
       '#title' => $this->t('Website'),
       '#default_value' => $member ? $member->getWebsite() : '',
+    ]; 
+
+    $form['my_information']['visibility_name'] = [
+      '#type' => 'select',
+      '#title' => $this->t('Name Visibility'),
+      '#options' => [
+        'private' => 'Private 🔒',
+        'public' => 'Public 🌏︎',
+        'members' => 'Member 👥',
+      ],
+      '#default_value' => $member ? $member->getNameVisibility() : 'private',
+    ];
+
+    $form['my_information']['visibility_profile_picture'] = [
+      '#type' => 'select',
+      '#title' => $this->t('Profile Picture Visibility'),
+      '#options' => [
+        'private' => 'Private 🔒',
+        'public' => 'Public 🌏︎',
+        'members' => 'Member 👥',
+      ],
+      '#default_value' => $member ? $member->getProfilePictureVisibility() : 'private',
+    ];
+
+    $form['my_information']['visibility_cell'] = [
+      '#type' => 'select',
+      '#title' => $this->t('Cell Visibility'),
+      '#options' => [
+        'private' => 'Private 🔒',
+        'public' => 'Public 🌏︎',
+        'members' => 'Member 👥',
+      ],
+      '#default_value' => $member ? $member->getCellVisibility() : 'private',
+    ];
+
+    $form['my_information']['visibility_email'] = [
+      '#type' => 'select',
+      '#title' => $this->t('Email Visibility'),
+      '#options' => [
+        'private' => 'Private 🔒',
+        'public' => 'Public 🌏︎',
+        'members' => 'Member 👥',
+      ],
+      '#default_value' => $member ? $member->getEmailVisibility() : 'private',
+    ];
+
+    $form['my_information']['visibility_website'] = [
+      '#type' => 'select',
+      '#title' => $this->t('Website Visibility'),
+      '#options' => [
+        'private' => 'Private 🔒',
+        'public' => 'Public 🌏︎',
+        'members' => 'Member 👥',
+      ],
+      '#default_value' => $member ? $member->getWebsiteVisibility() : 'private',
+    ];
+
+    $form['my_information']['visibility_resume'] = [
+      '#type' => 'select',
+      '#title' => $this->t('Resume Visibility'),
+      '#options' => [
+        'private' => 'Private 🔒',
+        'public' => 'Public 🌏︎',
+        'members' => 'Member 👥',
+      ],
+      '#default_value' => $member ? $member->getResumeVisibility() : 'private',
+    ];
+
+    $form['my_information']['visibility_availability'] = [
+      '#type' => 'select',
+      '#title' => $this->t('Availability Visibility'),
+      '#options' => [
+        'private' => 'Private 🔒',
+        'public' => 'Public 🌏︎',
+        'members' => 'Member 👥',
+      ],
+      '#default_value' => $member ? $member->getAvailabilityVisibility() : 'private',
     ];
 
     $form['my_information']['submit'] = [

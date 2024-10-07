@@ -6,6 +6,7 @@ module:
   admin_toolbar_tools: 0
   advanced_text_formatter: 0
   ajax_loader: 0
+  autocomplete_id: 0
   automated_cron: 0
   backup_migrate: 0
   better_exposed_filters: 0
@@ -40,8 +41,12 @@ module:
   domain_source: 0
   dynamic_page_cache: 0
   editor: 0
+  embed: 0
+  entity_browser: 0
+  entity_browser_entity_form: 0
   entity_clone: 0
   entity_clone_extras: 0
+  entity_embed: 0
   entity_reference_exposed_filters: 0
   entity_reference_revisions: 0
   field: 0
@@ -51,6 +56,7 @@ module:
   file_resup: 0
   filter: 0
   fixed_block_content: 0
+  flmngr: 0
   focal_point: 0
   fontawesome: 0
   fontawesome_iconpicker_widget: 0
@@ -59,6 +65,7 @@ module:
   help: 0
   history: 0
   image: 0
+  inline_entity_form: 0
   jquery_ui: 0
   jquery_ui_datepicker: 0
   jquery_ui_draggable: 0
@@ -75,8 +82,10 @@ module:
   mail_login: 0
   masquerade: 0
   media: 0
+  media_entity_browser: 0
   media_library: 0
   menu_export: 0
+  menu_item_extras: 0
   menu_item_role_access: 0
   menu_link_attributes: 0
   menu_link_content: 0
@@ -90,6 +99,7 @@ module:
   migrate_source_csv: 0
   migrate_tools: 0
   mysql: 0
+  n1ed: 0
   node: 0
   options: 0
   page_cache: 0
@@ -114,6 +124,7 @@ module:
   smtp: 0
   statistics: 0
   system: 0
+  tab_toolbar: 0
   taxonomy: 0
   text: 0
   textfield_counter: 0

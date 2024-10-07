@@ -12,7 +12,7 @@
   {% endif %}
   <div class="info-holder">
    <div class="info">
-    {% if  member.avatar and profile_picture_privacy %}
+    {% if  member.avatar and visibility_profile_picture %}
      <div class="img">
       <img src="{{ member.avatar }}" alt="">
      </div>
@@ -26,7 +26,7 @@
     {% endif %}
 
     <div class="info-text">
-     {% if name_privacy %}
+     {% if visibility_name %}
 
       {% set DisplayAlias = member.getDisplayAlias %}
       {% set Aka = member.getAka %}
@@ -41,7 +41,7 @@
 
      <span class="designation">{{ member.craft }}</span>
      <ul class="contact-list">
-      {% if member.email and email_privacy %}
+      {% if member.email and visibility_email %}
        <li>
         <a href="mailto:{{ member.email }}">
 
@@ -52,7 +52,7 @@
 
        </li>
       {% endif %}
-      {% if member.cellPhone and mobile_privacy %}
+      {% if member.cellPhone and visibility_cell %}
        <li>
         <a href="tel:{{ member.cellPhone }}">
 
@@ -72,7 +72,7 @@
                {{ member.city }}</a>
              </li>
             {% endif %} #}
-      {% if member.website and website_privacy %}
+      {% if member.website and visibility_website %}
        <li>
         <a href="#">{{ member.website }}</a>
 
@@ -82,7 +82,7 @@
     </div>
    </div>
    <div class="info-right">
-    {% if member.getResumeFile() and resume_privacy %}
+    {% if member.getResumeFile() and visibility_resume %}
      <ul class="profile-list">
       <li>
        <a href="{{member.getResumeFile()}}">PDF Resume</a>

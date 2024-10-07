@@ -23,6 +23,10 @@
         <th>Asst. Property Master</th>
         <th>Construction Coordinator</th>
         <th>General</th>
+        <th>Special Effects</th>
+        <th>Production #</th>
+        <th>Alt. Prod. #</th>
+        <th>Const. #</th>
       </tr>
     </thead>
     <tbody>
@@ -41,15 +45,20 @@
             {% set formatted_date_end = date_string_end|replace({'\/': '/'})|date('Y/m/d') %}
             {{ formatted_date_end }}
           </td>
-          <td>{{ item.Studio ?: "Not Available" }}</td>
-          <td>{{ item.PayrollCompany ?: "Not Available" }}</td>
-          <td>{{ item.Location ?: "Not Available" }}</td>
-          <td>{{ item.SetDecorator ?: "Not Available" }}</td>
-          <td>{{ item.LeadPerson ?: "Not Available" }}</td>
-          <td>{{ item.PropMaster ?: "Not Available" }}</td>
-          <td>{{ item.AssistantPropMaster ?: "Not Available" }}</td>
-          <td>{{ item.ConstructionCoordinator ?: "Not Available" }}</td>
-          <td>{{ item.GeneralForeman ?: "Not Available" }}</td>
+          <td>{{ item.Studio ?: "" }}</td>
+          <td>{{ item.PayrollCompany ?: "" }}</td>
+          <td>{{ item.Location ?: "" }}</td>
+          <td>{{ item.SetDecorator ?: "" }}</td>
+          <td>{{ item.LeadPerson ?: "" }}</td>
+          <td>{{ item.PropMaster ?: "" }}</td>
+          <td>{{ item.AssistantPropMaster ?: "" }}</td>
+          <td>{{ item.ConstructionCoordinator ?: "" }}</td>
+          <td>{{ item.GeneralForeman ?: "" }}</td>
+
+          <td>{{ item.SpecialEffects ?: "" }}</td>
+          <td>{{ item.ProductionPhone ?: "" }}</td>
+          <td>{{ item.AltProductionPhone ?: "" }}</td>
+          <td>{{ item.ConstructionPhone ?: "" }}</td>
         </tr>
       {% endfor %}
     </tbody>

@@ -1,0 +1,21 @@
+uuid: 949aa5b0-4e85-4373-bc96-6fc1b6eee5c1
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.menu_link_content.field_horizontal_line
+    - system.menu.my-main
+id: menu_link_content.my-main.field_horizontal_line
+field_name: field_horizontal_line
+entity_type: menu_link_content
+bundle: my-main
+label: 'Horizontal Line'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean
