@@ -1509,3 +1509,20 @@ font-size: 0.9em !important;
 .my-domain-logged-in .local44-account-menu .menu-link{
   color: white;
 }
+
+.security-form ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.security-form ul li {
+  margin-bottom: 5px;
+}
+.security-form .membership {
+   color: red;
+   margin-top: 10px;
+}
+.security-form .heading {
+  color: black;
+}
+

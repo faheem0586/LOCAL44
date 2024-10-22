@@ -56,10 +56,46 @@
         </div>
       </div>
 
-    </div>
-  </div>
-  {{ form.actions.submit }}
-</div>
-{{ form.form_build_id }}
-{{ form.form_token }}
-{{ form.form_id }}
+
+      <label class="account-info membership">{{ 'MEMBERSHIP OPTIONS'|t }}</label>
+        <div class="col-md-4 col-sm-12">
+        <label class="account-info heading">{{ 'Communications'|t }}</label>
+          <ul>
+            <li>{{ 'Email Blasts'|t}}</li>
+            <li>{{ 'Receive Txt Msgs'|t}}</li>
+            <li>{{ 'Newsreel email Magazine'|t }}</li>
+            <li>{{ 'Newsreel Print Magazine'|t }}</li>
+            <li>{{ 'Automated/Robo calls'|t }} </li>
+            <br>
+            <li>{{ 'Contribute to PacFund'|t }}</li>
+          </ul>
+        </div>
+
+        <div class="col-md-4 col-sm-12">
+        <label class="account-info heading">{{ 'Work Calls'|t }}</label>
+          <ul>
+         <li>{{ 'Work Calls for &lt;craftname**&gt;'|t }}</li>
+
+            <li>{{ 'ASAP Calls'|t }}</li>
+            <li>{{ 'Hammer Calls'|t }}</li>
+            <li>{{ 'Heavy Listing'|t }}</li>
+            <li>{{ 'Low Scale'|t }}</li>
+            <li>{{ 'Min Call Rate'|t }}</li>
+          </ul>
+        </div>
+
+        <div class="col-md-4 col-sm-12">
+        <label class="account-info heading">{{ 'Information Sharing'|t }}</label>
+          <ul>
+            <li>{{ 'Include in Directory'|t }}</li>
+            <li>{{ 'Name'|t }}</li>
+            <li>{{ 'Aka'|t }}</li>
+            <li>{{ 'Email'|t }}</li>
+            <li>{{ 'Cell'|t }}</li>
+            <li>{{ 'Availability'|t }}</li>
+            <li>{{ 'Resume'|t }}</li>
+          </ul>
+        </div>
+      </div>
+
+</div>{{ form.actions.submit }}</div>{{ form.form_build_id }}{{ form.form_token }}{{ form.form_id }}
