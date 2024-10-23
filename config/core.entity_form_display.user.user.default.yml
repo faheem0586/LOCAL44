@@ -8,6 +8,7 @@ dependencies:
     - field.field.user.user.field_certification
     - field.field.user.user.field_city
     - field.field.user.user.field_city_privacy
+    - field.field.user.user.field_communications
     - field.field.user.user.field_cover_image
     - field.field.user.user.field_craft
     - field.field.user.user.field_crafts_skills
@@ -43,6 +44,7 @@ dependencies:
     - field.field.user.user.field_upload_resume
     - field.field.user.user.field_website
     - field.field.user.user.field_website_privacy
+    - field.field.user.user.field_work_calls
     - field.field.user.user.field_work_experience
     - field.field.user.user.field_work_history_privacy
     - field.field.user.user.field_work_phone
@@ -80,6 +82,9 @@ third_party_settings:
         - field_domain_access
         - field_domain_all_affiliates
         - field_domain_admin
+        - field_communications
+        - field_work_calls
+        - field_information_sharing
       label: Settings
       region: content
       parent_name: group_tabs
@@ -120,6 +125,12 @@ mode: default
 content:
   account:
     weight: 6
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_communications:
+    type: options_buttons
+    weight: 41
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -184,6 +195,12 @@ content:
     region: content
     settings:
       progress_indicator: throbber
+    third_party_settings: {  }
+  field_work_calls:
+    type: options_buttons
+    weight: 42
+    region: content
+    settings: {  }
     third_party_settings: {  }
   language:
     weight: 37

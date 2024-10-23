@@ -1525,4 +1525,9 @@ font-size: 0.9em !important;
 .security-form .heading {
   color: black;
 }
+#user-member-account-form .fieldset-legend{
+  font-weight: bold;
+  line-height: 1.5;
+  color: #15234A;
+}
 

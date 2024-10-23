@@ -1,0 +1,21 @@
+uuid: e5300dd7-28df-4020-bfb5-419dc64014d9
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_communications
+  module:
+    - options
+    - user
+id: user.user.field_communications
+field_name: field_communications
+entity_type: user
+bundle: user
+label: Communications
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string
