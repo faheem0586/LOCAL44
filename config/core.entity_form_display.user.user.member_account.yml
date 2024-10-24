@@ -66,7 +66,7 @@ third_party_settings:
       label: Tabs
       region: hidden
       parent_name: ''
-      weight: 16
+      weight: 15
       format_type: tabs
       format_settings:
         classes: ''
@@ -83,7 +83,7 @@ third_party_settings:
       label: Profile
       region: hidden
       parent_name: ''
-      weight: 18
+      weight: 17
       format_type: tab
       format_settings:
         classes: ''
@@ -102,7 +102,7 @@ third_party_settings:
       label: Settings
       region: hidden
       parent_name: ''
-      weight: 24
+      weight: 23
       format_type: tab
       format_settings:
         classes: ''
@@ -121,7 +121,7 @@ third_party_settings:
       label: 'Social Links'
       region: hidden
       parent_name: ''
-      weight: 19
+      weight: 18
       format_type: tab
       format_settings:
         classes: ''
@@ -145,7 +145,7 @@ third_party_settings:
       label: Account
       region: hidden
       parent_name: ''
-      weight: 25
+      weight: 24
       format_type: tab
       format_settings:
         classes: ''
@@ -160,7 +160,7 @@ third_party_settings:
       label: 'Work Experiences'
       region: hidden
       parent_name: ''
-      weight: 20
+      weight: 19
       format_type: tab
       format_settings:
         classes: ''
@@ -175,7 +175,7 @@ third_party_settings:
       label: Recognitions
       region: hidden
       parent_name: ''
-      weight: 21
+      weight: 20
       format_type: tab
       format_settings:
         classes: ''
@@ -190,7 +190,7 @@ third_party_settings:
       label: Certifications
       region: hidden
       parent_name: ''
-      weight: 22
+      weight: 21
       format_type: tab
       format_settings:
         classes: ''
@@ -205,7 +205,7 @@ third_party_settings:
       label: 'Portfolio Gallery'
       region: hidden
       parent_name: ''
-      weight: 23
+      weight: 22
       format_type: tab
       format_settings:
         classes: ''
@@ -224,7 +224,7 @@ third_party_settings:
       label: 'Contact Details'
       region: hidden
       parent_name: ''
-      weight: 17
+      weight: 16
       format_type: tab
       format_settings:
         classes: ''

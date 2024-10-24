@@ -1,4 +1,4 @@
-uuid: 56bdd783-2643-4b02-bcfe-53efaaf6f17e
+uuid: 3ad584a8-ec6b-43c4-950e-db8c3f61b395
 langcode: en
 status: true
 dependencies:
@@ -13,7 +13,7 @@ settings:
   allowed_values:
     -
       value: work_calls_for_craftname
-      label: 'Work Calls for <craftname**>'
+      label: 'Work Calls'
     -
       value: asap_calls
       label: 'ASAP Calls'
