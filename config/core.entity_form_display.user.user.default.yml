@@ -8,6 +8,7 @@ dependencies:
     - field.field.user.user.field_certification
     - field.field.user.user.field_city
     - field.field.user.user.field_city_privacy
+    - field.field.user.user.field_communications
     - field.field.user.user.field_cover_image
     - field.field.user.user.field_craft
     - field.field.user.user.field_crafts_skills
@@ -43,6 +44,7 @@ dependencies:
     - field.field.user.user.field_upload_resume
     - field.field.user.user.field_website
     - field.field.user.user.field_website_privacy
+    - field.field.user.user.field_work_calls
     - field.field.user.user.field_work_experience
     - field.field.user.user.field_work_history_privacy
     - field.field.user.user.field_work_phone
@@ -123,6 +125,12 @@ content:
     region: content
     settings: {  }
     third_party_settings: {  }
+  field_communications:
+    type: options_buttons
+    weight: 45
+    region: content
+    settings: {  }
+    third_party_settings: {  }
   field_domain_access:
     type: options_buttons
     weight: 38
@@ -184,6 +192,12 @@ content:
     region: content
     settings:
       progress_indicator: throbber
+    third_party_settings: {  }
+  field_work_calls:
+    type: options_buttons
+    weight: 46
+    region: content
+    settings: {  }
     third_party_settings: {  }
   language:
     weight: 37

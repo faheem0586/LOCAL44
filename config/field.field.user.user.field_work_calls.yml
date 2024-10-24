@@ -1,0 +1,21 @@
+uuid: 9dd8e3f0-5db9-4ed9-8bcc-a4189ec62ba7
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_work_calls
+  module:
+    - options
+    - user
+id: user.user.field_work_calls
+field_name: field_work_calls
+entity_type: user
+bundle: user
+label: 'Work Calls'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

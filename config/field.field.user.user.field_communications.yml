@@ -1,0 +1,21 @@
+uuid: b192a3e1-27a5-4455-abc0-0cea225877b3
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_communications
+  module:
+    - options
+    - user
+id: user.user.field_communications
+field_name: field_communications
+entity_type: user
+bundle: user
+label: Communications
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

@@ -9,6 +9,7 @@ dependencies:
     - field.field.user.user.field_certification
     - field.field.user.user.field_city
     - field.field.user.user.field_city_privacy
+    - field.field.user.user.field_communications
     - field.field.user.user.field_cover_image
     - field.field.user.user.field_craft
     - field.field.user.user.field_crafts_skills
@@ -44,14 +45,17 @@ dependencies:
     - field.field.user.user.field_upload_resume
     - field.field.user.user.field_website
     - field.field.user.user.field_website_privacy
+    - field.field.user.user.field_work_calls
     - field.field.user.user.field_work_experience
     - field.field.user.user.field_work_history_privacy
     - field.field.user.user.field_work_phone
     - field.field.user.user.field_zip
     - field.field.user.user.user_picture
+    - image.style.thumbnail
   module:
     - advanced_text_formatter
     - field_group
+    - image
     - user
 third_party_settings:
   field_group:
@@ -62,7 +66,7 @@ third_party_settings:
       label: Tabs
       region: hidden
       parent_name: ''
-      weight: 8
+      weight: 15
       format_type: tabs
       format_settings:
         classes: ''
@@ -79,7 +83,7 @@ third_party_settings:
       label: Profile
       region: hidden
       parent_name: ''
-      weight: 10
+      weight: 17
       format_type: tab
       format_settings:
         classes: ''
@@ -98,7 +102,7 @@ third_party_settings:
       label: Settings
       region: hidden
       parent_name: ''
-      weight: 16
+      weight: 23
       format_type: tab
       format_settings:
         classes: ''
@@ -117,7 +121,7 @@ third_party_settings:
       label: 'Social Links'
       region: hidden
       parent_name: ''
-      weight: 11
+      weight: 18
       format_type: tab
       format_settings:
         classes: ''
@@ -128,6 +132,7 @@ third_party_settings:
         required_fields: false
     group_account:
       children:
+        - user_picture
         - field_craft
         - field_domain_access
         - field_first_name
@@ -137,11 +142,10 @@ third_party_settings:
         - field_nick_name
         - field_ssn
         - field_union_card_number
-        - user_picture
       label: Account
       region: hidden
       parent_name: ''
-      weight: 17
+      weight: 24
       format_type: tab
       format_settings:
         classes: ''
@@ -156,7 +160,7 @@ third_party_settings:
       label: 'Work Experiences'
       region: hidden
       parent_name: ''
-      weight: 12
+      weight: 19
       format_type: tab
       format_settings:
         classes: ''
@@ -171,7 +175,7 @@ third_party_settings:
       label: Recognitions
       region: hidden
       parent_name: ''
-      weight: 13
+      weight: 20
       format_type: tab
       format_settings:
         classes: ''
@@ -186,7 +190,7 @@ third_party_settings:
       label: Certifications
       region: hidden
       parent_name: ''
-      weight: 14
+      weight: 21
       format_type: tab
       format_settings:
         classes: ''
@@ -201,7 +205,7 @@ third_party_settings:
       label: 'Portfolio Gallery'
       region: hidden
       parent_name: ''
-      weight: 15
+      weight: 22
       format_type: tab
       format_settings:
         classes: ''
@@ -220,7 +224,7 @@ third_party_settings:
       label: 'Contact Details'
       region: hidden
       parent_name: ''
-      weight: 9
+      weight: 16
       format_type: tab
       format_settings:
         classes: ''
@@ -258,6 +262,12 @@ content:
     region: content
     settings: {  }
     third_party_settings: {  }
+  field_communications:
+    type: options_buttons
+    weight: 2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
   field_member_id:
     type: number
     weight: 2
@@ -272,6 +282,12 @@ content:
     settings:
       size: 60
       placeholder: ''
+    third_party_settings: {  }
+  field_work_calls:
+    type: options_buttons
+    weight: 3
+    region: content
+    settings: {  }
     third_party_settings: {  }
   timezone:
     weight: 1
@@ -335,4 +351,3 @@ hidden:
   language: true
   path: true
   simplenews: true
-  user_picture: true
