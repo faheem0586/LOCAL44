@@ -1,0 +1,39 @@
+uuid: 458d2020-7f87-4cf5-ab20-a4906e149ba5
+langcode: en
+status: true
+dependencies:
+  module:
+    - options
+    - user
+id: user.field_communications
+field_name: field_communications
+entity_type: user
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: email_blasts
+      label: 'Email Blasts'
+    -
+      value: receive_txt_msgs
+      label: 'Receive Txt Msgs'
+    -
+      value: newsreel_email_magazine
+      label: 'Newsreel email Magazine'
+    -
+      value: newsreel_print_magazine
+      label: 'Newsreel Print Magazine'
+    -
+      value: automated_robo_calls
+      label: 'Automated/Robo calls'
+    -
+      value: contribute_to_pacfund
+      label: 'Contribute to PacFund'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

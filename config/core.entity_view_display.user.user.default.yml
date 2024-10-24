@@ -8,6 +8,7 @@ dependencies:
     - field.field.user.user.field_certification
     - field.field.user.user.field_city
     - field.field.user.user.field_city_privacy
+    - field.field.user.user.field_communications
     - field.field.user.user.field_cover_image
     - field.field.user.user.field_craft
     - field.field.user.user.field_crafts_skills
@@ -43,6 +44,7 @@ dependencies:
     - field.field.user.user.field_upload_resume
     - field.field.user.user.field_website
     - field.field.user.user.field_website_privacy
+    - field.field.user.user.field_work_calls
     - field.field.user.user.field_work_experience
     - field.field.user.user.field_work_history_privacy
     - field.field.user.user.field_work_phone
@@ -103,6 +105,13 @@ content:
     settings: {  }
     third_party_settings: {  }
     weight: 41
+    region: content
+  field_communications:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 51
     region: content
   field_cover_image:
     type: entity_reference_entity_view
@@ -366,6 +375,13 @@ content:
     settings: {  }
     third_party_settings: {  }
     weight: 40
+    region: content
+  field_work_calls:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 52
     region: content
   field_work_experience:
     type: entity_reference_revisions_entity_view

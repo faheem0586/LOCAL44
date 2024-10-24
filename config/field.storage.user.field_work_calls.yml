@@ -1,0 +1,39 @@
+uuid: 56bdd783-2643-4b02-bcfe-53efaaf6f17e
+langcode: en
+status: true
+dependencies:
+  module:
+    - options
+    - user
+id: user.field_work_calls
+field_name: field_work_calls
+entity_type: user
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: work_calls_for_craftname
+      label: 'Work Calls for <craftname**>'
+    -
+      value: asap_calls
+      label: 'ASAP Calls'
+    -
+      value: hammer_calls
+      label: 'Hammer Calls'
+    -
+      value: heavy_listing
+      label: 'Heavy Listing'
+    -
+      value: low_scale
+      label: 'Low Scale'
+    -
+      value: min_call_rate
+      label: 'Min Call Rate'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false
