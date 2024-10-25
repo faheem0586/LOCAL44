@@ -16,7 +16,7 @@ settings:
       label: 'Email Blasts'
     -
       value: receive_txt_msgs
-      label: 'Receive Txt Msgs'
+      label: 'Receive Text Messages'
     -
       value: newsreel_email_magazine
       label: 'Newsreel email Magazine'
@@ -28,7 +28,7 @@ settings:
       label: 'Automated/Robo calls'
     -
       value: contribute_to_pacfund
-      label: 'Contribute to PacFund'
+      label: 'Contribute to Pac. Fund'
   allowed_values_function: ''
 module: options
 locked: false
