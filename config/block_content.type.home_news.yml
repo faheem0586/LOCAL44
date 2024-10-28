@@ -4,5 +4,5 @@ status: true
 dependencies: {  }
 id: home_news
 label: 'Home News'
-revision: 0
+revision: false
 description: ''

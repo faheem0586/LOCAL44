@@ -12,7 +12,7 @@ third_party_settings:
 name: Staff
 type: staff
 description: 'Office staff members'
-help: ''
+help: null
 new_revision: true
 preview_mode: 1
 display_submitted: true

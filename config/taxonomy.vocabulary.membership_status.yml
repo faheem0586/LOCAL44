@@ -4,5 +4,6 @@ status: true
 dependencies: {  }
 name: 'Membership Status'
 vid: membership_status
-description: ''
+description: null
 weight: 0
+new_revision: false
