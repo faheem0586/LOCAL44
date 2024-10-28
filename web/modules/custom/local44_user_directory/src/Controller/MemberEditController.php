@@ -127,7 +127,8 @@ class MemberEditController extends ControllerBase {
       $securityForm = $this->entityFormBuilder()->getForm($memberEntity, 'member_account');
       // $privacyForm = $this->entityFormBuilder()->getForm($memberEntity, 'privacy_settings');
       $securityForm["actions"]["submit"]["#value"] = $this->t('Submit');
-      // $privacyForm["actions"]["submit"]["#value"] = $this->t('Submit');
+      $membershipForm = $this->entityFormBuilder()->getForm($memberEntity, 'membership_optins');
+      $membershipForm["actions"]["submit"]["#value"] = $this->t('Submit');
     }
 
     $securityForm["account"]["pass"]["pass1"]["#title"] = "New Password";
@@ -141,7 +142,7 @@ class MemberEditController extends ControllerBase {
       '#theme' => 'local44_user_directory_member_edit_form',
       '#my_info_form' => $myInfoForm,
       '#security_form' => $securityForm,
-      // '#privacy_form' => $privacyForm,
+      '#membership_form' => $membershipForm,
       // '#resume_form' => $resumeForm,
       // '#work_experience_form' => $workExperienceForm,
       '#member' => $member,
