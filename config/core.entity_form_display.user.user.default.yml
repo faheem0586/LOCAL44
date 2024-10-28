@@ -82,9 +82,6 @@ third_party_settings:
         - field_domain_access
         - field_domain_all_affiliates
         - field_domain_admin
-        - field_communications
-        - field_work_calls
-        - field_information_sharing
       label: Settings
       region: content
       parent_name: group_tabs
@@ -130,7 +127,7 @@ content:
     third_party_settings: {  }
   field_communications:
     type: options_buttons
-    weight: 41
+    weight: 45
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -198,7 +195,7 @@ content:
     third_party_settings: {  }
   field_work_calls:
     type: options_buttons
-    weight: 42
+    weight: 46
     region: content
     settings: {  }
     third_party_settings: {  }

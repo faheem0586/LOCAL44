@@ -4,5 +4,5 @@ status: true
 dependencies: {  }
 id: home_crafts
 label: 'Home Crafts'
-revision: 0
+revision: false
 description: 'This block is used to display crafts on the home page'

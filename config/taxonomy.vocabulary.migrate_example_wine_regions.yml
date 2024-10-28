@@ -11,3 +11,4 @@ name: 'Migrate Example Wine Regions'
 vid: migrate_example_wine_regions
 description: 'Wine regions'
 weight: 0
+new_revision: false
