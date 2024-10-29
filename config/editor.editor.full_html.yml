@@ -30,6 +30,7 @@ settings:
       - '|'
       - drupalInsertImage
       - image
+      - upload
       - flmngr
       - document
       - '|'
@@ -104,21 +105,15 @@ settings:
         reversed: true
         startIndex: true
       multiBlock: true
+    ckeditor5_plugin_pack_font__font_color:
+      colors: {  }
+      use_default_colors: true
+    ckeditor5_plugin_pack_font__font_family:
+      options: ''
+    ckeditor5_plugin_pack_font__font_size:
+      options: ''
     ckeditor5_sourceEditing:
       allowed_tags: {  }
-    ckeditor_font_font:
-      supportAllSizeValues: false
-      supportAllFamilyValues: true
-      font_names: {  }
-      font_sizes: {  }
-    ckeditor_font_font_background_color:
-      font_backgroundcolors: "rgb(255,255,255)|Color\r\n#000000|Color\r\n#ff0000|Color\r\n#703eb0|Color"
-      columns: 5
-      documentColors: 0
-    ckeditor_font_font_color:
-      font_colors: "#000000|Color\r\n#ff0000|Color\r\n#703eb0|Color\r\n#0000FF|Color\r\n"
-      columns: 5
-      documentColors: 0
     media_media:
       allow_view_mode_override: false
     n1ed_flmngr_ckeditor5:
