@@ -1537,3 +1537,15 @@ font-size: 0.9em !important;
 
 }
 
+
+#block-local44-tabs-3 ul.tabs.primary{
+  position: absolute;
+  top: 15px;
+  right: 30px;
+  z-index: 1000;
+}
+
+#block-local44-tabs-3 ul.tabs.primary a {
+  color: white!important;
+  text-decoration: none!important;
+}
