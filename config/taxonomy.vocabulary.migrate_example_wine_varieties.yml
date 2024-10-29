@@ -11,3 +11,4 @@ name: 'Migrate Example Wine Varieties'
 vid: migrate_example_wine_varieties
 description: 'Wine varieties'
 weight: 0
+new_revision: false

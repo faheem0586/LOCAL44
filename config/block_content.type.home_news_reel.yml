@@ -4,5 +4,5 @@ status: true
 dependencies: {  }
 id: home_news_reel
 label: 'Home News Reel'
-revision: 0
+revision: false
 description: ''

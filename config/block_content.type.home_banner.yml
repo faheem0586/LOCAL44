@@ -4,5 +4,5 @@ status: true
 dependencies: {  }
 id: home_banner
 label: 'Home Banner'
-revision: 0
+revision: false
 description: 'This block will show on home page at the top below the navigation'

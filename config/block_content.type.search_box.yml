@@ -4,5 +4,5 @@ status: true
 dependencies: {  }
 id: search_box
 label: 'Search Box'
-revision: 0
+revision: false
 description: 'Shows search box on in the header'

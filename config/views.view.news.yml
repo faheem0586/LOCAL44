@@ -287,6 +287,7 @@ display:
                     filter_rewrite_values: ''
                   collapsible: false
                   is_secondary: false
+                  collapsible_disable_automatic_open: false
                 select_all_none: false
       empty:
         area:
@@ -456,7 +457,6 @@ display:
         - 'languages:language_content'
         - 'languages:language_interface'
         - url
-        - user
         - 'user.node_grants:view'
         - user.permissions
       tags: {  }
@@ -521,6 +521,7 @@ display:
                     filter_rewrite_values: ''
                   collapsible: false
                   is_secondary: false
+                  collapsible_disable_automatic_open: false
       empty: {  }
       filters:
         status:
@@ -669,7 +670,6 @@ display:
         - 'languages:language_interface'
         - url
         - url.query_args
-        - user
         - 'user.node_grants:view'
         - user.permissions
       tags: {  }
@@ -711,6 +711,7 @@ display:
                     filter_rewrite_values: ''
                   collapsible: false
                   is_secondary: false
+                  collapsible_disable_automatic_open: false
       arguments: {  }
       filters:
         status:
@@ -865,7 +866,6 @@ display:
         - 'languages:language_content'
         - 'languages:language_interface'
         - url
-        - user
         - 'user.node_grants:view'
         - user.permissions
       tags: {  }
