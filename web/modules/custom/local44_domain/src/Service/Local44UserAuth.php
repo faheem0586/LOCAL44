@@ -4,12 +4,12 @@ namespace Drupal\local44_domain\Service;
 
 use Drupal\local44_bundle\Entity\User\Local44User;
 use Drupal\local44_domain\Utility\Local44Helper;
-use Drupal\user\UserAuth;
+use Drupal\user\UserAuthentication;
 
 /**
  *
  */
-class Local44UserAuth extends UserAuth {
+class Local44UserAuth extends UserAuthentication {
 
   /**
    * {@inheritdoc}
