@@ -15,7 +15,8 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 /**
  * Provides a Local44 User Directory form.
  */
-class MemberDirectoryForm extends FormBase {
+class MemberDirectoryForm extends FormBase
+{
 
   protected $memberApi;
   protected $alphabets;
@@ -24,14 +25,16 @@ class MemberDirectoryForm extends FormBase {
   /**
    * {@inheritdoc}
    */
-  public function getFormId(): string {
+  public function getFormId(): string
+  {
     return 'local44_user_directory_member_directory';
   }
 
   /**
    * {@inheritdoc}
    */
-  public function buildForm(array $form, FormStateInterface $form_state): array {
+  public function buildForm(array $form, FormStateInterface $form_state): array
+  {
     $form['#method'] = 'get';
     $form['#theme'] = 'local44_user_directory_form';
     $form['#attributes']['class'][] = 'directory-search-form';
@@ -81,6 +84,7 @@ class MemberDirectoryForm extends FormBase {
           'message' => NULL,
         ],
       ],
+      '#default_value' => array_keys($this->memberApi->getCrafts()),
     ];
     $form['alphabets'] = [
       '#type' => 'radios',
@@ -100,33 +104,42 @@ class MemberDirectoryForm extends FormBase {
   /**
    * Ajax callback for updating the form based on the selected alphabet.
    */
-  public function ajaxFormSubmit(array &$form, FormStateInterface $form_state) {
+  public function ajaxFormSubmit(array &$form, FormStateInterface $form_state)
+  {
     $form_state->cleanValues();
     $values = array_filter($form_state->getValues());
     $values['crafts'] = array_filter($values['crafts']);
-    $memberList = $this->memberApi->getMemberList($values);
 
     $response = new AjaxResponse();
+
+    if (isset($values['alphabets']) && $values['alphabets'] !== '') {
+      $form['keys']['#default_value'] = '';
+      $response->addCommand(
+        new InvokeCommand('input[name="keys"]', 'val', [''])
+      );
+    }
+
+    $memberList = $this->memberApi->getMemberList($values);
+
     $response->addCommand(
-     new HtmlCommand('.directory-list', $memberList['#members_list'])
+      new HtmlCommand('.directory-list', $memberList['#members_list'])
     );
 
     $response->addCommand(
-    new InvokeCommand('.member-record .number', 'text', [$this->memberApi->getTotal()])
+      new InvokeCommand('.member-record .number', 'text', [$this->memberApi->getTotal()])
     );
 
     if ($memberList['#pager_url']) {
       $response->addCommand(
-      new InvokeCommand('.js-load-more', 'show', [])
+        new InvokeCommand('.js-load-more', 'show', [])
       );
       $response->addCommand(
-      new InvokeCommand('.js-load-more', 'attr', ['href', $memberList['#pager_url']])
+        command: new InvokeCommand('.js-load-more', 'attr', ['href', $memberList['#pager_url']])
       );
-    }
-    else {
+    } else {
       $response->addCommand(
-      new InvokeCommand('.js-load-more', 'hide', [])
-        );
+        new InvokeCommand('.js-load-more', 'hide', [])
+      );
     }
 
     return $response;
@@ -135,7 +148,8 @@ class MemberDirectoryForm extends FormBase {
   /**
    * {@inheritdoc}
    */
-  public function validateForm(array &$form, FormStateInterface $form_state): void {
+  public function validateForm(array &$form, FormStateInterface $form_state): void
+  {
     // @todo Validate the form here.
     // Example:
     // @code
@@ -151,15 +165,16 @@ class MemberDirectoryForm extends FormBase {
   /**
    * {@inheritdoc}
    */
-  public function submitForm(array &$form, FormStateInterface $form_state): void {
-    $this->messenger()->addStatus($this->t('The message has been sent.'));
+  public function submitForm(array &$form, FormStateInterface $form_state): void
+  {
     $form_state->setRedirect('<front>');
   }
 
   /**
    * {@inheritdoc}
    */
-  public static function create(ContainerInterface $container) {
+  public static function create(ContainerInterface $container)
+  {
     $static = parent::create($container);
     $static->setMemberApi($container->get('local44_user_directory.member_api'));
     $static->memberApi->getMemberList([]);
@@ -170,8 +185,8 @@ class MemberDirectoryForm extends FormBase {
   /**
    * Set the Member API service.
    */
-  protected function setMemberApi(MemberApiInterface $member_api) {
+  protected function setMemberApi(MemberApiInterface $member_api)
+  {
     $this->memberApi = $member_api;
   }
-
 }

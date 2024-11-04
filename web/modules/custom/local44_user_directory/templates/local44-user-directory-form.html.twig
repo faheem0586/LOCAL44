@@ -48,31 +48,51 @@
        {{ form.is_available }}
   </div>
 
-  <div class="select-crafts">
-    <div class="dropdown">
-      <button class="dropdown-toggle" type="button" data-bs-toggle="dropdown"
-              aria-expanded="false" data-bs-auto-close="outside">
-        Select crafts
-      </button>
-      <ul class="dropdown-menu js-craft-submit">
-
-        {% for index, label in form.crafts['#options'] %}
-          {% if index != 'All' %}
-            <li>
-              <label for="{{ form.crafts[index]['#id']}}">
-                {{ form.crafts[index]|without('#title', '#theme_wrappers') }}
-                <span class="checkbox-icon">
-                          <span class="icon-check"></span>
-                        </span>
-                <span class="text">{{ label }}</span>
-              </label>
-
-            </li>
-          {% endif %}
-        {% endfor %}
-      </ul>
-    </div>
+<div class="select-crafts">
+  <div class="dropdown">
+    <button class="dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside">
+      Select crafts
+    </button>
+    <ul class="dropdown-menu js-craft-submit">
+      <li>
+        <div class="d-flex justify-content-between p-2">
+          <label>
+            <input type="radio" name="select-options" id="check-all" value="check-all" />
+            <span class="checkbox-icon">
+              <span class="icon-check"></span>
+            </span>
+            <span class="text">Check All</span>
+          </label>
+          <label>
+            <input type="radio" name="select-options" id="clear-all" value="clear-all" />
+            <span class="checkbox-icon">
+              <span class="icon-check"></span>
+            </span>
+            <span class="text">Clear All</span>
+          </label>
+        </div>
+      </li>
+      <li class="dropdown-divider"></li> <!-- Optional divider for better visual separation -->
+      {% for index, label in form.crafts['#options'] %}
+        {% if index != 'All' %}
+          <li>
+            <label for="{{ form.crafts[index]['#id'] }}">
+              {{ form.crafts[index]|without('#title', '#theme_wrappers') }}
+              <span class="checkbox-icon">
+                <span class="icon-check"></span>
+              </span>
+              <span class="text">{{ label }}</span>
+            </label>
+          </li>
+        {% endif %}
+      {% endfor %}
+    </ul>
   </div>
+</div>
+
+
+
+
   </div>
 </div>
 <ul class="letters">
