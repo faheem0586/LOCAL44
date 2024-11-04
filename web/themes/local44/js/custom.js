@@ -179,43 +179,6 @@
       document.querySelector('.local44-user-directory-member-directory.directory-search-form #edit-submit').dispatchEvent(new Event('mousedown'));
       }
       });
-
-  document.addEventListener("DOMContentLoaded", function () {
-  const checkAllRadio = document.getElementById("check-all");
-  const clearAllRadio = document.getElementById("clear-all");
-
-  // Function to handle Check All
-  checkAllRadio.addEventListener("change", function () {
-    if (checkAllRadio.checked) {
-      const checkboxes = document.querySelectorAll(
-        '.dropdown-menu input[type="checkbox"]:not(#check-all):not(#clear-all)'
-      );
-      checkboxes.forEach((checkbox) => {
-        checkbox.checked = true; // Check all checkboxes
-      });
-    }
-  });
-
-  // Function to handle Clear All
-  clearAllRadio.addEventListener("change", function () {
-    if (clearAllRadio.checked) {
-      const checkboxes = document.querySelectorAll(
-        '.dropdown-menu input[type="checkbox"]:not(#check-all):not(#clear-all)'
-      );
-      checkboxes.forEach((checkbox) => {
-        checkbox.checked = false; // Uncheck all checkboxes
-      });
-      checkAllRadio.checked = false; // Uncheck Check All radio when clearing
-    }
-  });
-});
-
-document.addEventListener("DOMContentLoaded", function () {
-  const searchInput = document.querySelector('input[name="keys"]');
-  const alphabetRadios = document.querySelectorAll('input[name="alphabets"]');
-
-});
-
       },
 
     menuPrevent: function() {
