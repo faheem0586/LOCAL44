@@ -21,8 +21,8 @@ dependencies:
     - node.type.toolcrib
   module:
     - image
+    - local44_misc
     - options
-    - phone_number
     - text
     - user
 id: node.toolcrib.full
@@ -83,10 +83,9 @@ content:
     weight: 9
     region: content
   field_phone_number:
-    type: phone_number_local
+    type: local44_misc_phone_number
     label: hidden
-    settings:
-      as_link: false
+    settings: {  }
     third_party_settings: {  }
     weight: 10
     region: content

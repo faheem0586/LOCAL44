@@ -15,7 +15,8 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 /**
  * Provides a Local44 User Directory form.
  */
-class MemberDirectoryForm extends FormBase {
+class MemberDirectoryForm extends FormBase
+{
 
   protected $memberApi;
   protected $alphabets;
@@ -81,6 +82,7 @@ class MemberDirectoryForm extends FormBase {
           'message' => NULL,
         ],
       ],
+      '#default_value' => array_keys($this->memberApi->getCrafts()),
     ];
     $form['alphabets'] = [
       '#type' => 'radios',
@@ -104,29 +106,30 @@ class MemberDirectoryForm extends FormBase {
     $form_state->cleanValues();
     $values = array_filter($form_state->getValues());
     $values['crafts'] = array_filter($values['crafts']);
-    $memberList = $this->memberApi->getMemberList($values);
 
     $response = new AjaxResponse();
+    $memberList = $this->memberApi->getMemberList($values);
+
     $response->addCommand(
-     new HtmlCommand('.directory-list', $memberList['#members_list'])
+      new HtmlCommand('.directory-list', $memberList['#members_list'])
     );
 
     $response->addCommand(
-    new InvokeCommand('.member-record .number', 'text', [$this->memberApi->getTotal()])
+      new InvokeCommand('.member-record .number', 'text', [$this->memberApi->getTotal()])
     );
 
     if ($memberList['#pager_url']) {
       $response->addCommand(
-      new InvokeCommand('.js-load-more', 'show', [])
+        new InvokeCommand('.js-load-more', 'show', [])
       );
       $response->addCommand(
-      new InvokeCommand('.js-load-more', 'attr', ['href', $memberList['#pager_url']])
+        command: new InvokeCommand('.js-load-more', 'attr', ['href', $memberList['#pager_url']])
       );
     }
     else {
       $response->addCommand(
-      new InvokeCommand('.js-load-more', 'hide', [])
-        );
+        new InvokeCommand('.js-load-more', 'hide', [])
+      );
     }
 
     return $response;
@@ -152,7 +155,6 @@ class MemberDirectoryForm extends FormBase {
    * {@inheritdoc}
    */
   public function submitForm(array &$form, FormStateInterface $form_state): void {
-    $this->messenger()->addStatus($this->t('The message has been sent.'));
     $form_state->setRedirect('<front>');
   }
 
