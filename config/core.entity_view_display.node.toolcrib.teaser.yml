@@ -20,7 +20,7 @@ dependencies:
     - field.field.node.toolcrib.field_zip_code
     - node.type.toolcrib
   module:
-    - phone_number
+    - local44_misc
     - text
     - user
 id: node.toolcrib.teaser
@@ -52,10 +52,9 @@ content:
     weight: 3
     region: content
   field_phone_number:
-    type: phone_number_international
+    type: local44_misc_phone_number
     label: hidden
-    settings:
-      as_link: false
+    settings: {  }
     third_party_settings: {  }
     weight: 6
     region: content
