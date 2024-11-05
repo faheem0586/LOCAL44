@@ -12,7 +12,6 @@ dependencies:
     - local44_misc
     - media
     - node
-    - phone_number
     - user
 id: staff
 label: Staff
@@ -334,9 +333,8 @@ display:
           empty_zero: false
           hide_alter_empty: true
           click_sort_column: value
-          type: phone_number_local
-          settings:
-            as_link: false
+          type: local44_misc_phone_number
+          settings: {  }
           group_column: value
           group_columns: {  }
           group_rows: true
@@ -449,6 +447,7 @@ display:
         type: full
         options:
           offset: 0
+          pagination_heading_level: h4
           items_per_page: 24
           total_pages: null
           id: 0
@@ -466,7 +465,6 @@ display:
             offset: false
             offset_label: Offset
           quantity: 9
-          pagination_heading_level: h4
       exposed_form:
         type: basic
         options:

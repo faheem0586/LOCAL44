@@ -22,7 +22,7 @@ dependencies:
     - node.type.toolcrib
   module:
     - image
-    - phone_number
+    - local44_misc
     - user
 id: node.toolcrib.short_teaser
 targetEntityType: node
@@ -30,10 +30,9 @@ bundle: toolcrib
 mode: short_teaser
 content:
   field_phone_number:
-    type: phone_number_local
+    type: local44_misc_phone_number
     label: hidden
-    settings:
-      as_link: false
+    settings: {  }
     third_party_settings: {  }
     weight: 2
     region: content
