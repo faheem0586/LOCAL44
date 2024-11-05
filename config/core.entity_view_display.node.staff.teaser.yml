@@ -18,7 +18,7 @@ dependencies:
     - field.field.node.staff.field_thumbnail
     - node.type.staff
   module:
-    - phone_number
+    - local44_misc
     - text
     - user
 id: node.staff.teaser
@@ -35,10 +35,9 @@ content:
     weight: 1
     region: content
   field_phone_number:
-    type: phone_number_local
+    type: local44_misc_phone_number
     label: hidden
-    settings:
-      as_link: false
+    settings: {  }
     third_party_settings: {  }
     weight: 2
     region: content
