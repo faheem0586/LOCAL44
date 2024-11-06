@@ -15,8 +15,8 @@ dependencies:
     - field.field.node.committee_member.field_thumbnail
     - node.type.committee_member
   module:
+    - local44_misc
     - media
-    - phone_number
     - text
     - user
 id: node.committee_member.teaser
@@ -56,10 +56,9 @@ content:
     weight: 3
     region: content
   field_phone_number:
-    type: phone_number_local
+    type: local44_misc_phone_number
     label: hidden
-    settings:
-      as_link: false
+    settings: {  }
     third_party_settings: {  }
     weight: 6
     region: content

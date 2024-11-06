@@ -1,0 +1,3 @@
+field.formatter.settings.local44_misc_field_formater:
+  type: mapping
+  label: field_formater formatter settings

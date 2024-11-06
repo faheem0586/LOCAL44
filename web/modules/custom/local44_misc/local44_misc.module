@@ -15,8 +15,7 @@ use Drupal\paragraphs\Entity\Paragraph;
 /**
  * Implements hook_mail_alter().
  */
-function local44_misc_mail_alter(&$message)
-{
+function local44_misc_mail_alter(&$message) {
   if ($message['id'] == 'contact_page_mail') {
     $body = $message['body'];
 
@@ -65,8 +64,7 @@ function local44_misc_get_simplenews_issue_title($message) {
 /**
  * Implements hook_theme().
  */
-function local44_misc_theme($existing, $type, $theme, $path)
-{
+function local44_misc_theme($existing, $type, $theme, $path) {
   return [
     'local44_misc_latest_from_desk' => [
       'variables' => [
@@ -87,19 +85,18 @@ function local44_misc_theme($existing, $type, $theme, $path)
 /**
  * Implements hook_entity_type_build().
  */
-function local44_misc_entity_type_build(array &$entity_types)
-{
+function local44_misc_entity_type_build(array &$entity_types) {
   $entity_types['node']->setFormClass('public', 'Drupal\node\NodeForm');
 }
 
 /**
  * Implements hook_form_alter().
  */
-function local44_misc_form_alter(array &$form, FormStateInterface $form_state, $form_id)
-{
+function local44_misc_form_alter(array &$form, FormStateInterface $form_state, $form_id) {
   if ($form_id == 'node_toolcrib_public_form') {
     // Add a theme suggestion for the form.
     $form['#theme'][] = 'local44_misc_toolcrib_public_form';
+
     $form['#attributes']['class'][] = 'post-ad-form';
     $form['field_ad_description']['widget'][0]['value']['#placeholder'] = t('Your text goes here');
     // Alter the submit button to redirect to the toolcrib landing page.
@@ -111,15 +108,19 @@ function local44_misc_form_alter(array &$form, FormStateInterface $form_state, $
     unset($form['field_all_day']);
     $form['#attached']['library'][] = 'local44_misc/date_picker';
   }
-
+  if ($form_id == 'node_staff_form') {
+    if (isset($form['path']['widget'][0]['pathauto'])) {
+      $form['path']['widget'][0]['pathauto']['#default_value'] = 0;
+    }
   }
+}
 
 /**
  * Custom submit handler to redirect to the toolcrib landing page.
  */
-function local44_misc_toolcrib_redirect(array &$form, FormStateInterface $form_state)
-{
-  $paragraph_name = 'local44_misc_toolcrib'; // Name of the paragraph.
+function local44_misc_toolcrib_redirect(array &$form, FormStateInterface $form_state) {
+  // Name of the paragraph.
+  $paragraph_name = 'local44_misc_toolcrib';
   $paragraph_ids = local44_get_paragraph($paragraph_name);
 
   // Check if paragraph ID(s) are retrieved.
@@ -141,8 +142,7 @@ function local44_misc_toolcrib_redirect(array &$form, FormStateInterface $form_s
 /**
  * Implements hook_ENTITY_TYPE_presave().
  */
-function local44_misc_node_presave(NodeInterface $node)
-{
+function local44_misc_node_presave(NodeInterface $node) {
   if ($node->bundle() == 'toolcrib' && !$node->isPublished()) {
     $node->set('status', FALSE);
   }
