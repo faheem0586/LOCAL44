@@ -841,6 +841,8 @@ ul.pager__items.js-pager__items {
 
 .newsletter-section .img img {
   height: 471px;
+  object-fit: cover;
+  overflow: visible;
 }
 
 .shows-list-area .print-view {
@@ -1525,10 +1527,14 @@ font-size: 0.9em !important;
 .security-form .heading {
   color: black;
 }
-#user-member-account-form .fieldset-legend{
+.membership-form .fieldset .fieldset-legend{
   font-weight: bold;
   line-height: 1.5;
-  color: #15234A;
+  color: #15234a;
+}
+.membership-form .form-submit {
+  margin-left: 120px;
+
 }
 
 
@@ -1544,6 +1550,9 @@ font-size: 0.9em !important;
   text-decoration: none!important;
 }
 
+.local44-user-directory-member-directory .text.active {
+  color: #602d89 !important;
+}
 .my-info-form-member.col-md-6 label {
   font-size: 1rem;
   margin-bottom: 15px;
@@ -1559,7 +1568,7 @@ font-size: 0.9em !important;
   display: inline-block;
   cursor: pointer;
   padding-left: 5px;
-  vertical-align: middle; 
+  vertical-align: middle;
   line-height: 1.5;
 }
 
@@ -1568,5 +1577,5 @@ font-size: 0.9em !important;
 }
 
 .my-info-form-member .js-form-item:last-child {
-  margin-bottom: 0; 
+  margin-bottom: 0;
 }

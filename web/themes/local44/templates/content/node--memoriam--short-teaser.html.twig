@@ -92,7 +92,7 @@
         {% endif %}
 
         {% if image_url %}
-           <a href="{{url}}" ><img src="{{ image_url }}" alt="Memorian"/></a>
+           <img src="{{ image_url }}" alt="Memorian"/>
         {% else %}
             {% set words = node.title.value|split(' ') %}
             {% set default_avatar = '' %}
@@ -111,7 +111,7 @@
     </div>
     <div class="info">
       <h2 class="name">
-        <a href="{{ url }}" rel="bookmark">{{ label }}</a>
+        {{ label }}
       </h2>
       <span class="designation">{{ content.field_classification }}</span><br>
       <span class="passed">

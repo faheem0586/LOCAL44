@@ -1,9 +1,8 @@
 (function ($, Drupal, drupalSettings, once) {
   Drupal.behaviors.local44Custom = {
     attach: function (context, settings) {
-
       // on scroll sticky header
-      $(window).on('scroll', function () {
+      $(window).on("scroll", function () {
         if ($(document).scrollTop() > 99) {
           $("#header").addClass("sticky");
         } else {
@@ -53,14 +52,17 @@
     eventCalendarTab: function () {
       var self = this;
       if (!this.eventCalendarTabSetupDone) {
-        document.querySelectorAll('#quicktabs-tab-events-2 a').forEach(function (anchor) {
-          anchor.innerHTML = '<i class="fa fa-calendar" aria-hidden="true"></i>';
-          $(anchor).on("click", function (event) {
-            event.preventDefault(); // Prevent default behavior
-            event.stopImmediatePropagation(); // Stop other click handlers
-            self.toggleEventCalendar(anchor);
+        document
+          .querySelectorAll("#quicktabs-tab-events-2 a")
+          .forEach(function (anchor) {
+            anchor.innerHTML =
+              '<i class="fa fa-calendar" aria-hidden="true"></i>';
+            $(anchor).on("click", function (event) {
+              event.preventDefault(); // Prevent default behavior
+              event.stopImmediatePropagation(); // Stop other click handlers
+              self.toggleEventCalendar(anchor);
+            });
           });
-        });
 
         // Mark setup as done
         this.eventCalendarTabSetupDone = true;
@@ -71,12 +73,28 @@
       var event_tab_1 = document.getElementById("quicktabs-tab-events-0");
       var event_tab_2 = document.getElementById("quicktabs-tab-events-1");
       var calendar_tab = document.getElementById("quicktabs-tab-events-2");
-      var event_tabpage_1 = document.getElementById("quicktabs-tabpage-events-0");
-      var event_tabpage_2 = document.getElementById("quicktabs-tabpage-events-1");
-      var calendar_tabpage = document.getElementById("quicktabs-tabpage-events-2");
+      var event_tabpage_1 = document.getElementById(
+        "quicktabs-tabpage-events-0"
+      );
+      var event_tabpage_2 = document.getElementById(
+        "quicktabs-tabpage-events-1"
+      );
+      var calendar_tabpage = document.getElementById(
+        "quicktabs-tabpage-events-2"
+      );
 
-      if (event_tab_1 && event_tab_2 && calendar_tab && event_tabpage_1 && event_tabpage_2 && calendar_tabpage) {
-        if (event_tab_1.getAttribute("aria-selected") === "true" || event_tab_2.getAttribute("aria-selected") === "true") {
+      if (
+        event_tab_1 &&
+        event_tab_2 &&
+        calendar_tab &&
+        event_tabpage_1 &&
+        event_tabpage_2 &&
+        calendar_tabpage
+      ) {
+        if (
+          event_tab_1.getAttribute("aria-selected") === "true" ||
+          event_tab_2.getAttribute("aria-selected") === "true"
+        ) {
           drupalSettings.calendar[0].destroy();
           drupalSettings.calendar[0].render();
 
@@ -102,7 +120,8 @@
           event_tabpage_1.classList.add("quicktabs-hide");
           event_tabpage_2.classList.add("quicktabs-hide");
         } else {
-          anchor.innerHTML = '<i class="fa fa-calendar" aria-hidden="true"></i>';
+          anchor.innerHTML =
+            '<i class="fa fa-calendar" aria-hidden="true"></i>';
 
           // Change tabs display style
           calendar_tab.style.display = "inline-block";
@@ -132,7 +151,9 @@
      */
     sortByButton: function (context) {
       // Get reference to the dropdown menu
-      const dropdownMenus = $(context).find(".local44-user-directory-current-show-filter .dropdown-menu, .local44-user-directory-future-show-filter .dropdown-menu");
+      const dropdownMenus = $(context).find(
+        ".local44-user-directory-current-show-filter .dropdown-menu, .local44-user-directory-future-show-filter .dropdown-menu"
+      );
       const selectField = $("#edit-sort-by");
 
       // Get the default value from #edit-sort-by
@@ -141,7 +162,9 @@
       // If there is a already a default value, set it in dropdownMenus
       if (defaultValue) {
         dropdownMenus.find(".dropdown-item").removeClass("selected");
-        dropdownMenus.find(`.dropdown-item[data-value="${defaultValue}"]`).addClass("selected");
+        dropdownMenus
+          .find(`.dropdown-item[data-value="${defaultValue}"]`)
+          .addClass("selected");
       }
 
       // Add event listener to each dropdown item
@@ -164,8 +187,8 @@
             selectField.trigger("change");
           }
         });
-        $('#local44-user-directory-future-show-filter').submit();
-        $('#local44-user-directory-current-show-filter').submit();
+        $("#local44-user-directory-future-show-filter").submit();
+        $("#local44-user-directory-current-show-filter").submit();
 
         // Remove 'selected' class from all dropdown items
         dropdownMenus.find(".dropdown-item").removeClass("selected");
@@ -173,11 +196,76 @@
         // Add 'selected' class to the clicked item
         $(this).addClass("selected");
       });
+
+      document
+        .querySelector(
+          ".local44-user-directory-member-directory.directory-search-form #edit-keys"
+        )
+        .addEventListener("keydown", (event) => {
+          if (event.key === "Enter") {
+            const alpha = document.querySelector(
+              '.local44-user-directory-member-directory.directory-search-form [name="alphabets"]:checked'
+            );
+            if (alpha?.checked) {
+              alpha.checked = false;
+            }
+            document
+              .querySelector(
+                ".local44-user-directory-member-directory.directory-search-form #edit-submit"
+              )
+              .dispatchEvent(new Event("mousedown"));
+          }
+        });
+
+      document
+        .querySelectorAll(
+          ".local44-user-directory-member-directory.directory-search-form .text"
+        )
+        .forEach((el) => {
+          el.addEventListener("mousedown", function () {
+            document.querySelector(
+              '.local44-user-directory-member-directory.directory-search-form [name="keys"]'
+            ).value = "";
+          });
+        });
+
+      document.addEventListener("DOMContentLoaded", function () {
+        const checkAll = document.getElementById("check-all");
+        checkAll.checked = true;
+
+        checkAll.dispatchEvent(new Event("change"));
+        checkAll.addEventListener("change", function () {
+          const checkboxes = document.querySelectorAll(
+            '.dropdown-menu input[type="checkbox"]:not(#check-all)'
+          );
+          const shouldCheck = checkAll.checked;
+          checkboxes.forEach((checkbox) => {
+            checkbox.checked = shouldCheck;
+          });
+
+          document
+            .querySelector(
+              ".local44-user-directory-member-directory.directory-search-form #edit-submit"
+            )
+            .dispatchEvent(new Event("mousedown"));
+        });
+      });
+
+      $(".local44-user-directory-member-directory").on(
+        "click", ".text",function () {
+          $(".local44-user-directory-member-directory .text").removeClass(
+            "active"
+          );
+          $(this).addClass("active");
+        }
+      );
+
+
     },
 
-    menuPrevent: function() {
-    $('.nav-item').mouseout(function() {
-      $('.submenu').removeClass('show');
+    menuPrevent: function () {
+      $(".nav-item").mouseout(function () {
+        $(".submenu").removeClass("show");
       });
     },
 
@@ -185,7 +273,7 @@
      Load More bttuon code for multiple pages
      */
     showMore: function (context) {
-      const showMoreBtn = $('.btn-load-more.show-more-list', context);
+      const showMoreBtn = $(".btn-load-more.show-more-list", context);
       showMoreBtn.hide();
 
       // Function to show items based on a given limit
@@ -204,9 +292,9 @@
       }
 
       // Select items from different sections
-      const listWrapperItems = $('.list-wrapper', context);
-      const directoryListItems = $('.directory-list li', context);
-      const reelsListItems = $('.newsreel-list li', context);
+      const listWrapperItems = $(".list-wrapper", context);
+      const directoryListItems = $(".directory-list li", context);
+      const reelsListItems = $(".newsreel-list li", context);
 
       // Specify the limits for each section
       const showItemsListWrapper = 8;
@@ -229,20 +317,24 @@
       // Function to reset category filter
       function resetCategoryFilter() {
         // Reset the category filter to show all news
-        $('.js-form-item-field-category-target-id .form-select').val('').trigger('change');
+        $(".js-form-item-field-category-target-id .form-select")
+          .val("")
+          .trigger("change");
       }
 
       // When a category link is clicked
-      $('.category').on('click', function (e) {
+      $(".category").on("click", function (e) {
         e.preventDefault(); // Prevent default action
 
-        var tid = $(this).data('tag-tid'); // Get the data-tag-tid value
+        var tid = $(this).data("tag-tid"); // Get the data-tag-tid value
 
-        $('.js-form-item-field-category-target-id .form-select').val(tid).trigger('change');
+        $(".js-form-item-field-category-target-id .form-select")
+          .val(tid)
+          .trigger("change");
       });
 
       // Click event handler for "All News" link
-      $('.news-categories .view-header a').on('click', function (e) {
+      $(".news-categories .view-header a").on("click", function (e) {
         e.preventDefault(); // Prevent default action
 
         // Call the resetCategoryFilter function
@@ -253,7 +345,14 @@
     sortFutreEvents: function () {
       // Function to handle sorting of future events table
       function sortTable(n, dir) {
-        var table, rows, switching, i, x, y, shouldSwitch, switchcount = 0;
+        var table,
+          rows,
+          switching,
+          i,
+          x,
+          y,
+          shouldSwitch,
+          switchcount = 0;
         table = document.getElementById("table");
         switching = true;
 
@@ -263,7 +362,7 @@
           rows = table.rows;
 
           // Loop through all table rows (except the first, which contains table headers):
-          for (i = 1; i < (rows.length - 1); i++) {
+          for (i = 1; i < rows.length - 1; i++) {
             shouldSwitch = false;
 
             // Get the two elements you want to compare, one from current row and one from the next:
@@ -271,7 +370,11 @@
             y = rows[i + 1].getElementsByTagName("td")[n];
 
             // Check if the two rows should switch place, based on the direction (asc or desc):
-            if (dir === "asc" ? x.innerHTML.toLowerCase() > y.innerHTML.toLowerCase() : x.innerHTML.toLowerCase() < y.innerHTML.toLowerCase()) {
+            if (
+              dir === "asc"
+                ? x.innerHTML.toLowerCase() > y.innerHTML.toLowerCase()
+                : x.innerHTML.toLowerCase() < y.innerHTML.toLowerCase()
+            ) {
               shouldSwitch = true;
               break;
             }
@@ -299,7 +402,9 @@
 
         // Remove any existing direction classes and set the new direction class
         $(this).siblings().removeClass("asc desc is-active");
-        $(this).data("dir", newDirection).addClass("is-active " + newDirection);
+        $(this)
+          .data("dir", newDirection)
+          .addClass("is-active " + newDirection);
 
         // Remove arrow classes
         $(".table-header th").removeClass("arrow-upward");
@@ -315,56 +420,53 @@
       });
     },
 
-// Craft submit form
-    autoSubmit: function(){
-      $('.js-craft-submit').on('change', function () {
-          $(this).closest('form').find('[type="submit"]').click();
-      })
-
+    // Craft submit form
+    autoSubmit: function () {
+      $(".js-craft-submit").on("change", function () {
+        $(this).closest("form").find('[type="submit"]').click();
+      });
     },
-// active Tab after form submit.
-    activeTab: function(){
-      $('.nav-link').on('click', function () {
+    // active Tab after form submit.
+    activeTab: function () {
+      $(".nav-link").on("click", function () {
         // Get the ID of the clicked tab.
-        var tabId = $(this).attr('id');
-        history.replaceState(null, null, '#' + tabId);
+        var tabId = $(this).attr("id");
+        history.replaceState(null, null, "#" + tabId);
       });
 
-      jQuery(window.location.hash).trigger('click');
+      jQuery(window.location.hash).trigger("click");
     },
 
     /*
      Change the Directory between list to grid view
     */
     changeDirectoryView: function () {
+      const bodyTag = $("body");
 
-      const bodyTag = $('body');
-
-      $(once('list-icon', '.list-icon')).on('click', function (e) {
-
+      $(once("list-icon", ".list-icon")).on("click", function (e) {
         e.preventDefault();
 
         // Remove class from body tag if have
-        if (bodyTag.hasClass('directory-list-view')) {
-          bodyTag.removeClass('directory-list-view');
+        if (bodyTag.hasClass("directory-list-view")) {
+          bodyTag.removeClass("directory-list-view");
 
           // Set SVG image for List view
-          const svg = $('svg', this);
-          svg.attr('width', '32');
-          svg.attr('height', '32');
-          svg.attr('viewBox', '0 0 32 32');
+          const svg = $("svg", this);
+          svg.attr("width", "32");
+          svg.attr("height", "32");
+          svg.attr("viewBox", "0 0 32 32");
           svg.html(`
                <path d="M11.9993 8H26.666M11.9993 16H26.666M11.9993 24H26.666M6.66602 8V8.01333M6.66602 16V16.0133M6.66602 24V24.0133" stroke="#15234A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
            `);
         } else {
           // Add class to body tag
-          bodyTag.addClass('directory-list-view');
+          bodyTag.addClass("directory-list-view");
 
           // Set SVG image for Grid view
-          const svg = $('svg', this);
-          svg.attr('width', '24');
-          svg.attr('height', '24');
-          svg.attr('viewBox', '0 0 24 24');
+          const svg = $("svg", this);
+          svg.attr("width", "24");
+          svg.attr("height", "24");
+          svg.attr("viewBox", "0 0 24 24");
           svg.html(`
              <path d="M1.33398 2.66683C1.33398 3.02045 1.47446 3.35959 1.72451 3.60964C1.97456 3.85969 2.3137 4.00016 2.66732 4.00016C3.02094 4.00016 3.36008 3.85969 3.61013 3.60964C3.86018 3.35959 4.00065 3.02045 4.00065 2.66683C4.00065 2.31321 3.86018 1.97407 3.61013 1.72402C3.36008 1.47397 3.02094 1.3335 2.66732 1.3335C2.3137 1.3335 1.97456 1.47397 1.72451 1.72402C1.47446 1.97407 1.33398 2.31321 1.33398 2.66683Z" stroke="#15234A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
              <path d="M10.6673 2.66683C10.6673 3.02045 10.8078 3.35959 11.0578 3.60964C11.3079 3.85969 11.647 4.00016 12.0007 4.00016C12.3543 4.00016 12.6934 3.85969 12.9435 3.60964C13.1935 3.35959 13.334 3.02045 13.334 2.66683C13.334 2.31321 13.1935 1.97407 12.9435 1.72402C12.6934 1.47397 12.3543 1.3335 12.0007 1.3335C11.647 1.3335 11.3079 1.47397 11.0578 1.72402C10.8078 1.97407 10.6673 2.31321 10.6673 2.66683Z" stroke="#15234A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -378,7 +480,6 @@
            `);
         }
       });
-    }
-
+    },
   };
 })(jQuery, Drupal, drupalSettings, once);
