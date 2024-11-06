@@ -35,17 +35,18 @@
           event.stopPropagation();
         });
 
-        // DON'T un-comment the below because it creates problem on
-        // the News Landing Page infinite pager.
-        // this.showMore(context);
-        this.categoryFilter();
-        this.changeDirectoryView();
-        this.autoSubmit();
-        this.activeTab();
-        this.sortByButton(context);
-        this.sortFutreEvents();
-        this.menuPrevent();
-        this.eventCalendarTab();
+      // DON'T un-comment the below because it creates problem on
+      // the News Landing Page infinite pager.
+     // this.showMore(context);
+      this.categoryFilter();
+      this.changeDirectoryView();
+      this.autoSubmit();
+      this.activeTab();
+      this.sortByButton(context);
+      this.sortFutreEvents();
+      this.menuPrevent();
+      this.eventCalendarTab();
+      this.radioButtons();
       }
     },
 
@@ -68,6 +69,24 @@
         this.eventCalendarTabSetupDone = true;
       }
     },
+
+    radioButtons: function () {
+      $(document).ready(function() {
+        $("input[type='radio'][name^='my_information[visibility_']").each(function() {
+          const nameAttribute = $(this).attr("name");
+          const visibilityKey = nameAttribute.replace("my_information[", "").replace("]", "");
+          const savedSelection = localStorage.getItem(visibilityKey);
+    
+          if (savedSelection) {
+            $("input[name='" + nameAttribute + "'][value='" + savedSelection + "']").prop('checked', true);
+          }
+          $("input[name='" + nameAttribute + "']").change(function() {
+            const selectedValue = $(this).val();
+            localStorage.setItem(visibilityKey, selectedValue); 
+          });
+        });
+      });
+    },    
 
     toggleEventCalendar: function (anchor) {
       var event_tab_1 = document.getElementById("quicktabs-tab-events-0");
