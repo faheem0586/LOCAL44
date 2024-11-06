@@ -66,7 +66,7 @@
         this.eventCalendarTabSetupDone = true;
       }
     },
-
+    
     toggleEventCalendar: function (anchor) {
       var event_tab_1 = document.getElementById("quicktabs-tab-events-0");
       var event_tab_2 = document.getElementById("quicktabs-tab-events-1");
