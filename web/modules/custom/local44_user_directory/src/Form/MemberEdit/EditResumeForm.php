@@ -63,8 +63,6 @@ final class EditResumeForm extends MemberEditBaseForm {
     $form['resume']['resume_details'] = [
       '#type' => 'text_format',
       '#title' => $this->t('Resume'),
-      '#maxlength' => 4000,
-      '#minlength' => 0,
       '#format' => 'full_html',
       '#title_display' => 'invisible',
       '#allowed_formats' => ['full_html'],

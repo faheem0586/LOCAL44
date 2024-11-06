@@ -156,78 +156,78 @@ final class EditMyInfoForm extends MemberEditBaseForm {
     ]; 
 
     $form['my_information']['visibility_name'] = [
-      '#type' => 'select',
+      '#type' => 'radios',
       '#title' => $this->t('Name Visibility'),
       '#options' => [
-        'private' => 'Private 🔒',
-        'public' => 'Public 🌏︎',
-        'members' => 'Member 👥',
+        'private' => $this->t('Private 🔒'),
+        'public' => $this->t('Public 🌏︎'),
+        'members' => $this->t('Member 👥'),
       ],
       '#default_value' => $member ? $member->getNameVisibility() : 'private',
     ];
-
+    
     $form['my_information']['visibility_profile_picture'] = [
-      '#type' => 'select',
+      '#type' => 'radios',
       '#title' => $this->t('Profile Picture Visibility'),
       '#options' => [
-        'private' => 'Private 🔒',
-        'public' => 'Public 🌏︎',
-        'members' => 'Member 👥',
+        'private' => $this->t('Private 🔒'),
+        'public' => $this->t('Public 🌏︎'),
+        'members' => $this->t('Member 👥'),
       ],
       '#default_value' => $member ? $member->getProfilePictureVisibility() : 'private',
     ];
 
     $form['my_information']['visibility_cell'] = [
-      '#type' => 'select',
+      '#type' => 'radios',
       '#title' => $this->t('Cell Visibility'),
       '#options' => [
-        'private' => 'Private 🔒',
-        'public' => 'Public 🌏︎',
-        'members' => 'Member 👥',
+        'private' => $this->t('Private 🔒'),
+        'public' => $this->t('Public 🌏︎'),
+        'members' => $this->t('Member 👥'),
       ],
       '#default_value' => $member ? $member->getCellVisibility() : 'private',
     ];
 
     $form['my_information']['visibility_email'] = [
-      '#type' => 'select',
+      '#type' => 'radios',
       '#title' => $this->t('Email Visibility'),
       '#options' => [
-        'private' => 'Private 🔒',
-        'public' => 'Public 🌏︎',
-        'members' => 'Member 👥',
+        'private' => $this->t('Private 🔒'),
+        'public' => $this->t('Public 🌏︎'),
+        'members' => $this->t('Member 👥'),
       ],
       '#default_value' => $member ? $member->getEmailVisibility() : 'private',
     ];
 
     $form['my_information']['visibility_website'] = [
-      '#type' => 'select',
+      '#type' => 'radios',
       '#title' => $this->t('Website Visibility'),
       '#options' => [
-        'private' => 'Private 🔒',
-        'public' => 'Public 🌏︎',
-        'members' => 'Member 👥',
+        'private' => $this->t('Private 🔒'),
+        'public' => $this->t('Public 🌏︎'),
+        'members' => $this->t('Member 👥'),
       ],
       '#default_value' => $member ? $member->getWebsiteVisibility() : 'private',
     ];
 
     $form['my_information']['visibility_resume'] = [
-      '#type' => 'select',
+      '#type' => 'radios',
       '#title' => $this->t('Resume Visibility'),
       '#options' => [
-        'private' => 'Private 🔒',
-        'public' => 'Public 🌏︎',
-        'members' => 'Member 👥',
+        'private' => $this->t('Private 🔒'),
+        'public' => $this->t('Public 🌏︎'),
+        'members' => $this->t('Member 👥'),
       ],
       '#default_value' => $member ? $member->getResumeVisibility() : 'private',
     ];
 
     $form['my_information']['visibility_availability'] = [
-      '#type' => 'select',
+      '#type' => 'radios',
       '#title' => $this->t('Availability Visibility'),
       '#options' => [
-        'private' => 'Private 🔒',
-        'public' => 'Public 🌏︎',
-        'members' => 'Member 👥',
+        'private' => $this->t('Private 🔒'),
+        'public' => $this->t('Public 🌏︎'),
+        'members' => $this->t('Member 👥'),
       ],
       '#default_value' => $member ? $member->getAvailabilityVisibility() : 'private',
     ];

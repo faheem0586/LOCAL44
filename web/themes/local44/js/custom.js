@@ -35,17 +35,17 @@
           event.stopPropagation();
         });
 
-        // DON'T un-comment the below because it creates problem on
-        // the News Landing Page infinite pager.
-        // this.showMore(context);
-        this.categoryFilter();
-        this.changeDirectoryView();
-        this.autoSubmit();
-        this.activeTab();
-        this.sortByButton(context);
-        this.sortFutreEvents();
-        this.menuPrevent();
-        this.eventCalendarTab();
+      // DON'T un-comment the below because it creates problem on
+      // the News Landing Page infinite pager.
+     // this.showMore(context);
+      this.categoryFilter();
+      this.changeDirectoryView();
+      this.autoSubmit();
+      this.activeTab();
+      this.sortByButton(context);
+      this.sortFutreEvents();
+      this.menuPrevent();
+      this.eventCalendarTab();
       }
     },
 
@@ -68,7 +68,7 @@
         this.eventCalendarTabSetupDone = true;
       }
     },
-
+    
     toggleEventCalendar: function (anchor) {
       var event_tab_1 = document.getElementById("quicktabs-tab-events-0");
       var event_tab_2 = document.getElementById("quicktabs-tab-events-1");
