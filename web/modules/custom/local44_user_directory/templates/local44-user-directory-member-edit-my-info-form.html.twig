@@ -313,11 +313,27 @@
      </div>
     </div>
    <hr class="my-info-hr">
-    <div class="col-md-6">
-      <label for="edit-visibility-name">{{form.my_information.visibility_name['#title']}}</label>
-       {{form.my_information.visibility_name|without('#title', '#theme_wrappers')}}
-    </div>
-    <div class="col-md-6">
+<div class="col-md-6">
+  <label for="edit-visibility-name">{{ form.my_information.visibility_name['#title'] }}</label>
+  <div>
+    {% for option in form.my_information.visibility_name['#options'] %}
+    {# {{dump(option)}} #}
+      <div class="form-check">
+        <input type="radio" 
+               class="form-check-input" 
+               id="edit-visibility-name-{{ loop.index }}" 
+               name="my_information[visibility_name]" 
+               value="{{ option }}" 
+               {% if option == form.my_information.visibility_name['#options'] %} checked {% endif %}>
+        <label class="form-check-label" for="edit-visibility-name-{{ loop.index }}">
+          {{ option }}
+        </label>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+    {# <div class="col-md-6">
       <label for="edit-visibility-profile-picture">{{form.my_information.visibility_profile_picture['#title']}}</label>
        {{form.my_information.visibility_profile_picture|without('#title', '#theme_wrappers')}}
     </div>
@@ -340,7 +356,121 @@
     <div class="col-md-6">
       <label for="edit-visibility-availability">{{form.my_information.visibility_availability['#title']}}</label>
        {{form.my_information.visibility_availability|without('#title', '#theme_wrappers')}}
-    </div>
+    </div> #}
+    <div class="col-md-6">
+  <label for="edit-visibility-profile-picture">{{ form.my_information.visibility_profile_picture['#title'] }}</label>
+  <div>
+    {% for option in form.my_information.visibility_profile_picture['#options'] %}
+      <div class="form-check">
+        <input type="radio"
+               class="form-check-input"
+               id="edit-visibility-profile-picture-{{ loop.index }}"
+               name="my_information[visibility_profile_picture]"
+               value="{{ option }}"
+               {% if option == form.my_information.visibility_profile_picture %} checked {% endif %}>
+        <label class="form-check-label" for="edit-visibility-profile-picture-{{ loop.index }}">
+          {{ option }}
+        </label>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="col-md-6">
+  <label for="edit-visibility-cell">{{ form.my_information.visibility_cell['#title'] }}</label>
+  <div>
+    {% for option in form.my_information.visibility_cell['#options'] %}
+      <div class="form-check">
+        <input type="radio"
+               class="form-check-input"
+               id="edit-visibility-cell-{{ loop.index }}"
+               name="my_information[visibility_cell]"
+               value="{{ option }}"
+               {% if option == form.my_information.visibility_cell %} checked {% endif %}>
+        <label class="form-check-label" for="edit-visibility-cell-{{ loop.index }}">
+          {{ option }}
+        </label>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="col-md-6">
+  <label for="edit-visibility-email">{{ form.my_information.visibility_email['#title'] }}</label>
+  <div>
+    {% for option in form.my_information.visibility_email['#options'] %}
+      <div class="form-check">
+        <input type="radio"
+               class="form-check-input"
+               id="edit-visibility-email-{{ loop.index }}"
+               name="my_information[visibility_email]"
+               value="{{ option }}"
+               {% if option == form.my_information.visibility_email %} checked {% endif %}>
+        <label class="form-check-label" for="edit-visibility-email-{{ loop.index }}">
+          {{ option }}
+        </label>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="col-md-6">
+  <label for="edit-visibility-website">{{ form.my_information.visibility_website['#title'] }}</label>
+  <div>
+    {% for option in form.my_information.visibility_website['#options'] %}
+      <div class="form-check">
+        <input type="radio"
+               class="form-check-input"
+               id="edit-visibility-website-{{ loop.index }}"
+               name="my_information[visibility_website]"
+               value="{{ option }}"
+               {% if option == form.my_information.visibility_website %} checked {% endif %}>
+        <label class="form-check-label" for="edit-visibility-website-{{ loop.index }}">
+          {{ option }}
+        </label>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="col-md-6">
+  <label for="edit-visibility-resume">{{ form.my_information.visibility_resume['#title'] }}</label>
+  <div>
+    {% for option in form.my_information.visibility_resume['#options'] %}
+      <div class="form-check">
+        <input type="radio"
+               class="form-check-input"
+               id="edit-visibility-resume-{{ loop.index }}"
+               name="my_information[visibility_resume]"
+               value="{{ option }}"
+               {% if option == form.my_information.visibility_resume %} checked {% endif %}>
+        <label class="form-check-label" for="edit-visibility-resume-{{ loop.index }}">
+          {{ option }}
+        </label>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="col-md-6">
+  <label for="edit-visibility-availability">{{ form.my_information.visibility_availability['#title'] }}</label>
+  <div>
+    {% for option in form.my_information.visibility_availability['#options'] %}
+      <div class="form-check">
+        <input type="radio"
+               class="form-check-input"
+               id="edit-visibility-availability-{{ loop.index }}"
+               name="my_information[visibility_availability]"
+               value="{{ option }}"
+               {% if option == form.my_information.visibility_availability %} checked {% endif %}>
+        <label class="form-check-label" for="edit-visibility-availability-{{ loop.index }}">
+          {{ option }}
+        </label>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
    </div>
   </div>
   <div class="text-start">
@@ -350,4 +480,3 @@
 {{ form.form_build_id }}
 {{ form.form_token }}
 {{ form.form_id }}
-
