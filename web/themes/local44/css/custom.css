@@ -1549,3 +1549,7 @@ font-size: 0.9em !important;
   color: white!important;
   text-decoration: none!important;
 }
+
+.local44-user-directory-member-directory .text.active {
+  color: #602d89 !important;
+}
