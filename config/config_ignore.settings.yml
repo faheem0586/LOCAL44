@@ -10,3 +10,4 @@ ignored_config_entities:
   - local44_misc.hero
   - local44_misc.home_banner
   - tab_toolbar.settings
+  - user_redirect.settings

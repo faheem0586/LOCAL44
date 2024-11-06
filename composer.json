@@ -99,6 +99,7 @@
         "drupal/token": "^1.14",
         "drupal/tracer": "^1.0",
         "drupal/twig_tweak": "^3.3",
+        "drupal/user_redirect": "^2.0",
         "drupal/views_infinite_scroll": "^2.0",
         "drupal/webprofiler": "^10.1",
         "drush/drush": "12.5.2",

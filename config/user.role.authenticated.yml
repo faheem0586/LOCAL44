@@ -12,10 +12,12 @@ dependencies:
     - filter
     - fontawesome
     - media
+    - redirect_after_login
     - search
     - shortcut
     - simplenews
     - system
+    - user_redirect
 _core:
   default_config_hash: cFrlqjtkTfvY3RGccjJkPf1SGIfJ942IrxTLWAO4mgA
 id: authenticated
@@ -29,6 +31,8 @@ permissions:
   - 'access shortcuts'
   - 'access site-wide contact form'
   - 'access user profiles'
+  - 'administer redirect_after_login settings'
+  - 'administer user redirect settings'
   - 'delete own files'
   - 'post comments'
   - 'search content'
