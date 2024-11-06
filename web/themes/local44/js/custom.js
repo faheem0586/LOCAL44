@@ -231,6 +231,9 @@
 
       document.addEventListener("DOMContentLoaded", function () {
         const checkAll = document.getElementById("check-all");
+        checkAll.checked = true;
+
+        checkAll.dispatchEvent(new Event("change"));
         checkAll.addEventListener("change", function () {
           const checkboxes = document.querySelectorAll(
             '.dropdown-menu input[type="checkbox"]:not(#check-all)'
@@ -239,6 +242,7 @@
           checkboxes.forEach((checkbox) => {
             checkbox.checked = shouldCheck;
           });
+
           document
             .querySelector(
               ".local44-user-directory-member-directory.directory-search-form #edit-submit"
@@ -246,6 +250,17 @@
             .dispatchEvent(new Event("mousedown"));
         });
       });
+
+      $(".local44-user-directory-member-directory").on(
+        "click", ".text",function () {
+          $(".local44-user-directory-member-directory .text").removeClass(
+            "active"
+          );
+          $(this).addClass("active");
+        }
+      );
+
+
     },
 
     menuPrevent: function () {
