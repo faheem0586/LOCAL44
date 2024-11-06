@@ -1543,3 +1543,7 @@ font-size: 0.9em !important;
   color: white!important;
   text-decoration: none!important;
 }
+
+label.form-check-label {
+  margin-top: 5px;
+}
