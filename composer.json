@@ -99,6 +99,7 @@
         "drupal/token": "^1.14",
         "drupal/tracer": "^1.0",
         "drupal/twig_tweak": "^3.3",
+        "drupal/user_redirect": "^2.0",
         "drupal/views_infinite_scroll": "^2.0",
         "drupal/webprofiler": "^10.1",
         "drush/drush": "12.5.2",
@@ -134,6 +135,9 @@
         "patches": {
             "drupal/page_manager": {
                 "Some mandatory parameters are missing (\"machine_name\", \"step\") to generate a URL for route \"entity.page.devel_load\"": "https://www.drupal.org/files/issues/2024-04-12/3438993-5.patch"
+            },
+            "drupal/user_redirect": {
+                "PHP Warning when no role settings saved.": "https://www.drupal.org/files/issues/2023-10-17/user_redirect-no-role-settings-3278407-7.patch"
             },
             "drupal/conditional_fields": {
                 "Controlled-by fields inside a Paragraph don't work": "https://www.drupal.org/files/issues/2024-07-02/2902164-189.patch",
