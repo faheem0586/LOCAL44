@@ -52,12 +52,14 @@ function local44_user_directory_theme($existing, $type, $theme, $path) {
         'security_form' => [],
         'resume_form' => [],
         'work_experience_form' => [],
+        'membership_form' => [],
         'member' => NULL,
       ],
     ],
     'local44_user_directory_member_settings_form' => [
       'variables' => [
         'security_form' => [],
+        // 'membership_form' => [],
       ],
     ],
     'local44_user_directory_member_edit_my_info_form' => [
@@ -73,6 +75,9 @@ function local44_user_directory_theme($existing, $type, $theme, $path) {
       'render element' => 'form',
     ],
     'local44_user_directory_edit_member_account_form' => [
+      'render element' => 'form',
+    ],
+    'local44_user_directory_edit_membership_form' => [
       'render element' => 'form',
     ],
     // 'local44_user_directory_edit_privacy_settings_form' => [
@@ -110,6 +115,7 @@ function local44_user_directory_theme($existing, $type, $theme, $path) {
  */
 function local44_user_directory_entity_type_build(array &$entity_types) {
   $entity_types['user']->setFormClass('member_account', 'Drupal\user\ProfileForm');
+  $entity_types['user']->setFormClass('membership_optins', 'Drupal\user\ProfileForm');
   // $entity_types['user']->setFormClass('privacy_settings', 'Drupal\user\ProfileForm');
 }
 
@@ -119,7 +125,10 @@ function local44_user_directory_entity_type_build(array &$entity_types) {
 function local44_user_directory_form_alter(&$form, FormStateInterface $form_state, $form_id) {
   if ($form_id == 'user_member_account_form') {
     $form['#theme'] = 'local44_user_directory_edit_member_account_form';
+  }
 
+  if ($form_id == 'user_membership_optins_form') {
+    $form['#theme'] = 'local44_user_directory_edit_membership_form';
   }
 
   // If ($form_id == 'user_privacy_settings_form') {

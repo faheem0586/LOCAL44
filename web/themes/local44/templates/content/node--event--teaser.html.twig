@@ -10,9 +10,11 @@
   {% endif %}
 </div>
 <div class="text-holder">
-  <h2 class="arrow-icon">
-    <a href="{{ url }}">{{ label }}</a>
-  </h2>
+	<h2 class="arrow-icon">
+		<a href="{{ url }}">{{ label}}
+		</a>
+	</h2>
+	<span class="when-where">{{ node.field_event_start_date.date.getTimestamp|date('h:i a') }}
 
   {% set start_time = content.field_event_start_date[0]['#markup']|date('g:i a') %}
   {% set end_time = content.field_event_end_date[0]['#markup']|date('g:i a') %}

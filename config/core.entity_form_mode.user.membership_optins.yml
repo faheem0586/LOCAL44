@@ -1,0 +1,11 @@
+uuid: 6b59a03a-1507-4a79-8339-6d92a6798d0f
+langcode: en
+status: true
+dependencies:
+  module:
+    - user
+id: user.membership_optins
+label: 'Membership Optins '
+description: ''
+targetEntityType: user
+cache: true

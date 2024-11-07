@@ -77,7 +77,7 @@ class MemberSettingsController extends ControllerBase {
   /**
    * Load edit page.
    */
-  public function edit($member=NULL) {
+  public function edit($member = NULL) {
     if (!$member) {
       $member = $this->getCurrentMember();
     }
@@ -92,7 +92,11 @@ class MemberSettingsController extends ControllerBase {
     $memberEntity = $member->loadDrupalUser();
     if ($memberEntity) {
       $securityForm = $this->entityFormBuilder()->getForm($memberEntity, 'member_account');
+      // $membershipForm = $this->entityFormBuilder()->getForm(entity: $memberEntity, 'membership_optins');
+
+
       $securityForm["actions"]["submit"]["#value"] = $this->t('Submit');
+      $membershipForm["actions"]["submit"]["#value"] = $this->t('Submit');
     }
 
     $securityForm["account"]["pass"]["pass1"]["#title"] = "New Password";
@@ -100,7 +104,8 @@ class MemberSettingsController extends ControllerBase {
 
     return [
       '#theme' => 'local44_user_directory_member_settings_form',
-      '#security_form' => $securityForm
+      '#security_form' => $securityForm,
+      // '#membership_form' => $membershipForm,
     ];
   }
 

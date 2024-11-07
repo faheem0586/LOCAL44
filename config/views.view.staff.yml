@@ -144,7 +144,7 @@ display:
           click_sort_column: target_id
           type: media_thumbnail
           settings:
-            image_link: content
+            image_link: ''
             image_style: ''
             image_loading:
               attribute: lazy

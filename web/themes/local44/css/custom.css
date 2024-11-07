@@ -841,6 +841,8 @@ ul.pager__items.js-pager__items {
 
 .newsletter-section .img img {
   height: 471px;
+  object-fit: cover;
+  overflow: visible;
 }
 
 .shows-list-area .print-view {
@@ -1496,8 +1498,28 @@ font-size: 0.9em !important;
   font-size: larger;
 }
 
+.image-style-thumbnail {
+  position: relative !important;
+}
+
 #user-member-account-form .fieldset .input-holder .image-widget .image-widget-data .button {
   margin-top: 10px;
+  background: transparent;
+  top: 17px;
+  position: absolute;
+  left: 64px;
+  border-radius: 50%;
+  width: 32px !important;
+  height: 25px !important;
+  padding-left: 5px;
+  font-size: 0px;
+  min-width: 0px;
+  border: transparent;
+  background-color: white;
+  background-image: url("data:image/svg+xml,%3csvg width='16' height='16' fill='none' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M2.344 2.343l11.313 11.313M2.344 13.657L13.657 2.343' stroke='%2355565B' stroke-width='3'/%3e%3c/svg%3e");
+  background-size: 16px 16px;
+  background-repeat: no-repeat;
+  background-position: center;
 }
 
 .my-domain-logged-in .navbar-expand-lg .navbar-nav .nav-link{
@@ -1525,10 +1547,14 @@ font-size: 0.9em !important;
 .security-form .heading {
   color: black;
 }
-#user-member-account-form .fieldset-legend{
+.membership-form .fieldset .fieldset-legend{
   font-weight: bold;
   line-height: 1.5;
-  color: #15234A;
+  color: #15234a;
+}
+.membership-form .form-submit {
+  margin-left: 120px;
+
 }
 
 
@@ -1544,6 +1570,9 @@ font-size: 0.9em !important;
   text-decoration: none!important;
 }
 
+.local44-user-directory-member-directory .text.active {
+  color: #602d89 !important;
+}
 .my-info-form-member.col-md-6 label {
   font-size: 1rem;
   margin-bottom: 15px;
@@ -1559,7 +1588,7 @@ font-size: 0.9em !important;
   display: inline-block;
   cursor: pointer;
   padding-left: 5px;
-  vertical-align: middle; 
+  vertical-align: middle;
   line-height: 1.5;
 }
 
@@ -1568,5 +1597,9 @@ font-size: 0.9em !important;
 }
 
 .my-info-form-member .js-form-item:last-child {
-  margin-bottom: 0; 
+  margin-bottom: 0;
+}
+
+ .memoriam .info-holder .info button.trigger.focusable {
+  display: none !important;
 }

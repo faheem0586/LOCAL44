@@ -1,0 +1,35 @@
+<section class="section members">
+ <h1 class="section-heading">
+  {{ content.field_section_title }}
+  <svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewbox="0 0 200 200" fill="none">
+   <path d="M87.9692 27.199L87.9747 27.1935L96.6466 18.5216C99.7358 15.4324 104.719 15.4406 107.762 18.5159L107.768 18.5219L183.705 94.42C183.705 94.4201 183.705 94.4202 183.705 94.4203C186.794 97.5096 186.786 102.493 183.711 105.535L183.705 105.541L107.767 181.478C104.678 184.568 99.6949 184.559 96.6523 181.484L96.6466 181.478L87.9747 172.807C84.8615 169.693 84.9231 164.606 88.108 161.552C88.1081 161.552 88.1083 161.552 88.1084 161.552L135.175 116.711L137.89 114.125H134.141H21.875C17.5081 114.125 14 110.617 14 106.25V93.75C14 89.3831 17.5081 85.875 21.875 85.875H134.141H137.89L135.175 83.289L88.105 38.4452L88.1029 38.4432C84.8857 35.3902 84.8243 30.3111 87.9692 27.199Z" stroke="#E8AD0B" stroke-width="3"/>
+  </svg>
+ </h1>
+ <div class="icon-left-bottom">
+  <img src="{{ active_theme_path() }}/images/img8.png" alt=""/>
+ </div>
+ <div class="container">
+  <div class="row">
+   <div class="col-lg-9">
+    <div class="text">
+     <p>
+      {{ content.field_paragpraph_first|raw }}
+     </p>
+     <p>
+      {{ content.field_paragpraph_second|raw }}
+     </p>
+     {% if content.field_link.0['#url'] %}
+      <a href="{{ content.field_link.0['#url']}}" class="button">{{ content.field_link.0['#title'] | default('All members') }}</a>
+     {% endif %}
+    </div>
+   </div>
+   <div class="col-lg-3">
+    <div class="img-area">
+     <div class="img">
+      <img src="{{ active_theme_path() }}/images/img9.png" alt=""/>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
