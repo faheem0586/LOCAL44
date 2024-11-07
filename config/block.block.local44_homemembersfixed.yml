@@ -1,0 +1,28 @@
+uuid: de2db934-1dfd-42d2-8d17-f08f6dbce649
+langcode: en
+status: true
+dependencies:
+  config:
+    - fixed_block_content.fixed_block_content.home_members_fixed
+  module:
+    - fixed_block_content
+    - system
+  theme:
+    - local44
+id: local44_homemembersfixed
+theme: local44
+region: content
+weight: -11
+provider: null
+plugin: 'fixed_block_content:home_members_fixed'
+settings:
+  id: 'fixed_block_content:home_members_fixed'
+  label: 'Home Members Fixed'
+  label_display: '0'
+  provider: fixed_block_content
+  view_mode: ''
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '<front>'
