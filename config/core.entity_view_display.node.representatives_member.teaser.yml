@@ -1,0 +1,80 @@
+uuid: 4a847776-7ed9-4e83-8c10-5cdc2ae3bf9b
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.representatives_member.body
+    - field.field.node.representatives_member.field_craft
+    - field.field.node.representatives_member.field_designation
+    - field.field.node.representatives_member.field_domain_access
+    - field.field.node.representatives_member.field_domain_all_affiliates
+    - field.field.node.representatives_member.field_domain_source
+    - field.field.node.representatives_member.field_email
+    - field.field.node.representatives_member.field_phone_number
+    - field.field.node.representatives_member.field_thumbnail
+    - node.type.representatives_member
+  module:
+    - local44_misc
+    - text
+    - user
+id: node.representatives_member.teaser
+targetEntityType: node
+bundle: representatives_member
+mode: teaser
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_craft:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_designation:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_email:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_phone_number:
+    type: local44_misc_phone_number
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_thumbnail:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  field_domain_access: true
+  field_domain_all_affiliates: true
+  field_domain_source: true
