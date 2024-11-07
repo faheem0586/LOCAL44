@@ -1599,3 +1599,7 @@ font-size: 0.9em !important;
 .my-info-form-member .js-form-item:last-child {
   margin-bottom: 0;
 }
+
+ .memoriam .info-holder .info button.trigger.focusable {
+  display: none !important;
+}
