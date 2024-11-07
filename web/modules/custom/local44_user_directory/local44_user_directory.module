@@ -42,6 +42,7 @@ function local44_user_directory_theme($existing, $type, $theme, $path) {
       'variables' => [
         'member' => [],
         'current_mid' => [],
+        'hero_image_url' => [],
       ],
 
     ],

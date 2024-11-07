@@ -43,6 +43,16 @@ class HeroSectionConfigForm extends ConfigFormBase {
        ( Note: This configuration affects all the hero sections except that of the landing page. )'),
     ];
 
+    // Add hero image.
+    $form['hero_image'] = [
+      '#type' => 'media_library',
+      '#allowed_bundles' => ['image'],
+      '#title' => $this->t('Hero Image'),
+      '#default_value' => $config->get('hero_image'),
+      '#description' => $this->t('Upload hero image for Member.'),
+      '#multiple' => FALSE,
+    ];
+
     return parent::buildForm($form, $form_state);
   }
 
@@ -50,11 +60,11 @@ class HeroSectionConfigForm extends ConfigFormBase {
    * {@inheritdoc}
    */
   public function submitForm(array &$form, FormStateInterface $form_state) {
-    $config = $this->config('local44_misc.hero');
-    $config->set('hero_image_size', $form_state->getValue('hero_image_size'));
-    $config->save();
-
+    $config = $this->configFactory()->getEditable('local44_misc.hero');
+    $hero_image_size =  $form_state->getValue('hero_image_size');
+    $hero_image = $form_state->getValue('hero_image');
+    $config->set('hero_image_size', $hero_image_size)->save();
+    $config->set('hero_image', $hero_image ?: NULL)->save();
     parent::submitForm($form, $form_state);
   }
-
 }
