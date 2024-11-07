@@ -137,7 +137,7 @@ display:
           element_wrapper_type: ''
           element_wrapper_class: ''
           element_default_classes: true
-          empty: "{% set words = title|split(' ') %}\r\n             {% set default_avatar = '' %}\r\n             {% for word in words %}\r\n              {% if word|slice(0, 1) matches '/^[A-Za-z]$/' and default_avatar|length < 2 %}\r\n               {% set default_avatar = default_avatar ~ word|slice(0, 1) %}\r\n              {% endif %}\r\n             {% endfor %}\r\n\r\n             <div class=\"default_avatar_holder\">\r\n              <div class=\"default_avatar\">\r\n               {{default_avatar}}\r\n              </div>\r\n             </div>"
+          empty: ''
           hide_empty: false
           empty_zero: false
           hide_alter_empty: true
@@ -406,7 +406,7 @@ display:
           exclude: false
           alter:
             alter_text: true
-            text: "<div class=\"img-holder\">\r\n  <div class=\"img\">\r\n    {{ field_thumbnail }}\r\n  </div>\r\n</div>\r\n<div class=\"info\">\r\n  <h2 class=\"name\">{{ title }}</h2>\r\n  <span class=\"designation\">{{ field_designation }}</span>\r\n  {% if  logged_in == 1%}\r\n    <span class=\"email\">\r\n      <a href=\"mailto:{{ field_email }}\">{{ field_email }}</a>\r\n    </span>\r\n    <a href=\"tel:{{ field_phone_number }}\" class=\"contact-number\">{{ field_phone_number }}\r\n    </a>\r\n  {%  else %}\r\n      <br>\r\n      <a href=\"/contact\" class=\"anchor-staff\">\r\n        <span class=\"contact\">{{\"Contact\"|t}}</span>\r\n</a>\r\n      <i class=\"fa fa-lock\"></i>\r\n    {% endif %}\r\n</div>"
+            text: "<div class=\"img-holder\">\r\n\t{% if  logged_in == 1 and  field_thumbnail == 1   %}\r\n\t\t<div class=\"img\">\r\n\t\t\t{{ field_thumbnail }}\r\n\t\t</div>\r\n\t{% else %}\r\n\t\t{% set words = title|split(' ') %}\r\n\t\t{% set default_avatar = '' %}\r\n\t\t{% for word in words %}\r\n\t\t\t{% if word|slice(0, 1) matches '/^[A-Za-z]$/' and default_avatar|length < 2 %}\r\n\t\t\t\t{% set default_avatar = default_avatar ~ word|slice(0, 1) %}\r\n\t\t\t{% endif %}\r\n\t\t{% endfor %}\r\n\r\n\t\t<div class=\"default_avatar_holder\">\r\n\t\t\t<div class=\"default_avatar\">\r\n\t\t\t\t{{default_avatar}}\r\n\t\t\t</div>\r\n\t\t</div>\r\n\t{% endif %}\r\n</div>\r\n<div class=\"info\">\r\n\t<h2 class=\"name\">{{ title }}</h2>\r\n\t<span class=\"designation\">{{ field_designation }}</span>\r\n\t{% if  logged_in == 1%}\r\n\t\t<span class=\"email\">\r\n\t\t\t<a href=\"mailto:{{ field_email }}\">{{ field_email }}</a>\r\n\t\t</span>\r\n\t\t<a href=\"tel:{{ field_phone_number }}\" class=\"contact-number\">{{ field_phone_number }}\r\n\t\t</a>\r\n\t{%  else %}\r\n\t\t<br>\r\n\t\t<a href=\"/contact\" class=\"anchor-staff\">\r\n\t\t\t<span class=\"contact\">{{\"Contact\"|t}}</span>\r\n\t\t</a>\r\n\t\t<i class=\"fa fa-lock\"></i>\r\n\t{% endif %}\r\n</div>"
             make_link: false
             path: ''
             absolute: false

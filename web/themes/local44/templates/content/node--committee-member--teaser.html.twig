@@ -69,7 +69,7 @@
 #}
 <div class="img-holder">
   <div class="img">
-    {% if content.field_thumbnail.0['#media'].field_media_image.entity.uri.value %}
+    {% if content.field_thumbnail.0['#media'].field_media_image.entity.uri.value and user.isAuthenticated %}
       <img src="{{ file_url(content.field_thumbnail.0['#media'].field_media_image.entity.uri.value) }}" alt="Craft"/>
     {% else %}
       {% set label_text = label['#object'].getTitle() %}
@@ -98,11 +98,12 @@
     </span>
     {% set phone = content.field_phone_number|render|striptags|spaceless %}
     {% if phone|length > 0  %}
-    <a href="tel:{{ phone }}" class="contact-number">{{ phone }}</a>
-      {% endif %}
+      <a href="tel:{{ phone }}" class="contact-number">{{ phone }}</a>
+    {% endif %}
   {% else %}
-  <a href="/contact">
-    <span class="contact">{{"Contact"|t}}</span></a>
+    <a href="/contact">
+      <span class="contact">{{"Contact"|t}}</span>
+    </a>
     <i class="fa fa-lock"></i>
   {% endif %}
 </div>
