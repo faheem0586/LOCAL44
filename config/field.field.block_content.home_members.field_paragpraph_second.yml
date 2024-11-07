@@ -1,0 +1,19 @@
+uuid: 02f737c9-52f6-4823-98ae-48fb905a70d7
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.home_members
+    - field.storage.block_content.field_paragpraph_second
+id: block_content.home_members.field_paragpraph_second
+field_name: field_paragpraph_second
+entity_type: block_content
+bundle: home_members
+label: 'Paragraph Second'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long
