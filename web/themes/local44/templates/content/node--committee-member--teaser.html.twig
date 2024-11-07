@@ -69,8 +69,8 @@
 #}
 <div class="img-holder">
   <div class="img">
-    {% if member.field_thumbnail.entity.field_media_image.entity.uri.value %}
-      <img src="{{ file_url(member.field_thumbnail.entity.field_media_image.entity.uri.value) }}" alt="Craft"/>
+    {% if content.field_thumbnail.0['#media'].field_media_image.entity.uri.value %}
+      <img src="{{ file_url(content.field_thumbnail.0['#media'].field_media_image.entity.uri.value) }}" alt="Craft"/>
     {% else %}
       {% set label_text = label['#object'].getTitle() %}
       {% set words = label_text|split(' ') %}
