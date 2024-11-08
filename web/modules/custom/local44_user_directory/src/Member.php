@@ -69,9 +69,11 @@ class Member implements MemberInterface {
    * Setter method to set data.
    */
   public function setData($data) {
-    foreach ($data as $key => $value) {
-      if (property_exists($this, $key)) {
-        $this->{$key} = $value;
+    if (is_iterable($data)) {
+      foreach ($data as $key => $value) {
+        if (property_exists($this, $key)) {
+          $this->{$key} = $value;
+        }
       }
     }
   }

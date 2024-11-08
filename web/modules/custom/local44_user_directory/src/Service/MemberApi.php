@@ -91,8 +91,9 @@ class MemberApi implements MemberApiInterface {
       $retiree_identifiers = $config->get('retiree_identifier');
 
       // Split the retiree_identifiers into an array by comma.
-      $retiree_identifiers_trimmed = rtrim($retiree_identifiers, ',');
-      $retiree_identifiers_array = $retiree_identifiers_trimmed ? array_map('trim', explode(',', $retiree_identifiers_trimmed)) : NULL;
+      $retiree_identifiers_trimmed = $retiree_identifiers ? rtrim($retiree_identifiers, ',') : '';
+      $retiree_identifiers_array = $retiree_identifiers_trimmed ? array_map('trim', explode(',', $retiree_identifiers_trimmed)) : [];
+
 
       if (!empty($retiree_identifiers_array)) {
         // Loop through the items and set the retired field.
@@ -168,6 +169,9 @@ class MemberApi implements MemberApiInterface {
    */
   public function getMember($userId) {
     $response = $this->callServer('members/' . $userId);
+    if (!is_array($response) || !isset($response['data'])) {
+      return NULL;
+    }
     return new Member($response['data']);
   }
 
