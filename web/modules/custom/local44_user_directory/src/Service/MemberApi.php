@@ -90,9 +90,10 @@ class MemberApi implements MemberApiInterface {
       $config = \Drupal::config('local44_misc.local44');
       $retiree_identifiers = $config->get('retiree_identifier');
 
-      // Split the retiree_identifiers into an array by comma.
-      $retiree_identifiers_trimmed = rtrim($retiree_identifiers, ',');
-      $retiree_identifiers_array = $retiree_identifiers_trimmed ? array_map('trim', explode(',', $retiree_identifiers_trimmed)) : NULL;
+       // Split the retiree_identifiers into an array by comma.
+      $retiree_identifiers_trimmed = $retiree_identifiers ? rtrim($retiree_identifiers, ',') : '';
+      $retiree_identifiers_array = $retiree_identifiers_trimmed ? array_map('trim', explode(',', $retiree_identifiers_trimmed)) : [];
+
 
       if (!empty($retiree_identifiers_array)) {
         // Loop through the items and set the retired field.
