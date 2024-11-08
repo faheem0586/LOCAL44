@@ -157,7 +157,6 @@
             "drupal/media_library_form_element": {
               "Fix the TypeError": "https://www.drupal.org/files/issues/2023-05-10/check-default-value-not-array-15044301-16.patch"
           }
-            }
         },
         "installer-types": [
             "npm-asset"
