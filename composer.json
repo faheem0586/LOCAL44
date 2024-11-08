@@ -102,6 +102,7 @@
         "drupal/require_login": "^3.0",
         "drupal/simplenews": "^4.1",
         "drupal/smtp": "^1.4",
+        "drupal/status_messages": "^4.6",
         "drupal/tab_toolbar": "^1.0",
         "drupal/textfield_counter": "^2.3",
         "drupal/token": "^1.15",
@@ -157,7 +158,6 @@
             "drupal/media_library_form_element": {
               "Fix the TypeError": "https://www.drupal.org/files/issues/2023-05-10/check-default-value-not-array-15044301-16.patch"
           }
-            }
         },
         "installer-types": [
             "npm-asset"
