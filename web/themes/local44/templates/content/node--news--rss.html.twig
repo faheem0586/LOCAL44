@@ -83,7 +83,15 @@
     <div class="news-info">
       <div class="time-tag">
         <time datetime="{{content.field_date.0['#text']|date('d M Y')}}">{{content.field_date.0['#text']|date('d M Y')}}</time>
-        <span class="tag news-tag">{{ content.field_category[0]['#title'] }}</span>
+        {% if content.field_category %}
+          <div class="tags-wrapper">
+            {% for category in content.field_category %}
+              {% if category['#title'] is not empty %}
+                <span class="tag news-tag">{{ category['#title'] }}</span>
+              {% endif %}
+            {% endfor %}
+          </div>
+        {% endif %}
       </div>
       <h2 class="heading">
         <a href="{{url}}">{{label}}</a>
