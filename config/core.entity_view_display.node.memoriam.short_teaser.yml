@@ -12,6 +12,7 @@ dependencies:
     - field.field.node.memoriam.field_domain_source
     - field.field.node.memoriam.field_member_since_date
     - field.field.node.memoriam.field_passed_away_date
+    - field.field.node.memoriam.field_profile_thumbnail
     - field.field.node.memoriam.field_thumbnail
     - node.type.memoriam
   module:
@@ -83,3 +84,4 @@ hidden:
   field_domain_access: true
   field_domain_all_affiliates: true
   field_domain_source: true
+  field_profile_thumbnail: true
