@@ -504,8 +504,11 @@ function local44_preprocess_node(&$variables)
     case 'committee':
       $name = 'views_block:committees-block_1';
       break;
+
     case 'representatives':
       $name = 'views_block:representatives-block_1';
+      break;
+
     case 'faq_s':
       $name = 'views_block:faq_s-block_1';
       break;
