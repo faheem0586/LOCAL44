@@ -116,13 +116,20 @@ class MemberEditController extends ControllerBase {
       throw new NotFoundHttpException();
     }
 
-    // Check page access.
+    if ($member == NULL) {
+      return [
+        '#markup' => $this->t('This member has no data.'),
+        '#prefix' => '<div class="custom-no-data-message">',
+        '#suffix' => '</div>',
+      ];
+    }
     $this->accessCheck($member->getUserId());
     $myInfoForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\EditMyInfoForm', $member);
     // $resumeForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\EditResumeForm', $member);
     // $workExperienceForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\EditWorkExperienceForm', $member);
     // $route_match = \Drupal::routeMatch();
     $memberEntity = $member->loadDrupalUser();
+
     if ($memberEntity) {
       $securityForm = $this->entityFormBuilder()->getForm($memberEntity, 'member_account');
       // $privacyForm = $this->entityFormBuilder()->getForm($memberEntity, 'privacy_settings');
