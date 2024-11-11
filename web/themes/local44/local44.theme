@@ -21,7 +21,7 @@ function local44_preprocess_html(array &$variables)
   if (Local44Helper::isMyDomain() && \Drupal::currentUser()->isAnonymous()) {
     $variables['attributes']['class'][] = 'my-domain-logged-out';
   }
-  if (Local44Helper::isMyDomain()){
+  if (Local44Helper::isMyDomain()) {
     $variables['attributes']['class'][] = 'my-domain-logged-in';
   }
   // If it is desk list page then change page title accordingly.
@@ -59,11 +59,11 @@ function local44_preprocess_page(array &$variables)
 
   $current_path = \Drupal::service('path.current')->getPath();
 
-    $desk_title = local44_get_desk_title();
-    if ($desk_title) {
-      $variables["page"]["#title"] = $desk_title;
-      $variables["title"] = $desk_title;
-    }
+  $desk_title = local44_get_desk_title();
+  if ($desk_title) {
+    $variables["page"]["#title"] = $desk_title;
+    $variables["title"] = $desk_title;
+  }
 
   $toolcrib_paths = ['/toolcrib/wanted/all', '/toolcrib/sale/all', '/toolcrib/my/adds', '/toolcrib/post-ad'];
   if (in_array($current_path, $toolcrib_paths)) {
@@ -85,13 +85,13 @@ function local44_preprocess_page(array &$variables)
       ];
     }
   }
-
 }
 
 /**
  * Implements hook_preprocess_block().
  */
-function local44_preprocess_block(&$variables) {
+function local44_preprocess_block(&$variables)
+{
   // Check if the block is the system branding block.
   if ($variables['plugin_id'] == 'system_branding_block') {
     $variables['logo_url'] = local44_get_logo_url();
@@ -101,7 +101,8 @@ function local44_preprocess_block(&$variables) {
 /**
  * Get the the logo URL.
  */
-function local44_get_logo_url() {
+function local44_get_logo_url()
+{
   // Get the configuration value for the logo URL.
   $logo_url = \Drupal::service('config.factory')->get('local44_misc.local44')->get('logo_url');
 
@@ -252,26 +253,26 @@ function local44_theme($existing, $type, $theme, $path)
 function local44_form_alter(&$form, FormStateInterface $form_state, $form_id)
 {
   switch ($form_id) {
-    // case 'user_privacy_settings_form':
-    //   $fields = [
-    //     'field_name_privacy',
-    //     'field_resume_privacy',
-    //     'field_email_privacy',
-    //     'field_mobile_privacy',
-    //     'field_profile_picture_privacy',
-    //     'field_website_privacy',
-    //     'field_city_privacy',
-    //     'field_work_history_privacy',
-    //   ];
+      // case 'user_privacy_settings_form':
+      //   $fields = [
+      //     'field_name_privacy',
+      //     'field_resume_privacy',
+      //     'field_email_privacy',
+      //     'field_mobile_privacy',
+      //     'field_profile_picture_privacy',
+      //     'field_website_privacy',
+      //     'field_city_privacy',
+      //     'field_work_history_privacy',
+      //   ];
 
-    //   $default_value = 'only_me';
+      //   $default_value = 'only_me';
 
-    //   foreach ($fields as $field) {
-    //     if (empty($form[$field]['widget']['#default_value'])) {
-    //       $form[$field]['widget']['#default_value'] = $default_value;
-    //     }
-    //   }
-    //   break;
+      //   foreach ($fields as $field) {
+      //     if (empty($form[$field]['widget']['#default_value'])) {
+      //       $form[$field]['widget']['#default_value'] = $default_value;
+      //     }
+      //   }
+      //   break;
 
     case 'user_login_form':
       $form['#theme'] = 'local44_user_login_form';
@@ -328,8 +329,7 @@ function local44_form_alter(&$form, FormStateInterface $form_state, $form_id)
         ];
 
         $form['mail']["#attributes"]["class"][] = 'disabled-mail';
-      }
-      else {
+      } else {
         // Modify Submit action Accordingly.
         $form['actions']['submit']['#attributes']['disabled'] = FALSE;
         $form["actions"]["submit"]["#value"] = t('SUBSCRIBE');
@@ -385,7 +385,7 @@ function local44_form_alter(&$form, FormStateInterface $form_state, $form_id)
       }
       break;
     case 'search_form':
-        $form['#attributes']['class'][] = 'search-svg-icon';
+      $form['#attributes']['class'][] = 'search-svg-icon';
       break;
   }
 }
@@ -393,20 +393,21 @@ function local44_form_alter(&$form, FormStateInterface $form_state, $form_id)
 /**
  * Unsubsribe News.
  */
-function local44_unsubscribe_news() {
+function local44_unsubscribe_news()
+{
   $newsletter_id = local44_get_newsletter_id();
   $subscriber = local44_get_subscriber();
   $subscriber->unsubscribe($newsletter_id);
   if ($subscriber->save()) {
     \Drupal::messenger()->addMessage(t('You have been unsubscribed.'));
-
   }
 }
 
 /**
  * Get newsletter ID.
  */
-function local44_get_newsletter_id() {
+function local44_get_newsletter_id()
+{
   $node = \Drupal::routeMatch()->getParameter('node');
   if ($node instanceof NodeInterface && $node->getType() === 'news') {
     return $node->get('simplenews_issue')->target_id ?? '';
@@ -417,7 +418,8 @@ function local44_get_newsletter_id() {
 /**
  * Get subscriber.
  */
-function local44_get_subscriber() {
+function local44_get_subscriber()
+{
   return Subscriber::loadByUid(\Drupal::currentUser()->id());
 }
 
@@ -504,8 +506,7 @@ function local44_preprocess_node(&$variables)
     case 'committee':
       $name = 'views_block:committees-block_1';
       break;
-    case 'representatives':
-      $name = 'views_block:representatives-block_1';
+
     case 'faq_s':
       $name = 'views_block:faq_s-block_1';
       break;
@@ -545,6 +546,10 @@ function local44_preprocess_node(&$variables)
     case 'gallery_album':
       $name = 'views_block:photo_albums-block_photo_albums';
       break;
+
+    case 'representatives':
+      $name = 'views_block:representatives-block_1';
+      break;
   }
   if ($name) {
     $paragraph_ids = local44_get_paragraph($name);
@@ -561,12 +566,22 @@ function local44_preprocess_node(&$variables)
       if ($landing_node = reset($landing_nodes)) {
         $field_sections = $landing_node->get('field_section')
           ->referencedEntities();
+        $hero_found = FALSE;
+        $pull_content_found = FALSE;
         foreach ($field_sections as $field_section) {
+          if ($field_section->getType() == 'hero') {
+            $hero_found = TRUE;
+          }
+
+          if ($field_section->getType() == 'pull_content') {
+            $pull_content_found = TRUE;
+          }
           if ($field_section->getType() == 'hero') {
             $hero_image = $field_section->get('field_image');
             $hero_image_size = $field_section->get('field_size');
             $variables['hero_image_url'] = $hero_image->entity->field_media_image->entity->createFileUrl(FALSE);
             $variables['hero_image_size'] = $hero_image_size->value;
+          } elseif ($hero_found && $pull_content_found) {
             $variables['landing_page_url'] = $landing_node->toUrl()->toString();
             $variables['landing_page_title'] = $landing_node->label();
             break;
@@ -579,7 +594,6 @@ function local44_preprocess_node(&$variables)
   // Add hero_size configuration value (for craft node page).
   $config = \Drupal::config('local44_misc.hero');
   $variables['hero_size'] = $config->get('hero_image_size') ?: '1';
-
 }
 
 /**
@@ -642,7 +656,7 @@ function local44_user_fields_privacy($userId, $field_value)
   $current_user = \Drupal::currentUser();
   $roles = $current_user->getRoles();
 
-  if ($field_value == "public" ) {
+  if ($field_value == "public") {
     return TRUE;
   } elseif ($field_value == 'members' && in_array('member', $roles)) {
     return TRUE;
