@@ -4,40 +4,34 @@ status: true
 dependencies:
   config:
     - block_content.type.home_members
+    - field.field.block_content.home_members.body
     - field.field.block_content.home_members.field_link
-    - field.field.block_content.home_members.field_paragpraph_first
-    - field.field.block_content.home_members.field_paragpraph_second
     - field.field.block_content.home_members.field_section_title
   module:
     - link
+    - text
 id: block_content.home_members.default
 targetEntityType: block_content
 bundle: home_members
 mode: default
 content:
+  body:
+    type: text_textarea_with_summary
+    weight: 2
+    region: content
+    settings:
+      rows: 9
+      summary_rows: 3
+      placeholder: ''
+      show_summary: false
+    third_party_settings: {  }
   field_link:
     type: link_default
-    weight: 4
+    weight: 3
     region: content
     settings:
       placeholder_url: ''
       placeholder_title: ''
-    third_party_settings: {  }
-  field_paragpraph_first:
-    type: string_textarea
-    weight: 2
-    region: content
-    settings:
-      rows: 5
-      placeholder: ''
-    third_party_settings: {  }
-  field_paragpraph_second:
-    type: string_textarea
-    weight: 3
-    region: content
-    settings:
-      rows: 5
-      placeholder: ''
     third_party_settings: {  }
   field_section_title:
     type: string_textfield
