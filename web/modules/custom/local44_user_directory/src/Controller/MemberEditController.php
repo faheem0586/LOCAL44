@@ -116,7 +116,7 @@ class MemberEditController extends ControllerBase {
       throw new NotFoundHttpException();
     }
 
-    if ($member == NULL) {
+    if (empty($member)) {
       return [
         '#markup' => $this->t('This member has no data.'),
         '#prefix' => '<div class="custom-no-data-message">',
