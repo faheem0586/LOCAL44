@@ -1,0 +1,19 @@
+uuid: ae355d64-2617-4e3d-aefb-0246086a0b14
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_email
+    - node.type.representatives_member
+id: node.representatives_member.field_email
+field_name: field_email
+entity_type: node
+bundle: representatives_member
+label: Email
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: email

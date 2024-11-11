@@ -1,0 +1,59 @@
+uuid: 7c3c27de-5b13-4aaa-8751-2b4af789c47d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.representatives_member.body
+    - field.field.node.representatives_member.field_craft
+    - field.field.node.representatives_member.field_designation
+    - field.field.node.representatives_member.field_domain_access
+    - field.field.node.representatives_member.field_domain_all_affiliates
+    - field.field.node.representatives_member.field_domain_source
+    - field.field.node.representatives_member.field_email
+    - field.field.node.representatives_member.field_phone_number
+    - field.field.node.representatives_member.field_thumbnail
+    - node.type.representatives_member
+  module:
+    - phone_number
+    - user
+id: node.representatives_member.default
+targetEntityType: node
+bundle: representatives_member
+mode: default
+content:
+  field_email:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 104
+    region: content
+  field_phone_number:
+    type: phone_number_local
+    label: hidden
+    settings:
+      as_link: false
+    third_party_settings: {  }
+    weight: 105
+    region: content
+  field_thumbnail:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: false
+    third_party_settings: {  }
+    weight: 103
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  body: true
+  field_craft: true
+  field_designation: true
+  field_domain_access: true
+  field_domain_all_affiliates: true
+  field_domain_source: true
