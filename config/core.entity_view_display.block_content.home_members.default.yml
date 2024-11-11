@@ -4,17 +4,24 @@ status: true
 dependencies:
   config:
     - block_content.type.home_members
+    - field.field.block_content.home_members.body
     - field.field.block_content.home_members.field_link
-    - field.field.block_content.home_members.field_paragpraph_first
-    - field.field.block_content.home_members.field_paragpraph_second
     - field.field.block_content.home_members.field_section_title
   module:
     - link
+    - text
 id: block_content.home_members.default
 targetEntityType: block_content
 bundle: home_members
 mode: default
 content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
   field_link:
     type: link
     label: hidden
@@ -25,21 +32,7 @@ content:
       rel: ''
       target: ''
     third_party_settings: {  }
-    weight: 3
-    region: content
-  field_paragpraph_first:
-    type: basic_string
-    label: hidden
-    settings: {  }
-    third_party_settings: {  }
-    weight: 4
-    region: content
-  field_paragpraph_second:
-    type: basic_string
-    label: hidden
-    settings: {  }
-    third_party_settings: {  }
-    weight: 5
+    weight: 2
     region: content
   field_section_title:
     type: string

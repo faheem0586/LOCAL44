@@ -1,0 +1,26 @@
+uuid: e04089e0-8dc7-4db3-9d00-705e445de48d
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.home_members
+    - field.storage.block_content.body
+    - filter.format.full_html_news_editors
+  module:
+    - text
+id: block_content.home_members.body
+field_name: body
+entity_type: block_content
+bundle: home_members
+label: Body
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: false
+  required_summary: false
+  allowed_formats:
+    - full_html_news_editors
+field_type: text_with_summary
