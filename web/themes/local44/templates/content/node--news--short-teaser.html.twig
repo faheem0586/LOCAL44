@@ -75,8 +75,8 @@
       {% if content.field_category %}
         <div class="tags-wrapper">
           {% for category in content.field_category %}
-            {% if category['#title'] is not empty %}
-              <span class="tag news-tag">{{ category['#title'] }}</span>
+            {% if category['#options'].entity.field_visible_on_site.value == '1' %}
+             <span class="tag news-tag">{{ category['#title'] }}</span>
             {% endif %}
           {% endfor %}
         </div>

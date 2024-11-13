@@ -1,0 +1,32 @@
+uuid: d1d0c444-1216-4ca6-96f0-79461141c724
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.taxonomy_term.news_categories.field_visible_on_site
+    - taxonomy.vocabulary.news_categories
+  module:
+    - text
+id: taxonomy_term.news_categories.default
+targetEntityType: taxonomy_term
+bundle: news_categories
+mode: default
+content:
+  description:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_visible_on_site:
+    type: boolean
+    label: above
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden: {  }
