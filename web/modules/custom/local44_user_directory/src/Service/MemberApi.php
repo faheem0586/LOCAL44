@@ -23,9 +23,11 @@ class MemberApi implements MemberApiInterface {
   /**
    * Construct function.
    */
-  public function __construct(protected readonly ClientInterface $httpClient,
-  LoggerChannelFactoryInterface $loggerFactory,
-  ConfigFactoryInterface $configFactory) {
+  public function __construct(
+    protected readonly ClientInterface $httpClient,
+    LoggerChannelFactoryInterface $loggerFactory,
+    ConfigFactoryInterface $configFactory,
+  ) {
     $this->logger = $loggerFactory->get('local44_user_directory');
     $this->configFactory = $configFactory;
     // Set the API Host URL.
@@ -91,8 +93,8 @@ class MemberApi implements MemberApiInterface {
       $retiree_identifiers = $config->get('retiree_identifier');
 
       // Split the retiree_identifiers into an array by comma.
-      $retiree_identifiers_trimmed = rtrim($retiree_identifiers, ',');
-      $retiree_identifiers_array = $retiree_identifiers_trimmed ? array_map('trim', explode(',', $retiree_identifiers_trimmed)) : NULL;
+      $retiree_identifiers_trimmed = $retiree_identifiers ? rtrim($retiree_identifiers, ',') : '';
+      $retiree_identifiers_array = $retiree_identifiers_trimmed ? array_map('trim', explode(',', $retiree_identifiers_trimmed)) : [];
 
       if (!empty($retiree_identifiers_array)) {
         // Loop through the items and set the retired field.
@@ -130,6 +132,13 @@ class MemberApi implements MemberApiInterface {
         '#items' => $members['data']['items'] ?? [],
       ],
       '#pager_url' => $pager_url,
+      '#cache' => [
+        'tags' => ['user_list'],
+        'contexts' => [
+          'url',
+          'url.query_args',
+        ],
+      ],
     ];
   }
 
@@ -168,6 +177,9 @@ class MemberApi implements MemberApiInterface {
    */
   public function getMember($userId) {
     $response = $this->callServer('members/' . $userId);
+    if (!is_array($response) || !isset($response['data'])) {
+      return NULL;
+    }
     return new Member($response['data']);
   }
 

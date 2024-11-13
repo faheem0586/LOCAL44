@@ -1,0 +1,18 @@
+uuid: 77dedd9a-fd86-4f08-a8a0-ceadf40138d6
+langcode: en
+status: true
+dependencies:
+  module:
+    - menu_ui
+third_party_settings:
+  menu_ui:
+    available_menus:
+      - main
+    parent: 'main:'
+name: 'Representatives Member'
+type: representatives_member
+description: null
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: true

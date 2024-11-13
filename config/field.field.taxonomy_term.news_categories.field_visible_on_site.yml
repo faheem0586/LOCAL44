@@ -1,0 +1,23 @@
+uuid: 680d4ae3-e5f7-4804-be1f-430aa08a4230
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_visible_on_site
+    - taxonomy.vocabulary.news_categories
+id: taxonomy_term.news_categories.field_visible_on_site
+field_name: field_visible_on_site
+entity_type: taxonomy_term
+bundle: news_categories
+label: 'Visible on Site '
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

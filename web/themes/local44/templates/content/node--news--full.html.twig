@@ -19,7 +19,15 @@
       <div class="info">
         <div class="time-tag">
           <time datetime="{{content.field_date.0['#text']}}">{{content.field_date.0['#text']}}</time>
-          <span class="tag press-release">{{content.field_category[0]['#title']}}</span>
+          {% if content.field_category %}
+            <div class="tags-wrapper">
+              {% for category in content.field_category %}
+                {% if category['#options'].entity.field_visible_on_site.value == '1' %}
+                 <span class="tag news-tag">{{ category['#title'] }}</span>
+                {% endif %}
+              {% endfor %}
+            </div>
+          {% endif %}
         </div>
         <h2 class="heading">
           {{ label }}
