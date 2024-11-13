@@ -1,0 +1,18 @@
+uuid: d5fc7aee-9e09-43b1-be57-8ca025ae2a6b
+langcode: en
+status: true
+dependencies:
+  module:
+    - taxonomy
+id: taxonomy_term.field_visible_on_site
+field_name: field_visible_on_site
+entity_type: taxonomy_term
+type: boolean
+settings: {  }
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false
