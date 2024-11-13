@@ -1,0 +1,45 @@
+uuid: b936a4fd-9c61-4320-b1a9-7915ccbf3616
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.full
+    - field.field.node.representatives.body
+    - field.field.node.representatives.field_domain_access
+    - field.field.node.representatives.field_domain_all_affiliates
+    - field.field.node.representatives.field_domain_source
+    - field.field.node.representatives.field_members
+    - node.type.representatives
+  module:
+    - text
+    - user
+id: node.representatives.full
+targetEntityType: node
+bundle: representatives
+mode: full
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_members:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: teaser
+      link: false
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  field_domain_access: true
+  field_domain_all_affiliates: true
+  field_domain_source: true

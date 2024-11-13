@@ -1,0 +1,22 @@
+uuid: f120f215-71c1-4dee-85ca-d5180e06178d
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.representatives_member
+id: node.representatives_member.promote
+field_name: promote
+entity_type: node
+bundle: representatives_member
+label: 'Promoted to front page'
+description: ''
+required: false
+translatable: true
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

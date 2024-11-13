@@ -66,6 +66,7 @@
           class="{{ link_classes|join(' ') }}"
           href="{{ item.url }}"
           role="button"
+          id="tab-{{ item.title|clean_class }}"
          {{  item.below ? 'data-bs-toggle="dropdown"' : '' }}
           aria-expanded="false"
         >

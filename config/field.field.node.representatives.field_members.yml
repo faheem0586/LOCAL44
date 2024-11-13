@@ -1,0 +1,29 @@
+uuid: 036cd2db-e27d-4c66-b7eb-a7ee1edafa9a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_members
+    - node.type.representatives
+    - node.type.representatives_member
+id: node.representatives.field_members
+field_name: field_members
+entity_type: node
+bundle: representatives
+label: Members
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      representatives_member: representatives_member
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: true
+    auto_create_bundle: ''
+field_type: entity_reference

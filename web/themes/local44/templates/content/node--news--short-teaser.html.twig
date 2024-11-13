@@ -72,7 +72,15 @@
   <div class="news-info">
     <div class="time-tag">
       <time datetime="{{ content.field_date.0['#attributes']['datetime']|date('Y-m-d') }}">{{content.field_date}}</time>
-      <span class="tag news-tag">{{ content.field_category[0]['#title'] }}</span>
+      {% if content.field_category %}
+        <div class="tags-wrapper">
+          {% for category in content.field_category %}
+            {% if category['#options'].entity.field_visible_on_site.value == '1' %}
+             <span class="tag news-tag">{{ category['#title'] }}</span>
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% endif %}
     </div>
     <div class="overflow-hidden">
       <div class="img float-start me-3">

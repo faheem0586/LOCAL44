@@ -11,5 +11,6 @@ ignored_config_entities:
   - local44_misc.home_banner
   - smtp.settings
   - system.mail
+  - system.performance
   - tab_toolbar.settings
   - user_redirect.settings

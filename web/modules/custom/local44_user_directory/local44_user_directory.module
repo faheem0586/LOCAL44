@@ -5,6 +5,7 @@
  */
 
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\user\Entity\User;
 
 /**
  * @file
@@ -134,4 +135,58 @@ function local44_user_directory_form_alter(&$form, FormStateInterface $form_stat
   // If ($form_id == 'user_privacy_settings_form') {
   //   $form['#theme'] = 'local44_user_directory_edit_privacy_settings_form';
   // }.
+}
+
+/**
+ * Implements hook_user_insert().
+ *
+ * This function is triggered when a new user is created.
+ */
+function local44_user_directory_user_insert($account) {
+  // Ensure the $account is a User entity and is properly populated.
+  if ($account instanceof User) {
+    // Get the user information directly from the $account object (user entity)
+    $username = $account->get('name')->value;
+    $email = $account->getEmail();
+
+    // $password = $account->getPassword();
+    // Compose the welcome email message.
+    $subject = t('Welcome to our website!');
+    $message = t('Hello @username, welcome to our website! Your account has been created successfully. Here are your login credentials:', ['@username' => $username]);
+    $message .= "\n";
+    $message .= t('Username: @username', ['@username' => $username]);
+    $message .= "\n";
+    // $message .= t('Password: @password', ['@password' => $password]);
+
+    // Use the mail manager to send the email.
+    $mail_manager = \Drupal::service('plugin.manager.mail');
+    $module = 'local44_user_directory';
+    $key = 'welcome_email';
+    $to = $email;
+    $language = \Drupal::languageManager()->getDefaultLanguage()->getId();
+    $params = [
+      'subject' => $subject,
+      'message' => $message,
+    ];
+
+    // Send the email.
+    $mail_manager->mail($module, $key, $to, $language, $params);
+  }
+  else {
+    \Drupal::logger('local44_user_directory')->error('Invalid user entity passed to hook_user_insert.');
+  }
+}
+
+/**
+ * Implements hook_mail().
+ *
+ * This function defines the mail template.
+ */
+function local44_user_directory_mail($key, &$message, $params) {
+  switch ($key) {
+    case 'welcome_email':
+      $message['subject'] = $params['subject'];
+      $message['body'][] = $params['message'];
+      break;
+  }
 }
