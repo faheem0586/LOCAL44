@@ -21,7 +21,7 @@
     <li{{ item.attributes.addClass(img_class, 'field__item') }}>
       <div class="img-holder">
         <div class="img">
-          <img src="{{ file_url(item.content['#entity'].field_craft_image.entity.field_media_image.entity.uri.value) }}" alt="" />
+          <img src="{{ item.content['#entity'].field_craft_image.entity.field_media_image.entity|file_uri|image_style('craft_image') }}" alt="" />
           <div class="caption">
             <h3>
               {% set landing_url = item.content['#entity'].field_landing_page.0 %}
