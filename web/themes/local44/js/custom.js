@@ -197,11 +197,11 @@
         $(this).addClass("selected");
       });
 
-      document
-        .querySelector(
-          ".local44-user-directory-member-directory.directory-search-form #edit-keys"
-        )
-        .addEventListener("keydown", (event) => {
+      const keysInput = document.querySelector(
+        ".local44-user-directory-member-directory.directory-search-form #edit-keys"
+      );
+      if (keysInput) {
+        keysInput.addEventListener("keydown", (event) => {
           if (event.key === "Enter") {
             const alpha = document.querySelector(
               '.local44-user-directory-member-directory.directory-search-form [name="alphabets"]:checked'
@@ -209,13 +209,15 @@
             if (alpha?.checked) {
               alpha.checked = false;
             }
-            document
-              .querySelector(
-                ".local44-user-directory-member-directory.directory-search-form #edit-submit"
-              )
-              .dispatchEvent(new Event("mousedown"));
+            const submitButton = document.querySelector(
+              ".local44-user-directory-member-directory.directory-search-form #edit-submit"
+            );
+            if (submitButton) {
+              submitButton.dispatchEvent(new Event("mousedown"));
+            }
           }
         });
+      }
 
       document
         .querySelectorAll(
