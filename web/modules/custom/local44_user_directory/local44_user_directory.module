@@ -135,3 +135,11 @@ function local44_user_directory_form_alter(&$form, FormStateInterface $form_stat
   //   $form['#theme'] = 'local44_user_directory_edit_privacy_settings_form';
   // }.
 }
+
+/**
+ * Implements hook_cron().
+ */
+function local44_user_directory_cron() {
+  // Trigger the custom cron task for user migration.
+  \Drupal::service('local44_user_directory.user_migration_cron')->run();
+}

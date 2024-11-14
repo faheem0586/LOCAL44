@@ -12,3 +12,14 @@ services:
     class: Drupal\local44_user_directory\Local44UserDirectoryTwigExtension
     tags:
       - { name: twig.extension }
+
+  local44_user_directory.user_migration_cron:
+    class: Drupal\local44_user_directory\Cron\UserMigrationCron
+    arguments: ['@plugin.manager.migration', '@event_dispatcher']
+    tags:
+      - { name: cron.task }
+
+  local44_user_directory.user_update_event_subscriber:
+    class: Drupal\local44_user_directory\EventSubscriber\UserUpdateEventSubscriber
+    tags:
+      - { name: event_subscriber }
