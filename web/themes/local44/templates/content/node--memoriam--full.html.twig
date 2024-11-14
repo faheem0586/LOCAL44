@@ -81,9 +81,12 @@
   <div class="info-holder">
    <div class="info">
     <div class="img">
-     {% if content['field_profile_thumbnail'] %}
-      {{ content['field_profile_thumbnail'] }}
-     {% endif %}
+    {% if content.field_profile_thumbnail and content.field_profile_thumbnail|render %}
+    {{ content.field_profile_thumbnail }}
+    {% elseif content.field_thumbnail and content.field_thumbnail|render %}
+    {# {{ dump(content) }} #}
+    {{ content.field_thumbnail }}
+    {% endif %}
     </div>
     <div class="info-text">
      <span class="name">{{ label }}</span>
