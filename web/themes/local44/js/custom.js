@@ -199,16 +199,35 @@
 
       document
         .querySelector(
+          ".local44-user-directory-member-directory.directory-search-form #edit-submit"
+        )
+        .addEventListener("mousedown", (event) => {
+          const searchInput = document.querySelector(
+            ".local44-user-directory-member-directory.directory-search-form #edit-keys"
+          );
+          // Trim the search input value
+          searchInput.value = searchInput.value.trim();
+        });
+
+      document
+        .querySelector(
           ".local44-user-directory-member-directory.directory-search-form #edit-keys"
         )
         .addEventListener("keydown", (event) => {
           if (event.key === "Enter") {
+            const searchInput = document.querySelector(
+              ".local44-user-directory-member-directory.directory-search-form #edit-keys"
+            );
+            // Trim the search input value
+            searchInput.value = searchInput.value.trim();
+
             const alpha = document.querySelector(
               '.local44-user-directory-member-directory.directory-search-form [name="alphabets"]:checked'
             );
             if (alpha?.checked) {
               alpha.checked = false;
             }
+
             document
               .querySelector(
                 ".local44-user-directory-member-directory.directory-search-form #edit-submit"
@@ -216,7 +235,6 @@
               .dispatchEvent(new Event("mousedown"));
           }
         });
-
       document
         .querySelectorAll(
           ".local44-user-directory-member-directory.directory-search-form .text"
@@ -252,15 +270,15 @@
       });
 
       $(".local44-user-directory-member-directory").on(
-        "click", ".text",function () {
+        "click",
+        ".text",
+        function () {
           $(".local44-user-directory-member-directory .text").removeClass(
             "active"
           );
           $(this).addClass("active");
         }
       );
-
-
     },
 
     menuPrevent: function () {
