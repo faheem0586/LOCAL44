@@ -5,6 +5,7 @@ dependencies:
   config:
     - block_content.type.home_awards
     - field.field.block_content.home_awards.body
+    - field.field.block_content.home_awards.field_award_image
     - field.field.block_content.home_awards.field_link
     - field.field.block_content.home_awards.field_section_title
   module:
@@ -21,6 +22,15 @@ content:
     settings: {  }
     third_party_settings: {  }
     weight: 1
+    region: content
+  field_award_image:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: false
+    third_party_settings: {  }
+    weight: 4
     region: content
   field_link:
     type: link
