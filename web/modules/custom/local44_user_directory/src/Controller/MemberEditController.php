@@ -36,7 +36,9 @@ class MemberEditController extends ControllerBase {
     );
   }
 
-
+  /**
+   *
+   */
   private function checkAllPermissions($member) {
     // Check if public domain then redirect to 404.
     if (!Local44Helper::isMyDomain() && !$this->currentUser->hasPermission('administer site configuration')) {
@@ -44,9 +46,15 @@ class MemberEditController extends ControllerBase {
     }
 
     // Check page access.
-    $this->accessCheck($member->getUserId());
+    if ($member) {
+      $this->accessCheck($member->getUserId());
+
+    }
   }
 
+  /**
+   *
+   */
   public function editResumeForm() {
     $member = $this->getCurrentMember();
     $this->checkAllPermissions($member);
@@ -54,6 +62,9 @@ class MemberEditController extends ControllerBase {
     return $resumeForm;
   }
 
+  /**
+   *
+   */
   public function editWorkExperianceForm() {
     $member = $this->getCurrentMember();
     $this->checkAllPermissions($member);
@@ -141,10 +152,9 @@ class MemberEditController extends ControllerBase {
     $securityForm["account"]["pass"]["pass1"]["#title"] = "New Password";
     $securityForm["account"]["pass"]["pass2"]["#title"] = "Confirm New Password";
 
-    // if ($member) {
+    // If ($member) {
     //   $privacyForm['#action'] = $this->getPrivacyTabUrl($member);
     // }
-
     return [
       '#theme' => 'local44_user_directory_member_edit_form',
       '#my_info_form' => $myInfoForm,
@@ -159,8 +169,7 @@ class MemberEditController extends ControllerBase {
   /**
    * Get Privacy Tab Url for a member edit page.
    */
-  public function getPrivacyTabUrl($member)
-  {
+  public function getPrivacyTabUrl($member) {
     $privacy_tab_url_options = [
       'fragment' => 'privacy-tab',
     ];

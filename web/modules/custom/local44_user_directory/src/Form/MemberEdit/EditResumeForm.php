@@ -31,14 +31,15 @@ final class EditResumeForm extends MemberEditBaseForm {
    * {@inheritdoc}
    */
   public function buildForm(array $form, FormStateInterface $form_state, $member = NULL): array {
-    $member_user = $member->loadDrupalUser();
-
-    $remove_button = $form_state->getTriggeringElement() ? $form_state->getTriggeringElement()['#parents'][1] : NULL;
-    if ($remove_button === 'remove_button') {
-      $member_user->setResume(NULL);
-      $member_user->save();
+    $member_user = NULL;
+    if (isset($member)) {
+      $member_user = $member->loadDrupalUser();
+      $remove_button = $form_state->getTriggeringElement() ? $form_state->getTriggeringElement()['#parents'][1] : NULL;
+      if ($remove_button === 'remove_button') {
+        $member_user->setResume(NULL);
+        $member_user->save();
+      }
     }
-
     $resume = $member_user ? $member_user->getResume() : NULL;
 
     // Set the theme template.
