@@ -1609,3 +1609,8 @@ font-size: 0.9em !important;
   text-align: center;
 
 }
+
+ .memoriam .section .info-holder .default_avatar_holder{
+  background: none !important;
+ }
+  

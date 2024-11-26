@@ -80,14 +80,28 @@
   </h1>
   <div class="info-holder">
    <div class="info">
-    <div class="img">
+   <div class="img">
     {% if content.field_profile_thumbnail and content.field_profile_thumbnail|render %}
-    {{ content.field_profile_thumbnail }}
+        {{ content.field_profile_thumbnail }}
     {% elseif content.field_thumbnail and content.field_thumbnail|render %}
-    {# {{ dump(content) }} #}
-    {{ content.field_thumbnail }}
+        {{ content.field_thumbnail }}
+    {% else %}
+        {# Generate default avatar from node title #}
+        {% set words = node.title.value|split(' ') %}
+        {% set default_avatar = '' %}
+        {% for word in words %}
+            {% if word|slice(0, 1) matches '/^[A-Za-z]$/' and default_avatar|length < 2 %}
+                {% set default_avatar = default_avatar ~ word|slice(0, 1) %}
+            {% endif %}
+        {% endfor %}
+        <div class="default_avatar_holder">
+            <div class="default_avatar">
+                {{ default_avatar }}
+            </div>
+        </div>
     {% endif %}
-    </div>
+</div>
+
     <div class="info-text">
      <span class="name">{{ label }}</span>
      <span class="designation">
