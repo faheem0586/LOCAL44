@@ -672,13 +672,16 @@ function local44_user_fields_privacy($userId, $field_value)
  */
 function local44_get_paragraph($name)
 {
+  // Query paragraphs of type 'pull_content' with the correct 'field_block' value
   $paragraph_ids = \Drupal::entityQuery('paragraph')
     ->condition('type', 'pull_content')
     ->condition('field_block', $name)
     ->accessCheck(FALSE)
+    ->sort('created', 'DESC')
+    ->range(0, 1)
     ->execute();
-  return $paragraph_ids;
-}
+  return reset($paragraph_ids);
+} 
 
 /**
  * Get the node ID of landing page out of Paragraph id.
