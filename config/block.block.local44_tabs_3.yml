@@ -3,6 +3,7 @@ langcode: en
 status: true
 dependencies:
   module:
+    - system
     - user
   theme:
     - local44
@@ -29,3 +30,7 @@ visibility:
       content_editor: content_editor
       administrator: administrator
       news_editor: news_editor
+  request_path:
+    id: request_path
+    negate: true
+    pages: '/search/*'
