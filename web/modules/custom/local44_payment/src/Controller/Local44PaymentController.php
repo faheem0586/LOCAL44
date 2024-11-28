@@ -19,12 +19,54 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  */
 final class Local44PaymentController extends ControllerBase {
 
+
+  /**
+   * The member API service.
+   *
+   * @var \Drupal\local44_user_directory\Service\MemberApiInterface
+   */
   protected $memberApi;
+
+  /**
+   * The current user account.
+   *
+   * @var \Drupal\Core\Session\AccountInterface
+   */
   protected $currentUser;
+
+  /**
+   * The current user's member ID.
+   *
+   * @var int|null
+   */
   protected $userId;
+
+  /**
+   * The member entity for the current user.
+   *
+   * @var \Drupal\local44_bundle\Entity\User\Local44User |null
+   */
   protected $member;
+
+  /**
+   * The balance information for the member.
+   *
+   * @var array
+   */
   protected $balance;
+
+  /**
+   * The office email address.
+   *
+   * @var string
+   */
   protected $officeEmail;
+
+  /**
+   * The office phone number.
+   *
+   * @var string
+   */
   protected $officePhone;
 
   public function __construct(MemberApiInterface $memberApi) {
@@ -38,7 +80,7 @@ final class Local44PaymentController extends ControllerBase {
   }
 
   /**
-   *
+   * {@inheritdoc}
    */
   public static function create(ContainerInterface $container) {
     return new static(
@@ -48,9 +90,10 @@ final class Local44PaymentController extends ControllerBase {
   }
 
   /**
-   * Get the Member Id From current user.
+   * Get the Member ID from the current user.
    *
    * @return int|null
+   *   Returns the member ID or NULL.
    */
   private function getCurrentMemberId(): ?int {
     if ($this->currentUser->isAuthenticated()) {
@@ -66,6 +109,7 @@ final class Local44PaymentController extends ControllerBase {
    * Pay bill controller.
    *
    * @return array
+   *   Returns array, including member, balance, and payment information.
    */
   public function payBill() {
     // Check if public domain then redirect to 404.
@@ -75,7 +119,7 @@ final class Local44PaymentController extends ControllerBase {
 
     $payment_processor_config = $this->config(PaymentProcessors::CONFIG_NAME);
     $payment_setting_config = $this->config(PaymentSettings::CONFIG_NAME);
-    //$balance = $this->memberApi->getBalance($this->memberId);
+    // $balance = $this->memberApi->getBalance($this->memberId);
     $countries = $this->memberApi->getCountries();
     return [
       '#theme' => 'pay_bill',
@@ -106,247 +150,363 @@ final class Local44PaymentController extends ControllerBase {
       '#payment_setting_config' => $payment_setting_config,
       '#countries' => $countries,
       '#attached' => [
-        'library' => ['local44_payment/vue','local44_payment/axios']
-      ]
+        'library' => ['local44_payment/vue', 'local44_payment/axios'],
+      ],
     ];
   }
 
-  function errors() {
+  /**
+   * Get error messages.
+   */
+  public function errors() {
     return [
       'violation_error' => [
         'heading' => 'Account violation error!',
-        'message' => "We're sorry, but we're unable to process your payment online.  Please contact the business office
-        at {$this->officePhone} for assistance."
+        'message' => "We're sorry, but we're unable to process your payment online. Please contact the business office at {$this->officePhone} for assistance.",
       ],
       'dropped_error' => [
         'heading' => 'Account standing error!',
-        'message' => "Your standing is currently DROPPED. You must contact the Business Office at {$this->officePhone} to make payments."
+        'message' => "Your standing is currently DROPPED. You must contact the Business Office at {$this->officePhone} to make payments.",
       ],
       'suspended_error' => [
         'heading' => 'Account standing error!',
-        'message' => "Your standing is currently SUSPENDED. You must contact the Business Office at {$this->officePhone} to make payments."
+        'message' => "Your standing is currently SUSPENDED. You must contact the Business Office at {$this->officePhone} to make payments.",
       ],
       'payment_pending_error' => [
         'heading' => 'Your payment is pending!',
-        'message' => "You have a payment pending with Local 44.  Please allow 1 business day for your payment to be processed before making another payment.
-                      If you feel you are receiving this message in error please contact the Business Office by email
-                       <a href=\"mailto:{$this->officeEmail}?subject=Payment processing question\">{$this->officeEmail}</a> or call {$this->officePhone}."
-      ]
+        'message' => "You have a payment pending with Local 44. Please allow 1 business day for your payment to be processed before making another payment. If you feel you are receiving this message in error please contact the Business Office by email <a href=\"mailto:{$this->officeEmail}?subject=Payment processing question\">{$this->officeEmail}</a> or call {$this->officePhone}.",
+      ],
     ];
   }
 
-  function getUserId()
-  {
+  /**
+   * Get user ID.
+   */
+  public function getUserId() {
     return $this->member->getUserId();
   }
 
-  function getMemberId()
-  {
+  /**
+   * Get member ID.
+   */
+  public function getMemberId() {
     return $this->member->getMemberId();
   }
 
-  function getStanding()
-  {
+  /**
+   * Get standing.
+   */
+  public function getStanding() {
     return $this->member->getStanding();
   }
 
-  function getUnionNumber()
-  {
+  /**
+   * Get union number.
+   */
+  public function getUnionNumber() {
     return $this->member->getUnionNumber();
   }
 
-  function hasViolated()
-  {
-    return $this->balance['violation_fine_bal'] > 0;
-  }
-
-  function isDropped()
-  {
-    return $this->getStanding() == 'Dropped';
-  }
-
-  function isSuspended()
-  {
-    return $this->getStanding() == 'Suspended';
-  }
-
-  function hasPendingPayment() {
-    if ($this->balance['payment_pending']) {
-      return trim($this->balance['payment_pending']) != '';
+  /**
+   * Check if there are violations.
+   */
+  public function hasViolated() {
+    if (isset($this->balance['violation_fine_bal'])) {
+      return $this->balance['violation_fine_bal'] > 0;
     }
     return FALSE;
   }
 
-  function getDeferralMinPayableAmount()
-  {
-    $deferralBalance = (float)$this->balance['deferral_balance'];
-    $deferralMinPayableAmount = (1/4) * $deferralBalance;
-    return $deferralMinPayableAmount;
+  /**
+   * Check if the account is dropped.
+   */
+  public function isDropped() {
+    return $this->getStanding() == 'Dropped';
   }
 
+  /**
+   * Check if the account is suspended.
+   */
+  public function isSuspended() {
+    return $this->getStanding() == 'Suspended';
+  }
+
+  /**
+   * Check if there is a pending payment.
+   */
+  public function hasPendingPayment() {
+    return !empty($this->balance['payment_pending']);
+  }
+
+  /**
+   * Get the minimum payable amount for deferral.
+   */
+  public function getDeferralMinPayableAmount() {
+    if (!empty($this->balance) && isset($this->balance['deferral_min_payable_amount'])) {
+      return (float) $this->balance['deferral_min_payable_amount'];
+    }
+    return 0;
+  }
+
+  /**
+   * Get the current quarter.
+   */
   public function getCurrentQuarter() {
     $curMonth = date("m", time());
-    $curQuarter = ceil($curMonth/3);
-    return $curQuarter;
+    return ceil($curMonth / 3);
   }
 
-  function nextDues1()
-  {
-    return (floatval($this->balance['next_dues1']) > 0) ? floatval($this->balance['next_dues1']) : 0;
+  /**
+   * Retrieves the first installment of the dues.
+   *
+   * Checks if 'next_dues1' has a positive balance and returns it;
+   * otherwise, returns 0.
+   *
+   * @return float
+   *   The calculated dues amount for 'next_dues1'.
+   */
+  public function nextDues1(): float {
+    if (isset($this->balance['next_dues1']) && floatval($this->balance['next_dues1']) > 0) {
+      return floatval($this->balance['next_dues1']);
+    }
+    return 0;
   }
 
-  function nextDues2()
-  {
-    return (floatval($this->balance['next_dues2']) > 0) ? floatval($this->balance['next_dues2']) + $this->nextDues1() : 0;
+  /**
+   * Calculates the second installment of the dues.
+   *
+   * Returns the balance of 'next_dues2' plus the value of 'next_dues1',
+   * ensuring a minimum value of 0.
+   *
+   * @return float
+   *   The calculated dues amount for 'next_dues2'.
+   */
+  public function nextDues2(): float {
+    $next_dues1 = $this->nextDues1();
+    $next_dues2 = isset($this->balance['next_dues2']) ? floatval($this->balance['next_dues2']) : 0;
+    return max(0, $next_dues2 + $next_dues1);
   }
 
-
-  function nextDues3()
-  {
-    return (floatval($this->balance['next_dues3']) > 0) ? floatval($this->balance['next_dues3']) + $this->nextDues2() : 0;
+  /**
+   * Calculates the third installment of the dues.
+   *
+   * Returns the balance of 'next_dues3' plus the value of 'next_dues2',
+   * ensuring a minimum value of 0.
+   *
+   * @return float
+   *   The calculated dues amount for 'next_dues3'.
+   */
+  public function nextDues3(): float {
+    $next_dues2 = $this->nextDues2();
+    $next_dues3 = isset($this->balance['next_dues3']) ? floatval($this->balance['next_dues3']) : 0;
+    return max(0, $next_dues3 + $next_dues2);
   }
 
-
-  function nextDues4()
-  {
-    return (floatval($this->balance['next_dues4']) > 0) ? floatval($this->balance['next_dues4']) + $this->nextDues3() : 0;
+  /**
+   * Calculates the fourth installment of the dues.
+   *
+   * Returns the balance of 'next_dues4' plus the value of 'next_dues3',
+   * ensuring a minimum value of 0.
+   *
+   * @return float
+   *   The calculated dues amount for 'next_dues4'.
+   */
+  public function nextDues4(): float {
+    $next_dues3 = $this->nextDues3();
+    $next_dues4 = isset($this->balance['next_dues4']) ? floatval($this->balance['next_dues4']) : 0;
+    return max(0, $next_dues4 + $next_dues3);
   }
 
-
-  function getError()
-  {
+  /**
+   * Get error messages based on account status.
+   */
+  public function getError() {
     $errors = $this->errors();
-    $error = [];
-    if($this->hasViolated()) $error = $errors['violation_error'];
-    elseif($this->isDropped()) $error = $errors['dropped_error'];
-    elseif($this->isSuspended()) $error = $errors['suspended_error'];
-    elseif($this->hasPendingPayment()) $error = $errors['payment_pending_error'];
-    return $error;
+    if ($this->hasViolated() && isset($errors['violation_error'])) {
+      return $errors['violation_error'];
+    }
+    elseif ($this->isDropped() && isset($errors['dropped_error'])) {
+      return $errors['dropped_error'];
+    }
+    elseif ($this->isSuspended() && isset($errors['suspended_error'])) {
+      return $errors['suspended_error'];
+    }
+    elseif ($this->hasPendingPayment() && isset($errors['payment_pending_error'])) {
+      return $errors['payment_pending_error'];
+    }
+    return [];
   }
 
-  function paidThroughQuarterLabel()
-  {
-    $suffixes = [0 => 'st', 1 => 'nd', 2 => 'rd', 3 => 'th'];
-    return $this->balance['paid_through_quarter'] . $suffixes[intval($this->balance['paid_through_quarter']) - 1];
+  /**
+   * Get the label for paid through quarter.
+   */
+  public function paidThroughQuarterLabel() {
+    if (isset($this->balance['paid_through_quarter'])) {
+      $suffixes = [0 => 'st', 1 => 'nd', 2 => 'rd', 3 => 'th'];
+      $quarter = intval($this->balance['paid_through_quarter']) - 1;
+      return $this->balance['paid_through_quarter'] . ($suffixes[$quarter] ?? 'th');
+    }
+    return '';
   }
 
-  function showPaymentForm()
-  {
+  /**
+   * Check if the payment form should be shown.
+   */
+  public function showPaymentForm() {
     return !$this->hasViolated() && !$this->isDropped() && !$this->hasPendingPayment();
   }
 
-  function miscliniousDues()
-  {
-    $miscDues =  (float)$this->balance['prior_quarter_dues_amount'] + (float)$this->balance['initfees_bal'] + (float)$this->balance['reinstfees_bal']
-      + (float)$this->balance['nsf_bal'] + (float)$this->balance['day_fine_amount'];
+  /**
+   * Get miscellaneous dues.
+   */
+  public function miscliniousDues() {
+    $miscDues = 0;
+    $fields = ['prior_quarter_dues_amount', 'initfees_bal', 'reinstfees_bal', 'nsf_bal', 'day_fine_amount'];
+    foreach ($fields as $field) {
+      $miscDues += isset($this->balance[$field]) ? (float) $this->balance[$field] : 0;
+    }
     return $miscDues > 0 ? $miscDues : 0;
   }
 
-  function prepaidBalance()
-  {
-    return (float)$this->balance['deposits_bal'] + (float)$this->balance['holdingfund_bal'];
+  /**
+   * Get prepaid balance.
+   */
+  public function prepaidBalance() {
+    $deposits = isset($this->balance['deposits_bal']) ? (float) $this->balance['deposits_bal'] : 0;
+    $holdingFund = isset($this->balance['holdingfund_bal']) ? (float) $this->balance['holdingfund_bal'] : 0;
+    return $deposits + $holdingFund;
   }
 
-  function currentQuarterDues()
-  {
-    return (float)$this->balance["current_quarter_dues_amount"];
+  /**
+   * Get current quarter dues.
+   */
+  public function currentQuarterDues() {
+    return isset($this->balance["current_quarter_dues_amount"]) ? (float) $this->balance["current_quarter_dues_amount"] : 0;
   }
 
-  function subtotal()
-  {
+  /**
+   * Calculate subtotal.
+   */
+  public function subtotal() {
     $prepaidBalance = $this->prepaidBalance();
     $miscDues = $this->miscliniousDues();
-    $total = $this->currentQuarterDues() + $miscDues;
-    $netTotal = $total - $prepaidBalance;
-    return $netTotal;
+    $currentDues = $this->currentQuarterDues();
+    return $currentDues + $miscDues - $prepaidBalance;
   }
 
-  function paymentDescription()
-  {
+  /**
+   * Get payment description.
+   */
+  public function paymentDescription() {
     $desc = "";
-    $vTotalDuesPaid =  $this->subtotal();
-    $vFutureQuartersPaid = ((float)$this->balance['dues_rate'] > 0) ? ($vTotalDuesPaid - $this->currentQuarterDues()
-        - (float)$this->balance['prior_quarter_dues_amount']) / (float)$this->balance['dues_rate'] : 0;
-    $vFutureQuartersPaid = intval($vFutureQuartersPaid);
+    $vTotalDuesPaid = $this->subtotal();
 
-    if ((float)$this->balance['initfees_bal'] > 0) $desc .= 'Initiation, ';
-    if ((float)$this->balance['reinstfees_bal'] > 0) $desc .= 'Reinstatement, ';
+    $duesRate = isset($this->balance['dues_rate']) ? (float) $this->balance['dues_rate'] : 0;
+    $priorDues = isset($this->balance['prior_quarter_dues_amount']) ? (float) $this->balance['prior_quarter_dues_amount'] : 0;
+
+    $vFutureQuartersPaid = $duesRate > 0
+      ? intval(($vTotalDuesPaid - $this->currentQuarterDues() - $priorDues) / $duesRate)
+      : 0;
+
+    if (!empty($this->balance['initfees_bal']) && (float) $this->balance['initfees_bal'] > 0) {
+      $desc .= 'Initiation, ';
+    }
+    if (!empty($this->balance['reinstfees_bal']) && (float) $this->balance['reinstfees_bal'] > 0) {
+      $desc .= 'Reinstatement, ';
+    }
 
     if ($vTotalDuesPaid > 0) {
       $desc .= 'Dues ';
-      if ($this->balance['paid_through_quarter']  == '4') {
-        $desc .= $this->balance['paid_through_year'] . 'Q1';
-      } else {
-        $desc .= $this->balance['paid_through_year'] . 'Q' . (int)$this->balance['paid_through_quarter'] + 1;
-      }
-      if ($vFutureQuartersPaid > 0) {
-        if ($this->balance['paid_through_quarter']  == '4') {
-          $nextYear = (int)date('Y') + 1;
-          $desc .= ' - ' . $nextYear . 'Q' . $vFutureQuartersPaid;
-        } else {
-          $month = date("n");
-          $quarter = intval(ceil($month / 3));
+      $currentYear = date('Y');
+      $paidThroughQuarter = isset($this->balance['paid_through_quarter']) ? (int) $this->balance['paid_through_quarter'] : 0;
+      $paidThroughYear = isset($this->balance['paid_through_year']) ? (int) $this->balance['paid_through_year'] : $currentYear;
 
-          $desc .= ' - ' . date('Y') . 'Q' . $quarter . $vFutureQuartersPaid;
+      if ($paidThroughQuarter === 4) {
+        $desc .= ($paidThroughYear + 1) . 'Q1';
+      }
+      else {
+        $desc .= $paidThroughYear . 'Q' . ($paidThroughQuarter + 1);
+      }
+
+      if ($vFutureQuartersPaid > 0) {
+        if ($paidThroughQuarter === 4) {
+          $desc .= ' - ' . ($paidThroughYear + 1) . 'Q' . $vFutureQuartersPaid;
+        }
+        else {
+          $desc .= ' - ' . $currentYear . 'Q' . $vFutureQuartersPaid;
         }
       }
     }
 
-    if ((float)$this->balance['nsf_bal'] > 0) $desc .= ', NSF';
-    if ((float)$this->balance['day_fine_amount'] > 0) $desc .= ', Late Fee ';
+    if (!empty($this->balance['nsf_bal']) && (float) $this->balance['nsf_bal'] > 0) {
+      $desc .= ', NSF';
+    }
+    if (!empty($this->balance['day_fine_amount']) && (float) $this->balance['day_fine_amount'] > 0) {
+      $desc .= ', Late Fee';
+    }
+
     return $desc;
   }
 
-  function getPaymentProcessors()
-  {
+  /**
+   * Get payment processors.
+   */
+  public function getPaymentProcessors() {
     return [
       'credit' => [
         'fee_method' => 'Percentage',
         'fee_factor' => 0.029,
-        'batch_cutoff_time' => '17:50:00'
+        'batch_cutoff_time' => '17:50:00',
       ],
       'debit' => [
         'fee_method' => 'Value',
         'fee_factor' => 0.75,
-        'batch_cutoff_time' => '17:50:00'
+        'batch_cutoff_time' => '17:50:00',
       ],
     ];
   }
 
-  function getPaymentDisclosure()
-  {
-    return "<b>Processing Fee</b><br>Your payment will include  $1.95 for debit card payments or 2.90% for credit card payments";
+  /**
+   * Get payment disclosure.
+   */
+  public function getPaymentDisclosure() {
+    return "<b>Processing Fee</b><br>Your payment will include $1.95 for debit card payments or 2.90% for credit card payments";
   }
 
-  function pendingQuarter()
-  {
-    return $this->balance['paid_through_quarter'] + 1;
+  /**
+   * Get the pending quarter.
+   */
+  public function pendingQuarter() {
+    return isset($this->balance['paid_through_quarter']) ? $this->balance['paid_through_quarter'] + 1 : 0;
   }
 
+  /**
+   * Check if deferral is accepted.
+   */
   public function isDeferralAccepted() {
-    if($this->member->getDeferralDuesOptin() == '1') return true;
-    return false;
+    return $this->member->getDeferralDuesOptin() == '1';
   }
 
-  function getCardInfoNutrino($cardNumber)
-  {
+  /**
+   * Get card information from Nutrino API.
+   */
+  public function getCardInfoNutrino($cardNumber) {
     $apiUrl = "https://neutrinoapi.net/bin-lookup";
     $apiKey = 'PusKc8EmaVz3TIPRlsBuzAQhfSRTlNiDOqp89u5aZVRpBRUg';
 
-
-    $headers = array(
-      'User-ID: L44admin@local44.org',
+    $headers = [
+      'User -ID: L44admin@local44.org',
       'API-Key: ' . $apiKey,
-    );
-    $payLoad = array(
+    ];
+    $payLoad = [
       'bin-number' => $cardNumber,
       'output-case' => 'snake',
-      'include-iso3' => false,
-      'include-8digit' => false
-    );
+      'include-iso3' => FALSE,
+      'include-8digit' => FALSE,
+    ];
     $ch = curl_init();
     curl_setopt($ch, CURLOPT_URL, $apiUrl);
-    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, TRUE);
     curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
     curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($payLoad));
 
@@ -354,15 +514,14 @@ final class Local44PaymentController extends ControllerBase {
 
     if (curl_errno($ch)) {
       echo '[]';
-      //echo 'Error: ' . curl_error($ch);
+      // Echo 'Error: ' . curl_error($ch);
       exit;
     }
     curl_close($ch);
 
     $data = json_decode($response);
-    echo  json_encode($data);
+    echo json_encode($data);
     exit;
   }
-
 
 }
