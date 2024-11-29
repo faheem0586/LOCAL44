@@ -90,25 +90,41 @@ final class EditResumeForm extends MemberEditBaseForm {
    * {@inheritdoc}
    */
   public function submitForm(array &$form, FormStateInterface $form_state): void {
-    $data = $this->getFormData($form_state);
-    $resumeData['resume'] = $data['resume_details']['value'];
-    $response = $this->memberApi->updateResume($this->member, $resumeData);
-    if ($response['success']) {
-      $this->messenger()->addMessage($this->t($response['message']));
-    }
-    else {
-      $this->messenger()->addError($this->t('Failed to update resume. Please check your input and try again..!'));
-    }
+    try {
+      // Check if the member exists.
+      if (!$this->member) {
+        throw new \Exception('Member not found & User_id as Null.');
+      }
 
-    $resume_upload = $data["resume_upload"];
-    if (!empty($resume_upload)) {
-      $file = File::load($resume_upload[0]);
-      $file->setPermanent();
-      $file->save();
+      // Retrieve form data.
+      $data = $this->getFormData($form_state);
 
-      $memberUser = $this->member->loadDrupalUser();
-      $memberUser->setResume($file->id());
-      $memberUser->save();
+      // Process resume data.
+      $resumeData['resume'] = $data['resume_details']['value'];
+      $response = $this->memberApi->updateResume($this->member, $resumeData);
+
+      if ($response['success']) {
+        $this->messenger()->addMessage($this->t($response['message']));
+      }
+      else {
+        $this->messenger()->addError($this->t('Failed to update resume. Please check your input and try again..!'));
+      }
+
+      // Handle file upload.
+      $resume_upload = $data["resume_upload"];
+      if (!empty($resume_upload)) {
+        $file = File::load($resume_upload[0]);
+        $file->setPermanent();
+        $file->save();
+
+        $memberUser = $this->member->loadDrupalUser();
+        $memberUser->setResume($file->id());
+        $memberUser->save();
+      }
+    }
+    catch (\Exception $e) {
+      // Handle exceptions and display an error message.
+      $this->messenger()->addError($this->t($e->getMessage()));
     }
   }
 
