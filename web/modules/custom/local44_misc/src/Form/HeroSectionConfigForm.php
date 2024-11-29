@@ -47,9 +47,9 @@ class HeroSectionConfigForm extends ConfigFormBase {
     $form['hero_image'] = [
       '#type' => 'media_library',
       '#allowed_bundles' => ['image'],
-      '#title' => $this->t('Hero Image'),
+      '#title' => $this->t('Default Member Profile Banner'),
       '#default_value' => $config->get('hero_image'),
-      '#description' => $this->t('Upload hero image for Member.'),
+      '#description' => $this->t('Upload the default member profile banner.'),
       '#multiple' => FALSE,
     ];
 
