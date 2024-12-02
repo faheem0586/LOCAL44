@@ -39,7 +39,7 @@ local44_misc.local44_admin:
       class: ['toolbar-icon toolbar-icon-system-admin-config']
 
 local44_misc.hero_config:
-  title: 'Hero Section Settings'
+  title: 'Default Member Profile Banner'
   description: 'Configure the Hero Section in custom LOCAL44 template'
   parent: local44_misc.local44_admin
   route_name: local44_misc.hero_config
