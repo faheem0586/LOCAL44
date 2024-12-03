@@ -85,47 +85,38 @@ class MemberApi implements MemberApiInterface {
    * Get Member List according to the input query.
    */
   public function getMemberList($query = []) {
+    // Prepare the query parameters.
     $this->prepareQuery($query);
-    $members = $this->getMembers($query);
-    if ($members) {
-      // Get the retiree_identifier value from the configuration.
-      $config = \Drupal::config('local44_misc.local44');
-      $retiree_identifiers = $config->get('retiree_identifier');
 
-      // Split the retiree_identifiers into an array by comma.
-      $retiree_identifiers_trimmed = $retiree_identifiers ? rtrim($retiree_identifiers, ',') : '';
-      $retiree_identifiers_array = $retiree_identifiers_trimmed ? array_map('trim', explode(',', $retiree_identifiers_trimmed)) : [];
+    // Generate a unique cache key based on the query.
+    $cache_key = 'members_list:' . md5(serialize($query));
 
-      if (!empty($retiree_identifiers_array)) {
-        // Loop through the items and set the retired field.
-        foreach ($members['data']['items'] as &$item) {
-          if (isset($item['activity'])) {
-            // Clean up the activity string by removing extra spaces and numeric values.
-            $cleaned_activity = preg_replace('/\d+/', '', $item['activity']);
-            $cleaned_activity = preg_replace('/\s+/', ' ', trim($cleaned_activity));
+    // Attempt to retrieve cached data.
+    $cache = \Drupal::cache()->get($cache_key);
+    if ($cache) {
+      $members = $cache->data; // Use cached data if available.
+    } else {
+      // Fetch members from the API if not cached.
+      $members = $this->getMembers($query);
 
-            // Rejoin the final cleaned activity string.
-            $item['activity'] = $cleaned_activity;
+      // Process members if data exists.
+      if ($members) {
+        $members = $this->processMembers($members);
 
-            // Check if any of the retiree_identifiers are present in the activity string.
-            $is_retired = FALSE;
-            foreach ($retiree_identifiers_array as $identifier) {
-              if (strpos($item['activity'], $identifier) !== FALSE) {
-                $is_retired = TRUE;
-                break;
-              }
-            }
-            $item['retired'] = $is_retired;
-          }
-          else {
-            $item['retired'] = FALSE;
-          }
-        }
+        \Drupal::cache()->set(
+          $cache_key,
+          $members,
+          time() + 1800,
+          ['user_list']
+        );
       }
-
     }
-    $this->total = $members['data']['meta']['total'];
+
+    // Set the total members count and pager URL.
+    $this->total = $members['data']['meta']['total'] ?? 0;
     $pager_url = $this->getPagerUrl($members, $query);
+
+    // Return the render array with cache contexts and expiration.
     return [
       '#members_list' => [
         '#theme' => 'local44_user_directory_members_list',
@@ -134,18 +125,61 @@ class MemberApi implements MemberApiInterface {
       '#pager_url' => $pager_url,
       '#cache' => [
         'tags' => ['user_list'],
-        'contexts' => [
-          'url',
-          'url.query_args',
-        ],
+        'contexts' => ['url.query_args'],
+        'max-age' => 1800,
       ],
     ];
   }
 
   /**
+   * Process members to set retired status based on configuration.
+   */
+  protected function processMembers($members) {
+    $config = \Drupal::config('local44_misc.local44');
+    $retiree_identifiers = $config->get('retiree_identifier');
+
+    // Split retiree_identifiers into an array.
+    $retiree_identifiers_trimmed = $retiree_identifiers ? rtrim($retiree_identifiers, ',') : '';
+    $retiree_identifiers_array = $retiree_identifiers_trimmed ? array_map('trim', explode(',', $retiree_identifiers_trimmed)) : [];
+
+    if (!empty($retiree_identifiers_array)) {
+      // Loop through the members and set the retired field.
+      foreach ($members['data']['items'] as &$item) {
+        if (isset($item['activity'])) {
+          // Clean up the activity string.
+          $cleaned_activity = preg_replace('/\d+/', '', $item['activity']);
+          $cleaned_activity = preg_replace('/\s+/', ' ', trim($cleaned_activity));
+          $item['activity'] = $cleaned_activity;
+
+          // Check if the activity matches any retiree identifier.
+          $item['retired'] = $this->isRetired($cleaned_activity, $retiree_identifiers_array);
+        } else {
+          $item['retired'] = FALSE;
+        }
+      }
+    }
+
+    return $members;
+  }
+
+  /**
+   * Check if the activity matches any retiree identifier.
+   */
+  protected function isRetired($activity, $identifiers)
+  {
+    foreach ($identifiers as $identifier) {
+      if (strpos($activity, $identifier) !== FALSE) {
+        return TRUE;
+      }
+    }
+    return FALSE;
+  }
+
+  /**
    * Convert indexes according to the server.
    */
-  protected function prepareQuery(&$query) {
+  protected function prepareQuery(&$query)
+  {
     if (isset($query['keys'])) {
       $query['s'] = $query['keys'];
       unset($query['keys']);

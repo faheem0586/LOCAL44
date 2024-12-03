@@ -247,26 +247,25 @@
           });
         });
 
-      document.addEventListener("DOMContentLoaded", function () {
+      window.addEventListener("load", function () {
         const checkAll = document.getElementById("check-all");
-        checkAll.checked = true;
-
-        checkAll.dispatchEvent(new Event("change"));
-        checkAll.addEventListener("change", function () {
-          const checkboxes = document.querySelectorAll(
-            '.dropdown-menu input[type="checkbox"]:not(#check-all)'
-          );
-          const shouldCheck = checkAll.checked;
-          checkboxes.forEach((checkbox) => {
-            checkbox.checked = shouldCheck;
-          });
-
-          document
-            .querySelector(
-              ".local44-user-directory-member-directory.directory-search-form #edit-submit"
-            )
-            .dispatchEvent(new Event("mousedown"));
+        const checkboxes = document.querySelectorAll(
+          '.dropdown-menu input[type="checkbox"]:not(#check-all)'
+        );
+        if (checkAll) {
+          checkAll.checked = true;
+        }
+        checkboxes.forEach((checkbox) => {
+        checkbox.checked = true;
         });
+        if (checkAll) {
+          checkAll.addEventListener("change", function () {
+            const shouldCheck = checkAll.checked;
+            checkboxes.forEach((checkbox) => {
+              checkbox.checked = shouldCheck;
+            });
+          });
+        }
       });
 
       $(".local44-user-directory-member-directory").on(
