@@ -14,7 +14,7 @@ source:
   data_fetcher_plugin: http
   data_parser_plugin: json
   urls:
-    - 'https://local44-drupal.ddev.site/json/users.json'
+    - 'http://api.ddev.local44.org/api/users'
   item_selector: /data
   fields:
     -
@@ -45,11 +45,6 @@ source:
     uid:
       type: string
 process:
-  uid:
-    plugin: entity_lookup
-    value_key: uid
-    source: mail
-    entity_type: user
   field_member_id: uid
   field_name: name
   name: username
