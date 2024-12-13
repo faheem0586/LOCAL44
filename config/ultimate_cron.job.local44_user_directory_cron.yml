@@ -1,0 +1,17 @@
+uuid: fb09b926-dca9-42ec-904f-55d7f91a8224
+langcode: en
+status: true
+dependencies:
+  module:
+    - local44_user_directory
+title: 'Default cron handler'
+id: local44_user_directory_cron
+weight: 0
+module: local44_user_directory
+callback: local44_user_directory_cron
+scheduler:
+  id: simple
+launcher:
+  id: serial
+logger:
+  id: database

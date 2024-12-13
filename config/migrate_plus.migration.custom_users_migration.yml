@@ -45,6 +45,11 @@ source:
     uid:
       type: string
 process:
+  uid:
+    plugin: entity_lookup
+    value_key: uid
+    source: mail
+    entity_type: user
   field_member_id: uid
   field_name: name
   name: username
