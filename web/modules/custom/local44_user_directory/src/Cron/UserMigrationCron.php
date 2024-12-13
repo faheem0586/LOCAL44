@@ -58,26 +58,30 @@ class UserMigrationCron {
    */
   public function run() {
     try {
-      $users = $this->LoadUserData();
+      $users = $this->loadUserData();
       if ($users && isset($users['data']) && is_array($users['data'])) {
         foreach ($users['data'] as $user_data) {
           $member_user = $this->getUserByMemberId($user_data['user_id']);
+          $user_hash = $this->generateIncomingUserHash($user_data); 
           if ($member_user) {
-            $member_user->set('field_name', $user_data['name']);
-            $member_user->set('name', $user_data['username']);
-            $member_user->set('mail', $user_data['email']);
-            $member_user->set('status', $user_data['blocked'] == 1 ? 0 : 1);
-            $member_user->save();
-          }
+            $existing_hash = $this->generateMemberUserHash($member_user);
+            if ($user_hash !== $existing_hash) {
+              $member_user->set('field_name', $user_data['name']);
+              $member_user->set('name', $user_data['username']);
+              $member_user->set('mail', $user_data['email']);
+              $member_user->set('status', $user_data['blocked'] == 1 ? 0 : 1);
+              $member_user->save();
+            }
+          } 
           else {
+            // Create a new user through migration.
             $migration = $this->migrationManager->createInstance('custom_users_migration');
             if ($migration) {
               $message = new MigrateMessage();
               try {
                 $executable = new MigrateExecutable($migration, $message);
                 $executable->import();
-              }
-              catch (\Exception $e) {
+              } catch (\Exception $e) {
                 \Drupal::logger('local44_user_directory')
                   ->error('Error during cron user migration: @error', ['@error' => $e->getMessage()]);
               }
@@ -86,12 +90,43 @@ class UserMigrationCron {
         }
         \Drupal::logger('local44_user_directory')->notice('User migration completed successfully.');
       }
-    }
-    catch (\Exception $e) {
+    } catch (\Exception $e) {
       \Drupal::logger('local44_user_directory')
         ->error('Error during user migration: @error', ['@error' => $e->getMessage()]);
     }
   }
+
+  /**
+   * Generate a hash for incoming user data.
+   *
+   * @param array $user_data
+   *   The incoming user data array.
+   *
+   * @return string
+   *   The generated hash.
+   */
+  protected function generateIncomingUserHash(array $user_data) {
+    return hash('sha256', implode('', $user_data));
+  }
+
+  /**
+   * Generate a hash for an existing member user entity.
+   *
+   * @param \Drupal\user\UserInterface $member_user
+   *   The existing member user entity.
+   *
+   * @return string
+   *   The generated hash.
+   */
+  protected function generateMemberUserHash($member_user) {
+    $status = $member_user->isActive() ? 0 : 1; 
+    $hash_data = $member_user->get('field_name')->value
+      . $member_user->get('name')->value
+      . $member_user->get('mail')->value
+      . $status;
+    return hash('sha256', $hash_data);
+  }
+
 
   /**
    * Load user data from JSON file.
@@ -129,5 +164,4 @@ class UserMigrationCron {
       return empty($id) ? NULL : Local44User::load($id);
     }
   }
-
 }
