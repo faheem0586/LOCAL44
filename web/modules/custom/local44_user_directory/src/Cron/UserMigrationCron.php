@@ -63,6 +63,7 @@ class UserMigrationCron {
         foreach ($users['data'] as $user_data) {
           $member_user = $this->getUserByMemberId($user_data['user_id']);
           if ($member_user) {
+            $member_user->set('field_name', $user_data['name']);
             $member_user->set('name', $user_data['username']);
             $member_user->set('mail', $user_data['email']);
             $member_user->set('status', $user_data['blocked'] == 1 ? 0 : 1);
