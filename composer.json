@@ -71,7 +71,7 @@
         "drupal/flmngr": "^2.14",
         "drupal/focal_point": "^2.1",
         "drupal/fontawesome": "^2.26",
-        "drupal/fullcalendar_view": "^5.2",
+        "drupal/fullcalendar_view": "^5.1",
         "drupal/inline_entity_form": "^3.0@RC",
         "drupal/jquery_ui": "^1.7",
         "drupal/jquery_ui_datepicker": "^2.1",
@@ -109,6 +109,7 @@
         "drupal/token": "^1.15",
         "drupal/tracer": "^1.0",
         "drupal/twig_tweak": "^3.4",
+        "drupal/ultimate_cron": "^2.0@alpha",
         "drupal/user_redirect": "^2.0",
         "drupal/views_infinite_scroll": "^2.0",
         "drupal/webprofiler": "^10.1",
@@ -152,9 +153,6 @@
             "drupal/conditional_fields": {
                 "Controlled-by fields inside a Paragraph don't work": "https://www.drupal.org/files/issues/2024-07-02/2902164-189.patch",
                 "Warning message": "web/modules/patches/condition_fields-controled-by-fields-error.patch"
-            },
-            "drupal/entity_clone": {
-                "Fix the Unknown Field status issue": "web/modules/patches/entity_clone-fix-field-status-issue.patch"
             },
             "drupal/media_library_form_element": {
               "Fix the TypeError": "https://www.drupal.org/files/issues/2023-05-10/check-default-value-not-array-15044301-16.patch"
