@@ -5,7 +5,6 @@ dependencies:
   config:
     - field.storage.paragraph.field_members
     - node.type.representatives_member
-    - node.type.staff
     - paragraphs.paragraphs_type.representative
 id: paragraph.representative.field_members
 field_name: field_members
@@ -22,7 +21,6 @@ settings:
   handler_settings:
     target_bundles:
       representatives_member: representatives_member
-      staff: staff
     sort:
       field: _none
       direction: ASC

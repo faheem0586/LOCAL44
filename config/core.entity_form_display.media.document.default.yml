@@ -24,6 +24,11 @@ content:
     third_party_settings: {  }
   path:
     type: path
+    weight: 2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  replace_file:
     weight: 1
     region: content
     settings: {  }

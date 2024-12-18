@@ -87,6 +87,7 @@ module:
   masquerade: 0
   media: 0
   media_entity_browser: 0
+  media_entity_file_replace: 0
   media_library: 0
   media_library_form_element: 0
   menu_export: 0
