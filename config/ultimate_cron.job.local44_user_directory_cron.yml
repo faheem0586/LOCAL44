@@ -8,7 +8,7 @@ title: 'Default cron handler'
 id: local44_user_directory_cron
 weight: 0
 module: local44_user_directory
-callback: local44_user_directory_cron
+callback: 'local44_user_directory#cron'
 scheduler:
   id: simple
 launcher:

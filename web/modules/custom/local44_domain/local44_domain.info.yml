@@ -2,4 +2,4 @@ name: 'Local44 Domain'
 type: module
 description: 'For handling domain access.'
 package: Custom
-core_version_requirement: ^10
+core_version_requirement: ^10 || ^11

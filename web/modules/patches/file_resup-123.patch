@@ -1,0 +1,13 @@
+diff --git a/file_resup.info.yml b/file_resup.info.yml
+index aba6ed2..e9baec8 100644
+--- a/file_resup.info.yml
++++ b/file_resup.info.yml
+@@ -1,7 +1,7 @@
+ name: File Resumable Upload
+ type: module
+ description: 'Allows users to add large files, multiple files, and resume uploads.'
+-core_version_requirement: ^9 || ^10
++core_version_requirement: ^9 || ^10 || ^11
+ package: Field types
+ configure: file_resup.settings
+ dependencies:

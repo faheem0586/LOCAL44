@@ -2,4 +2,4 @@ name: 'local44_misc'
 type: module
 description: 'Inherit the drupal API to aC to acheive custom feature.'
 package: Custom
-core_version_requirement: ^10
+core_version_requirement: ^10 || ^11

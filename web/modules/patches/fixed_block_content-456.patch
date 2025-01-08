@@ -1,0 +1,11 @@
+diff --git a/fixed_block_content.info.yml b/fixed_block_content.info.yml
+index 6422941..e910598 100644
+--- a/fixed_block_content.info.yml
++++ b/fixed_block_content.info.yml
+@@ -1,5 +1,5 @@
+ type: module
+-core_version_requirement: ^9 || ^10
++core_version_requirement: ^9 || ^10 || ^11
+ name: Fixed Block Content
+ description: Provides fixed placements for custom blocks.
+ package: Other

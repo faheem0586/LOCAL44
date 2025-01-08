@@ -37,31 +37,27 @@
         "drupal/advanced_text_formatter": "^3.0@RC",
         "drupal/ajax_loader": "^2.1",
         "drupal/autocomplete_id": "^1.7",
-        "drupal/backup_migrate": "^5.0",
+        "drupal/backup_migrate": "^5.1",
         "drupal/better_exposed_filters": "^7.0",
         "drupal/blazy": "^3.0",
         "drupal/block_field": "^1.0@RC",
-        "drupal/cancel_button": "^1.4",
+        "drupal/cancel_button": "^1.5",
         "drupal/chosen": "^4.0",
         "drupal/ckeditor5_plugin_pack": "^1.2",
-        "drupal/ckeditor_font": "^2.0@beta",
-        "drupal/conditional_fields": "^4.0@alpha",
         "drupal/config_ignore": "^3.3",
         "drupal/config_split": "^2.0",
-        "drupal/content_access": "^2.0",
-        "drupal/core-composer-scaffold": "10.3.6",
-        "drupal/core-dev": "10.3.6",
-        "drupal/core-project-message": "10.3.6",
-        "drupal/core-recommended": "10.3.6",
+        "drupal/core-composer-scaffold": "^11.1",
+        "drupal/core-project-message": "^11.1",
+        "drupal/core-recommended": "^11.1",
         "drupal/crop": "^2.4",
-        "drupal/ctools": "^3.15",
-        "drupal/devel": "5.3.1",
-        "drupal/domain": "^2.0@beta",
-        "drupal/domain_menu_access": "^2.0@alpha",
+        "drupal/ctools": "^4.1",
+        "drupal/devel": "^5.3",
+        "drupal/domain": "^2.0",
+        "drupal/domain_menu_access": "^2.0",
         "drupal/domain_menus": "^3.6",
         "drupal/embed": "^1.9",
         "drupal/entity_browser": "^2.11",
-        "drupal/entity_clone": "^2.1@beta",
+        "drupal/entity_clone": "^2.0",
         "drupal/entity_embed": "^1.6",
         "drupal/entity_reference_exposed_filters": "^2.0@alpha",
         "drupal/entity_reference_revisions": "^1.12",
@@ -76,11 +72,12 @@
         "drupal/jquery_ui": "^1.7",
         "drupal/jquery_ui_datepicker": "^2.1",
         "drupal/jquery_ui_draggable": "^2.1",
+        "drupal/jquery_ui_droppable": "^2.1",
         "drupal/jquery_ui_slider": "^2.1",
         "drupal/jquery_ui_touch_punch": "^1.1",
         "drupal/mail_login": "^4.0",
         "drupal/masquerade": "^2.0",
-        "drupal/media_entity_browser": "^2.0",
+        "drupal/media_entity_browser": "^3.0",
         "drupal/media_entity_file_replace": "^1.2",
         "drupal/media_library_form_element": "^2.1",
         "drupal/menu_export": "^1.4",
@@ -93,28 +90,32 @@
         "drupal/migrate_tools": "^6.0",
         "drupal/n1ed": "^2.77",
         "drupal/page_manager": "^4.0@RC",
-        "drupal/panels": "^4.8",
+        "drupal/panels": "4.x-dev@dev",
         "drupal/paragraphs": "^1.18",
         "drupal/pathauto": "^1.13",
-        "drupal/pdf": "^1.2",
+        "drupal/pdf": "1.x-dev@dev",
         "drupal/phone_number": "^2.0@alpha",
-        "drupal/quicktabs": "^3.0@alpha",
+        "drupal/quicktabs": "^4.0",
         "drupal/readonly_field_widget": "^1.6",
-        "drupal/redirect_after_login": "^3.0",
+        "drupal/redirect_after_login": "3.0.x-dev@dev",
         "drupal/require_login": "^3.0",
         "drupal/simplenews": "^4.1",
         "drupal/smtp": "^1.4",
+        "drupal/statistics": "^1.0",
         "drupal/status_messages": "^4.6",
-        "drupal/tab_toolbar": "^1.0",
+        "drupal/tab_toolbar": "1.x-dev@dev",
         "drupal/textfield_counter": "^2.3",
         "drupal/token": "^1.15",
+        "drupal/tour": "^2.0",
         "drupal/tracer": "^1.0",
         "drupal/twig_tweak": "^3.4",
-        "drupal/ultimate_cron": "^2.0@alpha",
-        "drupal/user_redirect": "^2.0",
+        "drupal/ultimate_cron": "^2.0@beta",
+        "drupal/upgrade_status": "^4.3",
+        "drupal/user_redirect": "2.0.x-dev@dev",
         "drupal/views_infinite_scroll": "^2.0",
         "drupal/webprofiler": "^10.1",
-        "drush/drush": "12.5.2",
+        "drush/drush": "^13.3",
+        "mglaman/composer-drupal-lenient": "^1.0",
         "mozilla/pdf.js": "^4.0",
         "npm-asset/fonticonpicker--fonticonpicker": "^3.1",
         "oomphinc/composer-installers-extender": "^2.0"
@@ -134,7 +135,8 @@
             "oomphinc/composer-installers-extender": true,
             "php-http/discovery": true,
             "phpstan/extension-installer": true,
-            "tbachert/spi": true
+            "tbachert/spi": true,
+            "mglaman/composer-drupal-lenient": true
         },
         "sort-packages": true
     },
@@ -148,16 +150,40 @@
             "drupal/page_manager": {
                 "Some mandatory parameters are missing (\"machine_name\", \"step\") to generate a URL for route \"entity.page.devel_load\"": "https://www.drupal.org/files/issues/2024-04-12/3438993-5.patch"
             },
-            "drupal/user_redirect": {
-                "PHP Warning when no role settings saved.": "https://www.drupal.org/files/issues/2023-10-17/user_redirect-no-role-settings-3278407-7.patch"
-            },
             "drupal/conditional_fields": {
                 "Controlled-by fields inside a Paragraph don't work": "https://www.drupal.org/files/issues/2024-07-02/2902164-189.patch",
                 "Warning message": "web/modules/patches/condition_fields-controled-by-fields-error.patch"
             },
             "drupal/media_library_form_element": {
               "Fix the TypeError": "https://www.drupal.org/files/issues/2023-05-10/check-default-value-not-array-15044301-16.patch"
-          }
+            },
+            "drupal/phone_number":{
+               "Automated Drupal 11 compatibility fixes" : "web/modules/patches/phone_number-001.patch"
+            },
+            "drupal/menus_attribute" : {
+              "Automated Drupal 11 compatibility fixes" : "web/modules/patches/menus_attributes-980.patch"
+            },
+            "drupal/menu_export" : {
+               "Automated Drupal 11 compatibility fixes" : "https://www.drupal.org/files/issues/2024-03-18/menu_export.8.x-1.4.rector.patch"
+            },
+            "drupal/fontawesome" : {
+              "Automated Drupal 11 compatibility fixes" : "web/modules/patches/fontawesome-797.patch"
+            },
+            "drupal/fixed_block_content" : {
+              "Automated Drupal 11 compatibility fixes" : "web/modules/patches/fixed_block_content-456.patch"
+            },
+            "drupal/file_resup" : {
+              "Automated Drupal 11 compatibility fixes" :  "web/modules/patches/file_resup-123.patch"
+            },
+            "drupal/entity_reference_exposed_filters" : {
+              "Automated Drupal 11 compatibility fixes" : "https://www.drupal.org/files/issues/2024-03-17/entity_reference_exposed_filters.2.0.0-alpha1.rector.patch"
+            },
+            "drupal/entity_embed": {
+              "Automated Drupal 11 compatibility fixes" : "web/modules/patches/entity_embed-1.patch"
+            },
+            "drupal/embed" : {
+              "Automated Drupal 11 compatibility fixes" :  "web/modules/patches/embed-issue11.patch"
+            }
         },
         "installer-types": [
             "npm-asset"
@@ -213,6 +239,9 @@
                 "  * Remove the plugin that prints this message:",
                 "      composer remove drupal/core-project-message"
             ]
+        },
+        "drupal-lenient": {
+            "allowed-list": ["drupal/phone_number", "drupal/menus_attribute", "drupal/menu_export", "drupal/fontawesome", "drupal/fixed_block_content", "drupal/file_resup", "drupal/entity_reference_exposed_filters", "drupal/entity_embed", "drupal/embed", "drupal/phone_number", "drupal/phone_number", "drupal/menus_attribute", "drupal/menu_export", "drupal/fontawesome", "drupal/fixed_block_content", "drupal/file_resup", "drupal/entity_reference_exposed_filters", "drupal/entity_embed", "drupal/embed"]
         }
     },
     "require-dev": {

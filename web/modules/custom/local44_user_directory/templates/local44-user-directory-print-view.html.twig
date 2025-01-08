@@ -37,12 +37,12 @@
           <td>{{ shows[item.ShowType] }}</td>
           <td>
             {% set date_string = item.StartDateString %}
-            {% set formatted_date = date_string|replace({'\/': '/'})|date('Y/m/d') %}
+            {% set formatted_date = date_string|date('Y/m/d') %}
             {{ formatted_date }}
           </td>
           <td>
             {% set date_string_end = item.EndDateString %}
-            {% set formatted_date_end = date_string_end|replace({'\/': '/'})|date('Y/m/d') %}
+            {% set formatted_date_end = date_string_end|date('Y/m/d') %}
             {{ formatted_date_end }}
           </td>
           <td>{{ item.Studio ?: "" }}</td>
