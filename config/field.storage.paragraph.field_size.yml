@@ -13,13 +13,16 @@ settings:
   allowed_values:
     -
       value: '1'
-      label: Full
+      label: Large
     -
       value: '2'
       label: Medium
     -
       value: '3'
       label: Small
+    -
+      value: '4'
+      label: None
   allowed_values_function: ''
 module: options
 locked: false
