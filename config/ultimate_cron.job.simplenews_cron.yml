@@ -10,7 +10,7 @@ title: 'Sends newsletters'
 id: simplenews_cron
 weight: 0
 module: simplenews
-callback: simplenews_cron
+callback: 'simplenews#cron'
 scheduler:
   id: simple
   configuration:

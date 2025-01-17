@@ -2,4 +2,4 @@ name: 'Local44 Payment'
 type: module
 description: 'The member payment.'
 package: Custom
-core_version_requirement: ^10
+core_version_requirement: ^10 || ^11

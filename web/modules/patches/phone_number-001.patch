@@ -1,0 +1,13 @@
+diff --git a/phone_number.info.yml b/phone_number.info.yml
+index 5af2b32..c5e12a6 100644
+--- a/phone_number.info.yml
++++ b/phone_number.info.yml
+@@ -2,7 +2,7 @@ name: Phone Number
+ type: module
+ description: An international phone number field type with flexible validation.
+ package: Field types
+-core_version_requirement: ^9.2 || ^10
++core_version_requirement: ^9.2 || ^10 || ^11
+ dependencies:
+   - drupal:field
+ 
