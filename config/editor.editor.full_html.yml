@@ -30,6 +30,7 @@ settings:
       - '|'
       - drupalInsertImage
       - image
+      - imgpen
       - upload
       - flmngr
       - document
@@ -39,13 +40,36 @@ settings:
       - '|'
       - blockQuote
       - video
+      - drupalMedia
+      - '-'
       - insertTable
       - horizontalLine
       - '|'
       - heading
+      - style
       - '|'
+      - textPartLanguage
       - sourceEditing
+      - '|'
+      - undo
+      - redo
+      - specialCharacters
+      - code
+      - '|'
+      - alignment
+      - indent
+      - outdent
+      - '|'
+      - showBlocks
+      - media_entity_embed
+      - node
   plugins:
+    ckeditor5_alignment:
+      enabled_alignments:
+        - center
+        - justify
+        - left
+        - right
     ckeditor5_codeBlock:
       languages:
         -
@@ -100,6 +124,8 @@ settings:
         - heading6
     ckeditor5_imageResize:
       allow_resize: true
+    ckeditor5_language:
+      language_list: un
     ckeditor5_list:
       properties:
         reversed: true
@@ -108,12 +134,22 @@ settings:
     ckeditor5_plugin_pack_font__font_color:
       colors: {  }
       use_default_colors: true
+      use_colorpicker: true
+      font_color_columns: 5
+      font_color_document_colors: 10
+      bg_color_columns: 5
+      bg_color_document_colors: 10
     ckeditor5_plugin_pack_font__font_family:
       options: ''
     ckeditor5_plugin_pack_font__font_size:
       options: ''
     ckeditor5_sourceEditing:
       allowed_tags: {  }
+    ckeditor5_style:
+      styles:
+        -
+          label: 'Fancy title'
+          element: '<h1 class="fancy title">'
     media_media:
       allow_view_mode_override: false
     n1ed_flmngr_ckeditor5:

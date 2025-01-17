@@ -180,6 +180,9 @@
             },
             "drupal/embed" : {
               "Automated Drupal 11 compatibility fixes" :  "web/modules/patches/embed-issue11.patch"
+            },
+            "drupal/core": {
+                "OutOfBoundsException when configuring Style plugin for CKEditor": "https://www.drupal.org/files/issues/2024-03-06/3309036-14.patch"
             }
         },
         "installer-types": [
