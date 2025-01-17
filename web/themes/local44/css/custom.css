@@ -245,6 +245,17 @@ ul.local44-menu {
   background-position: top !important;
 }
 
+.section.banner.none-img{
+  margin-top: 0px ;
+}
+
+.section.banner.none-img .caption{
+  width: 100%;
+}
+
+.section.banner.none-image{
+  min-height: 0px !important;
+}
 /* For Laptop */
 @media (max-width: 1400px) {
   .section.banner.small-img {
@@ -1613,4 +1624,4 @@ font-size: 0.9em !important;
  .memoriam .section .info-holder .default_avatar_holder{
   background: none !important;
  }
-  
+
