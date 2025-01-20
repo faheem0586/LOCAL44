@@ -255,6 +255,7 @@ ul.local44-menu {
 
 .section.banner.none-image{
   min-height: 0px !important;
+  background-image: none !important;
 }
 /* For Laptop */
 @media (max-width: 1400px) {
