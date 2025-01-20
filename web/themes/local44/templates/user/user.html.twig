@@ -25,7 +25,7 @@
 <div class="profile-page">
   {% set media_entity = content.field_cover_image.0['#media'] %}
   {% set image_url = file_url(media_entity.field_media_image.entity.fileuri) %}
-<section class="section banner {% if hero_size == '2' %}medium-img{% elseif hero_size == '3' %}small-img {% elseif hero_size == '1' %}large-img{% elseif hero_image_size == '4' %} none-image{% endif %}" style="background: url('{{ image_url }}') center bottom/cover no-repeat var(--blue-primary)">
+<section class="section banner {% if hero_size == '2' %}medium-img{% elseif hero_size == '3' %}small-img {% elseif hero_size == '1' %}large-img{% elseif hero_size == '4' %}none-image{% endif %}" style="background: url('{{ image_url }}') center bottom/cover no-repeat var(--blue-primary)">
 
 <h1 class="section-heading">
       {{"Profile"|t}}
