@@ -495,7 +495,7 @@ final class Local44PaymentController extends ControllerBase {
     $apiKey = 'PusKc8EmaVz3TIPRlsBuzAQhfSRTlNiDOqp89u5aZVRpBRUg';
 
     $headers = [
-      'User -ID: L44admin@local44.org',
+      'User-ID: L44admin@local44.org',
       'API-Key: ' . $apiKey,
     ];
     $payLoad = [

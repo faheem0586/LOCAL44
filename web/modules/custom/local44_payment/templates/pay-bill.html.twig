@@ -540,9 +540,9 @@
       },
       validateBillingAddress() {
         if (this.billing_address.country == 'US') {
-          return (this.billing_address.email.length > 2 && this.billing_address.country.length > 2 && this.billing_address.address_line1.length > 0 && this.billing_address.city.length > 2 && this.billing_address.zip.length > 2 && this.billing_address.state.length > 2);
+          return (this.billing_address.email.length > 2 && this.billing_address.country.length > 1 && this.billing_address.address_line1.length > 0 && this.billing_address.city.length > 2 && this.billing_address.zip.length > 2 && this.billing_address.state.length > 2);
         } else {
-          return (this.billing_address.email.length > 2 && this.billing_address.country.length > 2 && this.billing_address.city.length > 2 && this.billing_address.zip.length > 2);
+          return (this.billing_address.email.length > 2 && this.billing_address.country.length > 1 && this.billing_address.city.length > 2 && this.billing_address.zip.length > 2);
         }
       },
       validateCardDetails() {
