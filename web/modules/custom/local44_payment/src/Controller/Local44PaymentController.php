@@ -143,7 +143,6 @@ final class Local44PaymentController extends ControllerBase {
       '#pending_quarter' => $this->pendingQuarter(),
       '#is_deferral_accepted' => $this->isDeferralAccepted(),
       '#current_quarter' => $this->getCurrentQuarter(),
-      '#current_quarter_dues' => $this->currentQuarterDues(),
       '#next_dues_1' => $this->nextDues1(),
       '#next_dues_2' => $this->nextDues2(),
       '#next_dues_3' => $this->nextDues3(),

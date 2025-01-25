@@ -31,7 +31,6 @@ function local44_payment_theme($existing, $type, $theme, $path) {
         'pending_quarter' => NULL,
         'is_deferral_accepted' => FALSE,
         'current_quarter' => 1,
-        'current_quarter_dues' => null,
         'next_dues_1' => NULL,
         'next_dues_2' => NULL,
         'next_dues_3' => NULL,
