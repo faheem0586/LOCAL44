@@ -2,6 +2,9 @@
 {{ attach_library('local44_payment/vue') }}
 {{ attach_library('local44_payment/axios') }}
 
+
+{{ ksm($balance) }}
+
 <main id="main" style="padding-top:0!important">
  <div class="bill-page">
   <section class="section banner {% if hero_size == '2' %}medium-img{% elseif hero_size == '3' %}small-img{% endif %}" style="background: url('../themes/local44/images/bg-bill-banner.jpg') center bottom/cover no-repeat var(--blue-primary)">
