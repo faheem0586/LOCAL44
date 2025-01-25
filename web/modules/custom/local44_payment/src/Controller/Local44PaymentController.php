@@ -121,7 +121,8 @@ final class Local44PaymentController extends ControllerBase {
     $payment_setting_config = $this->config(PaymentSettings::CONFIG_NAME);
     // $balance = $this->memberApi->getBalance($this->memberId);
     $countries = $this->memberApi->getCountries();
-
+var_dump($this->balance);
+exit();
     return [
       '#theme' => 'pay_bill',
       '#api_url' => $this->memberApi->getApiHost(),
