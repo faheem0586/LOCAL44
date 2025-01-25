@@ -74,7 +74,7 @@ final class Local44PaymentController extends ControllerBase {
     $this->currentUser = \Drupal::currentUser();
     $this->userId = $this->getCurrentMemberId();
     $this->member = $this->memberApi->getMember($this->userId);
-    $this->balance = $this->memberApi->getBalance($this->member?->member_id);
+    $this->balance = $this->memberApi->getBalance($this->member?->getMemberId());
     $this->officePhone = '(818) 769-2500 ';
     $this->officeEmail = 'businessoffice@local44.org';
   }
