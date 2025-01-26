@@ -107,9 +107,10 @@
           {% if link.url is defined and link.title is defined %}
             <a class="menu-link" href="{{ link.url }}">
               {% if loop.first %}
-                <span class="logo-icon">
+                <!-- Do not show logo -->
+{#                <span class="logo-icon">#}
                   <!-- Add your logo SVG here -->
-                  <img src="/themes/local44/my-logo.png" alt="Logo" width="32" height="32"></span>
+{#                  <img src="/themes/local44/my-logo.png" alt="Logo" width="32" height="32"></span>#}
               {% endif %}
           {{ link.title }}</a>
           {% endif %}
