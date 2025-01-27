@@ -1,6 +1,6 @@
 <div class="profile-page">
-<section class="section banner 
-  {% if hero_size == '2' %}medium-img{% elseif hero_size == '3' %}small-img{% endif %}" 
+<section class="section banner
+  {% if hero_size == '2' %}medium-img{% elseif hero_size == '3' %}small-img{% endif %}"
   {% if hero_image_url %} style="background: url('{{ file_url(hero_image_url) }}')" {% endif %}>
   {% if member.getUserId() != current_mid[0].value %}
    <h1 class="section-heading">
@@ -28,18 +28,17 @@
     {% endif %}
 
     <div class="info-text">
-     {% if visibility_name %}
-
+     {# {% if visibility_name %} #}
       {% set DisplayAlias = member.getDisplayAlias %}
       {% set Aka = member.getAka %}
 
-      {% if DisplayAlias is null or DisplayAlias == false or Aka is empty %}
+      {% if DisplayAlias is null or DisplayAlias == false or Aka is empty or visibility_name is empty %}
        <span class="name">{{ member.firstName }}
         {{ member.lastName }}</span>
       {% else %}
        <span class="name">{{ Aka }}</span>
       {% endif %}
-     {% endif %}
+     {# {% endif %} #}
 
      <span class="designation">{{ member.craft }}</span>
      <ul class="contact-list">

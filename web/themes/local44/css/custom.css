@@ -1035,6 +1035,10 @@ ul.pager__items.js-pager__items {
   margin-left: 20px;
 }
 
+.my-domain-logged-in .local44-account-menu {
+  border-left: 1px solid #dde2e5 !important;
+}
+
 @media (max-width: 767.98px) {
   .news-list h2.arrow-icon a:after {
     font-size: 20px;
