@@ -10,9 +10,8 @@ ignored_config_entities:
   - local44.settings
   - local44_misc.hero
   - local44_misc.home_banner
+  - reroute_email.settings
   - smtp.settings
   - system.mail
   - system.performance
   - tab_toolbar.settings
-  - user_redirect.settings
-
