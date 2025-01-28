@@ -125,8 +125,8 @@ class UserMigrationCron {
    *   The URL or NULL if not set.
    */
   protected function getDynamicMigrationSourceUrl() {
-    $config = $this->configFactory->get('local44_user_sync.settings');
-    return $config->get('user_sync_url');
+    $config = $this->configFactory->get('local44_user_directory.local44_api');
+    return $config->get('api_host');
   }
 
   /**
@@ -168,8 +168,8 @@ class UserMigrationCron {
  *   The user data from the JSON file, or NULL if the URL is invalid or the data cannot be retrieved.
  */
 public function loadUserData() {
-  $config = $this->configFactory->get('local44_user_sync.settings');
-  $user_sync_url = $config->get('user_sync_url');
+  $config = $this->configFactory->get('local44_user_directory.local44_api');
+  $user_sync_url = $config->get('api_host');
 
   if (!empty($user_sync_url)) {
     $context = stream_context_create([
