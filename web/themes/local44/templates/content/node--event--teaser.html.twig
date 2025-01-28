@@ -15,7 +15,6 @@
 		</a>
 	</h2>
 	<span class="when-where">
-   {% if node.field_height_time.value != '1' %}
   {% if content.field_all_day.0['#markup'] != 1 %}
   {{ node.field_event_start_date.date.getTimestamp|date('h:i a') }}
   {% endif %}
@@ -33,8 +32,6 @@
       {% endif %}
     </span>
   {% endif %}
-  {% endif %}
-
   <p>{# {{ content.body }} #}
   </p>
 </div>
