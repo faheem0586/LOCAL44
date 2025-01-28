@@ -169,3 +169,11 @@ local44_user_directory.future_projects_page:
     _title: 'Future Shows'
   requirements:
     _permission: 'access content'
+
+local44_user_directory.user_sync_settings:
+  path: '/admin/config/system/user-sync-settings'
+  defaults:
+    _title: 'User sync settings'
+    _form: 'Drupal\local44_user_directory\Form\UserSyncSettingsForm'
+  requirements:
+    _permission: 'administer site configuration'

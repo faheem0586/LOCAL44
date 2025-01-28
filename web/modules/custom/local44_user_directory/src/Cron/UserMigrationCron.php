@@ -8,6 +8,7 @@ use Drupal\migrate\Plugin\MigrationPluginManagerInterface;
 use Drupal\migrate\MigrateMessage;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
+use Drupal\Core\Config\ConfigFactoryInterface;
 
 /**
  * Class UserMigrationCron.
@@ -31,16 +32,26 @@ class UserMigrationCron {
   protected $eventDispatcher;
 
   /**
+   * The config factory.
+   *
+   * @var \Drupal\Core\Config\ConfigFactoryInterface
+   */
+  protected $configFactory;
+
+  /**
    * Constructs the UserMigrationCron class.
    *
    * @param \Drupal\migrate\Plugin\MigrationPluginManagerInterface $migration_manager
    *   The migration plugin manager service.
    * @param \Symfony\Contracts\EventDispatcher\EventDispatcherInterface $event_dispatcher
    *   The event dispatcher service.
+   * @param \Drupal\Core\Config\ConfigFactoryInterface $config_factory
+   *   The config factory.
    */
-  public function __construct(MigrationPluginManagerInterface $migration_manager, EventDispatcherInterface $event_dispatcher) {
+  public function __construct(MigrationPluginManagerInterface $migration_manager, EventDispatcherInterface $event_dispatcher, ConfigFactoryInterface $config_factory) {
     $this->migrationManager = $migration_manager;
     $this->eventDispatcher = $event_dispatcher;
+    $this->configFactory = $config_factory;
   }
 
   /**
@@ -49,7 +60,8 @@ class UserMigrationCron {
   public static function create(ContainerInterface $container) {
     return new static(
       $container->get('plugin.manager.migration'),
-      $container->get('event_dispatcher')
+      $container->get('event_dispatcher'),
+      $container->get('config.factory')
     );
   }
 
@@ -62,7 +74,7 @@ class UserMigrationCron {
       if ($users && isset($users['data']) && is_array($users['data'])) {
         foreach ($users['data'] as $user_data) {
           $member_user = $this->getUserByMemberId($user_data['user_id']);
-          $user_hash = $this->generateIncomingUserHash($user_data); 
+          $user_hash = $this->generateIncomingUserHash($user_data);
           if ($member_user) {
             $existing_hash = $this->generateMemberUserHash($member_user);
             if ($user_hash !== $existing_hash) {
@@ -74,17 +86,26 @@ class UserMigrationCron {
             }
           } 
           else {
-            // Create a new user through migration.
-            $migration = $this->migrationManager->createInstance('custom_users_migration');
-            if ($migration) {
-              $message = new MigrateMessage();
-              try {
-                $executable = new MigrateExecutable($migration, $message);
-                $executable->import();
-              } catch (\Exception $e) {
-                \Drupal::logger('local44_user_directory')
-                  ->error('Error during cron user migration: @error', ['@error' => $e->getMessage()]);
+            $source_url = $this->getDynamicMigrationSourceUrl();
+            if ($source_url) {
+              $migration = $this->migrationManager->createInstance('custom_users_migration', [
+                'source' => [
+                  'urls' => [$source_url],
+                ],
+              ]);
+              if ($migration) {
+                $message = new MigrateMessage();
+                try {
+                  $executable = new MigrateExecutable($migration, $message);
+                  $executable->import();
+                } catch (\Exception $e) {
+                  \Drupal::logger('local44_user_directory')
+                    ->error('Error during cron user migration: @error', ['@error' => $e->getMessage()]);
+                }
               }
+            } else {
+              \Drupal::logger('local44_user_directory')
+                ->warning('No source URL configured for user migration.');
             }
           }
         }
@@ -94,6 +115,18 @@ class UserMigrationCron {
       \Drupal::logger('local44_user_directory')
         ->error('Error during user migration: @error', ['@error' => $e->getMessage()]);
     }
+  }
+  
+
+  /**
+   * Fetches the dynamic migration source URL from the configuration.
+   *
+   * @return string|null
+   *   The URL or NULL if not set.
+   */
+  protected function getDynamicMigrationSourceUrl() {
+    $config = $this->configFactory->get('local44_user_sync.settings');
+    return $config->get('user_sync_url');
   }
 
   /**
@@ -128,22 +161,30 @@ class UserMigrationCron {
   }
 
 
-  /**
-   * Load user data from JSON file.
-   *
-   * @return string
-   *   The user data from JSON file.
-   */
-  public function loadUserData() {
+/**
+ * Load user data from the JSON file using a dynamic URL.
+ *
+ * @return array|null
+ *   The user data from the JSON file, or NULL if the URL is invalid or the data cannot be retrieved.
+ */
+public function loadUserData() {
+  $config = $this->configFactory->get('local44_user_sync.settings');
+  $user_sync_url = $config->get('user_sync_url');
+
+  if (!empty($user_sync_url)) {
     $context = stream_context_create([
       'ssl' => [
         'verify_peer' => FALSE,
         'verify_peer_name' => FALSE,
       ],
     ]);
-    $json_data = file_get_contents('http://api.ddev.local44.org/api/users', FALSE, $context);
-    return json_decode($json_data, TRUE);
+    $json_data = @file_get_contents($user_sync_url, FALSE, $context);
+    return $json_data ? json_decode($json_data, TRUE) : NULL;
   }
+
+  return NULL;
+}
+
 
   /**
    * Get User By Member Id.
