@@ -100,6 +100,7 @@
         "drupal/readonly_field_widget": "^1.6",
         "drupal/redirect_after_login": "3.0.x-dev@dev",
         "drupal/require_login": "^3.0",
+        "drupal/reroute_email": "^2.3@RC",
         "drupal/simplenews": "^4.1",
         "drupal/smtp": "^1.4",
         "drupal/statistics": "^1.0",
