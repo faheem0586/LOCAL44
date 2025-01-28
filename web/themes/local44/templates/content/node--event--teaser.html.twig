@@ -14,7 +14,11 @@
 		<a href="{{ url }}">{{ label}}
 		</a>
 	</h2>
-	<span class="when-where">{{ node.field_event_start_date.date.getTimestamp|date('h:i a') }}
+	<span class="when-where">
+   {% if node.field_height_time.value != '1' %}
+  {% if content.field_all_day.0['#markup'] != 1 %}
+  {{ node.field_event_start_date.date.getTimestamp|date('h:i a') }}
+  {% endif %}
 
   {% set start_time = content.field_event_start_date[0]['#markup']|date('g:i a') %}
   {% set end_time = content.field_event_end_date[0]['#markup']|date('g:i a') %}
@@ -28,6 +32,7 @@
       {{ content.field_event_location|render|striptags }}
       {% endif %}
     </span>
+  {% endif %}
   {% endif %}
 
   <p>{# {{ content.body }} #}
