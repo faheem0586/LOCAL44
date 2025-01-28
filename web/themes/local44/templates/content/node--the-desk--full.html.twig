@@ -84,7 +84,7 @@
 {% endif %}
 
 <div class="committees-detail-page">
- <section class="section banner {% if hero_image_size == '2' %} medium-img{% elseif hero_image_size == '3' %} small-img {% elseif hero_image_size == '1' %}large-img{% endif %}" style="background-image: url('{{hero_image_url}}');">
+ <section class="section banner {% if hero_image_size == '2' %} medium-img{% elseif hero_image_size == '3' %} small-img {% elseif hero_image_size == '1' %}large-img{% elseif hero_image_size == '4' %} none-image{% endif %}" style="background-image: url('{{hero_image_url}}');">
   <h1 class="section-heading">
    <a href="{{ path('view.the_desk_list.page_1', {'taxonomy_term': desk_type_id}) }}">
     <svg xmlns="http://www.w3.org/2000/svg" width="87" height="87" viewbox="0 0 87 87" fill="none">

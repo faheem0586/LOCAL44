@@ -74,7 +74,7 @@ final class Local44PaymentController extends ControllerBase {
     $this->currentUser = \Drupal::currentUser();
     $this->userId = $this->getCurrentMemberId();
     $this->member = $this->memberApi->getMember($this->userId);
-    $this->balance = $this->memberApi->getBalance($this->userId);
+    $this->balance = $this->memberApi->getBalance($this->member?->getUserId());
     $this->officePhone = '(818) 769-2500 ';
     $this->officeEmail = 'businessoffice@local44.org';
   }
@@ -121,6 +121,7 @@ final class Local44PaymentController extends ControllerBase {
     $payment_setting_config = $this->config(PaymentSettings::CONFIG_NAME);
     // $balance = $this->memberApi->getBalance($this->memberId);
     $countries = $this->memberApi->getCountries();
+
     return [
       '#theme' => 'pay_bill',
       '#api_url' => $this->memberApi->getApiHost(),
@@ -495,7 +496,7 @@ final class Local44PaymentController extends ControllerBase {
     $apiKey = 'PusKc8EmaVz3TIPRlsBuzAQhfSRTlNiDOqp89u5aZVRpBRUg';
 
     $headers = [
-      'User -ID: L44admin@local44.org',
+      'User-ID: L44admin@local44.org',
       'API-Key: ' . $apiKey,
     ];
     $payLoad = [

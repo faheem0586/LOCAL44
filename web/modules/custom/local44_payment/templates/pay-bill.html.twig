@@ -2,6 +2,7 @@
 {{ attach_library('local44_payment/vue') }}
 {{ attach_library('local44_payment/axios') }}
 
+
 <main id="main" style="padding-top:0!important">
  <div class="bill-page">
   <section class="section banner {% if hero_size == '2' %}medium-img{% elseif hero_size == '3' %}small-img{% endif %}" style="background: url('../themes/local44/images/bg-bill-banner.jpg') center bottom/cover no-repeat var(--blue-primary)">
@@ -432,8 +433,8 @@
         testMode: false,
         userId : {{ user_id }},
         miscDues: {{ misc_dues }},
-        currentQuarterDues: {{ balance.prior_quarter_dues_amount }},
-        currentDues: {{ balance.prior_quarter_dues_amount }},
+        currentQuarterDues: {{ balance.current_quarter_dues_amount }},
+        currentDues: {{ balance.current_quarter_dues_amount }},
         description : '{{ description }}',
         unionCardNumber: {{ union_number }},
         payoutDescription: 'Pay Current Dues',
@@ -540,9 +541,9 @@
       },
       validateBillingAddress() {
         if (this.billing_address.country == 'US') {
-          return (this.billing_address.email.length > 2 && this.billing_address.country.length > 2 && this.billing_address.address_line1.length > 0 && this.billing_address.city.length > 2 && this.billing_address.zip.length > 2 && this.billing_address.state.length > 2);
+          return (this.billing_address.email.length > 2 && this.billing_address.country.length > 1 && this.billing_address.address_line1.length > 0 && this.billing_address.city.length > 2 && this.billing_address.zip.length > 2 && this.billing_address.state.length > 2);
         } else {
-          return (this.billing_address.email.length > 2 && this.billing_address.country.length > 2 && this.billing_address.city.length > 2 && this.billing_address.zip.length > 2);
+          return (this.billing_address.email.length > 2 && this.billing_address.country.length > 1 && this.billing_address.city.length > 2 && this.billing_address.zip.length > 2);
         }
       },
       validateCardDetails() {
@@ -590,7 +591,7 @@
       },
       validBillingCountry() {
         if(!this.dirty.billing_address.country) return true;
-        return this.billing_address.country.length >= 3;
+        return this.billing_address.country.length >= 2;
       },
       validBillingEmail() {
         if(!this.dirty.billing_address.email) return true;

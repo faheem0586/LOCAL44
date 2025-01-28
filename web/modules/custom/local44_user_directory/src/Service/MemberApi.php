@@ -231,9 +231,9 @@ class MemberApi implements MemberApiInterface {
   /**
    * Get Balance data.
    */
-  public function getBalance($userId = NULL) {
-    if ($userId) {
-      $response = $this->callServer('members/' . $userId . '/balance');
+  public function getBalance($memberId = NULL) {
+    if ($memberId) {
+      $response = $this->callServer('members/' . $memberId . '/balance');
       return $response['success'] ? $response['data'] : NULL;
     }
     return NULL;

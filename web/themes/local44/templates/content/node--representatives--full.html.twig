@@ -69,7 +69,7 @@
 #}
 
 <div class="committees-detail-page">
-      <section class="section banner {% if hero_image_size == '2' %} medium-img{% elseif hero_image_size == '3' %} small-img{% elseif hero_image_size == '1' %}large-img{% endif %}" style="background-image: url('{{hero_image_url}}');"> 
+      <section class="section banner {% if hero_image_size == '2' %} medium-img{% elseif hero_image_size == '3' %} small-img{% elseif hero_image_size == '1' %}large-img{% elseif hero_image_size == '4' %} none-image{% endif %}" style="background-image: url('{{hero_image_url}}');">
         {% if landing_page_url %}
         <h1 class="section-heading">
             <a href="{{landing_page_url}}">
@@ -81,11 +81,11 @@
         </h1>
         {% endif %}
       <div class="info">
-        
+
         <h2 class="heading">
           {{ label }}
         </h2>
- 
+
       </div>
     </section>
 	</section>
