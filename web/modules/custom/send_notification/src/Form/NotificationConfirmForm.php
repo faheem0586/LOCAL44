@@ -89,28 +89,24 @@ class NotificationConfirmForm extends ConfirmFormBase {
     }
   }
 
-  /**
-   * Gets the count of recipients.
-   *
-   * @return int
-   *   The number of recipients.
-   */
-  protected function getRecipientsCount() {
-    $query = $this->entityTypeManager->getStorage('user')->getQuery()
-      ->condition('status', 1)
-      ->accessCheck(FALSE);
+protected function getRecipientsCount() {
+  $query = $this->entityTypeManager->getStorage('user')->getQuery()
+    ->condition('status', 1)
+    ->accessCheck(FALSE);
 
-    if ($this->type === 'roles') {
-      $roles = explode(',', $this->recipients);
-      $query->condition('roles', $roles, 'IN');
-    }
-    elseif ($this->type === 'member_api') {
-      // Add your condition for Member API users.
-      $query->condition('field_is_member_api', TRUE);
-    }
-
-    return $query->count()->execute();
+  $count = 0;
+  if ($this->type === 'roles') {
+    $roles = explode(',', $this->recipients);
+    $query->condition('roles', $roles, 'IN');
+    $count = $query->count()->execute();
   }
+  elseif ($this->type === 'member_api') {
+    $query->condition('field_member_id', NULL, 'IS NOT NULL');
+    $count = $query->count()->execute();
+  }
+
+  return $count;
+}
 
   /**
    * Gets the role names for display.
