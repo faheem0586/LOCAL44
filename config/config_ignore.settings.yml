@@ -9,6 +9,7 @@ ignored_config_entities:
   - 'domain_alias.alias.*'
   - local44_misc.hero
   - local44_misc.home_banner
+  - send_notification.settings
   - smtp.settings
   - system.mail
   - system.performance
