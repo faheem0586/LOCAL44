@@ -1910,6 +1910,7 @@ header.sticky .logo{width: 76px;}
 
 .about-us .banner .caption h1 {
   position: relative;
+  top: 35px !important;
   z-index: 1;
 }
 

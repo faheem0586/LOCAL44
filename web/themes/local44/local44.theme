@@ -574,9 +574,13 @@ function local44_preprocess_local44_user_member_view(&$variables) {
   $node_ids = local44_get_node($paragraph_id);
   $nodes = Node::loadMultiple($node_ids);
   $node = reset($nodes);
-  $url = Url::fromRoute('entity.node.canonical', ['node' => $node->id()]);
-  // $url = $node->toUrl('canonical', ['absolute' => TRUE]);
-  $variables['node_url'] = $url->toString();
+  if ($node) {
+    $url = Url::fromRoute('entity.node.canonical', ['node' => $node->id()]);
+    $variables['node_url'] = $url->toString();
+  }
+  else {
+    $variables['node_url'] = '';
+  }
 
   // Load user entity with the member id.
   $users = local44_get_member_user($variables["member"]->getUserId());
@@ -645,9 +649,9 @@ function local44_get_paragraph($name) {
     ->condition('field_block', $name)
     ->accessCheck(FALSE)
     ->sort('created', 'DESC')
-    ->range(0, 1)
+    ->range(0, 10)
     ->execute();
-  return reset($paragraph_ids);
+  return $paragraph_ids;
 }
 
 /**
@@ -658,6 +662,8 @@ function local44_get_node($paragraph_ids) {
     ->condition('type', 'landing_page')
     ->condition('field_section', $paragraph_ids, 'IN')
     ->accessCheck(FALSE)
+    ->sort('changed', 'DESC')
+    ->range(0, 1)
     ->execute();
   return $node_ids;
 }
