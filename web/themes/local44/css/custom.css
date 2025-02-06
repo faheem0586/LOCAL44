@@ -657,6 +657,7 @@ h2.toolcrib-subheading {
 
 .news-categories .view-header :hover {
   color: #e8ad0b;
+  cursor: pointer !important;
 }
 
 .news-categories .view-header ::before {
@@ -1630,3 +1631,6 @@ font-size: 0.9em !important;
   background: none !important;
  }
 
+ .news-page .news-categories-list .category:hover {
+  cursor: pointer !important;
+}
