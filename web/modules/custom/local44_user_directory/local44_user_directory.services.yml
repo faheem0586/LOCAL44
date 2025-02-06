@@ -15,6 +15,6 @@ services:
 
   local44_user_directory.user_migration_cron:
     class: Drupal\local44_user_directory\Cron\UserMigrationCron
-    arguments: ['@plugin.manager.migration', '@event_dispatcher']
+    arguments: ['@plugin.manager.migration', '@event_dispatcher', '@config.factory']
     tags:
       - { name: cron.task }
