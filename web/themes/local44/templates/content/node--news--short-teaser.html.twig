@@ -90,8 +90,10 @@
         <a href="{{url}}">{{label}}</a>
       </h2>
     </div>
-    <p>
-      {{content.body}}
-    </p>
+    {% if node.field_show_summary.value %}
+    <p>{{ content.body['#object'].body.summary|striptags }}</p>
+    {% else %}
+    <p>{{ content.body['#object'].body.value|striptags}}</p>
+    {% endif %}
   </div>
 </div>
