@@ -96,9 +96,11 @@
       <h2 class="heading">
         <a href="{{url}}">{{label}}</a>
       </h2>
-      <p>
-        {{content.body}}
-      </p>
+      {% if node.field_show_summary.value %}
+      <p>{{ content.body['#object'].body.summary|raw }}</p>
+      {% else %}
+      <p>{{ content.body['#object'].body.value|raw}}</p>
+      {% endif %}
     </div>
   </div>
   <div class="col-lg-3">
