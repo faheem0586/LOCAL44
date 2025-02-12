@@ -91,9 +91,9 @@
       </h2>
     </div>
     {% if node.field_show_summary.value %}
-    <p>{{ content.body['#object'].body.summary|striptags }}</p>
+    <p>{{ content.body['#object'].body.summary|raw }}</p>
     {% else %}
-    <p>{{ content.body['#object'].body.value|striptags}}</p>
+    <p>{{ content.body['#object'].body.value|raw}}</p>
     {% endif %}
   </div>
 </div>
