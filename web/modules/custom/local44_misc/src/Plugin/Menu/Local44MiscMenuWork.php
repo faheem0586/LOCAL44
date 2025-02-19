@@ -55,7 +55,7 @@ final class Local44MiscMenuWork extends LoginLogoutMenuLink {
     if ($user->isMember() && $user->hasMemberUid()) {
       return 'local44_user_directory.member_edit';
     }
-    return 'entity.user.edit_form';
+    return 'local44_user_directory.edit_work_experience_form';
   }
 
   /**

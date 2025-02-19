@@ -330,7 +330,7 @@
       function resetCategoryFilter() {
         // Reset the category filter to show all news
         $(".js-form-item-field-category-target-id .form-select")
-          .val("")
+          .val("All")
           .trigger("change");
       }
 

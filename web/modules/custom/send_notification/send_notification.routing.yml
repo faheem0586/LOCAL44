@@ -1,0 +1,23 @@
+send_notification.settings:
+  path: '/admin/config/system/send-notification'
+  defaults:
+    _form: '\Drupal\send_notification\Form\NotificationSettingsForm'
+    _title: 'Email Settings'
+  requirements:
+    _permission: 'administer site configuration'
+
+send_notification.send:
+  path: '/admin/config/system/send-notification/send'
+  defaults:
+    _form: '\Drupal\send_notification\Form\SendNotificationForm'
+    _title: 'Send Notification'
+  requirements:
+    _permission: 'administer site configuration'
+
+send_notification.confirm:
+  path: '/admin/config/system/send-notification/confirm/{type}/{recipients}'
+  defaults:
+    _form: '\Drupal\send_notification\Form\NotificationConfirmForm'
+    _title: 'Confirm Notification'
+  requirements:
+    _permission: 'administer site configuration' 
