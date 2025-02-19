@@ -1,0 +1,5 @@
+send_notification.settings:
+  title: 'Send Notification'
+  description: 'Configure email notification settings.'
+  parent: system.admin_config_system
+  route_name: send_notification.settings 

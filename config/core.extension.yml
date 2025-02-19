@@ -124,6 +124,7 @@ module:
   reroute_email: 0
   rest: 0
   search: 0
+  send_notification: 0
   serialization: 0
   shortcut: 0
   simplenews: 0

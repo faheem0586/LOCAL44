@@ -11,6 +11,7 @@ ignored_config_entities:
   - local44_misc.hero
   - local44_misc.home_banner
   - reroute_email.settings
+  - send_notification.settings
   - smtp.settings
   - system.mail
   - system.performance
