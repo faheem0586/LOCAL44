@@ -5,6 +5,7 @@ dependencies:
   config:
     - fixed_block_content.fixed_block_content.home_members_fixed
   module:
+    - domain
     - fixed_block_content
     - system
   theme:
@@ -26,3 +27,10 @@ visibility:
     id: request_path
     negate: false
     pages: '<front>'
+  domain:
+    id: domain
+    negate: false
+    context_mapping:
+      domain: '@domain.current_domain_context:domain'
+    domains:
+      local44: local44
