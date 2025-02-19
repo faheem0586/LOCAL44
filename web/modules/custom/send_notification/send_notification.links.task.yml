@@ -1,0 +1,11 @@
+send_notification.settings:
+  title: 'Settings'
+  route_name: send_notification.settings
+  base_route: send_notification.settings
+  weight: 0
+
+send_notification.send:
+  title: 'Send Notification'
+  route_name: send_notification.send
+  base_route: send_notification.settings
+  weight: 1 
