@@ -5,6 +5,14 @@ jquery-3:
   dependencies:
     - core/jquery.form
     - core/internal.jquery.form
+
+jquery-migrate:
+  version: 3.4.1
+  js:
+    https://code.jquery.com/jquery-migrate-3.4.1.min.js: { type: external, minified: true }
+  dependencies:
+    - local44/jquery-3
+
 jquery-ui:
   version: 1.12.1
   js:
@@ -150,3 +158,5 @@ notifyjs:
   js:
     https://rawgit.com/notifyjs/notifyjs/master/dist/notify.js: {type: external, minified: true}
     js/notifyjs.js: {}
+  dependencies:
+    - local44/jquery-migrate
