@@ -7,9 +7,12 @@
       {{ form.pass }}
     </div>
   </fieldset>
-  <div class="forgot-password">
-    <a href="{{ base_path }}/user/password" "{{target}}=_blank">{{ "Forgot password?"|t }}</a>
-  </div>
+<div class="forgot-password">
+  {{ "Unable to login?"|t }}<br>
+  <a href="{{ base_path }}/user/password" {{ target }}="_blank">
+    {{ "Click here to reset password"|t }}
+  </a>
+</div>
   {{ form.actions.submit }}
 </div>
 
