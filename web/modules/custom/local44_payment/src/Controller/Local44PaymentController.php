@@ -151,6 +151,9 @@ final class Local44PaymentController extends ControllerBase {
       '#optional_payment_description2' => $this->getOptionalPaymentDescription2(),
       '#optional_payment_description3' => $this->getOptionalPaymentDescription3(),
       '#optional_payment_description4' => $this->getOptionalPaymentDescription4(),
+      '#deferral_total' => $this->getDeferralTotal(),
+      '#deferral_balance' => $this->getDeferralBalance(),
+      '#is_deferral_paid' => $this->isDeferralPaid(),
       '#payment_processor_config' => $payment_processor_config,
       '#payment_setting_config' => $payment_setting_config,
       '#countries' => $countries,
@@ -246,12 +249,12 @@ final class Local44PaymentController extends ControllerBase {
   /**
    * Get the minimum payable amount for deferral.
    */
-  public function getDeferralMinPayableAmount() {
+  /*public function getDeferralMinPayableAmount() {
     if (!empty($this->balance) && isset($this->balance['deferral_min_payable_amount'])) {
       return (float) $this->balance['deferral_min_payable_amount'];
     }
     return 0;
-  }
+  }*/
 
   /**
    * Get the current quarter.
@@ -340,6 +343,36 @@ final class Local44PaymentController extends ControllerBase {
   public function getOptionalPaymentDescription4()
   {
     return isset($this->balance['optional_payment_description4']) ? $this->balance['optional_payment_description4'] : '';
+  }
+
+  public function getDeferralTotal()
+  {
+    return isset($this->balance['deferral_total']) ? $this->balance['deferral_total'] : 0;
+  }
+
+  public function getDeferralBalance()
+  {
+    return isset($this->balance['deferral_balance']) ? $this->balance['deferral_balance'] : 0;
+  }
+
+  public function getDeferralMinPayableAmount()
+  {
+    $curMonth = date("m", time());
+    $currentQuarter = ceil($curMonth/3);
+    $deferralTotal = $this->getDeferralTotal();
+    $deferralBalance = $this->getDeferralBalance();
+    $deferralMinPayableAmount = ($currentQuarter /4) * $deferralTotal; //From 1st Jan, 24 onwards
+    if($deferralBalance <= 0) {
+      $deferralMinPayableAmount = 0;
+    }
+    return $deferralMinPayableAmount;
+  }
+
+  public function isDeferralPaid()
+  {
+    $deferralTotal = $this->getDeferralTotal();
+    $deferralBalance = $this->getDeferralBalance();
+    return ($deferralTotal > 0 && $deferralBalance <= 0);
   }
 
   /**
