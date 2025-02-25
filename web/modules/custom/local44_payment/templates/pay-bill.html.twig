@@ -228,12 +228,11 @@
                   <!-- Deferral Logic -->
                   {% if balance.deferral_total > 0 %}
                     <tr>
-                      <td class="CreditName noborder">
+                      <td>
                         DEFFERED DUES - Balance ${{ balance.deferral_balance }}
                         <br>
                         Minimum Payment (min. ${{ balance.deferraL_min_payable_amount }})
-                      </td>
-                      <td class="deferralAmount noborder">
+                        <br>
                         {% if balance.deferral_paid %}
                         <b>PAID</b>
                         {% else %}
