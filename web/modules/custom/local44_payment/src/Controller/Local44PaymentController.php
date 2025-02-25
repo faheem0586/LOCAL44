@@ -147,6 +147,10 @@ final class Local44PaymentController extends ControllerBase {
       '#next_dues_2' => $this->nextDues2(),
       '#next_dues_3' => $this->nextDues3(),
       '#next_dues_4' => $this->nextDues4(),
+      '#optional_payment_description1' => $this->getOptionalPaymentDescription1(),
+      '#optional_payment_description2' => $this->getOptionalPaymentDescription2(),
+      '#optional_payment_description3' => $this->getOptionalPaymentDescription3(),
+      '#optional_payment_description4' => $this->getOptionalPaymentDescription4(),
       '#payment_processor_config' => $payment_processor_config,
       '#payment_setting_config' => $payment_setting_config,
       '#countries' => $countries,
@@ -316,6 +320,26 @@ final class Local44PaymentController extends ControllerBase {
     $next_dues3 = $this->nextDues3();
     $next_dues4 = isset($this->balance['next_dues4']) ? floatval($this->balance['next_dues4']) : 0;
     return max(0, $next_dues4 + $next_dues3);
+  }
+
+  public function getOptionalPaymentDescription1()
+  {
+    return isset($this->balance['optional_payment_description1']) ? $this->balance['optional_payment_description1'] : '';
+  }
+
+  public function getOptionalPaymentDescription2()
+  {
+    return isset($this->balance['optional_payment_description2']) ? $this->balance['optional_payment_description2'] : '';
+  }
+
+  public function getOptionalPaymentDescription3()
+  {
+    return isset($this->balance['optional_payment_description3']) ? $this->balance['optional_payment_description3'] : '';
+  }
+
+  public function getOptionalPaymentDescription4()
+  {
+    return isset($this->balance['optional_payment_description4']) ? $this->balance['optional_payment_description4'] : '';
   }
 
   /**
