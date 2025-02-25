@@ -1792,11 +1792,12 @@ header.sticky .logo{width: 76px;}
 
 .login-page .login-form .forgot-password {
   margin-bottom: 20px;
+  font-size: 14px;
 }
 
 .login-page .login-form .forgot-password a {
-  color: var(--yello-secondary);
-  font-size: 14px;
+  color: var(--blue-primary);
+  
   text-decoration: none;
 }
 
