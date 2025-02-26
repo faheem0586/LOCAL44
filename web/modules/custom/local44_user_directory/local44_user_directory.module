@@ -195,6 +195,10 @@ function local44_user_directory_form_alter(&$form, FormStateInterface $form_stat
  * Implements hook_cron().
  */
 function local44_user_directory_cron() {
-  // Trigger the custom cron task for user migration.
-  \Drupal::service('local44_user_directory.user_migration_cron')->run();
+  // Check if cron is enabled in configuration.
+  $config = \Drupal::config('local44_misc.local44');
+  if ($config->get('enable_user_sync')) {
+    // Trigger the custom cron task for user migration.
+    \Drupal::service('local44_user_directory.user_migration_cron')->run();
+  }
 }
