@@ -233,7 +233,7 @@
 
 
               <!-- Deferral Logic -->
-              {% if balance.deferral_total > 0 %}
+              {% if balance.deferral_total > 0 and balance.deferral_balance > 0 %}
                 <tr>
                   <td>
                     DEFFERED DUES - Balance ${{ balance.deferral_balance }}
