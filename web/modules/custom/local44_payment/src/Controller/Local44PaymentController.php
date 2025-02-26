@@ -503,7 +503,7 @@ final class Local44PaymentController extends ControllerBase {
       $desc .= ', Late Fee';
     }
 
-    return "Test description : ".$desc;
+    return "Total Dues paid are : ".$vTotalDuesPaid . $desc;
   }
 
   /**
