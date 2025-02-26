@@ -40,28 +40,42 @@
                 <div class="row">
                   <div class="col-md-6">
                     <dl>
+                      {% if item.Studio %}
                       <dt>{{ "Studio:"|t }}</dt>
                       <dd>{{ item.Studio ?: "" }}</dd>
+                      {% endif %}
+                      {% if item.Location %}
                       <dt>{{ "Location:"|t }}</dt>
                       <dd>{{ item.Location ?: "" }}</dd>
+                      {% endif %}
                       <br>
+                        {% if item.Start %}
                       <dt>{{ "Start:"|t }}</dt>
                       <dd>{{ item.Start ?: "" }}</dd>
+                      {% endif %}
                       <br>
+                        {% if item.Company %}
                       <dt>{{ "Company:"|t }}</dt>
                       <dd>{{ item.Company ?: "" }}</dd>
+                      {% endif %}
                     </dl>
                   </div>
                   <div class="col md-6 text-md-end">
                     <dl>
+                      {% if item.Phone %}
                       <dt>{{ "Phone:"|t }}</dt>
                       <dd>{{ item.Phone ?: "" }}</dd>
+                      {% endif %}
                       <br>
+                        {%if item.Fax %}
                       <dt>{{ "Fax No:"|t }}</dt>
                       <dd>{{ item.Fax ?: "" }}</dd>
+                      {% endif %}
                       <br>
+                        {% if item.Email %}
                       <dt>{{ "Email:"|t }}</dt>
                       <dd>{{ item.Email ?: "" }}</dd>
+                      {% endif %}
                     </dl>
                   </div>
                 </div>
@@ -69,23 +83,33 @@
                 <div class="row">
                   <div class="col-md-6">
                     <dl>
+                      {% if item.Producer %}
                       <dt>{{ "Producer:"|t }}</dt>
                       <dd>{{ item.Producer ?: "" }}</dd>
+                      {% endif %}
                       <br>
+                        {% if item.Director %}
                       <dt>{{ "Director:"|t }}</dt>
                       <dd>{{ item.Director ?: "" }}</dd>
+                      {% endif %}
                       <br>
+                        {% if item.Address %}
                       <dt>{{ "Address:"|t }}</dt>
                       <dd>{{ item.Address ?: "" }}</dd>
+                      {% endif %}
                     </dl>
                   </div>
                   <div class="col-md-6 text-md-end">
                     <dl>
+                      {% if item.UnionName %}
                       <dt>{{ "Union:"|t }}</dt>
                       <dd>{{ item.UnionName ?: "" }}</dd>
+                      {% endif %}
                       <br>
+                        {% if item.CrewFilledOrNeeded %}
                       <dt>{{ "Crew:"|t }}</dt>
                       <dd>{{ item.CrewFilledOrNeeded ?: "" }}</dd>
+                      {% endif %}
                     </dl>
                   </div>
                 </div>
