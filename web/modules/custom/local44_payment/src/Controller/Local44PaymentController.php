@@ -449,7 +449,7 @@ final class Local44PaymentController extends ControllerBase {
     $prepaidBalance = $this->prepaidBalance();
     $miscDues = $this->miscliniousDues();
     $currentDues = $this->currentQuarterDues();
-    return $currentDues + $miscDues - $prepaidBalance;
+    return (float)$currentDues + (float)$miscDues - (float)$prepaidBalance;
   }
 
   /**
@@ -503,7 +503,7 @@ final class Local44PaymentController extends ControllerBase {
       $desc .= ', Late Fee';
     }
 
-    return "Total Dues paid are : ".$vTotalDuesPaid . $desc;
+    return $desc;
   }
 
   /**
