@@ -53,7 +53,6 @@ dependencies:
     - image.style.thumbnail
   module:
     - field_group
-    - file
     - image
     - readonly_field_widget
     - user
@@ -125,12 +124,6 @@ content:
     region: content
     settings: {  }
     third_party_settings: {  }
-  field_communications:
-    type: options_buttons
-    weight: 45
-    region: content
-    settings: {  }
-    third_party_settings: {  }
   field_domain_access:
     type: options_buttons
     weight: 38
@@ -168,37 +161,6 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
-  field_name_pattern:
-    type: options_select
-    weight: 42
-    region: content
-    settings: {  }
-    third_party_settings: {  }
-  field_name_privacy:
-    type: options_select
-    weight: 41
-    region: content
-    settings: {  }
-    third_party_settings: {  }
-  field_resume_privacy:
-    type: options_select
-    weight: 44
-    region: content
-    settings: {  }
-    third_party_settings: {  }
-  field_upload_resume:
-    type: file_generic
-    weight: 7
-    region: content
-    settings:
-      progress_indicator: throbber
-    third_party_settings: {  }
-  field_work_calls:
-    type: options_buttons
-    weight: 46
-    region: content
-    settings: {  }
-    third_party_settings: {  }
   language:
     weight: 37
     region: content
@@ -229,6 +191,7 @@ hidden:
   field_certification: true
   field_city: true
   field_city_privacy: true
+  field_communications: true
   field_cover_image: true
   field_craft: true
   field_crafts_skills: true
@@ -243,9 +206,12 @@ hidden:
   field_membership_standing: true
   field_membership_status: true
   field_mobile_privacy: true
+  field_name_pattern: true
+  field_name_privacy: true
   field_nick_name: true
   field_profile_picture_privacy: true
   field_recognition: true
+  field_resume_privacy: true
   field_selected_portfolio: true
   field_ssn: true
   field_state: true
@@ -253,8 +219,10 @@ hidden:
   field_thread: true
   field_twitter: true
   field_union_card_number: true
+  field_upload_resume: true
   field_website: true
   field_website_privacy: true
+  field_work_calls: true
   field_work_experience: true
   field_work_history_privacy: true
   field_work_phone: true
