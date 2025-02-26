@@ -74,6 +74,7 @@
       <div v-show="error.payment.happen" class="alert alert-danger">
         <h6>${ error.payment.message }$</h6>
         <div v-if="error.payment.errors">
+          ${ error.payment }$
           <b>Please correct the following errors and try again</b>
           <ul>
             <li v-for="e in error.payment.errors">${ e[0] }$</li>
