@@ -300,6 +300,11 @@ class MemberApi implements MemberApiInterface {
     if (isset($query['search_by']) && $query['search_by'] == 'ShowType') {
       $query['search_value'] = self::mediaTypes($query['search_value']);
     }
+
+    // Set sort_by to title and sort_order deafault to asc by default.
+    $query['sort_by'] = (isset($query['sort_by'])) ? $query['sort_by'] : 'Title';
+    $query['sort_order'] = (isset($query['sort_order'])) ? $query['sort_order'] : 'asc';
+
     $response = $this->callServer('future_projects', $query);
 
     if (isset($response['success']) && $response['success'] == TRUE) {
@@ -328,6 +333,11 @@ class MemberApi implements MemberApiInterface {
     if (isset($query['search_by']) && $query['search_by'] == 'ShowType') {
       $query['search_value'] = self::mediaTypes($query['search_value']);
     }
+
+    // Set sort_by to title and sort_order to asc by default.
+    $query['sort_by'] = (isset($query['sort_by'])) ? $query['sort_by'] : 'ProjectName';
+    $query['sort_order'] = (isset($query['sort_order'])) ? $query['sort_order'] : 'asc';
+
     $response = $this->callServer('current_projects', $query);
     if (isset($response['success']) && $response['success'] == TRUE) {
       return $response['data'];
