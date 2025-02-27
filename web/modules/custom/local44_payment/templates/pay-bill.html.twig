@@ -74,7 +74,8 @@
       <div v-show="error.payment.happen" class="alert alert-danger">
         <h6>${ error.payment.message }$</h6>
         <div v-if="error.payment.errors">
-          <b>Please correct the following errors and try again</b>
+          ${ error }$
+          ${ error.payment }$
           <ul>
             <li v-for="e in error.payment.errors">${ e[0] }$</li>
             <li v-for="e in error.payment.authorize_net_errors">${ e.errorText }$</li>
@@ -233,12 +234,12 @@
 
 
               <!-- Deferral Logic -->
-              {% if balance.deferral_total > 0 %}
+              {% if balance.deferral_total > 0 and balance.deferral_balance > 0 %}
                 <tr>
                   <td>
                     DEFFERED DUES - Balance ${{ balance.deferral_balance }}
                     <br>
-                    Minimum Payment (min. ${{ deferral_min_payable_amount }})
+                    Minimum Payment (min. $${ deferralMinPayableAmount }$)
                   </td>
                   <td>
                     {% if balance.deferral_paid %}
