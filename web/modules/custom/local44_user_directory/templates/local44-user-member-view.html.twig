@@ -28,7 +28,7 @@
     {% endif %}
 
     <div class="info-text">
-     {# {% if visibility_name %} #}
+     {% if visibility_name %}
       {% set DisplayAlias = member.getDisplayAlias %}
       {% set Aka = member.getAka %}
 
@@ -38,7 +38,7 @@
       {% else %}
        <span class="name">{{ Aka }}</span>
       {% endif %}
-     {# {% endif %} #}
+     {% endif %}
 
      <span class="designation">{{ member.craft }}</span>
      <ul class="contact-list">
