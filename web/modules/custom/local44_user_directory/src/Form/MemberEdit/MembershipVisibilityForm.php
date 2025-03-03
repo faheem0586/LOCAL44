@@ -26,35 +26,33 @@ final class MembershipVisibilityForm extends MemberEditBaseForm {
     // Set the theme template.
     $form['#theme'] = 'local44_user_directory_membership_visibility_form';
 
-    $form['visibility_directory'] = [
-      '#type' => 'checkbox',
-      '#title' => $this->t('List me in the directory'),
-      '#default_value' => $member ? $member->getAvailabilityVisibility() : 'FALSE',
+    $form['user_id'] = [
+      '#type' => 'hidden',
+      '#value' => $member ? $member->getUserId() : NULL,
     ];
 
-    $form['visibility_availability'] = [
-      '#type' => 'checkbox',
-      '#title' => $this->t('Show my availability'),
-      '#default_value' => $member ? $member->getAvailabilityVisibility() : 'FALSE',
-    ];
+    // $form['visibility_directory'] = [
+    //   '#type' => 'checkbox',
+    //   '#title' => $this->t('List me in the directory'),
+    //   '#default_value' => $member ? $member->getAvailabilityVisibility() : 'FALSE',
+    // ];
 
-    $form['visibility_headshot'] = [
-      '#type' => 'checkbox',
-      '#title' => $this->t('Show my headshot'),
-      '#default_value' => $member ? $member->getAvailabilityVisibility() : 'FALSE',
-    ];
+    // $form['visibility_availability'] = [
+    //   '#type' => 'checkbox',
+    //   '#title' => $this->t('Show my availability'),
+    //   '#default_value' => $member ? $member->getAvailabilityVisibility() : 'FALSE',
+    // ];
+
+    // $form['visibility_headshot'] = [
+    //   '#type' => 'checkbox',
+    //   '#title' => $this->t('Show my headshot'),
+    //   '#default_value' => $member ? $member->getAvailabilityVisibility() : 'FALSE',
+    // ];
 
     $visibility_options = [
       'private' => $this->t('Private'),
       'public' => $this->t('Public'),
       'members' => $this->t('Member'),
-    ];
-
-    $form['is_available_for_work'] = [
-      '#type' => 'checkbox',
-      '#title' => $this->t('Available For Work'),
-      '#description' => $this->t('Check the box if this member is available for work.'),
-      '#default_value' => $member ? $member->getAvailableForWork() : '',
     ];
 
     $form['visibility_website'] = [
@@ -121,9 +119,13 @@ final class MembershipVisibilityForm extends MemberEditBaseForm {
       $this->messenger()->addError($this->t('Failed to update Visibility Information. Please check your input and try again..!'));
     }
 
+    $options = [
+      'fragment' => 'information-tab',
+    ];
+
     $form_state->setRedirect('local44_user_directory.member_edit',
         ['member' => $data['user_id']],
-        ['fragment' => 'visibility-tab']
+        $options
     );
   }
 
