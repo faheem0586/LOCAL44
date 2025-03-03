@@ -1797,7 +1797,7 @@ header.sticky .logo{width: 76px;}
 
 .login-page .login-form .forgot-password a {
   color: var(--blue-primary);
-  
+
   text-decoration: none;
 }
 
@@ -4734,10 +4734,6 @@ select {
   width: 120px;
 }
 
-.shows-list-area .dropdown {
-  margin-left: 30px;
-}
-
 .shows-list-area .dropdown-toggle {
   background: none;
   border: none;
@@ -6088,7 +6084,7 @@ select {
 .personal-info .note-text {
   font-size: 16px;
   line-height: normal;
-  padding-bottom: 30px;
+  padding-bottom: 16px;
 }
 
 .personal-info .note-text p strong {
@@ -6218,7 +6214,7 @@ select {
   display: inline-block;
   vertical-align: top;
   color: var(--blue-primary);
-  margin-bottom: 8px;
+  /* margin-bottom: 8px; */
 }
 
 .personal-info form .input-holder {

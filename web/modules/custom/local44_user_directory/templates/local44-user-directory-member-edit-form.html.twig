@@ -15,48 +15,7 @@
    <div class="container-holder">
     <div class="personal-info">
 
-     <div class="note-text">
-      <p>
-       <strong>Please Note:</strong>
-       some fields are read-only -- you cannot change them. If one of these fields is incorrect, please contact the local office at (818) 769-2500 to have the information corrected.
-      </p>
 
-      <ul class="list">
-
-       <li>
-        <strong>{{'Name'}}:</strong>
-        {{ member.getFirstName ?? '' ~ ' ' ~ member.getLastName ?? '' ~ ' ' ~ member.middle_name ?? '' }}
-       </li>
-
-       <li>
-        <strong>{{'Classification'}}:</strong>
-        {{ member.getCraft ?? 'NA'}}
-       </li>
-
-       <li>
-        <strong>{{'Union Card Number'}}:</strong>
-        {{ member.getUnionCardNumber ?? 'NA'}}
-       </li>
-
-       <li>
-        <strong>{{'Standing'}}:
-        </strong>
-        {{ member.getStanding ?? 'NA'}}
-       </li>
-
-       <li>
-        <strong>{{'Status'}}:
-        </strong>
-        {{ member.getState ?? 'NA'}}
-       </li>
-
-       <li>
-        <strong>{{'Membership Type'}}:</strong>
-        {{ member.getMembershipType ?? 'NA'}}
-       </li>
-
-      </ul>
-     </div>
      <ul class="nav nav-tabs" id="myTab" role="tablist">
       {# <li class="nav-item" role="presentation">
        <button class="nav-link active" id="information-tab" data-bs-toggle="tab" data-bs-target="#information-tab-pane" type="button" role="tab" aria-controls="information-tab-pane" aria-selected="false" tabindex="0">
@@ -74,6 +33,9 @@
        </button>
       </li> #}
      <div class="tab-content" id="myTabContent">
+      <div class="development-label mb-1">
+      {{'Some Feature in Final Development-Coming Soon!'}}
+      </div>
 
       <div class="tab-pane active show fade" id="information-tab-pane" role="tabpanel" aria-labelledby="information-tab" tabindex="0">
        {{ my_info_form }}
@@ -88,15 +50,12 @@
       </div>
       <div class="personal-info">
         <div class="profile-settings" id="profile-settings">
-{{ security_form }}
-{# <hr> #}
-{{ membership_form }}
 
-
+        {{ calls_and_communications_form }}
+        {{ visibility_form }}
 
         </div>
       </div>
-
      </div>
     </div>
    </div>
