@@ -11,9 +11,9 @@
           </p>
         </div>
 
-        {# <div class="contact-info-button">
-          <button class="button" type="submit">{{'Change Login Password'}}</button>
-        </div> #}
+        <div class="contact-info-button">
+          <button class="button" type="button">{{'Change Login Password'}}</button>
+        </div>
       </div>
 
 
@@ -63,15 +63,15 @@
         </li>
 
       </ul>
-    </div> 
-      
+    </div>
+
 
     <div class="row">
       <div class="col-md-6">
         <label for="aka">{{form.my_information.aka['#title']}}</label>
         <div class="input-holder">
           {{ form.my_information.aka|without('#title', '#theme_wrappers')}}
-      
+
         </div>
       </div>
 
@@ -87,10 +87,10 @@
         <label for="email">{{form.my_information.email['#title']}}</label>
         <div class="input-holder">
           {{form.my_information.email|without('#title', '#theme_wrappers')}}
- 
+
         </div>
       </div>
-   
+
 
       <div class="col-md-6">
         <label for="cell-phone">{{form.my_information.cell_phone['#title']}}</label>
@@ -98,14 +98,14 @@
           {{form.my_information.cell_phone|without('#title', '#theme_wrappers')}}
         </div>
       </div>
-      
+
       <div class="col-md-6">
         <label for="home-phone">{{form.my_information.home_phone['#title']}}</label>
         <div class="input-holder">
           {{form.my_information.home_phone|without('#title', '#theme_wrappers')}}
         </div>
       </div>
-      
+
       <div class="col-md-6">
         <label for="emergency-phone">{{form.my_information.emergency_phone['#title']}}</label>
         <div class="input-holder">
@@ -117,7 +117,7 @@
         <label for="address">{{form.my_information.address['#title']}}</label>
         <div class="input-holder">
           {{form.my_information.address|without('#title', '#theme_wrappers')}}
-       
+
         </div>
       </div>
 
@@ -125,7 +125,7 @@
         <label for="city">{{form.my_information.city['#title']}}</label>
         <div class="input-holder">
           {{form.my_information.city|without('#title', '#theme_wrappers')}}
-         
+
         </div>
       </div>
 

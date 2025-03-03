@@ -1734,3 +1734,16 @@ font-size: 0.9em !important;
   background-color: grey;
   color: yellow;
 }
+
+.contact-info-button .button {
+  margin-left: 235px !important;
+  text-transform: none;
+  font-size: 15px;
+  padding: 10px;
+  background-color: var(--body-bg) !important;
+}
+
+.contact-info-button .button:hover {
+  background-color: var(--blue-primary) !important;
+  color: var(--white) !important;
+}

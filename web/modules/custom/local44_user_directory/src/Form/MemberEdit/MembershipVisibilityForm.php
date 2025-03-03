@@ -31,23 +31,28 @@ final class MembershipVisibilityForm extends MemberEditBaseForm {
       '#value' => $member ? $member->getUserId() : NULL,
     ];
 
-    // $form['visibility_directory'] = [
-    //   '#type' => 'checkbox',
-    //   '#title' => $this->t('List me in the directory'),
-    //   '#default_value' => $member ? $member->getAvailabilityVisibility() : 'FALSE',
-    // ];
+    $form['email'] = [
+      '#type' => 'hidden',
+      '#default_value' => $member ? $member->getEmail() : '',
+    ];
 
-    // $form['visibility_availability'] = [
-    //   '#type' => 'checkbox',
-    //   '#title' => $this->t('Show my availability'),
-    //   '#default_value' => $member ? $member->getAvailabilityVisibility() : 'FALSE',
-    // ];
+    $form['visibility_directory'] = [
+      '#type' => 'checkbox',
+      '#title' => $this->t('List me in the directory'),
+      '#default_value' => $member ? $member->getAvailabilityVisibility() : 'FALSE',
+    ];
 
-    // $form['visibility_headshot'] = [
-    //   '#type' => 'checkbox',
-    //   '#title' => $this->t('Show my headshot'),
-    //   '#default_value' => $member ? $member->getAvailabilityVisibility() : 'FALSE',
-    // ];
+    $form['visibility_availability'] = [
+      '#type' => 'checkbox',
+      '#title' => $this->t('Show my availability'),
+      '#default_value' => $member ? $member->getAvailabilityVisibility() : 'FALSE',
+    ];
+
+    $form['visibility_headshot'] = [
+      '#type' => 'checkbox',
+      '#title' => $this->t('Show my headshot'),
+      '#default_value' => $member ? $member->getAvailabilityVisibility() : 'FALSE',
+    ];
 
     $visibility_options = [
       'private' => $this->t('Private'),
