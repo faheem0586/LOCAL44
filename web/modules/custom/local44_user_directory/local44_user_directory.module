@@ -50,6 +50,8 @@ function local44_user_directory_theme($existing, $type, $theme, $path) {
     'local44_user_directory_member_edit_form' => [
       'variables' => [
         'my_info_form' => [],
+        'visibility_form' => [],
+        'calls_and_communications_form' => [],
         'security_form' => [],
         'resume_form' => [],
         'work_experience_form' => [],
@@ -64,6 +66,12 @@ function local44_user_directory_theme($existing, $type, $theme, $path) {
       ],
     ],
     'local44_user_directory_member_edit_my_info_form' => [
+      'render element' => 'form',
+    ],
+    'local44_user_directory_membership_visibility_form' => [
+      'render element' => 'form',
+    ],
+    'local44_user_directory_members_calls_and_communications_form' => [
       'render element' => 'form',
     ],
     'local44_user_directory_member_edit_security_form' => [
@@ -195,6 +203,10 @@ function local44_user_directory_form_alter(&$form, FormStateInterface $form_stat
  * Implements hook_cron().
  */
 function local44_user_directory_cron() {
-  // Trigger the custom cron task for user migration.
-  \Drupal::service('local44_user_directory.user_migration_cron')->run();
+  // Check if cron is enabled in configuration.
+  $config = \Drupal::config('local44_misc.local44');
+  if ($config->get('enable_user_sync')) {
+    // Trigger the custom cron task for user migration.
+    \Drupal::service('local44_user_directory.user_migration_cron')->run();
+  }
 }

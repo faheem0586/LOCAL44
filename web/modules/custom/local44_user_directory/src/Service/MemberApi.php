@@ -3,9 +3,11 @@
 namespace Drupal\local44_user_directory\Service;
 
 use Drupal\Component\Utility\UrlHelper;
+use Drupal\Core\Cache\Cache;
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Logger\LoggerChannelFactoryInterface;
 use Drupal\Core\Url;
+use Drupal\local44_bundle\Entity\User\Local44User;
 use Drupal\local44_user_directory\Member;
 use GuzzleHttp\ClientInterface;
 
@@ -116,6 +118,9 @@ class MemberApi implements MemberApiInterface {
     $this->total = $members['data']['meta']['total'] ?? 0;
     $pager_url = $this->getPagerUrl($members, $query);
 
+    // Filters members based on privacy settings.
+    $this->checkPrivacy($members);
+
     // Return the render array with cache contexts and expiration.
     return [
       '#members_list' => [
@@ -129,6 +134,38 @@ class MemberApi implements MemberApiInterface {
         'max-age' => 1800,
       ],
     ];
+  }
+
+  /**
+   * Filters members based on privacy settings.
+   *
+   * @param array $members
+   *   The filtered members list.
+   */
+  protected function checkPrivacy(&$members) {
+    $current_user = \Drupal::currentUser();
+
+    if ($current_user->hasRole('administrator')) {
+      return;
+    }
+
+    $current_user = Local44User::load($current_user->id());
+
+    $is_current_member = $current_user->isMember();
+    $current_member_id = $current_user->getMemberUid();
+
+    foreach ($members['data']['items'] as $key => $member) {
+      if (!isset($member["visibility_name"]) || $member["visibility_name"] === 'public') {
+        continue;
+      }
+
+      if (
+        ($member["visibility_name"] === 'private' && $member['user_id'] !== $current_member_id) ||
+        ($member["visibility_name"] === 'member' && !$is_current_member)
+      ) {
+        unset($members['data']['items'][$key]);
+      }
+    }
   }
 
   /**
@@ -243,7 +280,31 @@ class MemberApi implements MemberApiInterface {
    * Update user Profile.
    */
   public function updateProfile($member) {
-    return $this->callServer('members/' . $member['user_id'] . '/profile', $member, 'POST');
+    $response = $this->callServer('members/' . $member['user_id'] . '/profile', $member, 'POST');
+
+    // Clear user list cache to avoid errors.
+    if (!empty($response) && is_array($response) && isset($response['success']) && $response['success']) {
+      $this->clearUserListCache();
+    }
+
+    return $response;
+  }
+
+  /**
+   * Clears the cache for the user list.
+   */
+  public function clearUserListCache() {
+    try {
+      Cache::invalidateTags(['user_list']);
+      \Drupal::logger('local44_user_directory')->notice('User list cache cleared by user @uid', [
+        '@uid' => \Drupal::currentUser()->id(),
+      ]);
+    }
+    catch (\Exception $e) {
+      \Drupal::logger('local44_user_directory')->error('Cache clearing failed: @message', [
+        '@message' => $e->getMessage(),
+      ]);
+    }
   }
 
   /**
@@ -300,6 +361,11 @@ class MemberApi implements MemberApiInterface {
     if (isset($query['search_by']) && $query['search_by'] == 'ShowType') {
       $query['search_value'] = self::mediaTypes($query['search_value']);
     }
+
+    // Set sort_by to title and sort_order deafault to asc by default.
+    $query['sort_by'] = (isset($query['sort_by'])) ? $query['sort_by'] : 'Title';
+    $query['sort_order'] = (isset($query['sort_order'])) ? $query['sort_order'] : 'asc';
+
     $response = $this->callServer('future_projects', $query);
 
     if (isset($response['success']) && $response['success'] == TRUE) {
@@ -328,6 +394,11 @@ class MemberApi implements MemberApiInterface {
     if (isset($query['search_by']) && $query['search_by'] == 'ShowType') {
       $query['search_value'] = self::mediaTypes($query['search_value']);
     }
+
+    // Set sort_by to title and sort_order to asc by default.
+    $query['sort_by'] = (isset($query['sort_by'])) ? $query['sort_by'] : 'ProjectName';
+    $query['sort_order'] = (isset($query['sort_order'])) ? $query['sort_order'] : 'asc';
+
     $response = $this->callServer('current_projects', $query);
     if (isset($response['success']) && $response['success'] == TRUE) {
       return $response['data'];

@@ -60,7 +60,7 @@ final class FutureShowFilter extends FormBase
         'ContractLink' => $this->t('Contract Link'),
       ],
       // '#empty_option' => $this->t('- Select -'),
-      '#default_value' => $query->get('search_by') ?? 'All',
+      '#default_value' => $query->get('search_by') ?? 'ProjectName',
       '#attributes' => ['style' => 'width: 160px; margin-right: 15px;'],
     ];
 
@@ -77,8 +77,8 @@ final class FutureShowFilter extends FormBase
       '#type' => 'select',
       '#title' => $this->t('Sort By'),
       '#options' => [
-        'DateEnteredString' => $this->t('Date Entered'),
         'Title' => $this->t('Title'),
+        'DateEnteredString' => $this->t('Date Entered'),
         'ProjectType' => $this->t('Project Type'),
         'Studio' => $this->t('Studio'),
         'Company' => $this->t('Company'),
@@ -101,7 +101,7 @@ final class FutureShowFilter extends FormBase
       ],
       '#empty_option' => $this->t('- Select -'),
       '#attributes' => ['style' => 'width: 160px; margin-right: 15px;  margin-left: 15px;'],
-      '#default_value' => $query->get('sort_by'),
+      '#default_value' => $query->get('sort_by') ?? 'Title',
     ];
 
     // Sort Order field.

@@ -136,6 +136,8 @@ class MemberEditController extends ControllerBase {
     }
     $this->accessCheck($member->getUserId());
     $myInfoForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\EditMyInfoForm', $member);
+    $visibilityForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\MembershipVisibilityForm', $member);
+    $callsAndCommunicationsForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\MembersCallsAndCommunicationsForm', $member);
     // $resumeForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\EditResumeForm', $member);
     // $workExperienceForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\EditWorkExperienceForm', $member);
     // $route_match = \Drupal::routeMatch();
@@ -160,6 +162,8 @@ class MemberEditController extends ControllerBase {
       '#my_info_form' => $myInfoForm,
       '#security_form' => $securityForm,
       '#membership_form' => $membershipForm,
+      '#calls_and_communications_form' => $callsAndCommunicationsForm,
+      '#visibility_form' => $visibilityForm,
       // '#resume_form' => $resumeForm,
       // '#work_experience_form' => $workExperienceForm,
       '#member' => $member,

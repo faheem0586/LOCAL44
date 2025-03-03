@@ -73,14 +73,7 @@ final class EditMyInfoForm extends MemberEditBaseForm {
         'aka_full_name' => $this->t('AKA + Full Name'),
       ],
       '#default_value' => $member ? $member->getNamePattern() : 'full_name',
-      '#description' => $this->t('Above field show how the name will look like on profile page.'),
-    ];
-
-    $form['my_information']['is_available_for_work'] = [
-      '#type' => 'checkbox',
-      '#title' => $this->t('Available For Work'),
-      '#description' => $this->t('Check the box if this member is available for work.'),
-      '#default_value' => $member ? $member->getAvailableForWork() : '',
+      '#description' => $this->t('Name pattern shows how your name is listed in the directory.'),
     ];
 
     $form['my_information']['address'] = [
@@ -113,12 +106,6 @@ final class EditMyInfoForm extends MemberEditBaseForm {
       '#default_value' => $member ? $member->getHomePhone() : '',
     ];
 
-    $form['my_information']['work_phone'] = [
-      '#type' => 'tel',
-      '#title' => $this->t('Work Phone'),
-      '#default_value' => $member ? $member->getWorkPhone() : '',
-    ];
-
     $form['my_information']['cell_phone'] = [
       '#type' => 'tel',
       '#title' => $this->t('Cell Phone'),
@@ -127,109 +114,8 @@ final class EditMyInfoForm extends MemberEditBaseForm {
 
     $form['my_information']['emergency_phone'] = [
       '#type' => 'tel',
-      '#title' => $this->t('Emergency Phone'),
+      '#title' => $this->t('Emergency Contact'),
       '#default_value' => $member ? $member->getEmergencyPhone() : '',
-    ];
-
-    $form['my_information']['other_phone'] = [
-      '#type' => 'tel',
-      '#title' => $this->t('Other Phone'),
-      '#default_value' => $member ? $member->getOtherPhone() : '',
-    ];
-
-    $form['my_information']['fax'] = [
-      '#type' => 'tel',
-      '#title' => $this->t('Fax'),
-      '#default_value' => $member ? $member->getFax() : '',
-    ];
-
-    $form['my_information']['pager'] = [
-      '#type' => 'tel',
-      '#title' => $this->t('Pager'),
-      '#default_value' => $member ? $member->getPager() : '',
-    ];
-
-    $form['my_information']['website'] = [
-      '#type' => 'url',
-      '#title' => $this->t('Website'),
-      '#default_value' => $member ? $member->getWebsite() : '',
-    ]; 
-
-    $form['my_information']['visibility_name'] = [
-      '#type' => 'radios',
-      '#title' => $this->t('Name Visibility'),
-      '#options' => [
-        'private' => $this->t('Private 🔒'),
-        'public' => $this->t('Public 🌏︎'),
-        'members' => $this->t('Member 👥'),
-      ],
-      '#default_value' => $member ? $member->getNameVisibility() : 'private',
-    ];
-    
-    $form['my_information']['visibility_profile_picture'] = [
-      '#type' => 'radios',
-      '#title' => $this->t('Profile Picture Visibility'),
-      '#options' => [
-        'private' => $this->t('Private 🔒'),
-        'public' => $this->t('Public 🌏︎'),
-        'members' => $this->t('Member 👥'),
-      ],
-      '#default_value' => $member ? $member->getProfilePictureVisibility() : 'private',
-    ];
-
-    $form['my_information']['visibility_cell'] = [
-      '#type' => 'radios',
-      '#title' => $this->t('Cell Visibility'),
-      '#options' => [
-        'private' => $this->t('Private 🔒'),
-        'public' => $this->t('Public 🌏︎'),
-        'members' => $this->t('Member 👥'),
-      ],
-      '#default_value' => $member ? $member->getCellVisibility() : 'private',
-    ];
-
-    $form['my_information']['visibility_email'] = [
-      '#type' => 'radios',
-      '#title' => $this->t('Email Visibility'),
-      '#options' => [
-        'private' => $this->t('Private 🔒'),
-        'public' => $this->t('Public 🌏︎'),
-        'members' => $this->t('Member 👥'),
-      ],
-      '#default_value' => $member ? $member->getEmailVisibility() : 'private',
-    ];
-
-    $form['my_information']['visibility_website'] = [
-      '#type' => 'radios',
-      '#title' => $this->t('Website Visibility'),
-      '#options' => [
-        'private' => $this->t('Private 🔒'),
-        'public' => $this->t('Public 🌏︎'),
-        'members' => $this->t('Member 👥'),
-      ],
-      '#default_value' => $member ? $member->getWebsiteVisibility() : 'private',
-    ];
-
-    $form['my_information']['visibility_resume'] = [
-      '#type' => 'radios',
-      '#title' => $this->t('Resume Visibility'),
-      '#options' => [
-        'private' => $this->t('Private 🔒'),
-        'public' => $this->t('Public 🌏︎'),
-        'members' => $this->t('Member 👥'),
-      ],
-      '#default_value' => $member ? $member->getResumeVisibility() : 'private',
-    ];
-
-    $form['my_information']['visibility_availability'] = [
-      '#type' => 'radios',
-      '#title' => $this->t('Availability Visibility'),
-      '#options' => [
-        'private' => $this->t('Private 🔒'),
-        'public' => $this->t('Public 🌏︎'),
-        'members' => $this->t('Member 👥'),
-      ],
-      '#default_value' => $member ? $member->getAvailabilityVisibility() : 'private',
     ];
 
     $form['my_information']['submit'] = [
@@ -272,7 +158,7 @@ final class EditMyInfoForm extends MemberEditBaseForm {
   }
 
   /**
-   *
+   * Get the form data.
    */
   protected function getFormData(FormStateInterface $form_state) {
     $data = [];
