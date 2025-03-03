@@ -1,88 +1,100 @@
 
 <div action="#" class="visibility-form">
 
-  <div class="fieldset"> 
-  <hr> 
-    <label class="visibility-form-title">{{ 'Member Directory'|t }}</label> 
+  <div class="fieldset">
+  <hr>
     <div class="row">
 
         <div class="col-md-4">
-          <div class="visibility-item">
+        <label class="account-info">{{ 'Member Directory'|t }}</label>
+          <div class="visibility-item m-2">
             {{form.visibility_directory|without('#title', '#theme_wrappers')}}
             <label for="edit-directory-availability">{{form.visibility_directory['#title']}}</label>
           </div>
-          <div class="visibility-item">
+          <div class="visibility-item m-2">
             {{form.visibility_availability|without('#title', '#theme_wrappers')}}
             <label for="edit-visibility-availability">{{form.visibility_availability['#title']}}</label>
           </div>
-          <div class="visibility-item">
+          <div class="visibility-item m-2">
             {{form.visibility_headshot|without('#title', '#theme_wrappers')}}
             <label for="edit-headshot-availability">{{form.visibility_headshot['#title']}}</label>
           </div>
         </div>
 
         <div class="col-md-5">
-          <div class="row"> 
-            <div class="col-md-2 visibility-item-label">
+          <div class="row head">
+
+            <div class="col-md-2 col-sm-2 visibility-item-label ">
+              <label class="visibility-item-head" for="edit-visibility-resume">{{'Include'}}</label>
+            </div>
+            <div class="col-md-10 col-sm-10 visibility-item-label">
+          <label class="visibility-item-head item-pd"> {{'Who Can See This Information'}}</label>
+            </div>
+            </div>
+
+          <div class="row">
+            <div class="col-md-2 col-sm-2 visibility-item-label">
               <label for="edit-visibility-website">{{form.visibility_website['#title']}}</label>
             </div>
-            <div class="col-md-10 visibility-item">
+            <div class="col-md-10 col-sm-10 visibility-item item-gap">
               {{form.visibility_website|without('#title', '#theme_wrappers')}}
             </div>
             </div>
 
-          <div class="row"> 
+          <div class="row">
 
-            <div class="col-md-2 visibility-item-label">
+            <div class="col-md-2 col-sm-2 visibility-item-label">
               <label for="edit-visibility-resume">{{form.visibility_resume['#title']}}</label>
             </div>
-            <div class="col-md-10 visibility-item">
+            <div class="col-md-10 col-sm-10 visibility-item item-gap">
               {{form.visibility_resume|without('#title', '#theme_wrappers')}}
             </div>
             </div>
 
-          <div class="row"> 
+          <div class="row">
 
-            <div class="col-md-2 visibility-item-label">
+            <div class="col-md-2 col-sm-2 visibility-item-label">
               <label for="edit-visibility-email">{{form.visibility_email['#title']}}</label>
             </div>
-            <div class="col-md-10 visibility-item">
+            <div class="col-md-10 col-sm-10 visibility-item item-gap">
               {{form.visibility_email|without('#title', '#theme_wrappers')}}
             </div>
             </div>
-          <div class="row"> 
+          <div class="row">
 
 
-            <div class="col-md-2 visibility-item-label">
+            <div class="col-md-2 col-sm-2 visibility-item-label">
               <label for="edit-visibility-cell">{{form.visibility_cell['#title']}}</label>
             </div>
-            <div class="col-md-10 visibility-item">
+            <div class="col-md-10 col-sm-10 visibility-item item-gap">
               {{form.visibility_cell|without('#title', '#theme_wrappers')}}
             </div>
             </div>
 
-          <div class="row"> 
+          <div class="row">
 
-            <div class="col-md-2 visibility-item-label">
+            <div class="col-md-2 col-sm-2 visibility-item-label">
               <label for="edit-visibility-profile-picture">{{form.visibility_profile_picture['#title']}}</label>
             </div>
-            <div class="col-md-10 visibility-item">
+            <div class="col-md-10 col-sm-10 visibility-item item-gap">
               {{form.visibility_profile_picture|without('#title', '#theme_wrappers')}}
             </div>
 
-            
+
           </div>
         </div>
 
-        <div class="col-md-2 visibility-item-label">
-          {# FOR HEADHOT #}
+        <div class="col-md-2 mt-1 mb-1 visibility-img">
+      <div class="visibility-item-img"></div>
         </div>
 
     </div>
-  </div>
-  <div class="text-start">
+
+      <div class="text-start">
     <button class="button" type="submit">{{form.submit['#value']}}</button>
   </div>
+  </div>
+
 </div>
 {{ form.form_build_id }}
 {{ form.form_token }}
