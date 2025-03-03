@@ -24,6 +24,10 @@ final class CurrentShowFilter extends FormBase {
     $form_state->setMethod('GET');
     $query = $this->getRequest()->query;
 
+    // Set default sort_by to ProjectName if not set.
+    $current_sort = $query->get('sort_by') ?? 'ProjectName';
+    $current_sort_order = $query->get('sort_order') ?? 'asc';
+
     // Container for inline fields.
     $form['container'] = [
       '#type' => 'container',
@@ -57,7 +61,7 @@ final class CurrentShowFilter extends FormBase {
         'ContractLink' => $this->t('Contract Link'),
       ],
       // '#empty_option' => $this->t('All Fields'),
-      '#default_value' => $query->get('search_by') ?? 'All',
+      '#default_value' => $query->get('search_by') ?? 'ProjectName',
       '#attributes' => ['style' => 'width: 160px; margin-right: 15px;'],
     ];
 
@@ -70,13 +74,13 @@ final class CurrentShowFilter extends FormBase {
       '#attributes' => ['style' => 'width: 160px; margin-right: 15px;  margin-left: 15px;'],
     ];
 
-    // Sort By field.
+    // Sort By field
     $form['container']['sort_by'] = [
       '#type' => 'select',
       '#title' => $this->t('Sort By'),
       '#options' => [
-        'ShowType' => $this->t('Show Type'),
         'ProjectName' => $this->t('Project Name'),
+        'ShowType' => $this->t('Show Type'),
         'PayrollCompany' => $this->t('Payroll Company'),
         'StartDateString' => $this->t('Start Date'),
         'EndDateString' => $this->t('End Date'),
@@ -95,9 +99,8 @@ final class CurrentShowFilter extends FormBase {
         'ConstructionPhone' => $this->t('Construction Phone'),
         'ContractLink' => $this->t('Contract Link'),
       ],
-      '#empty_option' => $this->t('- Select -'),
-      '#attributes' => ['style' => 'width: 160px; margin-right: 15px;  margin-left: 15px;'],
-      '#default_value' => $query->get('sort_by'),
+      '#default_value' => $current_sort,
+      '#attributes' => ['style' => 'width: 160px; margin-right: 15px; margin-left: 15px;'],
     ];
 
     // Sort Order field.
@@ -108,7 +111,7 @@ final class CurrentShowFilter extends FormBase {
         'asc' => $this->t('Ascending'),
         'desc' => $this->t('Descending'),
       ],
-      '#default_value' => $query->get('sort_order'),
+      '#default_value' => $current_sort_order,
     ];
 
     $form['container']['actions'] = [

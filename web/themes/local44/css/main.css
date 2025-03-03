@@ -1797,7 +1797,7 @@ header.sticky .logo{width: 76px;}
 
 .login-page .login-form .forgot-password a {
   color: var(--blue-primary);
-  
+
   text-decoration: none;
 }
 
@@ -4732,10 +4732,6 @@ select {
   text-transform: uppercase;
   color: var(--blue-primary);
   width: 120px;
-}
-
-.shows-list-area .dropdown {
-  margin-left: 30px;
 }
 
 .shows-list-area .dropdown-toggle {
