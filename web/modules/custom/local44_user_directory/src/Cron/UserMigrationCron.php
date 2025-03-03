@@ -126,7 +126,7 @@ class UserMigrationCron {
    */
   protected function getDynamicMigrationSourceUrl() {
     $config = $this->configFactory->get('local44_user_directory.local44_api');
-    return $config->get('api_host');
+    return $config->get('api_host') . '/api/users';
   }
 
   /**

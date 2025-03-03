@@ -63,7 +63,7 @@ class UserMigrationPlugin extends Url implements ContainerFactoryPluginInterface
       $api_url = reset($api_url);
     }
 
-    $configuration['urls'] = [trim($api_url)];
+    $configuration['urls'] = [trim($api_url) . '/api/users'];
     parent::__construct($configuration, $plugin_id, $plugin_definition, $migration);
   }
 
