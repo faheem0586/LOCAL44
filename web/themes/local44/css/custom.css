@@ -1591,29 +1591,38 @@ font-size: 0.9em !important;
   color: #602d89 !important;
 }
 
-.visibility-item-label {
+.visibility-form {
+  padding-top: 30px !important;
+}
+
+.visibility-form .visibility-form-title {
+  padding-top: 10px;
+  font-weight: bold;
+}
+
+.visibility-form .visibility-item-label {
   /* font-size: 12px; */
   padding-top: 5px;
   padding-left: 12px;
 }
 
-.visibility-item {
+.visibility-form .visibility-item {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
-.visibility-item.col-md-6 label {
+.visibility-form .visibility-item.col-md-6 label {
   /* font-size: 1rem;
   margin-bottom: 15px; */
   margin-right: 10px; 
 }
 
-.visibility-item .form-radio {
+.visibility-form .visibility-item .form-radio {
   vertical-align: middle;
 }
 
-.visibility-item .option {
+.visibility-form .visibility-item .option {
   font-size: .75rem;
   display: inline-block;
   cursor: pointer;
@@ -1622,7 +1631,7 @@ font-size: 0.9em !important;
   line-height: 1.5;
 }
 
-.visibility-item .js-form-item {
+.visibility-form .visibility-item .js-form-item {
   padding-right: 5px;
   padding-top: 2px;
   display: table-cell;
