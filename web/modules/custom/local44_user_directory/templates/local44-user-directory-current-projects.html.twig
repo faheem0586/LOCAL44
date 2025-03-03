@@ -41,34 +41,50 @@
                 <div class="row">
                   <div class="col-md-6">
                     <dl>
+                      {% if item.Studio %}
                       <dt>{{ "Studio:"|t }}</dt>
                       <dd>{{ item.Studio ?: "" }}</dd>
+                      {% endif %}
+                       {% if item.Location %}
                       <dt>{{ "Location:"|t }}</dt>
                       <dd>{{ item.Location ?: "" }}</dd>
+                      {% endif %}
                       <br>
+                      {% if item.StartDateString %}
                       <dt>{{ "Start:"|t }}</dt>
                       {% set date_string = item.StartDateString %}
                       {% set formatted_date = date_string|replace({'\/': '/'})|date('Y/m/d') %}
                       <dd>{{ formatted_date }}</dd>
+                      {% endif %}
+                      {% if item.EndDateString %}
                       <dt>{{ "Wrap:"|t }}</dt>
                       {% set date_string_end = item.EndDateString %}
                       {% set formatted_date_end = date_string_end|replace({'\/': '/'})|date('Y/m/d') %}
                       <dd>{{ formatted_date_end }}</dd>
+                      {% endif %}
                       <br>
+                        {% if item.PayrollCompany %}
                       <dt>{{ "Payroll:"|t }}</dt>
                       <dd>{{ item.PayrollCompany ?: "" }}</dd>
+                      {% endif %}
                     </dl>
                   </div>
                   <div class="col md-6 text-md-end">
                     <dl>
+                      {% if item.ProductionPhone %}
                       <dt>{{ "Production No:"|t }}</dt>
                       <dd>{{ item.ProductionPhone ?: "" }}</dd>
+                      {% endif %}
                       <br>
+                        {% if item.AltProductionPhone %}
                       <dt>{{ "Alternate No:"|t }}</dt>
                       <dd>{{ item.AltProductionPhone ?: "" }}</dd>
+                      {% endif %}
                       <br>
+                        {% if item.ConstructionPhone %}
                       <dt>{{ "Construction No:"|t }}</dt>
                       <dd>{{ item.ConstructionPhone ?: "" }}</dd>
+                      {% endif %}
                     </dl>
                   </div>
                 </div>
@@ -76,38 +92,58 @@
                 <div class="row">
                   <div class="col-md-6">
                     <dl>
+                      {% if item.SetDecorator %}
                       <dt>{{ "Set Decorator:"|t }}</dt>
                       <dd>{{ item.SetDecorator|replace({'**NULL**':''}) ?: "" }}</dd>
+                      {% endif %}
                       <br>
+                      {% if item.LeadPerson %}
                       <dt>{{ "Lead Person:"|t }}</dt>
                       <dd>{{ item.LeadPerson ?: "" }}</dd>
+                      {% endif %}
                       <br>
+                        {% if item.PropMaster %}
                       <dt>{{ "Property Master:"|t }}</dt>
                       <dd>{{ item.PropMaster ?: "" }}</dd>
+                      {% endif %}
                       <br>
+                        {% if item.AssistantPropMaster %}
                       <dt>{{ "Asst. Property Master:"|t }}</dt>
                       <dd>{{ item.AssistantPropMaster ?: "" }}</dd>
+                      {% endif %}
                       <br>
+                      {% if item.SpecialEffects %}
                       <dt>{{ "Special Effects:"|t }}</dt>
                       <dd>{{ item.SpecialEffects ?: "" }}</dd>
+                      {% endif %}
                       <br>
+                        {% if item.ProductionPhone %}
                       <dt>{{ "Production #:"|t }}</dt>
                       <dd>{{ item.ProductionPhone ?: "" }}</dd>
+                      {% endif %}
                     </dl>
                   </div>
                   <div class="col-md-6 text-md-end">
                     <dl>
+                      {% if item.ConstructionCoordinator %}
                       <dt>{{ "Construction Coordinator:"|t }}</dt>
                       <dd>{{ item.ConstructionCoordinator ?: "" }}</dd>
+                      {% endif %}
                       <br>
+                        {% if item.GeneralForeman %}
                       <dt>{{ "General:"|t }}</dt>
                       <dd>{{ item.GeneralForeman ?: "" }}</dd>
+                      {% endif %}
                       <br>
+                        {% if item.AltProductionPhone %}
                       <dt>{{ "Alt. Prod. #:"|t }}</dt>
                       <dd>{{ item.AltProductionPhone ?: "" }}</dd>
+                      {% endif %}
                       <br>
+                        {% if item.ConstructionPhone %}
                       <dt>{{ "Const. #:"|t }}</dt>
                       <dd>{{ item.ConstructionPhone ?: "" }}</dd>
+                      {% endif %}
                     </dl>
                   </div>
                 </div>
@@ -158,12 +194,12 @@
           <td>{{ shows[item.ShowType] }}</td>
           <td>
             {% set date_string = item.StartDateString %}
-            {% set formatted_date = date_string|replace({'\/': '/'})|date('Y/m/d') %}
+            {% set formatted_date = date_string|date('Y/m/d') %}
             {{ formatted_date }}
           </td>
           <td>
             {% set date_string_end = item.EndDateString %}
-            {% set formatted_date_end = date_string_end|replace({'\/': '/'})|date('Y/m/d') %}
+            {% set formatted_date_end = date_string_end|date('Y/m/d') %}
             {{ formatted_date_end }}
           </td>
           <td>{{ item.Studio ?: "" }}</td>

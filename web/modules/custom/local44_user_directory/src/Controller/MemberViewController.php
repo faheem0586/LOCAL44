@@ -28,15 +28,30 @@ final class MemberViewController extends ControllerBase {
   }
 
   /**
-   *
+   * Get the member view page.
    */
   public function memberView($member) {
     $id = Local44User::load($this->currentUser()->id());
     $current_mid = $id->field_member_id->getValue();
+
+    $config = $this->config('local44_misc.hero');
+    $hero_image_id = $config->get('hero_image');
+    $hero_image_url = '';
+
+    if (!empty($hero_image_id)) {
+      $media = Media::load($hero_image_id);
+      if ($media) {
+        $file_field = $media->get('field_media_image')->entity;
+        if ($file_field instanceof File) {
+          $hero_image_url = $file_field->getFileUri();
+        }
+      }
+    }
     return [
       '#theme' => 'local44_user_member_view',
       '#member' => $member,
       '#current_mid' => $current_mid,
+      '#hero_image_url' => $hero_image_url,
     ];
   }
 
@@ -48,11 +63,11 @@ final class MemberViewController extends ControllerBase {
     if (!$member) {
       return $this->redirect('entity.user.canonical', ['user' => $this->currentUser()->id()]);
     }
-  
+
     $config = $this->config('local44_misc.hero');
     $hero_image_id = $config->get('hero_image');
     $hero_image_url = '';
-  
+
     if (!empty($hero_image_id)) {
       $media = Media::load($hero_image_id);
       if ($media) {
@@ -62,13 +77,14 @@ final class MemberViewController extends ControllerBase {
         }
       }
     }
-  
+
     return [
       '#theme' => 'local44_user_member_view',
       '#member' => $member,
       '#hero_image_url' => $hero_image_url,
     ];
   }
+
   /**
    * Returns a redirect response object for the specified route.
    *
@@ -89,4 +105,5 @@ final class MemberViewController extends ControllerBase {
     $options['absolute'] = TRUE;
     return new RedirectResponse(Url::fromRoute($route_name, $route_parameters, $options)->toString(), $status);
   }
+
 }

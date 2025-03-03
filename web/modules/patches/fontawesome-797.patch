@@ -1,0 +1,39 @@
+diff --git a/fontawesome.info.yml b/fontawesome.info.yml
+index 2628666..b95f4fc 100644
+--- a/fontawesome.info.yml
++++ b/fontawesome.info.yml
+@@ -2,7 +2,7 @@ name: 'Font Awesome'
+ type: module
+ description: 'The most popular icon set and toolkit on the web.'
+ 
+-core_version_requirement: ^9.4 || ^10
++core_version_requirement: ^9.4 || ^10 || ^11
+ configure: fontawesome.admin_settings
+ 
+ # Information added by Drupal.org packaging script on 2023-06-29
+diff --git a/modules/fontawesome_iconpicker_widget/fontawesome_iconpicker_widget.info.yml b/modules/fontawesome_iconpicker_widget/fontawesome_iconpicker_widget.info.yml
+index c3b52b7..821dc3e 100644
+--- a/modules/fontawesome_iconpicker_widget/fontawesome_iconpicker_widget.info.yml
++++ b/modules/fontawesome_iconpicker_widget/fontawesome_iconpicker_widget.info.yml
+@@ -2,7 +2,7 @@ name: 'Font Awesome Iconpicker Widget'
+ type: module
+ description: 'Provides an iconpicker widget for Font Awesome'
+ 
+-core_version_requirement: ^9.4 || ^10
++core_version_requirement: ^9.4 || ^10 || ^11
+ dependencies:
+   - fontawesome:fontawesome
+ 
+diff --git a/modules/fontawesome_media/fontawesome_media.info.yml b/modules/fontawesome_media/fontawesome_media.info.yml
+index 560a901..f84f629 100644
+--- a/modules/fontawesome_media/fontawesome_media.info.yml
++++ b/modules/fontawesome_media/fontawesome_media.info.yml
+@@ -2,7 +2,7 @@ name: 'Font Awesome Media Entity'
+ type: module
+ description: 'Adds a Font Awesome Media Entity Type.'
+ 
+-core_version_requirement: ^9.4 || ^10
++core_version_requirement: ^9.4 || ^10 || ^11
+ dependencies:
+   - fontawesome:fontawesome
+   - drupal:svg_image

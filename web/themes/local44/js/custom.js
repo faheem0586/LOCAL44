@@ -55,33 +55,25 @@
         document
           .querySelectorAll("#quicktabs-tab-events-2 a")
           .forEach(function (anchor) {
-            anchor.innerHTML =
-              '<i class="fa fa-calendar" aria-hidden="true"></i>';
+            anchor.innerHTML = '<i class="fa fa-calendar" aria-hidden="true"></i>';
             $(anchor).on("click", function (event) {
-              event.preventDefault(); // Prevent default behavior
-              event.stopImmediatePropagation(); // Stop other click handlers
+              event.preventDefault();
+              event.stopImmediatePropagation();
               self.toggleEventCalendar(anchor);
             });
           });
 
-        // Mark setup as done
         this.eventCalendarTabSetupDone = true;
       }
     },
-    
+
     toggleEventCalendar: function (anchor) {
       var event_tab_1 = document.getElementById("quicktabs-tab-events-0");
       var event_tab_2 = document.getElementById("quicktabs-tab-events-1");
       var calendar_tab = document.getElementById("quicktabs-tab-events-2");
-      var event_tabpage_1 = document.getElementById(
-        "quicktabs-tabpage-events-0"
-      );
-      var event_tabpage_2 = document.getElementById(
-        "quicktabs-tabpage-events-1"
-      );
-      var calendar_tabpage = document.getElementById(
-        "quicktabs-tabpage-events-2"
-      );
+      var event_tabpage_1 = document.getElementById("quicktabs-tabpage-events-0");
+      var event_tabpage_2 = document.getElementById("quicktabs-tabpage-events-1");
+      var calendar_tabpage = document.getElementById("quicktabs-tabpage-events-2");
 
       if (
         event_tab_1 &&
@@ -95,8 +87,10 @@
           event_tab_1.getAttribute("aria-selected") === "true" ||
           event_tab_2.getAttribute("aria-selected") === "true"
         ) {
-          drupalSettings.calendar[0].destroy();
-          drupalSettings.calendar[0].render();
+          if (drupalSettings.calendar && drupalSettings.calendar[0]) {
+            drupalSettings.calendar[0].destroy();
+            drupalSettings.calendar[0].render();
+          }
 
           anchor.innerHTML = '<i class="fa fa-list" aria-hidden="true"></i>';
 
@@ -120,8 +114,7 @@
           event_tabpage_1.classList.add("quicktabs-hide");
           event_tabpage_2.classList.add("quicktabs-hide");
         } else {
-          anchor.innerHTML =
-            '<i class="fa fa-calendar" aria-hidden="true"></i>';
+          anchor.innerHTML = '<i class="fa fa-calendar" aria-hidden="true"></i>';
 
           // Change tabs display style
           calendar_tab.style.display = "inline-block";
@@ -150,117 +143,136 @@
      * Replace the sort by field with a custom one and mimic the behavoir.
      */
     sortByButton: function (context) {
-      // Get reference to the dropdown menu
-      const dropdownMenus = $(context).find(
-        ".local44-user-directory-current-show-filter .dropdown-menu, .local44-user-directory-future-show-filter .dropdown-menu"
-      );
-      const selectField = $("#edit-sort-by");
-
-      // Get the default value from #edit-sort-by
-      const defaultValue = selectField.val();
-
-      // If there is a already a default value, set it in dropdownMenus
-      if (defaultValue) {
-        dropdownMenus.find(".dropdown-item").removeClass("selected");
-        dropdownMenus
-          .find(`.dropdown-item[data-value="${defaultValue}"]`)
-          .addClass("selected");
-      }
-
-      // Add event listener to each dropdown item
-      dropdownMenus.find(".dropdown-item").on("click", function (event) {
-        event.preventDefault();
-
-        // Get the data-value attribute of the clicked item
-        const selectedValue = $(this).data("value");
-
-        // Find the corresponding option in the Drupal select field
-        const selectField = $("#edit-sort-by");
-        const options = selectField.find("option");
-
-        options.each(function () {
-          if ($(this).val() === selectedValue) {
-            // Set the selected attribute for the corresponding option
-            $(this).prop("selected", true);
-
-            // Trigger change event to update Drupal select field
-            selectField.trigger("change");
-          }
-        });
-        $("#local44-user-directory-future-show-filter").submit();
-        $("#local44-user-directory-current-show-filter").submit();
-
-        // Remove 'selected' class from all dropdown items
-        dropdownMenus.find(".dropdown-item").removeClass("selected");
-
-        // Add 'selected' class to the clicked item
-        $(this).addClass("selected");
-      });
-
-      document
-        .querySelector(
-          ".local44-user-directory-member-directory.directory-search-form #edit-keys"
-        )
-        .addEventListener("keydown", (event) => {
-          if (event.key === "Enter") {
-            const alpha = document.querySelector(
-              '.local44-user-directory-member-directory.directory-search-form [name="alphabets"]:checked'
-            );
-            if (alpha?.checked) {
-              alpha.checked = false;
+      try {
+        const submitButton = document.querySelector('.local44-user-directory-member-directory.directory-search-form #edit-submit');
+        if (submitButton) {
+          submitButton.addEventListener('mousedown', (event) => {
+            const searchInput = document.querySelector('.local44-user-directory-member-directory.directory-search-form #edit-keys');
+            if (searchInput) {
+              searchInput.value = searchInput.value.trim();
             }
-            document
-              .querySelector(
-                ".local44-user-directory-member-directory.directory-search-form #edit-submit"
-              )
-              .dispatchEvent(new Event("mousedown"));
-          }
-        });
-
-      document
-        .querySelectorAll(
-          ".local44-user-directory-member-directory.directory-search-form .text"
-        )
-        .forEach((el) => {
-          el.addEventListener("mousedown", function () {
-            document.querySelector(
-              '.local44-user-directory-member-directory.directory-search-form [name="keys"]'
-            ).value = "";
           });
+        }
+
+        // Get reference to the dropdown menu
+        const dropdownMenus = $(context).find(
+          ".local44-user-directory-current-show-filter .dropdown-menu, .local44-user-directory-future-show-filter .dropdown-menu"
+        );
+        const selectField = $("#edit-sort-by");
+
+        // Get the default value from #edit-sort-by
+        const defaultValue = selectField.val();
+
+        // If there is a already a default value, set it in dropdownMenus
+        if (defaultValue) {
+          dropdownMenus.find(".dropdown-item").removeClass("selected");
+          dropdownMenus
+            .find(`.dropdown-item[data-value="${defaultValue}"]`)
+            .addClass("selected");
+        }
+
+        // Add event listener to each dropdown item
+        dropdownMenus.find(".dropdown-item").on("click", function (event) {
+          event.preventDefault();
+
+          // Get the data-value attribute of the clicked item
+          const selectedValue = $(this).data("value");
+
+          // Find the corresponding option in the Drupal select field
+          const selectField = $("#edit-sort-by");
+          const options = selectField.find("option");
+
+          options.each(function () {
+            if ($(this).val() === selectedValue) {
+              // Set the selected attribute for the corresponding option
+              $(this).prop("selected", true);
+
+              // Trigger change event to update Drupal select field
+              selectField.trigger("change");
+            }
+          });
+          $("#local44-user-directory-future-show-filter").submit();
+          $("#local44-user-directory-current-show-filter").submit();
+
+          // Remove 'selected' class from all dropdown items
+          dropdownMenus.find(".dropdown-item").removeClass("selected");
+
+          // Add 'selected' class to the clicked item
+          $(this).addClass("selected");
         });
 
-      document.addEventListener("DOMContentLoaded", function () {
-        const checkAll = document.getElementById("check-all");
-        checkAll.checked = true;
+        document
+          .querySelector(
+            ".local44-user-directory-member-directory.directory-search-form #edit-keys"
+          )
+          .addEventListener("keydown", (event) => {
+            if (event.key === "Enter") {
+              const searchInput = document.querySelector(
+                ".local44-user-directory-member-directory.directory-search-form #edit-keys"
+              );
+              // Trim the search input value
+              searchInput.value = searchInput.value.trim();
 
-        checkAll.dispatchEvent(new Event("change"));
-        checkAll.addEventListener("change", function () {
+              const alpha = document.querySelector(
+                '.local44-user-directory-member-directory.directory-search-form [name="alphabets"]:checked'
+              );
+              if (alpha?.checked) {
+                alpha.checked = false;
+              }
+
+              document
+                .querySelector(
+                  ".local44-user-directory-member-directory.directory-search-form #edit-submit"
+                )
+                .dispatchEvent(new Event("mousedown"));
+            }
+          });
+        document
+          .querySelectorAll(
+            ".local44-user-directory-member-directory.directory-search-form .text"
+          )
+          .forEach((el) => {
+            el.addEventListener("mousedown", function () {
+              document.querySelector(
+                '.local44-user-directory-member-directory.directory-search-form [name="keys"]'
+              ).value = "";
+            });
+          });
+
+        window.addEventListener("load", function () {
+          const checkAll = document.getElementById("check-all");
           const checkboxes = document.querySelectorAll(
             '.dropdown-menu input[type="checkbox"]:not(#check-all)'
           );
-          const shouldCheck = checkAll.checked;
+          if (checkAll) {
+            checkAll.checked = true;
+          }
           checkboxes.forEach((checkbox) => {
-            checkbox.checked = shouldCheck;
+            checkbox.checked = true;
           });
-
-          document
-            .querySelector(
-              ".local44-user-directory-member-directory.directory-search-form #edit-submit"
-            )
-            .dispatchEvent(new Event("mousedown"));
+          if (checkAll) {
+            checkAll.addEventListener("change", function () {
+              const shouldCheck = checkAll.checked;
+              checkboxes.forEach((checkbox) => {
+                checkbox.checked = shouldCheck;
+              });
+            });
+          }
         });
-      });
 
-      $(".local44-user-directory-member-directory").on(
-        "click", ".text",function () {
-          $(".local44-user-directory-member-directory .text").removeClass(
-            "active"
-          );
-          $(this).addClass("active");
-        }
-      );
-
-
+        $(".local44-user-directory-member-directory").on(
+          "click",
+          ".text",
+          function () {
+            $(".local44-user-directory-member-directory .text").removeClass(
+              "active"
+            );
+            $(this).addClass("active");
+          }
+        );
+      } catch (error) {
+        console.log('Error in sortByButton:', error);
+      }
     },
 
     menuPrevent: function () {
@@ -318,7 +330,7 @@
       function resetCategoryFilter() {
         // Reset the category filter to show all news
         $(".js-form-item-field-category-target-id .form-select")
-          .val("")
+          .val("All")
           .trigger("change");
       }
 

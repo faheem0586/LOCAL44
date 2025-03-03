@@ -1,0 +1,22 @@
+uuid: 59a3aa61-9c86-4326-bd5d-8ff9e7d54808
+langcode: en
+status: true
+dependencies: {  }
+name: craft_image
+label: 'craft image'
+effects:
+  3d4ffc43-3c94-4803-a3f0-87e3e2233b02:
+    uuid: 3d4ffc43-3c94-4803-a3f0-87e3e2233b02
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 373
+      height: 373
+      anchor: center-center
+  2cf1930b-1157-42e8-a74a-376fedb49795:
+    uuid: 2cf1930b-1157-42e8-a74a-376fedb49795
+    id: image_resize
+    weight: 2
+    data:
+      width: 373
+      height: 373

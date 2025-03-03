@@ -1,0 +1,13 @@
+diff --git a/entity_embed.info.yml b/entity_embed.info.yml
+index d5a96a6..c0a013c 100644
+--- a/entity_embed.info.yml
++++ b/entity_embed.info.yml
+@@ -1,7 +1,7 @@
+ name: Entity Embed
+ type: module
+ description: 'Allows entities to be embedded using a text editor.'
+-core_version_requirement: ^9.5 || ^10
++core_version_requirement: ^9.5 || ^10 || ^11
+ package: Filters
+ dependencies:
+   - drupal:editor

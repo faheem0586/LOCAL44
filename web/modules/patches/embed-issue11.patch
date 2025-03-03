@@ -1,0 +1,13 @@
+diff --git a/embed.info.yml b/embed.info.yml
+index c2e628e..bd4bcfb 100644
+--- a/embed.info.yml
++++ b/embed.info.yml
+@@ -1,7 +1,7 @@
+ name: Embed
+ type: module
+ description: 'Provides a framework for different types of embeds in text editors.'
+-core_version_requirement: ^9.5 | ^10
++core_version_requirement: ^9.5 | ^10 | ^11
+ package: Filters
+ configure: entity.embed_button.collection
+ test_dependencies:

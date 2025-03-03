@@ -96,7 +96,7 @@
     <span class="email">
       <a href="mailto:{{ content.field_email|render|striptags|trim }}">{{ content.field_email }}</a>
     </span>
-    {% set phone = content.field_phone_number|render|striptags|spaceless %}
+    {% set phone = content.field_phone_number|render|striptags|replace({' ': ''})|trim  %}
     {% if phone|length > 0  %}
       <a href="tel:{{ phone }}" class="contact-number">{{ phone }}</a>
     {% endif %}

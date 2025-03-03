@@ -47,6 +47,13 @@ class Local44ConfigForm extends ConfigFormBase {
        retiree state of a member in the members list from LOCAL44's server."),
     ];
 
+    // Add checkbox to enable/disable cron.
+    $form['enable_user_sync'] = [
+      '#type' => 'checkbox',
+      '#title' => $this->t('Enable User Sync'),
+      '#default_value' => $config->get('enable_user_sync') ?? '',
+    ];
+
     return parent::buildForm($form, $form_state);
   }
 
@@ -57,6 +64,7 @@ class Local44ConfigForm extends ConfigFormBase {
     $config = $this->config('local44_misc.local44');
     $config->set('logo_url', $form_state->getValue('logo_url'));
     $config->set('retiree_identifier', $form_state->getValue('retiree_identifier'));
+    $config->set('enable_user_sync', $form_state->getValue('enable_user_sync'));
     $config->save();
 
     parent::submitForm($form, $form_state);

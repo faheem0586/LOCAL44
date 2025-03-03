@@ -3,9 +3,11 @@
 namespace Drupal\local44_user_directory\Service;
 
 use Drupal\Component\Utility\UrlHelper;
+use Drupal\Core\Cache\Cache;
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Logger\LoggerChannelFactoryInterface;
 use Drupal\Core\Url;
+use Drupal\local44_bundle\Entity\User\Local44User;
 use Drupal\local44_user_directory\Member;
 use GuzzleHttp\ClientInterface;
 
@@ -85,47 +87,41 @@ class MemberApi implements MemberApiInterface {
    * Get Member List according to the input query.
    */
   public function getMemberList($query = []) {
+    // Prepare the query parameters.
     $this->prepareQuery($query);
-    $members = $this->getMembers($query);
-    if ($members) {
-      // Get the retiree_identifier value from the configuration.
-      $config = \Drupal::config('local44_misc.local44');
-      $retiree_identifiers = $config->get('retiree_identifier');
 
-      // Split the retiree_identifiers into an array by comma.
-      $retiree_identifiers_trimmed = $retiree_identifiers ? rtrim($retiree_identifiers, ',') : '';
-      $retiree_identifiers_array = $retiree_identifiers_trimmed ? array_map('trim', explode(',', $retiree_identifiers_trimmed)) : [];
+    // Generate a unique cache key based on the query.
+    $cache_key = 'members_list:' . md5(serialize($query));
 
-      if (!empty($retiree_identifiers_array)) {
-        // Loop through the items and set the retired field.
-        foreach ($members['data']['items'] as &$item) {
-          if (isset($item['activity'])) {
-            // Clean up the activity string by removing extra spaces and numeric values.
-            $cleaned_activity = preg_replace('/\d+/', '', $item['activity']);
-            $cleaned_activity = preg_replace('/\s+/', ' ', trim($cleaned_activity));
+    // Attempt to retrieve cached data.
+    $cache = \Drupal::cache()->get($cache_key);
+    if ($cache) {
+      $members = $cache->data; // Use cached data if available.
+    } else {
+      // Fetch members from the API if not cached.
+      $members = $this->getMembers($query);
 
-            // Rejoin the final cleaned activity string.
-            $item['activity'] = $cleaned_activity;
+      // Process members if data exists.
+      if ($members) {
+        $members = $this->processMembers($members);
 
-            // Check if any of the retiree_identifiers are present in the activity string.
-            $is_retired = FALSE;
-            foreach ($retiree_identifiers_array as $identifier) {
-              if (strpos($item['activity'], $identifier) !== FALSE) {
-                $is_retired = TRUE;
-                break;
-              }
-            }
-            $item['retired'] = $is_retired;
-          }
-          else {
-            $item['retired'] = FALSE;
-          }
-        }
+        \Drupal::cache()->set(
+          $cache_key,
+          $members,
+          time() + 1800,
+          ['user_list']
+        );
       }
-
     }
-    $this->total = $members['data']['meta']['total'];
+
+    // Set the total members count and pager URL.
+    $this->total = $members['data']['meta']['total'] ?? 0;
     $pager_url = $this->getPagerUrl($members, $query);
+
+    // Filters members based on privacy settings.
+    $this->checkPrivacy($members);
+
+    // Return the render array with cache contexts and expiration.
     return [
       '#members_list' => [
         '#theme' => 'local44_user_directory_members_list',
@@ -134,18 +130,93 @@ class MemberApi implements MemberApiInterface {
       '#pager_url' => $pager_url,
       '#cache' => [
         'tags' => ['user_list'],
-        'contexts' => [
-          'url',
-          'url.query_args',
-        ],
+        'contexts' => ['url.query_args'],
+        'max-age' => 1800,
       ],
     ];
   }
 
   /**
+   * Filters members based on privacy settings.
+   *
+   * @param array $members
+   *   The filtered members list.
+   */
+  protected function checkPrivacy(&$members) {
+    $current_user = \Drupal::currentUser();
+
+    if ($current_user->hasRole('administrator')) {
+      return;
+    }
+
+    $current_user = Local44User::load($current_user->id());
+
+    $is_current_member = $current_user->isMember();
+    $current_member_id = $current_user->getMemberUid();
+
+    foreach ($members['data']['items'] as $key => $member) {
+      if (!isset($member["visibility_name"]) || $member["visibility_name"] === 'public') {
+        continue;
+      }
+
+      if (
+        ($member["visibility_name"] === 'private' && $member['user_id'] !== $current_member_id) ||
+        ($member["visibility_name"] === 'member' && !$is_current_member)
+      ) {
+        unset($members['data']['items'][$key]);
+      }
+    }
+  }
+
+  /**
+   * Process members to set retired status based on configuration.
+   */
+  protected function processMembers($members) {
+    $config = \Drupal::config('local44_misc.local44');
+    $retiree_identifiers = $config->get('retiree_identifier');
+
+    // Split retiree_identifiers into an array.
+    $retiree_identifiers_trimmed = $retiree_identifiers ? rtrim($retiree_identifiers, ',') : '';
+    $retiree_identifiers_array = $retiree_identifiers_trimmed ? array_map('trim', explode(',', $retiree_identifiers_trimmed)) : [];
+
+    if (!empty($retiree_identifiers_array)) {
+      // Loop through the members and set the retired field.
+      foreach ($members['data']['items'] as &$item) {
+        if (isset($item['activity'])) {
+          // Clean up the activity string.
+          $cleaned_activity = preg_replace('/\d+/', '', $item['activity']);
+          $cleaned_activity = preg_replace('/\s+/', ' ', trim($cleaned_activity));
+          $item['activity'] = $cleaned_activity;
+
+          // Check if the activity matches any retiree identifier.
+          $item['retired'] = $this->isRetired($cleaned_activity, $retiree_identifiers_array);
+        } else {
+          $item['retired'] = FALSE;
+        }
+      }
+    }
+
+    return $members;
+  }
+
+  /**
+   * Check if the activity matches any retiree identifier.
+   */
+  protected function isRetired($activity, $identifiers)
+  {
+    foreach ($identifiers as $identifier) {
+      if (strpos($activity, $identifier) !== FALSE) {
+        return TRUE;
+      }
+    }
+    return FALSE;
+  }
+
+  /**
    * Convert indexes according to the server.
    */
-  protected function prepareQuery(&$query) {
+  protected function prepareQuery(&$query)
+  {
     if (isset($query['keys'])) {
       $query['s'] = $query['keys'];
       unset($query['keys']);
@@ -197,9 +268,9 @@ class MemberApi implements MemberApiInterface {
   /**
    * Get Balance data.
    */
-  public function getBalance($userId = NULL) {
-    if ($userId) {
-      $response = $this->callServer('members/' . $userId . '/balance');
+  public function getBalance($memberId = NULL) {
+    if ($memberId) {
+      $response = $this->callServer('members/' . $memberId . '/balance');
       return $response['success'] ? $response['data'] : NULL;
     }
     return NULL;
@@ -209,7 +280,31 @@ class MemberApi implements MemberApiInterface {
    * Update user Profile.
    */
   public function updateProfile($member) {
-    return $this->callServer('members/' . $member['user_id'] . '/profile', $member, 'POST');
+    $response = $this->callServer('members/' . $member['user_id'] . '/profile', $member, 'POST');
+
+    // Clear user list cache to avoid errors.
+    if (!empty($response) && is_array($response) && isset($response['success']) && $response['success']) {
+      $this->clearUserListCache();
+    }
+
+    return $response;
+  }
+
+  /**
+   * Clears the cache for the user list.
+   */
+  public function clearUserListCache() {
+    try {
+      Cache::invalidateTags(['user_list']);
+      \Drupal::logger('local44_user_directory')->notice('User list cache cleared by user @uid', [
+        '@uid' => \Drupal::currentUser()->id(),
+      ]);
+    }
+    catch (\Exception $e) {
+      \Drupal::logger('local44_user_directory')->error('Cache clearing failed: @message', [
+        '@message' => $e->getMessage(),
+      ]);
+    }
   }
 
   /**
@@ -266,6 +361,11 @@ class MemberApi implements MemberApiInterface {
     if (isset($query['search_by']) && $query['search_by'] == 'ShowType') {
       $query['search_value'] = self::mediaTypes($query['search_value']);
     }
+
+    // Set sort_by to title and sort_order deafault to asc by default.
+    $query['sort_by'] = (isset($query['sort_by'])) ? $query['sort_by'] : 'Title';
+    $query['sort_order'] = (isset($query['sort_order'])) ? $query['sort_order'] : 'asc';
+
     $response = $this->callServer('future_projects', $query);
 
     if (isset($response['success']) && $response['success'] == TRUE) {
@@ -294,6 +394,11 @@ class MemberApi implements MemberApiInterface {
     if (isset($query['search_by']) && $query['search_by'] == 'ShowType') {
       $query['search_value'] = self::mediaTypes($query['search_value']);
     }
+
+    // Set sort_by to title and sort_order to asc by default.
+    $query['sort_by'] = (isset($query['sort_by'])) ? $query['sort_by'] : 'ProjectName';
+    $query['sort_order'] = (isset($query['sort_order'])) ? $query['sort_order'] : 'asc';
+
     $response = $this->callServer('current_projects', $query);
     if (isset($response['success']) && $response['success'] == TRUE) {
       return $response['data'];

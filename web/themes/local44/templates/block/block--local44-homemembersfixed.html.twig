@@ -23,7 +23,10 @@
    <div class="col-lg-3">
     <div class="img-area">
      <div class="img">
-      <img src="{{ active_theme_path() }}/images/img9.png" alt=""/>
+    {% if content.field_member_image.0['#media'] %}
+       {% set image_url = file_url(content.field_member_image.0['#media'].field_media_image.entity.uri.value) %}
+       <img src="{{ image_url }}" alt=""/>
+      {% endif %}
      </div>
     </div>
    </div>

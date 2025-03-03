@@ -245,6 +245,18 @@ ul.local44-menu {
   background-position: top !important;
 }
 
+.section.banner.none-img{
+  margin-top: 0px ;
+}
+
+.section.banner.none-img .caption{
+  width: 100%;
+}
+
+.section.banner.none-image{
+  min-height: 0px !important;
+  background-image: none !important;
+}
 /* For Laptop */
 @media (max-width: 1400px) {
   .section.banner.small-img {
@@ -645,6 +657,7 @@ h2.toolcrib-subheading {
 
 .news-categories .view-header :hover {
   color: #e8ad0b;
+  cursor: pointer !important;
 }
 
 .news-categories .view-header ::before {
@@ -1006,7 +1019,7 @@ ul.pager__items.js-pager__items {
   /* vertical-align: middle; */
   text-decoration: none;
   font-weight: normal;
-  margin-left: 8px;
+  margin-left: 12px;
   font-size: 20px;
   border: none;
   padding: 0;
@@ -1019,8 +1032,12 @@ ul.pager__items.js-pager__items {
 
 .local44-account-menu {
   border-left: 1px solid rgba(21, 35, 74, 0.25);
-  padding-left: 20px;
+  padding-left: 12px;
   margin-left: 20px;
+}
+
+.my-domain-logged-in .local44-account-menu {
+  border-left: 1px solid #dde2e5 !important;
 }
 
 @media (max-width: 767.98px) {
@@ -1608,4 +1625,12 @@ font-size: 0.9em !important;
   padding: 200px;
   text-align: center;
 
+}
+
+ .memoriam .section .info-holder .default_avatar_holder{
+  background: none !important;
+ }
+
+ .news-page .news-categories-list .category:hover {
+  cursor: pointer !important;
 }

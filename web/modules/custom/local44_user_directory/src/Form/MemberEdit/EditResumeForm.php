@@ -31,14 +31,15 @@ final class EditResumeForm extends MemberEditBaseForm {
    * {@inheritdoc}
    */
   public function buildForm(array $form, FormStateInterface $form_state, $member = NULL): array {
-    $member_user = $member->loadDrupalUser();
-
-    $remove_button = $form_state->getTriggeringElement() ? $form_state->getTriggeringElement()['#parents'][1] : NULL;
-    if ($remove_button === 'remove_button') {
-      $member_user->setResume(NULL);
-      $member_user->save();
+    $member_user = NULL;
+    if (isset($member)) {
+      $member_user = $member->loadDrupalUser();
+      $remove_button = $form_state->getTriggeringElement() ? $form_state->getTriggeringElement()['#parents'][1] : NULL;
+      if ($remove_button === 'remove_button') {
+        $member_user->setResume(NULL);
+        $member_user->save();
+      }
     }
-
     $resume = $member_user ? $member_user->getResume() : NULL;
 
     // Set the theme template.
@@ -89,25 +90,41 @@ final class EditResumeForm extends MemberEditBaseForm {
    * {@inheritdoc}
    */
   public function submitForm(array &$form, FormStateInterface $form_state): void {
-    $data = $this->getFormData($form_state);
-    $resumeData['resume'] = $data['resume_details']['value'];
-    $response = $this->memberApi->updateResume($this->member, $resumeData);
-    if ($response['success']) {
-      $this->messenger()->addMessage($this->t($response['message']));
-    }
-    else {
-      $this->messenger()->addError($this->t('Failed to update resume. Please check your input and try again..!'));
-    }
+    try {
+      // Check if the member exists.
+      if (!$this->member) {
+        throw new \Exception('Member not found & User_id as Null.');
+      }
 
-    $resume_upload = $data["resume_upload"];
-    if (!empty($resume_upload)) {
-      $file = File::load($resume_upload[0]);
-      $file->setPermanent();
-      $file->save();
+      // Retrieve form data.
+      $data = $this->getFormData($form_state);
 
-      $memberUser = $this->member->loadDrupalUser();
-      $memberUser->setResume($file->id());
-      $memberUser->save();
+      // Process resume data.
+      $resumeData['resume'] = $data['resume_details']['value'];
+      $response = $this->memberApi->updateResume($this->member, $resumeData);
+
+      if ($response['success']) {
+        $this->messenger()->addMessage($this->t($response['message']));
+      }
+      else {
+        $this->messenger()->addError($this->t('Failed to update resume. Please check your input and try again..!'));
+      }
+
+      // Handle file upload.
+      $resume_upload = $data["resume_upload"];
+      if (!empty($resume_upload)) {
+        $file = File::load($resume_upload[0]);
+        $file->setPermanent();
+        $file->save();
+
+        $memberUser = $this->member->loadDrupalUser();
+        $memberUser->setResume($file->id());
+        $memberUser->save();
+      }
+    }
+    catch (\Exception $e) {
+      // Handle exceptions and display an error message.
+      $this->messenger()->addError($this->t($e->getMessage()));
     }
   }
 
