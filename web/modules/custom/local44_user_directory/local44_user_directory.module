@@ -50,6 +50,7 @@ function local44_user_directory_theme($existing, $type, $theme, $path) {
     'local44_user_directory_member_edit_form' => [
       'variables' => [
         'my_info_form' => [],
+        'visibility_form' => [],
         'security_form' => [],
         'resume_form' => [],
         'work_experience_form' => [],
@@ -66,6 +67,15 @@ function local44_user_directory_theme($existing, $type, $theme, $path) {
     'local44_user_directory_member_edit_my_info_form' => [
       'render element' => 'form',
     ],
+    'local44_user_directory_membership_visibility_form' => [
+      'render element' => 'form',
+    ],
+    // 'local44_user_directory_member_work_calls_form' => [
+    //   'render element' => 'form',
+    // ],
+    // 'local44_user_directory_member_communications_form' => [
+    //   'render element' => 'form',
+    // ],
     'local44_user_directory_member_edit_security_form' => [
       'render element' => 'form',
     ],

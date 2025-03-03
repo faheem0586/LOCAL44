@@ -73,7 +73,7 @@ final class EditMyInfoForm extends MemberEditBaseForm {
         'aka_full_name' => $this->t('AKA + Full Name'),
       ],
       '#default_value' => $member ? $member->getNamePattern() : 'full_name',
-      '#description' => $this->t('Above field show how the name will look like on profile page.'),
+      '#description' => $this->t('Name pattern shows how your name is listed in the directory.'),
     ];
 
     $form['my_information']['is_available_for_work'] = [
@@ -127,7 +127,7 @@ final class EditMyInfoForm extends MemberEditBaseForm {
 
     $form['my_information']['emergency_phone'] = [
       '#type' => 'tel',
-      '#title' => $this->t('Emergency Phone'),
+      '#title' => $this->t('Emergency Contact'),
       '#default_value' => $member ? $member->getEmergencyPhone() : '',
     ];
 
@@ -155,82 +155,82 @@ final class EditMyInfoForm extends MemberEditBaseForm {
       '#default_value' => $member ? $member->getWebsite() : '',
     ]; 
 
-    $form['my_information']['visibility_name'] = [
-      '#type' => 'radios',
-      '#title' => $this->t('Name Visibility'),
-      '#options' => [
-        'private' => $this->t('Private 🔒'),
-        'public' => $this->t('Public 🌏︎'),
-        'members' => $this->t('Member 👥'),
-      ],
-      '#default_value' => $member ? $member->getNameVisibility() : 'private',
-    ];
+    // $form['my_information']['visibility_name'] = [
+    //   '#type' => 'radios',
+    //   '#title' => $this->t('Name Visibility'),
+    //   '#options' => [
+    //     'private' => $this->t('Private 🔒'),
+    //     'public' => $this->t('Public 🌏︎'),
+    //     'members' => $this->t('Member 👥'),
+    //   ],
+    //   '#default_value' => $member ? $member->getNameVisibility() : 'private',
+    // ];
     
-    $form['my_information']['visibility_profile_picture'] = [
-      '#type' => 'radios',
-      '#title' => $this->t('Profile Picture Visibility'),
-      '#options' => [
-        'private' => $this->t('Private 🔒'),
-        'public' => $this->t('Public 🌏︎'),
-        'members' => $this->t('Member 👥'),
-      ],
-      '#default_value' => $member ? $member->getProfilePictureVisibility() : 'private',
-    ];
+    // $form['my_information']['visibility_profile_picture'] = [
+    //   '#type' => 'radios',
+    //   '#title' => $this->t('Profile Picture Visibility'),
+    //   '#options' => [
+    //     'private' => $this->t('Private 🔒'),
+    //     'public' => $this->t('Public 🌏︎'),
+    //     'members' => $this->t('Member 👥'),
+    //   ],
+    //   '#default_value' => $member ? $member->getProfilePictureVisibility() : 'private',
+    // ];
 
-    $form['my_information']['visibility_cell'] = [
-      '#type' => 'radios',
-      '#title' => $this->t('Cell Visibility'),
-      '#options' => [
-        'private' => $this->t('Private 🔒'),
-        'public' => $this->t('Public 🌏︎'),
-        'members' => $this->t('Member 👥'),
-      ],
-      '#default_value' => $member ? $member->getCellVisibility() : 'private',
-    ];
+    // $form['my_information']['visibility_cell'] = [
+    //   '#type' => 'radios',
+    //   '#title' => $this->t('Cell Visibility'),
+    //   '#options' => [
+    //     'private' => $this->t('Private 🔒'),
+    //     'public' => $this->t('Public 🌏︎'),
+    //     'members' => $this->t('Member 👥'),
+    //   ],
+    //   '#default_value' => $member ? $member->getCellVisibility() : 'private',
+    // ];
 
-    $form['my_information']['visibility_email'] = [
-      '#type' => 'radios',
-      '#title' => $this->t('Email Visibility'),
-      '#options' => [
-        'private' => $this->t('Private 🔒'),
-        'public' => $this->t('Public 🌏︎'),
-        'members' => $this->t('Member 👥'),
-      ],
-      '#default_value' => $member ? $member->getEmailVisibility() : 'private',
-    ];
+    // $form['my_information']['visibility_email'] = [
+    //   '#type' => 'radios',
+    //   '#title' => $this->t('Email Visibility'),
+    //   '#options' => [
+    //     'private' => $this->t('Private 🔒'),
+    //     'public' => $this->t('Public 🌏︎'),
+    //     'members' => $this->t('Member 👥'),
+    //   ],
+    //   '#default_value' => $member ? $member->getEmailVisibility() : 'private',
+    // ];
 
-    $form['my_information']['visibility_website'] = [
-      '#type' => 'radios',
-      '#title' => $this->t('Website Visibility'),
-      '#options' => [
-        'private' => $this->t('Private 🔒'),
-        'public' => $this->t('Public 🌏︎'),
-        'members' => $this->t('Member 👥'),
-      ],
-      '#default_value' => $member ? $member->getWebsiteVisibility() : 'private',
-    ];
+    // $form['my_information']['visibility_website'] = [
+    //   '#type' => 'radios',
+    //   '#title' => $this->t('Website Visibility'),
+    //   '#options' => [
+    //     'private' => $this->t('Private 🔒'),
+    //     'public' => $this->t('Public 🌏︎'),
+    //     'members' => $this->t('Member 👥'),
+    //   ],
+    //   '#default_value' => $member ? $member->getWebsiteVisibility() : 'private',
+    // ];
 
-    $form['my_information']['visibility_resume'] = [
-      '#type' => 'radios',
-      '#title' => $this->t('Resume Visibility'),
-      '#options' => [
-        'private' => $this->t('Private 🔒'),
-        'public' => $this->t('Public 🌏︎'),
-        'members' => $this->t('Member 👥'),
-      ],
-      '#default_value' => $member ? $member->getResumeVisibility() : 'private',
-    ];
+    // $form['my_information']['visibility_resume'] = [
+    //   '#type' => 'radios',
+    //   '#title' => $this->t('Resume Visibility'),
+    //   '#options' => [
+    //     'private' => $this->t('Private 🔒'),
+    //     'public' => $this->t('Public 🌏︎'),
+    //     'members' => $this->t('Member 👥'),
+    //   ],
+    //   '#default_value' => $member ? $member->getResumeVisibility() : 'private',
+    // ];
 
-    $form['my_information']['visibility_availability'] = [
-      '#type' => 'radios',
-      '#title' => $this->t('Availability Visibility'),
-      '#options' => [
-        'private' => $this->t('Private 🔒'),
-        'public' => $this->t('Public 🌏︎'),
-        'members' => $this->t('Member 👥'),
-      ],
-      '#default_value' => $member ? $member->getAvailabilityVisibility() : 'private',
-    ];
+    // $form['my_information']['visibility_availability'] = [
+    //   '#type' => 'radios',
+    //   '#title' => $this->t('Availability Visibility'),
+    //   '#options' => [
+    //     'private' => $this->t('Private 🔒'),
+    //     'public' => $this->t('Public 🌏︎'),
+    //     'members' => $this->t('Member 👥'),
+    //   ],
+    //   '#default_value' => $member ? $member->getAvailabilityVisibility() : 'private',
+    // ];
 
     $form['my_information']['submit'] = [
       '#type' => 'submit',

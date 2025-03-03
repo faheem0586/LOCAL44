@@ -6088,7 +6088,7 @@ select {
 .personal-info .note-text {
   font-size: 16px;
   line-height: normal;
-  padding-bottom: 30px;
+  padding-bottom: 16px;
 }
 
 .personal-info .note-text p strong {
@@ -6218,7 +6218,7 @@ select {
   display: inline-block;
   vertical-align: top;
   color: var(--blue-primary);
-  margin-bottom: 8px;
+  /* margin-bottom: 8px; */
 }
 
 .personal-info form .input-holder {

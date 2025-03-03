@@ -1590,31 +1590,45 @@ font-size: 0.9em !important;
 .local44-user-directory-member-directory .text.active {
   color: #602d89 !important;
 }
-.my-info-form-member.col-md-6 label {
-  font-size: 1rem;
-  margin-bottom: 15px;
+
+.visibility-item-label {
+  /* font-size: 12px; */
+  padding-top: 5px;
+  padding-left: 12px;
 }
 
-.my-info-form-member .form-radio {
+.visibility-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.visibility-item.col-md-6 label {
+  /* font-size: 1rem;
+  margin-bottom: 15px; */
+  margin-right: 10px; 
+}
+
+.visibility-item .form-radio {
   vertical-align: middle;
 }
 
-.my-info-form-member .option {
+.visibility-item .option {
   font-size: .75rem;
   display: inline-block;
   cursor: pointer;
-  padding-left: 5px;
+  /* padding-left: 5px; */
   vertical-align: middle;
   line-height: 1.5;
 }
 
-.my-info-form-member .js-form-item {
+.visibility-item .js-form-item {
   padding-right: 5px;
   padding-top: 2px;
   display: table-cell;
 }
 
-.my-info-form-member .js-form-item:last-child {
+.visibility-item .js-form-item:last-child {
   margin-bottom: 0;
 }
 
