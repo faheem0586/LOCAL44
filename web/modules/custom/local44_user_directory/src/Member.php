@@ -52,6 +52,7 @@ class Member implements MemberInterface {
   protected $deferral_dues_optin;
   protected $deferral_optin_source;
   protected $deferral_not_interested;
+  protected $member_login;
 
   /**
    * The availability for work status of the member.
@@ -702,6 +703,13 @@ class Member implements MemberInterface {
    */
   public function getDeferralNotInterested() {
     return $this->deferral_not_interested;
+  }
+
+  /**
+   * @return mixed
+   */
+  public function getMemberLogin() {
+    return $this->member_login;
   }
 
   /**

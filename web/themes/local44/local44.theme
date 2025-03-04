@@ -440,10 +440,17 @@ function local44_user_login_form_validate(&$form, FormStateInterface $form_state
   $user = user_load_by_name($name);
 
   // Check if the user exists and the password is correct.
-  if (
-    $user && \Drupal::service('password')
-      ->check($pass, $user->getPassword())
-  ) {
+  if ($user && \Drupal::service('password')->check($pass, $user->getPassword())) {
+
+    // Check member login status.
+    $member = $user->loadMember();
+    $member_login_status = $member ? $member->getMemberLogin() : 1;
+
+    if (!$member_login_status) {
+      $form_state->setErrorByName('name', t('Your account is not allowed to log in.'));
+      return;
+    }
+
     // Successful login, display a success message.
     \Drupal::messenger()->addMessage(t('Login successful'), 'status');
   }
