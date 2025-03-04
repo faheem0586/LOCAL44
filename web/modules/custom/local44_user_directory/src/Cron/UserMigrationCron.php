@@ -84,7 +84,7 @@ class UserMigrationCron {
               $member_user->set('status', $user_data['blocked'] == 1 ? 0 : 1);
               $member_user->save();
             }
-          } 
+          }
           else {
             $source_url = $this->getDynamicMigrationSourceUrl();
             if ($source_url) {
@@ -116,7 +116,7 @@ class UserMigrationCron {
         ->error('Error during user migration: @error', ['@error' => $e->getMessage()]);
     }
   }
-  
+
 
   /**
    * Fetches the dynamic migration source URL from the configuration.
@@ -126,7 +126,7 @@ class UserMigrationCron {
    */
   protected function getDynamicMigrationSourceUrl() {
     $config = $this->configFactory->get('local44_user_directory.local44_api');
-    return $config->get('api_host') . '/api/users';
+    return $config->get('api_host') . '/users';
   }
 
   /**
@@ -152,7 +152,7 @@ class UserMigrationCron {
    *   The generated hash.
    */
   protected function generateMemberUserHash($member_user) {
-    $status = $member_user->isActive() ? 0 : 1; 
+    $status = $member_user->isActive() ? 0 : 1;
     $hash_data = $member_user->get('field_name')->value
       . $member_user->get('name')->value
       . $member_user->get('mail')->value
