@@ -52,6 +52,12 @@ class Member implements MemberInterface {
   protected $deferral_dues_optin;
   protected $deferral_optin_source;
   protected $deferral_not_interested;
+  protected $automated_calls_optout;
+  protected $email_optin;
+  protected $sms_optin;
+  protected $member_status;
+  protected $member_standing;
+  protected $directory_availability;
 
   /**
    * The availability for work status of the member.
@@ -709,6 +715,69 @@ class Member implements MemberInterface {
    */
   public function setDeferralNotInterested($deferral_not_interested): void {
     $this->deferral_not_interested = $deferral_not_interested;
+  }
+
+  /**
+   * @return string
+   */
+  public function getMemberStatus() {
+    return $this->member_status;
+  }
+
+  /**
+   * @return string
+   */
+  public function getMemberStanding() {
+    return $this->member_standing;
+  }
+
+  /**
+   * @return mixed
+   */
+  public function getDirectoryAvailability() {
+    return $this->directory_availability;
+  }
+
+  /**
+   * @return mixed
+   */
+  public function getEmailOptin() {
+    return $this->email_optin;
+  }
+
+  /**
+   * @return mixed
+   */
+  public function getSmsOptin() {
+    return $this->sms_optin;
+  }
+
+  /**
+   * @return mixed
+   */
+  public function getAutomatedCallsOptout() {
+    return $this->automated_calls_optout;
+  }
+
+  /**
+   * @param mixed $email_optin
+   */
+  public function setAutomatedEmailOptout($email_optin): void {
+    $this->email_optin = $email_optin;
+  }
+
+  /**
+   * @param mixed $sms_optin
+   */
+  public function setAutomatedTextOptout($sms_optin): void {
+    $this->sms_optin = $sms_optin;
+  }
+
+  /**
+   * @param mixed $automated_calls_optout
+   */
+  public function setAutomatedCallsOptout($automated_calls_optout): void {
+    $this->automated_calls_optout = $automated_calls_optout;
   }
 
   /**

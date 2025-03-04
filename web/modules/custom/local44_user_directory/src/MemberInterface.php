@@ -3,7 +3,7 @@
 namespace Drupal\local44_user_directory;
 
 /**
- *
+ * Interface for Member entity.
  */
 interface MemberInterface {
 
@@ -51,7 +51,6 @@ interface MemberInterface {
    */
   public function getNameVisibility();
 
-
   /**
    * Get the user's Profile Picture Visibility.
    *
@@ -60,7 +59,6 @@ interface MemberInterface {
    */
   public function getProfilePictureVisibility();
 
-
   /**
    * Get the user's Cell Visibility.
    *
@@ -68,7 +66,6 @@ interface MemberInterface {
    *   Cell Visibility key.
    */
   public function getCellVisibility();
-
 
   /**
    * Get the user's Email Visibility.
@@ -241,5 +238,54 @@ interface MemberInterface {
    * @return mixed
    */
   public function getProjects();
+
+  /**
+   * Get the user's automated calls opt-out preference.
+   *
+   * @return string
+   */
+  public function getMemberStatus();
+
+  /**
+   * Get the user's automated calls opt-out preference.
+   *
+   * @return string
+   */
+  public function getMemberStanding();
+
+  /**
+   * Get the user's fax number.
+   *
+   * @return mixed
+   */
+  public function getDirectoryAvailability();
+
+  /**
+   * Get the user's fax number.
+   *
+   * @return mixed
+   */
+  public function getUnionNumber();
+
+  /**
+   * Get the user's emails opt-in preference.
+   *
+   * @return mixed
+   */
+  public function getEmailOptin();
+
+  /**
+   * Get the user's sms opt-in preference.
+   *
+   * @return mixed
+   */
+  public function getSmsOptin();
+
+  /**
+   * Get the user's automated calls opt-out preference.
+   *
+   * @return mixed
+   */
+  public function getAutomatedCallsOptout();
 
 }

@@ -1,7 +1,5 @@
 <div action="#" class="information-form">
   <div class="fieldset">
-    {# <label class="account-info">{{ 'Profile Info'|t }}</label> #}
-
     <div class="note-text">
       <div class="contact-info" style="display: inline-flex; align-items: center;">
         <div class="contact-info-text">
@@ -12,65 +10,26 @@
         </div>
 
         <div class="contact-info-button">
-          <button class="button" type="button">{{'Change Login Password'}}</button>
+          <button class="button" type="button">{{ 'Change Login Password' }}</button>
         </div>
       </div>
 
       <ul class="list">
-
-        <li>
-          <strong>{{'First Name'}}:</strong>
-          {{ member.getFirstName ?? '' }}
-        </li>
-
-        <li>
-          <strong>{{'Middle'}}:</strong>
-          {{ member.middle_name ?? '' }}
-        </li>
-
-        <li>
-          <strong>{{'Last Name'}}:</strong>
-          {{ member.getLastName ?? '' }}
-        </li>
-
-        <li>
-          <strong>{{'Card No'}}:</strong>
-          {{ member.getUnionCardNumber ?? 'NA'}}
-        </li>
-
-        {# <li>
-          <strong>{{'Membership Type'}}:</strong>
-          {{ member.getMembershipType ?? 'NA'}}
-        </li> #}
-
-        <li>
-          <strong>{{'Craft'}}:
-          </strong>
-          {{ member.getCraft ?? 'NA'}}
-        </li>
-
-        <li>
-          <strong>{{'Status'}}:
-          </strong>
-          {{ member.getState ?? 'NA'}}
-        </li>
-
-        <li>
-          <strong>{{'Standing'}}:
-          </strong>
-          {{ member.getStanding ?? 'NA'}}
-        </li>
-
+        <li><strong>{{ form.my_information.first_name['#title'] }}:</strong> {{ form.my_information.first_name['#default_value'] ?? 'NA' }}</li>
+        <li><strong>{{ form.my_information.middle_name['#title'] }}:</strong> {{ form.my_information.middle_name['#default_value'] ?? 'NA' }}</li>
+        <li><strong>{{ form.my_information.last_name['#title'] }}:</strong> {{ form.my_information.last_name['#default_value'] ?? 'NA' }}</li>
+        <li><strong>{{ form.my_information.union_number['#title'] }}:</strong> {{ form.my_information.union_number['#default_value'] ?? 'NA' }}</li>
+        <li><strong>{{ form.my_information.primary_craft['#title'] }}:</strong> {{ form.my_information.primary_craft['#default_value'] ?? 'NA' }}</li>
+        <li><strong>{{ form.my_information.member_status['#title'] }}:</strong> {{ form.my_information.member_status['#default_value'] ?? 'NA' }}</li>
+        <li><strong>{{ form.my_information.member_standing['#title'] }}:</strong> {{ form.my_information.member_standing['#default_value'] ?? 'NA' }}</li>
       </ul>
     </div>
 
-
     <div class="row">
       <div class="col-md-6">
-        <label for="aka">{{form.my_information.aka['#title']}}</label>
+        <label for="aka">{{ form.my_information.aka['#title'] }}</label>
         <div class="input-holder">
-          {{ form.my_information.aka|without('#title', '#theme_wrappers')}}
-
+          {{ form.my_information.aka|without('#title', '#theme_wrappers') }}
         </div>
       </div>
 
@@ -85,99 +44,66 @@
       <div class="col-md-6">
         <label for="email">{{form.my_information.email['#title']}}</label>
         <div class="input-holder">
-          {{form.my_information.email|without('#title', '#theme_wrappers')}}
-
-        </div>
-      </div>
-
-
-      <div class="col-md-6">
-        <label for="cell-phone">{{form.my_information.cell_phone['#title']}}</label>
-        <div class="input-holder">
-          {{form.my_information.cell_phone|without('#title', '#theme_wrappers')}}
+          {{ form.my_information.email|without('#title', '#theme_wrappers') }}
         </div>
       </div>
 
       <div class="col-md-6">
-        <label for="home-phone">{{form.my_information.home_phone['#title']}}</label>
+        <label for="cell-phone">{{ form.my_information.cell_phone['#title'] }}</label>
         <div class="input-holder">
-          {{form.my_information.home_phone|without('#title', '#theme_wrappers')}}
+          {{ form.my_information.cell_phone|without('#title', '#theme_wrappers') }}
         </div>
       </div>
 
       <div class="col-md-6">
-        <label for="emergency-phone">{{form.my_information.emergency_phone['#title']}}</label>
+        <label for="home-phone">{{ form.my_information.home_phone['#title'] }}</label>
         <div class="input-holder">
-          {{form.my_information.emergency_phone|without('#title', '#theme_wrappers')}}
+          {{ form.my_information.home_phone|without('#title', '#theme_wrappers') }}
         </div>
       </div>
 
       <div class="col-md-6">
-        <label for="address">{{form.my_information.address['#title']}}</label>
+        <label for="emergency-phone">{{ form.my_information.emergency_phone['#title'] }}</label>
         <div class="input-holder">
-          {{form.my_information.address|without('#title', '#theme_wrappers')}}
-
+          {{ form.my_information.emergency_phone|without('#title', '#theme_wrappers') }}
         </div>
       </div>
 
       <div class="col-md-6">
-        <label for="city">{{form.my_information.city['#title']}}</label>
+        <label for="address">{{ form.my_information.address['#title'] }}</label>
         <div class="input-holder">
-          {{form.my_information.city|without('#title', '#theme_wrappers')}}
-
+          {{ form.my_information.address|without('#title', '#theme_wrappers') }}
         </div>
       </div>
 
       <div class="col-md-6">
-        <label for="state">{{form.my_information.state['#title']}}</label>
+        <label for="city">{{ form.my_information.city['#title'] }}</label>
         <div class="input-holder">
-          {{form.my_information.state|without('#title', '#theme_wrappers')}}
-
+          {{ form.my_information.city|without('#title', '#theme_wrappers') }}
         </div>
       </div>
 
       <div class="col-md-6">
-        <label for="zip">{{form.my_information.zip['#title']}}</label>
+        <label for="state">{{ form.my_information.state['#title'] }}</label>
         <div class="input-holder">
-          {{form.my_information.zip|without('#title', '#theme_wrappers')}}
-
+          {{ form.my_information.state|without('#title', '#theme_wrappers') }}
         </div>
       </div>
-      {# <hr class="my-info-hr">
-        <div class="col-md-6 my-info-form-member">
-          <label for="edit-visibility-name">{{form.my_information.visibility_name['#title']}}</label>
-          {{form.my_information.visibility_name|without('#title', '#theme_wrappers')}}
+
+      <div class="col-md-6">
+        <label for="zip">{{ form.my_information.zip['#title'] }}</label>
+        <div class="input-holder">
+          {{ form.my_information.zip|without('#title', '#theme_wrappers') }}
         </div>
-        <div class="col-md-6 my-info-form-member">
-          <label for="edit-visibility-profile-picture">{{form.my_information.visibility_profile_picture['#title']}}</label>
-          {{form.my_information.visibility_profile_picture|without('#title', '#theme_wrappers')}}
-        </div>
-        <div class="col-md-6 my-info-form-member">
-          <label for="edit-visibility-cell">{{form.my_information.visibility_cell['#title']}}</label>
-          {{form.my_information.visibility_cell|without('#title', '#theme_wrappers')}}
-        </div>
-        <div class="col-md-6 my-info-form-member">
-          <label for="edit-visibility-email">{{form.my_information.visibility_email['#title']}}</label>
-          {{form.my_information.visibility_email|without('#title', '#theme_wrappers')}}
-        </div>
-        <div class="col-md-6 my-info-form-member">
-          <label for="edit-visibility-website">{{form.my_information.visibility_website['#title']}}</label>
-          {{form.my_information.visibility_website|without('#title', '#theme_wrappers')}}
-        </div>
-        <div class="col-md-6 my-info-form-member">
-          <label for="edit-visibility-resume">{{form.my_information.visibility_resume['#title']}}</label>
-          {{form.my_information.visibility_resume|without('#title', '#theme_wrappers')}}
-        </div>
-        <div class="col-md-6 my-info-form-member">
-          <label for="edit-visibility-availability">{{form.my_information.visibility_availability['#title']}}</label>
-          {{form.my_information.visibility_availability|without('#title', '#theme_wrappers')}}
-      </div> #}
+      </div>
     </div>
   </div>
+
   <div class="text-start">
-    <button class="button" type="submit">{{form.my_information.submit['#value']}}</button>
+    <button class="button" type="submit">{{ form.my_information.submit['#value'] }}</button>
   </div>
 </div>
+
 {{ form.form_build_id }}
 {{ form.form_token }}
 {{ form.form_id }}

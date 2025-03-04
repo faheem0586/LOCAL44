@@ -69,23 +69,23 @@
             </legend>
 
             <div class="visibility-item m-3 work-items-left">
-              {{ form.communications.subscribe_news|without('#title', '#theme_wrappers') }}
+              {{ form.communications.email_optin|without('#title', '#theme_wrappers') }}
               <label for="edit-subscribe-news">
-                {{ form.communications.subscribe_news['#title'] }}
+                {{ form.communications.email_optin['#title'] }}
               </label>
             </div>
 
             <div class="visibility-item m-3 work-items-left">
-              {{ form.communications.receive_text_updates|without('#title', '#theme_wrappers') }}
+              {{ form.communications.sms_optin|without('#title', '#theme_wrappers') }}
               <label for="edit-receive-text-updates">
-                {{ form.communications.receive_text_updates['#title'] }}
+                {{ form.communications.sms_optin['#title'] }}
               </label>
             </div>
 
             <div class="visibility-item m-3 work-items-left">
-              {{ form.communications.receive_call_alerts|without('#title', '#theme_wrappers') }}
+              {{ form.communications.automated_calls_optout|without('#title', '#theme_wrappers') }}
               <label for="edit-receive-call-alerts">
-                {{ form.communications.receive_call_alerts['#title'] }}
+                {{ form.communications.automated_calls_optout['#title'] }}
               </label>
             </div>
           </div>
@@ -97,3 +97,6 @@
     {{ form.submit }}
 
   </div>
+{{ form.form_build_id }}
+{{ form.form_token }}
+{{ form.form_id }}
