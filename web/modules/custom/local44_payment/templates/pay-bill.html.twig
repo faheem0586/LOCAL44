@@ -74,7 +74,8 @@
       <div v-show="error.payment.happen" class="alert alert-danger">
         <h6>${ error.payment.message }$</h6>
         <div v-if="error.payment.errors">
-          <b>Please correct the following errors and try again</b>
+          ${ error }$
+          ${ error.payment }$
           <ul>
             <li v-for="e in error.payment.errors">${ e[0] }$</li>
             <li v-for="e in error.payment.authorize_net_errors">${ e.errorText }$</li>
@@ -224,9 +225,43 @@
                            id="pay_quater_minimum_dues"/>
                     <label for="pay_quater_minimum_dues"><b>None</b></label>
                   </div>
+
+
+
                 </td>
                 <td class="medium">$${ optionalAmountValue }$</td>
               </tr>
+
+
+              <!-- Deferral Logic -->
+              {% if balance.deferral_total > 0 and balance.deferral_balance > 0 %}
+                <tr>
+                  <td>
+                    DEFFERED DUES - Balance ${{ balance.deferral_balance }}
+                    <br>
+                    Minimum Payment (min. $${ deferralMinPayableAmount }$)
+                  </td>
+                  <td>
+                    {% if balance.deferral_paid %}
+                      <b>PAID</b>
+                    {% else %}
+                      <input type="currency" class="currency" v-model="deferralPayAmount" min="0.00" max="100000.00" maxlength="7" placeholder="$" style="padding:5px;"
+                             :class="{error: !validateDeferralAmount}"
+                             oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);"
+                      >
+                      <br>
+                      <span class="error-extra" v-show="!validateDeferralAmount"><small>Invalid amount</small></span>
+                    {% endif %}
+                  </td>
+                </tr>
+                <tr>
+                  <td colspan="2">
+
+                  </td>
+                </tr>
+              {% endif %}
+              <!-- Deferral Logic End -->
+
               </tbody>
               <tfoot>
                <tr>
