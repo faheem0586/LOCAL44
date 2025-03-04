@@ -58,6 +58,7 @@ class Member implements MemberInterface {
   protected $member_status;
   protected $member_standing;
   protected $visibility_profile;
+  protected $member_login;
 
   /**
    * The availability for work status of the member.
@@ -708,6 +709,13 @@ class Member implements MemberInterface {
    */
   public function getDeferralNotInterested() {
     return $this->deferral_not_interested;
+  }
+
+  /**
+   * @return mixed
+   */
+  public function getMemberLogin() {
+    return $this->member_login;
   }
 
   /**

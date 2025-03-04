@@ -212,6 +212,13 @@ interface MemberInterface {
   public function getEmergencyPhone();
 
   /**
+   * Get the user's emergency phone number.
+   *
+   * @return mixed
+   */
+  public function getMemberLogin();
+
+  /**
    * Get the user's other phone number.
    *
    * @return mixed
