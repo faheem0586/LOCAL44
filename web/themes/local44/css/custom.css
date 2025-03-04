@@ -1732,6 +1732,11 @@ font-size: 0.9em !important;
   margin-top: 16px;
 }
 
+.visibility-form button[type="submit"]:hover {
+  background-color: var(--blue-primary) !important;
+  color: var(--white) !important;
+}
+
 @media (max-width: 767px) {
   .visibility-form .fieldset {
     padding: 25px 0px 15px;
