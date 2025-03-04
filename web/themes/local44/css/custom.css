@@ -1591,9 +1591,6 @@ font-size: 0.9em !important;
   color: #602d89 !important;
 }
 
-.visibility-form {
-  padding-top: 30px !important;
-}
 
 .visibility-form .visibility-form-title {
   padding-top: 10px;
@@ -1662,6 +1659,24 @@ font-size: 0.9em !important;
   cursor: pointer !important;
 }
 
+.visibility-form .md-left{
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+
+.visibility-form .md-right{
+  display: flex;
+  flex-direction: column;
+  row-gap: 5px;
+}
+
+.work-items-left{
+    display: flex;
+      flex-direction: row;
+      column-gap: 5px;
+      align-items: self-start;
+}
 
 @media (max-width: 1082px) {
   .members-crafts {
@@ -1697,12 +1712,17 @@ font-size: 0.9em !important;
 }
 
 .visibility-item-head {
-  font-weight: bold;
-  text-decoration: underline;
+  font-weight: bolder;
+  font-size: larger;
+}
+
+label.visibility-item-head.item-pd {
+  padding-left: 12px;
 }
 
 .visibility-form .item-gap {
-  justify-content: space-around;
+  justify-content: start;
+  padding-left: 24px;
 }
 
 .visibility-item-img {
@@ -1715,6 +1735,11 @@ font-size: 0.9em !important;
 .visibility-form button[type="submit"] {
   background-color: #F0F0F0 !important;
   margin-top: 16px;
+}
+
+.visibility-form button[type="submit"]:hover {
+  background-color: var(--blue-primary) !important;
+  color: var(--white) !important;
 }
 
 @media (max-width: 767px) {
@@ -1736,6 +1761,31 @@ font-size: 0.9em !important;
     width: 100px;
   }
 }
+@media (min-width: 991px) and (max-width: 1235px) {
+  .work-items{
+    width: 518px !important;
+  }
+}
+
+@media (min-width: 991px) and (max-width: 1235px) {
+.visibility-form .md-left {
+    width: 320px;
+  }
+
+  .visibility-form .md-right {
+    width: 530px;
+  }
+
+    .visibility-form .item-pd {
+      padding-left: 12px;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+.visibility-form .md-left {
+    width: 600px;
+  }
+}
 
 
 @media (min-width: 768px) and (max-width: 991px) {
@@ -1744,8 +1794,8 @@ font-size: 0.9em !important;
   }
 
   .visibility-form .item-gap {
-    justify-content: end;
-    gap: 0px !important;
+    justify-content: start;
+    gap: 15px !important;
   }
 
   .visibility-form .item-pd {
@@ -1753,6 +1803,15 @@ font-size: 0.9em !important;
   }
 }
 
+.membership-form .fieldset{
+  padding-bottom: 5px !important;
+}
+
+@media (max-width: 991px) {
+.visibility-form button[type="submit"] {
+  margin-left: 120px;
+}
+}
 @media (max-width: 577px) {
   .visibility-item-label {
     width: 75px;
