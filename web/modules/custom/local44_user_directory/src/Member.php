@@ -59,6 +59,7 @@ class Member implements MemberInterface {
   protected $member_standing;
   protected $visibility_profile;
   protected $member_login;
+  protected $directory_craft;
 
   /**
    * The availability for work status of the member.
@@ -801,6 +802,13 @@ class Member implements MemberInterface {
       return empty($id) ? NULL : Local44User::load($id);
     }
 
+  }
+
+  /**
+   * Get Directory Craft.
+   */
+  public function getDirectoryCraft() {
+    return $this->directory_craft;
   }
 
 }
