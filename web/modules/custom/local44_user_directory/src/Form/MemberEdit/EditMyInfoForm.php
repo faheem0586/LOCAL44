@@ -26,15 +26,21 @@ final class EditMyInfoForm extends MemberEditBaseForm {
     // Set the theme template.
     $form['#theme'] = 'local44_user_directory_member_edit_my_info_form';
 
+    $form['my_information']['user_id'] = [
+      '#type' => 'hidden',
+      '#value' => $member ? $member->getUserId() : NULL,
+    ];
+
     $form['my_information']['first_name'] = [
       '#type' => 'textfield',
       '#title' => $this->t('First Name'),
       '#default_value' => $member ? $member->getFirstName() : '',
     ];
 
-    $form['my_information']['user_id'] = [
-      '#type' => 'hidden',
-      '#value' => $member ? $member->getUserId() : NULL,
+    $form['my_information']['middle_name'] = [
+      '#type' => 'textfield',
+      '#title' => $this->t('Middle'),
+      '#default_value' => $member ? $member->getMiddleName() : '',
     ];
 
     $form['my_information']['last_name'] = [
@@ -42,6 +48,24 @@ final class EditMyInfoForm extends MemberEditBaseForm {
       '#title' => $this->t('Last Name'),
       '#required' => TRUE,
       '#default_value' => $member ? $member->getLastName() : '',
+    ];
+
+    $form['my_information']['member_status'] = [
+      '#type' => 'textfield',
+      '#title' => $this->t('Status'),
+      '#default_value' => $member ? $member->getMemberStatus() : '',
+    ];
+
+    $form['my_information']['member_standing'] = [
+      '#type' => 'textfield',
+      '#title' => $this->t('Standing'),
+      '#default_value' => $member ? $member->getMemberStanding() : '',
+    ];
+
+    $form['my_information']['union_number'] = [
+      '#type' => 'textfield',
+      '#title' => $this->t('Card No'),
+      '#default_value' => $member ? $member->getUnionNumber() : '',
     ];
 
     $form['my_information']['aka'] = [
@@ -53,7 +77,7 @@ final class EditMyInfoForm extends MemberEditBaseForm {
 
     $form['my_information']['primary_craft'] = [
       '#type' => 'textfield',
-      '#title' => $this->t('Primary Craft'),
+      '#title' => $this->t('Craft'),
       '#default_value' => $member ? $member->getCraft() : '',
     ];
 

@@ -8,8 +8,8 @@
         <div class="col-md-4">
         <label class="account-info">{{ 'Member Directory'|t }}</label>
           <div class="visibility-item m-2">
-            {{form.visibility_directory|without('#title', '#theme_wrappers')}}
-            <label for="edit-directory-availability">{{form.visibility_directory['#title']}}</label>
+            {{form.directory_availability|without('#title', '#theme_wrappers')}}
+            <label for="edit-directory-availability">{{form.directory_availability['#title']}}</label>
           </div>
           <div class="visibility-item m-2">
             {{form.visibility_availability|without('#title', '#theme_wrappers')}}
