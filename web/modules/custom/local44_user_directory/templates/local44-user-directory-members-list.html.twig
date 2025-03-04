@@ -1,5 +1,4 @@
         {% for item in items %}
-        {{ dump(item) }}
         <li>
           <a href="/member/{{item.user_id}}" class="img">
             {% set module_path = _self|split('/templates') %}
