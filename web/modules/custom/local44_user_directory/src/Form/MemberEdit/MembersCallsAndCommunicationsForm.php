@@ -26,6 +26,16 @@ final class MembersCallsAndCommunicationsForm extends MemberEditBaseForm {
     // Set theme template.
     $form['#theme'] = 'local44_user_directory_members_calls_and_communications_form';
 
+    $form['user_id'] = [
+      '#type' => 'hidden',
+      '#value' => $member ? $member->getUserId() : NULL,
+    ];
+
+    $form['email'] = [
+      '#type' => 'hidden',
+      '#default_value' => $member ? $member->getEmail() : '',
+    ];
+
     // Work Calls Section.
     $form['work_calls'] = [
       '#type' => 'fieldset',
@@ -80,32 +90,28 @@ final class MembersCallsAndCommunicationsForm extends MemberEditBaseForm {
       '#title' => $this->t('Member Communications'),
     ];
 
-    $form['communications']['subscribe_news'] = [
+    $form['communications']['email_optin'] = [
       '#type' => 'checkbox',
       '#title' => $this->t('Subscribe to our news, events, and training emails'),
-      '#default_value' => FALSE,
-      '#disabled' => TRUE,
+      '#default_value' => $member ? $member->getEmailOptin() : FALSE,
     ];
 
-    $form['communications']['receive_text_updates'] = [
+    $form['communications']['sms_optin'] = [
       '#type' => 'checkbox',
       '#title' => $this->t('Receive text updates, msg & data rates may apply'),
-      '#default_value' => FALSE,
-      '#disabled' => TRUE,
+      '#default_value' => $member ? $member->getSmsOptin() : FALSE,
     ];
 
-    $form['communications']['receive_call_alerts'] = [
+    $form['communications']['automated_calls_optout'] = [
       '#type' => 'checkbox',
       '#title' => $this->t('Receive automated call alerts'),
-      '#default_value' => FALSE,
-      '#disabled' => TRUE,
+      '#default_value' => $member ? $member->getAutomatedCallsOptout() : FALSE,
     ];
 
     // Submit button.
     $form['submit'] = [
       '#type' => 'submit',
       '#value' => $this->t('Submit'),
-      // '#disabled' => TRUE,
     ];
 
     return $form;
@@ -115,7 +121,35 @@ final class MembersCallsAndCommunicationsForm extends MemberEditBaseForm {
    * {@inheritdoc}
    */
   public function submitForm(array &$form, FormStateInterface $form_state): void {
+    $data = $this->getFormData($form_state);
+    $response = $this->memberApi->updateProfile($data);
+    if ($response['success']) {
+      $this->messenger()->addMessage($this->t($response['message']));
+    }
+    else {
+      $this->messenger()->addError($this->t('Failed to update Call and Communicatoins Information...!'));
+    }
 
+    $options = [
+      'fragment' => 'information-tab',
+    ];
+
+    $form_state->setRedirect('local44_user_directory.member_edit',
+        ['member' => $data['user_id']],
+        $options
+    );
+  }
+
+  /**
+   * Get the form data.
+   */
+  protected function getFormData(FormStateInterface $form_state) {
+    $data = [];
+    $values = $form_state->getValues();
+    foreach ($values as $field => $val) {
+      $data[$field] = $val;
+    }
+    return $data;
   }
 
 }

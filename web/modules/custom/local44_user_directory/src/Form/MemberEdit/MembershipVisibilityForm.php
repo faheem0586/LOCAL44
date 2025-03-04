@@ -36,10 +36,10 @@ final class MembershipVisibilityForm extends MemberEditBaseForm {
       '#default_value' => $member ? $member->getEmail() : '',
     ];
 
-    $form['visibility_directory'] = [
+    $form['directory_availability'] = [
       '#type' => 'checkbox',
       '#title' => $this->t('List me in the directory'),
-      '#default_value' => $member ? $member->getAvailabilityVisibility() : 'FALSE',
+      '#default_value' => $member ? $member->getDirectoryAvailability() : 'FALSE',
     ];
 
     $form['visibility_availability'] = [
@@ -56,8 +56,8 @@ final class MembershipVisibilityForm extends MemberEditBaseForm {
 
     $visibility_options = [
       'private' => $this->t('Private'),
+      'members' => $this->t('Members'),
       'public' => $this->t('Public'),
-      'members' => $this->t('Member'),
     ];
 
     $form['visibility_website'] = [
