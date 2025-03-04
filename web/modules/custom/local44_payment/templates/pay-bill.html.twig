@@ -638,8 +638,6 @@
         return this.billing_address.phone.length >= 3;
       },
       canSubmitPayment() {
-        //prevent pay dues for now
-        return false;
         return (this.subTotal > 0 && this.processingFee > 0 && this.validateCardDetails && this.validateBillingAddress && this.validateDeferralAmount);
       },
       isDeferralOptin() {
