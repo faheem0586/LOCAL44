@@ -1712,12 +1712,17 @@ font-size: 0.9em !important;
 }
 
 .visibility-item-head {
-  font-weight: bold;
-  text-decoration: underline;
+  font-weight: bolder;
+  font-size: larger;
+}
+
+label.visibility-item-head.item-pd {
+  padding-left: 12px;
 }
 
 .visibility-form .item-gap {
-  justify-content: space-around;
+  justify-content: start;
+  padding-left: 24px;
 }
 
 .visibility-item-img {
@@ -1730,6 +1735,11 @@ font-size: 0.9em !important;
 .visibility-form button[type="submit"] {
   background-color: #F0F0F0 !important;
   margin-top: 16px;
+}
+
+.visibility-form button[type="submit"]:hover {
+  background-color: var(--blue-primary) !important;
+  color: var(--white) !important;
 }
 
 @media (max-width: 767px) {
@@ -1763,7 +1773,7 @@ font-size: 0.9em !important;
   }
 
   .visibility-form .md-right {
-    width: 435px;
+    width: 530px;
   }
 
     .visibility-form .item-pd {
@@ -1775,11 +1785,6 @@ font-size: 0.9em !important;
 .visibility-form .md-left {
     width: 600px;
   }
-
-  .visibility-form .md-right {
-   width: 320px;
-  }
-
 }
 
 
@@ -1789,8 +1794,8 @@ font-size: 0.9em !important;
   }
 
   .visibility-form .item-gap {
-    justify-content: space-evenly;
-    gap: 0px !important;
+    justify-content: start;
+    gap: 15px !important;
   }
 
   .visibility-form .item-pd {
