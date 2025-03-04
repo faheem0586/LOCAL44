@@ -57,7 +57,7 @@ class Member implements MemberInterface {
   protected $sms_optin;
   protected $member_status;
   protected $member_standing;
-  protected $directory_availability;
+  protected $visibility_profile;
 
   /**
    * The availability for work status of the member.
@@ -735,7 +735,7 @@ class Member implements MemberInterface {
    * @return mixed
    */
   public function getDirectoryAvailability() {
-    return $this->directory_availability;
+    return $this->visibility_profile;
   }
 
   /**
