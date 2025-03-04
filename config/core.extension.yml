@@ -2,7 +2,6 @@ _core:
   default_config_hash: R4IF-ClDHXxblLcG0L7MgsLvfBIMAvi_skumNFQwkDc
 module:
   admin_toolbar: 0
-  admin_toolbar_links_access_filter: 0
   admin_toolbar_tools: 0
   advanced_text_formatter: 0
   ajax_loader: 0
@@ -87,6 +86,7 @@ module:
   masquerade: 0
   media: 0
   media_entity_browser: 0
+  media_entity_file_replace: 0
   media_library: 0
   media_library_form_element: 0
   menu_export: 0
@@ -121,8 +121,10 @@ module:
   readonly_field_widget: 0
   redirect_after_login: 0
   require_login: 0
+  reroute_email: 0
   rest: 0
   search: 0
+  send_notification: 0
   serialization: 0
   shortcut: 0
   simplenews: 0
@@ -138,7 +140,9 @@ module:
   toolbar: 0
   tour: 0
   twig_tweak: 0
+  ultimate_cron: 0
   update: 0
+  upgrade_status: 0
   user: 0
   user_redirect: 0
   views_infinite_scroll: 0

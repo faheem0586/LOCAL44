@@ -4,7 +4,10 @@ local44_payment.pay_bill:
     _controller: '\Drupal\local44_payment\Controller\Local44PaymentController::payBill'
     _title: 'Pay Bill'
   requirements:
+    _role: 'member'
     _permission: 'access content'
+  options:
+    no_cache: TRUE
 
 local44_payment.ajax:
   path: '/local44-payment/ajax'

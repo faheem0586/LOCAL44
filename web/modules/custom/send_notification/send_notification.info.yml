@@ -1,0 +1,6 @@
+name: Send Notification
+type: module
+description: 'Provides functionality to send email notifications to members and users.'
+package: Custom
+core_version_requirement: ^9 || ^10 || ^11
+configure: send_notification.settings 

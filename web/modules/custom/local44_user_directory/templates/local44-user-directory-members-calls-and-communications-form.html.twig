@@ -1,0 +1,99 @@
+<div action="#" class="membership-form">
+  <div class="fieldset">
+    <hr class="my-info-hr">
+      <div class="row mt-3">
+
+        {# Work Calls Section #}
+        <div class="col-lg-6 col-md-12 work-items">
+          <div class="input-holder">
+            <legend class="fieldset-legend">
+              {{ form.work_calls['#title'] }}
+            </legend>
+
+            <div class="row">
+              <div class="col-md-6">
+                <div class="visibility-item m-3 work-items-left">
+                  {{ form.work_calls.accept_hall_call|without('#title', '#theme_wrappers') }}
+                  <label for="edit-accept-hall-call">
+                    {{ form.work_calls.accept_hall_call['#title'] }}
+                  </label>
+                </div>
+
+                <div class="visibility-item m-3 work-items-left">
+                  {{ form.work_calls.will_call|without('#title', '#theme_wrappers') }}
+                  <label for="edit-will-call">
+                    {{ form.work_calls.will_call['#title'] }}
+                  </label>
+                </div>
+
+                <div class="visibility-item m-3 work-items-left">
+                  {{ form.work_calls.asap_calls|without('#title', '#theme_wrappers') }}
+                  <label for="edit-asap-calls">
+                    {{ form.work_calls.asap_calls['#title'] }}
+                  </label>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="visibility-item m-3 work-items-left">
+                  {{ form.work_calls.no_hammer_calls|without('#title', '#theme_wrappers') }}
+                  <label for="edit-no-hammer-calls">
+                    {{ form.work_calls.no_hammer_calls['#title'] }}
+                  </label>
+                </div>
+
+                <div class="visibility-item m-3 work-items-left">
+                  {{ form.work_calls.no_heavy_lifting|without('#title', '#theme_wrappers') }}
+                  <label for="edit-no-heavy-lifting">
+                    {{ form.work_calls.no_heavy_lifting['#title'] }}
+                  </label>
+                </div>
+
+                <div class="visibility-item m-3 work-items-left">
+                  {{ form.work_calls.accept_below_scale|without('#title', '#theme_wrappers') }}
+                  <label for="edit-accept-below-scale">
+                    {{ form.work_calls.accept_below_scale['#title'] }}
+                  </label>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        {# Communications Section #}
+        <div class="col-lg-6 col-md-12 work-items">
+          <div class="input-holder">
+            <legend class="fieldset-legend mb-4 work-items-left">
+              {{ form.communications['#title'] }}
+            </legend>
+
+            <div class="visibility-item m-3 work-items-left">
+              {{ form.communications.subscribe_news|without('#title', '#theme_wrappers') }}
+              <label for="edit-subscribe-news">
+                {{ form.communications.subscribe_news['#title'] }}
+              </label>
+            </div>
+
+            <div class="visibility-item m-3 work-items-left">
+              {{ form.communications.receive_text_updates|without('#title', '#theme_wrappers') }}
+              <label for="edit-receive-text-updates">
+                {{ form.communications.receive_text_updates['#title'] }}
+              </label>
+            </div>
+
+            <div class="visibility-item m-3 work-items-left">
+              {{ form.communications.receive_call_alerts|without('#title', '#theme_wrappers') }}
+              <label for="edit-receive-call-alerts">
+                {{ form.communications.receive_call_alerts['#title'] }}
+              </label>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    {{ form.submit }}
+
+  </div>

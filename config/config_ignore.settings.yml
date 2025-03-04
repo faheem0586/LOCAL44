@@ -7,10 +7,13 @@ ignored_config_entities:
   - domain.config.my_local44.local44_misc.local44
   - domain.record.my_local44
   - 'domain_alias.alias.*'
+  - local44.settings
   - local44_misc.hero
   - local44_misc.home_banner
+  - local44_user_directory.local44_api
+  - reroute_email.settings
+  - send_notification.settings
   - smtp.settings
   - system.mail
   - system.performance
   - tab_toolbar.settings
-  - user_redirect.settings

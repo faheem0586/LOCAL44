@@ -10,11 +10,9 @@ migration_tags: null
 migration_group: users
 label: 'Custom Users Migration'
 source:
-  plugin: url
+  plugin: user_migration_plugin
   data_fetcher_plugin: http
   data_parser_plugin: json
-  urls:
-    - 'https://local44-drupal.ddev.site/json/users.json'
   item_selector: /data
   fields:
     -

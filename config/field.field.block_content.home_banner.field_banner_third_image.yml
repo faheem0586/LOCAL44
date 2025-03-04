@@ -1,0 +1,29 @@
+uuid: b16a6b39-3274-430b-b19e-85899d638fe2
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.home_banner
+    - field.storage.block_content.field_banner_third_image
+    - media.type.image
+id: block_content.home_banner.field_banner_third_image
+field_name: field_banner_third_image
+entity_type: block_content
+bundle: home_banner
+label: 'Banner Third Image'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

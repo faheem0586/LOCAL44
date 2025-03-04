@@ -10,7 +10,7 @@ id: node.memoriam.field_profile_thumbnail
 field_name: field_profile_thumbnail
 entity_type: node
 bundle: memoriam
-label: 'Profile thumbnail'
+label: 'Profile Thumbnail'
 description: ''
 required: false
 translatable: false

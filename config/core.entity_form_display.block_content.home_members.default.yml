@@ -6,9 +6,11 @@ dependencies:
     - block_content.type.home_members
     - field.field.block_content.home_members.body
     - field.field.block_content.home_members.field_link
+    - field.field.block_content.home_members.field_member_image
     - field.field.block_content.home_members.field_section_title
   module:
     - link
+    - media_library
     - text
 id: block_content.home_members.default
 targetEntityType: block_content
@@ -32,6 +34,13 @@ content:
     settings:
       placeholder_url: ''
       placeholder_title: ''
+    third_party_settings: {  }
+  field_member_image:
+    type: media_library_widget
+    weight: 26
+    region: content
+    settings:
+      media_types: {  }
     third_party_settings: {  }
   field_section_title:
     type: string_textfield

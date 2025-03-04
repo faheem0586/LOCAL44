@@ -23,7 +23,10 @@
         </ul>
         <div class="icons">
           <div class="box img">
-            <img src="{{ active_theme_path() }}/images/img24.jpg" alt="" />
+            {% if content.field_banner_image.0['#media'] %}
+       {% set image_url = file_url(content.field_banner_image.0['#media'].field_media_image.entity.uri.value) %}
+       <img src="{{ image_url }}" alt=""/>
+       {% endif %}
           </div>
           <div class="box blue one"></div>
           <div class="box yellow"></div>
@@ -34,14 +37,20 @@
     <div class="right-icons">
       <div class="box blue"></div>
       <div class="box img">
-        <img src="{{ active_theme_path() }}/images/img28.jpg" alt="" />
+        {% if content.field_banner_second_image.0['#media'] %}
+       {% set image_url = file_url(content.field_banner_second_image.0['#media'].field_media_image.entity.uri.value) %}
+       <img src="{{ image_url }}" alt=""/>
+       {% endif %}
       </div>
       <div class="box yellow"></div>
     </div>
     <div class="left-icons">
       <div class="icon yellow"></div>
       <div class="icon img">
-        <img src="{{ active_theme_path() }}/images/img29.jpg" alt="" />
+         {% if content.field_banner_third_image.0['#media'] %}
+       {% set image_url = file_url(content.field_banner_third_image.0['#media'].field_media_image.entity.uri.value) %}
+       <img src="{{ image_url }}" alt=""/>
+       {% endif %}
       </div>
       <div class="icon blue"></div>
       <div class="icon blue small"></div>

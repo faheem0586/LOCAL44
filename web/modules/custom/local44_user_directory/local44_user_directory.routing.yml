@@ -83,6 +83,8 @@ local44_user_directory.member_page:
     _title: 'My account'
   requirements:
     _user_is_logged_in: 'TRUE'
+  options:
+    no_cache: TRUE
 
 local44_user_directory.current_show_filter:
   path: '/local44-user-directory/current-show-filter'
