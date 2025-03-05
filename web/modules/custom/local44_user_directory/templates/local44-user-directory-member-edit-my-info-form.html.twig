@@ -1,6 +1,7 @@
 <div action="#" class="information-form">
   <div class="fieldset">
     <div class="note-text">
+{{ dump(form) }}
       <div class="contact-info" style="display: inline-flex; align-items: center;">
         <div class="contact-info-text">
           <p>
@@ -34,10 +35,15 @@
       </div>
 
       <div class="col-md-6">
-        <label for="edit-name-pattern">{{form.my_information.name_pattern['#title']}}</label>
-        {{form.my_information.name_pattern|without('#title', '#theme_wrappers')}}
+<label for="edit-name-pattern">
+  {{ form.my_information.name_display_format['#title'] }}
+</label>
+
+{{ form.my_information.name_display_format|without('#title', '#theme_wrappers') }}
+
         <p class="pattern-description">
-          {{form.my_information.name_pattern['#description']}}
+{{ form.my_information.name_display_format['#description'] }}
+
         </p>
       </div>
 

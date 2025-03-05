@@ -60,6 +60,7 @@ class Member implements MemberInterface {
   protected $visibility_profile;
   protected $member_login;
   protected $directory_craft;
+  protected $name_display_format;
 
   /**
    * The availability for work status of the member.
@@ -809,6 +810,14 @@ class Member implements MemberInterface {
    */
   public function getDirectoryCraft() {
     return $this->directory_craft;
+  }
+
+  /**
+   * Get Name Display Format.
+   */
+
+  public function getNameDisplayFormat() {
+    return $this->name_display_format;
   }
 
 }
