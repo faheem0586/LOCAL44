@@ -17,3 +17,4 @@ ignored_config_entities:
   - system.mail
   - system.performance
   - tab_toolbar.settings
+  - user_redirect.settings
