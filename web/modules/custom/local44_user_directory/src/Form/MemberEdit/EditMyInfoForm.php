@@ -88,7 +88,7 @@ final class EditMyInfoForm extends MemberEditBaseForm {
       '#default_value' => $member ? $member->getEmail() : '',
     ];
 
-    $form['my_information']['name_pattern'] = [
+    $form['my_information']['name_display_format'] = [
       '#type' => 'select',
       '#title' => $this->t('Name Pattern'),
       '#options' => [
@@ -96,7 +96,7 @@ final class EditMyInfoForm extends MemberEditBaseForm {
         'aka' => $this->t('AKA'),
         'aka_full_name' => $this->t('AKA + Full Name'),
       ],
-      '#default_value' => $member ? $member->getNamePattern() : 'full_name',
+      '#default_value' => $member ? $member->getNameDisplayFormat() : 'full_name',
       '#description' => $this->t('Name pattern shows how your name is listed in the directory.'),
     ];
 

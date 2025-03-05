@@ -295,4 +295,11 @@ interface MemberInterface {
    */
   public function getAutomatedCallsOptout();
 
+  /**
+   * Get the user's name display format.
+   *
+   * @return string|null
+   */
+  public function getNameDisplayFormat();
+
 }
