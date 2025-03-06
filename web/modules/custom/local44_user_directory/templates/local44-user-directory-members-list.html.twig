@@ -1,4 +1,5 @@
         {% for item in items %}
+         {% if item.visibility_profile != 0 %}
         <li>
           <a href="/member/{{item.user_id}}" class="img">
             {% set module_path = _self|split('/templates') %}
@@ -39,4 +40,5 @@
             <span class="designation">{{ item.directory_craft|capitalize }}</span>
           </div>
         </li>
+         {% endif %}
         {% endfor %}
