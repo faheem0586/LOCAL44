@@ -10,6 +10,7 @@ ignored_config_entities:
   - local44.settings
   - local44_misc.hero
   - local44_misc.home_banner
+  - local44_misc.local44
   - local44_user_directory.local44_api
   - reroute_email.settings
   - send_notification.settings
