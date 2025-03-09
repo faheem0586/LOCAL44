@@ -513,12 +513,12 @@ final class Local44PaymentController extends ControllerBase {
     return [
       'credit' => [
         'fee_method' => 'Percentage',
-        'fee_factor' => 0.029,
+        'fee_factor' => 2.90,
         'batch_cutoff_time' => '17:50:00',
       ],
       'debit' => [
         'fee_method' => 'Value',
-        'fee_factor' => 0.75,
+        'fee_factor' => 1.95,
         'batch_cutoff_time' => '17:50:00',
       ],
     ];
