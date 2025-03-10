@@ -4,7 +4,7 @@
       <div class="tab-content" id="myTabContent">
 
         <div action="#" class="work-experience-form">
-          <h6 class="work-experience-heading" style="color: #e8ad0b">
+          <h6 class="work-experience-heading" style="color: #e8ad0b; font-size: 32px; font-weight: 700;">
             {{ 'ADD PROJECT' }}
           </h6>
           <div class="fieldset">
@@ -161,17 +161,19 @@
                     {% endif %}
 
                       {% if item.end_date %}
-                      {% set endDate = item.end_date %}
-                      {% set formattedEndDate = endDate|date('m-d-Y') %}
+                        {% set endDate = item.end_date %}
+                        {% set formattedEndDate = endDate|date('m-d-Y') %}
 
-                        <dt>
-                      End:
-                      </dt>
-                        <dd>
-                      {{ formattedEndDate }}
-                    </dd>
+                          <dt>
+                        End:
+                        </dt>
+                          <dd>
+                        {{ formattedEndDate }}
+                      </dd>
+                        {% else %}
+                        <dd><a href="#">Submit</a></dd>
 
-                  {% endif %}
+                    {% endif %}
 
                   {% if item.update_record_label %}
                     <dt>Status:</dt>
