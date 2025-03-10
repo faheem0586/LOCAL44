@@ -82,6 +82,7 @@ final class EditWorkExperienceForm extends MemberEditBaseForm {
       '#title' => $this->t('Payroll Company'),
       '#options' => $this->memberApi->getPayrollCompanies(),
       '#empty_option' => $this->t('Please select'),
+      '#required' => TRUE,
     ];
 
     $form['work_experience']['save'] = [
