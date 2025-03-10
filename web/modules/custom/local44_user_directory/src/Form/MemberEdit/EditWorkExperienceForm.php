@@ -90,7 +90,7 @@ final class EditWorkExperienceForm extends MemberEditBaseForm {
     ];
 
     $work_history = $member ? $this->memberApi->getWorkHistory($member->getUserId()) : NULL;
-    $form['#work_history'] = $work_history;
+    $form['#work_history'] = $work_history ? $this->mapWorkHistoryStatus($work_history) : NULL;
 
     $this->member = $member;
     return $form;
@@ -136,6 +136,29 @@ final class EditWorkExperienceForm extends MemberEditBaseForm {
       $data[$field] = $val;
     }
     return $data;
+  }
+
+  /**
+   * Maps update_record values to human-readable labels.
+   *
+   * @param array $work_history
+   *   The work history array.
+   *
+   * @return array
+   *   The updated work history array with status labels.
+   */
+  private function mapWorkHistoryStatus(array $work_history): array {
+    foreach ($work_history as &$history) {
+      $history['update_record_label'] = match ($history['update_record']) {
+        '1'   => 'Unconfirmed',
+        '-1'  => 'Disapproved',
+        '-2'  => 'Dup submit',
+        '0', '' => 'Confirmed',
+        default => '',
+      };
+    }
+    unset($history);
+    return $work_history;
   }
 
 }
