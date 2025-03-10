@@ -618,6 +618,9 @@ h2.toolcrib-subheading {
   background-color: var(--blue-primary) !important;
 }
 
+.work-experience-form .work-experience-heading {
+  margin-bottom: 16px !important;
+}
 
 .work-experience-form .please-note {
   margin-left: 120px;
@@ -1444,6 +1447,7 @@ h1, .section .section-heading {
   line-height: 26px;
   padding: 10px;
 }
+.container-holder-2 .work-history,
 .container-holder-2 .work-experience-form{
   padding-left: 120px;
   padding-right: 120px;

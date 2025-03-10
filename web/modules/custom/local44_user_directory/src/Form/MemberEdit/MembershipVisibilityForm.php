@@ -43,19 +43,19 @@ final class MembershipVisibilityForm extends MemberEditBaseForm {
       '#disabled' => TRUE,
     ];
 
-    $form['visibility_availability'] = [
-      '#type' => 'checkbox',
-      '#title' => $this->t('Show my availability'),
-      '#default_value' => $member ? $member->getAvailabilityVisibility() : 'FALSE',
-      '#disabled' => TRUE,
-    ];
+    // $form['visibility_availability'] = [
+    //   '#type' => 'checkbox',
+    //   '#title' => $this->t('Show my availability'),
+    //   '#default_value' => $member ? $member->getAvailabilityVisibility() : 'FALSE',
+    //   '#disabled' => TRUE,
+    // ];
 
-    $form['visibility_headshot'] = [
-      '#type' => 'checkbox',
-      '#title' => $this->t('Show my headshot'),
-      '#default_value' => 'FALSE',
-      '#disabled' => TRUE,
-    ];
+    // $form['visibility_headshot'] = [
+    //   '#type' => 'checkbox',
+    //   '#title' => $this->t('Show my headshot'),
+    //   '#default_value' => 'FALSE',
+    //   '#disabled' => TRUE,
+    // ];
 
     $visibility_options = [
       'private' => $this->t('Private'),
