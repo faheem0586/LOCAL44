@@ -101,6 +101,7 @@ final class MembershipVisibilityForm extends MemberEditBaseForm {
     $form['submit'] = [
       '#type' => 'submit',
       '#value' => $this->t('Submit'),
+      '#disabled' => TRUE,
     ];
 
     return $form;
