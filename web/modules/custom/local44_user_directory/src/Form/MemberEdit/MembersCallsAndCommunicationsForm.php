@@ -112,6 +112,7 @@ final class MembersCallsAndCommunicationsForm extends MemberEditBaseForm {
     $form['submit'] = [
       '#type' => 'submit',
       '#value' => $this->t('Submit'),
+      '#disabled' => TRUE,
     ];
 
     return $form;
