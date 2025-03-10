@@ -40,7 +40,6 @@ final class MembershipVisibilityForm extends MemberEditBaseForm {
       '#type' => 'checkbox',
       '#title' => $this->t('List me in the directory'),
       '#default_value' => $member ? $member->getDirectoryAvailability() : 'FALSE',
-      '#disabled' => TRUE,
     ];
 
     // $form['visibility_availability'] = [
