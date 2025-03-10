@@ -87,7 +87,7 @@ final class EditWorkExperienceForm extends MemberEditBaseForm {
 
     $form['work_experience']['save'] = [
       '#type' => 'submit',
-      '#value' => $this->t('Submit'),
+      '#value' => $this->t('ADD PROJECT'),
     ];
 
     $work_history = $member ? $this->memberApi->getWorkHistory($member->getUserId()) : NULL;
