@@ -392,7 +392,7 @@
                 <div class="field">
                  <input type="text" type="text" name="zip" v-model="billing_address.zip"
                         @input="dirty.billing_address.zip = true"
-                        placeholder="Zip"
+                        placeholder="Zipcode"
                         :disabled="subTotal <= 0" required/>
                   <div class="invalid"  v-show="!validBillingZip">Not a valid zip code</div>
                 </div>
@@ -512,7 +512,7 @@
           address_line2: '',
           city: '',
           zip: '',
-          state: ''
+          state: 'CA'
         },
         deferralMakePayment : true,
         deferredBalance : {{ balance.deferral_balance * 1 }},

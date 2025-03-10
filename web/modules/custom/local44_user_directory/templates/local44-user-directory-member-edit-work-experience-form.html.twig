@@ -4,9 +4,9 @@
       <div class="tab-content" id="myTabContent">
 
         <div action="#" class="work-experience-form">
-          <h6 class="work-experience-heading">
-            {{ 'SUBMIT WORK HISTORY' }}
-          </h6>
+          <h2>
+            {{ 'ADD PROJECT' }}
+          </h2>
           <div class="fieldset">
 
             <div class="row">
@@ -108,7 +108,7 @@
         {{ form.form_id }}
         <div class="work-history">
           <h2>
-            Local 44 Work History
+            Project History
           </h2>
           {% for item in form['#work_history'] %}
             {% if item.member_project_id %}
