@@ -160,18 +160,15 @@
 
                     {% endif %}
 
+                      {% if item.end_date %}
+                      {% set endDate = item.end_date %}
+                      {% set formattedEndDate = endDate|date('m-d-Y') %}
 
                         <dt>
                       End:
                       </dt>
                         <dd>
-                        {% if item.end_date %}
-                          {% set endDate = item.end_date %}
-                          {% set formattedEndDate = endDate|date('m-d-Y') %}
-                          {{ formattedEndDate }}
-                          {% else %}
-                            <a href="#">Submit End Date</a>
-                          {% endif %}
+                      {{ formattedEndDate }}
                     </dd>
 
                   {% endif %}
