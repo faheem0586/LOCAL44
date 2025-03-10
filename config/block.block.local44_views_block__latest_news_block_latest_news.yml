@@ -1,6 +1,6 @@
 uuid: bcf63d52-5716-4602-a3f4-087b8abcb896
 langcode: en
-status: true
+status: false
 dependencies:
   config:
     - views.view.latest_news
