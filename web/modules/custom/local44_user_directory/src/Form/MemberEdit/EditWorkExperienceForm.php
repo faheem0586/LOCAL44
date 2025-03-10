@@ -60,7 +60,6 @@ final class EditWorkExperienceForm extends MemberEditBaseForm {
       '#type' => 'date',
       '#title' => $this->t('End Date'),
       '#date_format' => 'm/d/Y',
-      '#required' => TRUE,
     ];
 
     // $form['work_experience']['short_description'] = [
@@ -83,7 +82,6 @@ final class EditWorkExperienceForm extends MemberEditBaseForm {
       '#title' => $this->t('Payroll Company'),
       '#options' => $this->memberApi->getPayrollCompanies(),
       '#empty_option' => $this->t('Please select'),
-      '#required' => TRUE,
     ];
 
     $form['work_experience']['save'] = [

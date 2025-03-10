@@ -26,11 +26,13 @@
 {#      {% set row_1 = rows|first %}#}
 {#      {% set row_1 = row_1|merge({'content': row_1.content|merge({'#view_mode': 'rss' })}) %}#}
 {#      {{ row_1 }}#}
-      <div class="row">
-      {% for row in rows %}
-          {{ row.content }}
-      {% endfor %}
-      </div>
+      <div class="d-flex flex-column">
+          {% for row in rows %}
+            <div class="col-12">
+              {{ row.content }}
+            </div>
+          {% endfor %}
+        </div>
     </div>
   </div>
 </div>

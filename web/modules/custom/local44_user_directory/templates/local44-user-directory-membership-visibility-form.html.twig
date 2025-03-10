@@ -11,14 +11,14 @@
             {{form.visibility_profile|without('#title', '#theme_wrappers')}}
             <label for="edit-directory-availability">{{form.visibility_profile['#title']}}</label>
           </div>
-          <div class="visibility-item m-2">
-            {{form.visibility_availability|without('#title', '#theme_wrappers')}}
-            <label for="edit-visibility-availability">{{form.visibility_availability['#title']}}</label>
-          </div>
-          <div class="visibility-item m-2">
-            {{form.visibility_headshot|without('#title', '#theme_wrappers')}}
-            <label for="edit-headshot-availability">{{form.visibility_headshot['#title']}}</label>
-          </div>
+{#          <div class="visibility-item m-2">#}
+{#            {{form.visibility_availability|without('#title', '#theme_wrappers')}}#}
+{#            <label for="edit-visibility-availability">{{form.visibility_availability['#title']}}</label>#}
+{#          </div>#}
+{#          <div class="visibility-item m-2">#}
+{#            {{form.visibility_headshot|without('#title', '#theme_wrappers')}}#}
+{#            <label for="edit-headshot-availability">{{form.visibility_headshot['#title']}}</label>#}
+{#          </div>#}
         </div>
 
         <div class="col-lg-6 md-right visibilty-md">
@@ -71,17 +71,17 @@
             </div>
             </div>
 
-          <div class="row">
+{#          <div class="row">#}
+{# Hide photo until implemented #}
+{#            <div class="col-md-2 col-sm-2 visibility-item-label">#}
+{#              <label for="edit-visibility-profile-picture">{{form.visibility_profile_picture['#title']}}</label>#}
+{#            </div>#}
+{#            <div class="col-md-10 col-sm-10 visibility-item item-gap">#}
+{#              {{form.visibility_profile_picture|without('#title', '#theme_wrappers')}}#}
+{#            </div>#}
 
-            <div class="col-md-2 col-sm-2 visibility-item-label">
-              <label for="edit-visibility-profile-picture">{{form.visibility_profile_picture['#title']}}</label>
-            </div>
-            <div class="col-md-10 col-sm-10 visibility-item item-gap">
-              {{form.visibility_profile_picture|without('#title', '#theme_wrappers')}}
-            </div>
 
-
-          </div>
+{#          </div>#}
         </div>
 
         {# <div class="col-md-2 mt-1 mb-1 visibility-img">

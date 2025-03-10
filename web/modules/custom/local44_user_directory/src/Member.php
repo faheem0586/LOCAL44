@@ -58,6 +58,9 @@ class Member implements MemberInterface {
   protected $member_status;
   protected $member_standing;
   protected $visibility_profile;
+  protected $member_login;
+  protected $directory_craft;
+  protected $name_display_format;
 
   /**
    * The availability for work status of the member.
@@ -711,6 +714,13 @@ class Member implements MemberInterface {
   }
 
   /**
+   * @return mixed
+   */
+  public function getMemberLogin() {
+    return $this->member_login;
+  }
+
+  /**
    * @param mixed $deferral_not_interested
    */
   public function setDeferralNotInterested($deferral_not_interested): void {
@@ -793,6 +803,21 @@ class Member implements MemberInterface {
       return empty($id) ? NULL : Local44User::load($id);
     }
 
+  }
+
+  /**
+   * Get Directory Craft.
+   */
+  public function getDirectoryCraft() {
+    return $this->directory_craft;
+  }
+
+  /**
+   * Get Name Display Format.
+   */
+
+  public function getNameDisplayFormat() {
+    return $this->name_display_format;
   }
 
 }
