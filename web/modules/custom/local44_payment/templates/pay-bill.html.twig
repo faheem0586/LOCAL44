@@ -144,7 +144,7 @@
                   <td class="medium">${{balance.nsf_bal}}</td>
                 </tr>
               {% endif %}
-              {% if balance.day_fine_days != 0 %}
+              {% if balance.day_fine_amount != 0 %}
                 <tr>
                   <td>Day Fines {{ balance.day_fine_days }} days</td>
                   <td class="medium">${{balance.day_fine_amount}}</td>
@@ -638,6 +638,8 @@
         return this.billing_address.phone.length >= 3;
       },
       canSubmitPayment() {
+        //disable pay dues for now
+        return false;
         return (this.subTotal > 0 && this.processingFee > 0 && this.validateCardDetails && this.validateBillingAddress && this.validateDeferralAmount);
       },
       isDeferralOptin() {

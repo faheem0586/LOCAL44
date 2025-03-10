@@ -18,7 +18,8 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
  *   admin_label = @Translation("Home Banner Block"),
  * )
  */
-class HomeBannerBlock extends BlockBase implements ContainerFactoryPluginInterface {
+class HomeBannerBlock extends BlockBase implements ContainerFactoryPluginInterface
+{
 
   /**
    * The config factory.
@@ -57,7 +58,8 @@ class HomeBannerBlock extends BlockBase implements ContainerFactoryPluginInterfa
    * @param \Drupal\Core\Render\RendererInterface $renderer
    *   The renderer service.
    */
-  public function __construct(array $configuration, $plugin_id, $plugin_definition, ConfigFactoryInterface $config_factory, AccountInterface $current_user, RendererInterface $renderer) {
+  public function __construct(array $configuration, $plugin_id, $plugin_definition, ConfigFactoryInterface $config_factory, AccountInterface $current_user, RendererInterface $renderer)
+  {
     parent::__construct($configuration, $plugin_id, $plugin_definition);
     $this->configFactory = $config_factory;
     $this->currentUser = $current_user;
@@ -67,7 +69,8 @@ class HomeBannerBlock extends BlockBase implements ContainerFactoryPluginInterfa
   /**
    * {@inheritdoc}
    */
-  public static function create(ContainerInterface $container, array $configuration, $plugin_id, $plugin_definition) {
+  public static function create(ContainerInterface $container, array $configuration, $plugin_id, $plugin_definition)
+  {
     return new static(
       $configuration,
       $plugin_id,
@@ -84,13 +87,32 @@ class HomeBannerBlock extends BlockBase implements ContainerFactoryPluginInterfa
   public function build() {
     $config = $this->configFactory->get('local44_misc.home_banner');
 
-    if ($config->get('enable')) {
-      $banner_text = $config->get('banner_text')['value'];
-      return ['#markup' => Markup::create($banner_text)];
-
+    if (!$config->get('enable')) {
+      return [];
     }
+    $banner_text = $config->get('banner_text')['value'];
+    $background_color = $config->get('background_color');
+    $background_transparency = $config->get('background_transparency');
+    $border_width = $config->get('border_width');
+    $border_color = $config->get('border_color');
+    $transparency = $config->get('transparency');
+    $location = $config->get('location');
+    $position = $config->get('position');
+    $width = $config->get('width');
+    $height = $config->get('height');
+    $floating = $config->get('floating') ? 'position: absolute;' : '';
+    $sticky = $config->get('sticky') ? 'position: fixed;' : '';
 
-    return [];
+    $background_style = "background-color: $background_color; opacity: " . ($background_transparency / 100) . ";";
+    $border_style = "border: {$border_width}px solid $border_color;";
+    $text_transparency = "opacity: " . ($transparency / 100) . ";";
+    $position_style = "text-align: $position; width: $width; height: $height; $floating $sticky";
+    $location_style = $location === 'top' ? 'top: 0;' : 'bottom: 0;';
+    $styles = "style='$background_style $border_style $position_style $location_style $text_transparency'";
+    return [
+      '#markup' => Markup::create("<div $styles>$banner_text</div>"),
+      '#cache' => ['max-age' => 0],
+    ];
   }
 
   /**

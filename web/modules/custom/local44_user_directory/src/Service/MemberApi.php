@@ -118,9 +118,6 @@ class MemberApi implements MemberApiInterface {
     $this->total = $members['data']['meta']['total'] ?? 0;
     $pager_url = $this->getPagerUrl($members, $query);
 
-    // Filters members based on privacy settings.
-    $this->checkPrivacy($members);
-
     // Return the render array with cache contexts and expiration.
     return [
       '#members_list' => [
@@ -134,38 +131,6 @@ class MemberApi implements MemberApiInterface {
         'max-age' => 1800,
       ],
     ];
-  }
-
-  /**
-   * Filters members based on privacy settings.
-   *
-   * @param array $members
-   *   The filtered members list.
-   */
-  protected function checkPrivacy(&$members) {
-    $current_user = \Drupal::currentUser();
-
-    if ($current_user->hasRole('administrator')) {
-      return;
-    }
-
-    $current_user = Local44User::load($current_user->id());
-
-    $is_current_member = $current_user->isMember();
-    $current_member_id = $current_user->getMemberUid();
-
-    foreach ($members['data']['items'] as $key => $member) {
-      if (!isset($member["visibility_name"]) || $member["visibility_name"] === 'public') {
-        continue;
-      }
-
-      if (
-        ($member["visibility_name"] === 'private' && $member['user_id'] !== $current_member_id) ||
-        ($member["visibility_name"] === 'member' && !$is_current_member)
-      ) {
-        unset($members['data']['items'][$key]);
-      }
-    }
   }
 
   /**
