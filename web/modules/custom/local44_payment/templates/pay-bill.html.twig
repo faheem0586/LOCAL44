@@ -242,6 +242,7 @@
                     Minimum Payment (min. $${ deferralMinPayableAmount }$)
                   </td>
                   <td>
+                  <td>
                     {% if balance.deferral_paid %}
                       <b>PAID</b>
                     {% else %}
@@ -517,7 +518,7 @@
         deferralMakePayment : true,
         deferredBalance : {{ balance.deferral_balance * 1 }},
         deferralTotal : {{ balance.deferral_total }},
-        deferralPayAmount: {{ deferral_min_payable_amount }},
+        deferralPayAmount: {{ balance.deferral_balance * 1 }},
         initialDeferralMinPayableAmount : {{ deferral_min_payable_amount }},
         deferralMaxPayableAmount : {{ balance.deferral_balance * 1 }},
         currentQuarter : {{ current_quarter }},
