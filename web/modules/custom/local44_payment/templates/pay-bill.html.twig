@@ -199,6 +199,9 @@
                     </div>
                   {% endif %}
                   {% if next_dues_3 != 0 and next_dues_2 != 0 %}
+                    Next Dues 2 are {{ next_dues_2 }}
+                    Next Dues 3 are {{ next_dues_3 }}
+                    Next Dues 4 are {{ next_dues_4 }}
                     <div class="radio-holder">
                       <input type="radio" name="optionalAmount" v-model.number="optionalAmount"
                              :disabled="isDefferedApplicable && (this.deferralOptin == '1' || isDeferralAccepted)"
