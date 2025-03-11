@@ -198,7 +198,7 @@
                       <label for="pay_quater_2_dues">{{ next_dues_2 }} - {{ balance.optional_payment_description2 }}  <span v-html="deferredLabel"></span></label>
                     </div>
                   {% endif %}
-                  {% if next_dues_3 != 0 %}
+                  {% if next_dues_3 != 0 and next_dues_2 != 0 %}
                     <div class="radio-holder">
                       <input type="radio" name="optionalAmount" v-model.number="optionalAmount"
                              :disabled="isDefferedApplicable && (this.deferralOptin == '1' || isDeferralAccepted)"
@@ -208,7 +208,7 @@
                       <label for="pay_quater_3_dues">{{ next_dues_3 }} - {{ balance.optional_payment_description3 }}  <span v-html="deferredLabel"></span></label>
                     </div>
                   {% endif %}
-                  {% if next_dues_4 != 0 %}
+                  {% if next_dues_4 != 0 and next_dues_3 != 0 and next_dues_2 != 0 %}
                     <div class="radio-holder">
                       <input type="radio" name="optionalAmount" v-model.number="optionalAmount"
                              :disabled="isDefferedApplicable && (this.deferralOptin == '1' || isDeferralAccepted)"
@@ -245,7 +245,8 @@
                     {% if balance.deferral_paid %}
                       <b>PAID</b>
                     {% else %}
-                      <input type="currency" class="currency" v-model="deferralPayAmount" min="0.00" max="100000.00" maxlength="7" placeholder="$" style="padding:5px;"
+                      <input type="currency" class="currency" v-model="deferralPayAmount" min="0.00" max="100000.00" maxlength="7" placeholder="$"
+                             style="padding: 5px; width:75px"
                              :class="{error: !validateDeferralAmount}" :disabled="true"
                              oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);"
                       >
