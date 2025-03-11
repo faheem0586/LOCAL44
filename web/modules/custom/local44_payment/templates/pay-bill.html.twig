@@ -188,7 +188,7 @@
                     <label for="pay_quater_1_dues">{{ next_dues_1 }} - {{ balance.optional_payment_description1 }}  <span v-html="deferredLabel"></span></label>
                   </div>
                   {% endif %}
-                  {% if next_dues_2 != 0 and next_dues_2 > next_dues_1 %}
+                  {% if next_dues_2 != 0 and next_dues_2|int > next_dues_1|int %}
                     <div class="radio-holder">
                       <input type="radio" name="optionalAmount" v-model.number="optionalAmount"
                              :disabled="isDefferedApplicable && (this.deferralOptin == '1' || isDeferralAccepted)"
@@ -198,10 +198,7 @@
                       <label for="pay_quater_2_dues">{{ next_dues_2 }} - {{ balance.optional_payment_description2 }}  <span v-html="deferredLabel"></span></label>
                     </div>
                   {% endif %}
-                  {% if next_dues_3 != 0 and next_dues_3 > next_dues_2 %}
-                    Next Dues 2 are {{ next_dues_2 }}
-                    Next Dues 3 are {{ next_dues_3 }}
-                    Next Dues 4 are {{ next_dues_4 }}
+                  {% if next_dues_3 != 0 and next_dues_3|int > next_dues_2|int %}
                     <div class="radio-holder">
                       <input type="radio" name="optionalAmount" v-model.number="optionalAmount"
                              :disabled="isDefferedApplicable && (this.deferralOptin == '1' || isDeferralAccepted)"
@@ -211,7 +208,7 @@
                       <label for="pay_quater_3_dues">{{ next_dues_3 }} - {{ balance.optional_payment_description3 }}  <span v-html="deferredLabel"></span></label>
                     </div>
                   {% endif %}
-                  {% if next_dues_4 != 0 and next_dues_4 > next_dues_3 %}
+                  {% if next_dues_4 != 0 and next_dues_4|int > next_dues_3|int %}
                     <div class="radio-holder">
                       <input type="radio" name="optionalAmount" v-model.number="optionalAmount"
                              :disabled="isDefferedApplicable && (this.deferralOptin == '1' || isDeferralAccepted)"
