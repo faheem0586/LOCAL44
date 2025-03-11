@@ -36,7 +36,7 @@ final class MembershipVisibilityForm extends MemberEditBaseForm {
       '#default_value' => $member ? $member->getEmail() : '',
     ];
 
-    $form['visibility_profile'] = [
+    $form['optout_directory'] = [
       '#type' => 'checkbox',
       '#title' => $this->t('List me in the directory'),
       '#default_value' => $member ? $member->getDirectoryAvailability() : 'FALSE',
@@ -91,12 +91,12 @@ final class MembershipVisibilityForm extends MemberEditBaseForm {
       '#default_value' => $member ? $member->getCellVisibility() : 'private',
     ];
 
-    $form['visibility_profile_picture'] = [
-      '#type' => 'radios',
-      '#title' => $this->t('Photo'),
-      '#options' => $visibility_options,
-      '#default_value' => $member ? $member->getProfilePictureVisibility() : 'private',
-    ];
+    // $form['visibility_profile_picture'] = [
+    //   '#type' => 'radios',
+    //   '#title' => $this->t('Photo'),
+    //   '#options' => $visibility_options,
+    //   '#default_value' => $member ? $member->getProfilePictureVisibility() : 'private',
+    // ];
 
     // Add submit button.
     $form['submit'] = [
