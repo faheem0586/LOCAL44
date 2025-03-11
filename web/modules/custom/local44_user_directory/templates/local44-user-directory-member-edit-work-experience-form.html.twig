@@ -161,19 +161,17 @@
                     {% endif %}
 
                       {% if item.end_date %}
-                        {% set endDate = item.end_date %}
-                        {% set formattedEndDate = endDate|date('m-d-Y') %}
+                      {% set endDate = item.end_date %}
+                      {% set formattedEndDate = endDate|date('m-d-Y') %}
 
-                          <dt>
-                        End:
-                        </dt>
-                          <dd>
-                        {{ formattedEndDate }}
-                      </dd>
-                        {% else %}
-                        <dd><a href="#">Submit</a></dd>
+                        <dt>
+                      End:
+                      </dt>
+                        <dd>
+                      {{ formattedEndDate }}
+                    </dd>
 
-                    {% endif %}
+                  {% endif %}
 
                   {% if item.update_record_label %}
                     <dt>Status:</dt>
