@@ -108,6 +108,29 @@
              <h2>Billing Summary</h2>
              <table class="billing-summary-table">
               <tbody>
+              <!-- Deferral Logic -->
+              {% if balance.deferral_total > 0 and balance.deferral_balance > 0 %}
+                <tr>
+                  <td>
+                    DEFFERED DUES - Balance Due
+                  </td>
+                  <td class="medium">
+                    {% if balance.deferral_paid %}
+                      <b>PAID</b>
+                    {% else %}
+                      ${{ balance.deferral_balance }}
+                      {#                      <input type="currency" class="currency" v-model="deferralPayAmount" min="0.00" max="100000.00" maxlength="7" placeholder="$"#}
+                      {#                             style="padding: 5px; width:75px"#}
+                      {#                             :class="{error: !validateDeferralAmount}" :disabled="true"#}
+                      {#                             oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);"#}
+                      {#                      >#}
+                      {#                      <br>#}
+                      {#                      <span class="error-extra" v-show="!validateDeferralAmount"><small>Invalid amount</small></span>#}
+                    {% endif %}
+                  </td>
+                </tr>
+              {% endif %}
+
               {% if balance.initfees_bal != 0 %}
                 <tr>
                   <td>Initiation Fees</td>
@@ -174,33 +197,7 @@
 {#                  <td class="medium">${{deferral_min_payable_amount}}</td>#}
 {#                </tr>#}
               {% endif %}
-              <!-- Deferral Logic -->
-              {% if balance.deferral_total > 0 and balance.deferral_balance > 0 %}
-                <tr>
-                  <td>
-                    DEFFERED DUES - Balance Due
-                  </td>
-                  <td class="medium">
-                    {% if balance.deferral_paid %}
-                      <b>PAID</b>
-                    {% else %}
-                      ${{ balance.deferral_balance }}
-                      {#                      <input type="currency" class="currency" v-model="deferralPayAmount" min="0.00" max="100000.00" maxlength="7" placeholder="$"#}
-                      {#                             style="padding: 5px; width:75px"#}
-                      {#                             :class="{error: !validateDeferralAmount}" :disabled="true"#}
-                      {#                             oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);"#}
-                      {#                      >#}
-                      {#                      <br>#}
-                      {#                      <span class="error-extra" v-show="!validateDeferralAmount"><small>Invalid amount</small></span>#}
-                    {% endif %}
-                  </td>
-                </tr>
-                <tr>
-                  <td colspan="2">
 
-                  </td>
-                </tr>
-              {% endif %}
 
               <tr>
                 <td>
@@ -259,6 +256,11 @@
                 <td class="medium">$${ optionalAmountValue }$</td>
               </tr>
 
+              <tr>
+                <td colspan="2">
+
+                </td>
+              </tr>
 
 
               <!-- Deferral Logic End -->
