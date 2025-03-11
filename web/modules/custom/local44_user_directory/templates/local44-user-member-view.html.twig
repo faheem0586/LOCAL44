@@ -42,7 +42,8 @@
 
      <span class="designation">{{ member.directoryCraft }}</span>
      <ul class="contact-list">
-      {% if member.email and visibility_email %}
+      {% if member.email and member.getEmailVisibility() != 'private' %}
+       {% if member.getEmailVisibility() == 'public' or (member.getEmailVisibility() == 'members' and user.hasRole('member')) %}
        <li>
         <a href="mailto:{{ member.email }}">
 
@@ -52,8 +53,10 @@
          {{ member.email }}</a>
 
        </li>
+       {% endif %}
       {% endif %}
-      {% if member.cellPhone and visibility_cell %}
+      {% if member.cellPhone and member.getCellVisibility() != 'private' %}
+       {% if member.getCellVisibility() == 'public' or (member.getCellVisibility() == 'members' and user.hasRole('member')) %}
        <li>
         <a href="tel:{{ member.cellPhone }}">
 
@@ -63,6 +66,7 @@
          {{ member.cellPhone }}</a>
 
        </li>
+       {% endif %}
       {% endif %}
       {# {% if member.city and city_privacy %}
              <li>
