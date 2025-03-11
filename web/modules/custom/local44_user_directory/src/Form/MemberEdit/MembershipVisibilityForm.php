@@ -38,7 +38,7 @@ final class MembershipVisibilityForm extends MemberEditBaseForm {
 
     $form['optout_directory'] = [
       '#type' => 'checkbox',
-      '#title' => $this->t('Opt out of listing'),
+      '#title' => $this->t('Opt out of directory listing'),
       '#default_value' => $member ? $member->getDirectoryAvailability() : 'FALSE',
     ];
 
