@@ -71,7 +71,6 @@ final class EditMyInfoForm extends MemberEditBaseForm {
     $form['my_information']['aka'] = [
       '#type' => 'textfield',
       '#title' => $this->t('AKA'),
-      '#required' => TRUE,
       '#default_value' => $member ? $member->getAka() : '',
     ];
 
