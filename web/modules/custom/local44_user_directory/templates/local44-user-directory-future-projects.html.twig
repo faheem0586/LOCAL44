@@ -80,10 +80,6 @@
                       <dt>{{ "Zip Code:"|t }}</dt>
                       <dd>{{ item.Zip }}</dd>
                        {% endif %}
-                      {% if item.CreateDate %}
-                      <dt>{{ "Created On:"|t }}</dt>
-                      <dd>{{ item.CreateDate|date('Y/m/d') }}</dd>
-                      {% endif %}
                     </dl>
                   </div>
                 </div>
@@ -108,10 +104,6 @@
                       {% if item.State %}
                       <dt>{{ "State:"|t }}</dt>
                       <dd>{{ item.State }}</dd>
-                      {% endif %}
-                      {% if item.ShowOnWeb is defined %}
-                      <dt>{{ "Show on Web:"|t }}</dt>
-                      <dd>{{ item.ShowOnWeb ? "Yes"|t : "No"|t }}</dd>
                       {% endif %}
                       {% if item.FutureProjectID %}
                         <dt>{{ "Project ID:"|t }}</dt>
