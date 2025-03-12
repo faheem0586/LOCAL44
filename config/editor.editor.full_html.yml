@@ -63,6 +63,7 @@ settings:
       - showBlocks
       - media_entity_embed
       - node
+      - fullScreen
   plugins:
     ckeditor5_alignment:
       enabled_alignments:
