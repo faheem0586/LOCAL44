@@ -99,7 +99,7 @@
     <div class="container">
       <div class="container-holder">
         <div class="italic-text">
-          {% if member.resume is not empty %}
+          {% if member.resume is not empty and show_resume %}
             <p>{{ member.resume|raw }}
             </p>
             <p>
