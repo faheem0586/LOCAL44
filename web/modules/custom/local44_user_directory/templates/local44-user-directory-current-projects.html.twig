@@ -67,6 +67,14 @@
                       <dt>{{ "Payroll:"|t }}</dt>
                       <dd>{{ item.PayrollCompany ?: "" }}</dd>
                       {% endif %}
+                      {% if item.Notes %}
+                      <dt>{{ "Notes:"|t }}</dt>
+                      <dd>{{ item.Notes }}</dd>
+                      {% endif %}
+                      {% if item.ContractLink %}
+                        <dt>{{ "Contract Link:"|t }}</dt>
+                        <dd><a href="{{ item.ContractLink }}" target="_blank">{{ "View Contract"|t }}</a></dd>
+                      {% endif %}
                     </dl>
                   </div>
                   <div class="col md-6 text-md-end">
@@ -84,6 +92,10 @@
                         {% if item.ConstructionPhone %}
                       <dt>{{ "Construction No:"|t }}</dt>
                       <dd>{{ item.ConstructionPhone ?: "" }}</dd>
+                      {% endif %}
+                      {% if item.CurrentProjectID %}
+                        <dt>{{ "Project ID:"|t }}</dt>
+                        <dd>{{ item.CurrentProjectID }}</dd>
                       {% endif %}
                     </dl>
                   </div>
@@ -130,9 +142,9 @@
                       <dd>{{ item.ConstructionCoordinator ?: "" }}</dd>
                       {% endif %}
                       <br>
-                        {% if item.GeneralForeman %}
+                        {% if item.GeneralForman %}
                       <dt>{{ "General:"|t }}</dt>
-                      <dd>{{ item.GeneralForeman ?: "" }}</dd>
+                      <dd>{{ item.GeneralForman ?: "" }}</dd>
                       {% endif %}
                       <br>
                         {% if item.AltProductionPhone %}

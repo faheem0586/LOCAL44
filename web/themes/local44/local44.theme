@@ -638,9 +638,9 @@ function local44_user_fields_privacy($userId, $field_value) {
   elseif ($field_value == 'members' && in_array('member', $roles)) {
     return TRUE;
   }
-  elseif (($field_value == 'private' || $field_value == '') && (in_array('administrator', $roles) || $current_user->id() == $userId)) {
-    return TRUE;
-  }
+  // elseif (($field_value == 'private' || $field_value == '') && (in_array('administrator', $roles) || $current_user->id() == $userId)) {
+  //   return TRUE;
+  // }
 
   return FALSE;
 }
