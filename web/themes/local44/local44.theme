@@ -592,12 +592,12 @@ function local44_preprocess_local44_user_member_view(&$variables) {
   // Load user entity with the member id.
   $users = local44_get_member_user($variables["member"]->getUserId());
   foreach ($users as $user) {
-    $variables['show_name'] = local44_user_fields_privacy($user->id(), $variables["member"]->getNameVisibility());
-    $variables['show_resume'] = local44_user_fields_privacy($user->id(), $variables["member"]->getResumeVisibility());
-    $variables['show_email'] = local44_user_fields_privacy($user->id(), $variables["member"]->getEmailVisibility());
-    $variables['show_cell'] = local44_user_fields_privacy($user->id(), $variables["member"]->getCellVisibility());
-    $variables['show_profile_picture'] = local44_user_fields_privacy($user->id(), $variables["member"]->getProfilePictureVisibility());
-    $variables['show_website'] = local44_user_fields_privacy($user->id(), $variables["member"]->getWebsiteVisibility());
+    $variables['show_name'] = local44_user_fields_privacy($variables["member"]->getNameVisibility());
+    $variables['show_resume'] = local44_user_fields_privacy($variables["member"]->getResumeVisibility());
+    $variables['show_email'] = local44_user_fields_privacy($variables["member"]->getEmailVisibility());
+    $variables['show_cell'] = local44_user_fields_privacy($variables["member"]->getCellVisibility());
+    $variables['show_profile_picture'] = local44_user_fields_privacy($variables["member"]->getProfilePictureVisibility());
+    $variables['show_website'] = local44_user_fields_privacy($variables["member"]->getWebsiteVisibility());
     $variables['show_city'] = TRUE;
     $variables['show_work_history'] = TRUE;
     // $variables['name_privacy'] = local44_user_fields_privacy($user->id(), $user->get('field_name_privacy')->value);
@@ -628,7 +628,7 @@ function local44_get_member_user($member_id) {
 /**
  * Check user fields privacy.
  */
-function local44_user_fields_privacy($userId, $field_value) {
+function local44_user_fields_privacy($field_value) {
   $current_user = \Drupal::currentUser();
   $roles = $current_user->getRoles();
 

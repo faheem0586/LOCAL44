@@ -1217,7 +1217,9 @@ ul.pager__items.js-pager__items {
 }
 
 .directory-list .info .designation {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .path-crafts .info h2 {
@@ -1885,4 +1887,12 @@ label.visibility-item-head.item-pd {
 .contact-info-button .button:hover {
   background-color: var(--blue-primary) !important;
   color: var(--white) !important;
+}
+
+.resume-dots {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 3px;
+  gap: 4px;
 }
