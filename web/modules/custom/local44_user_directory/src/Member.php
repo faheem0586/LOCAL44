@@ -61,6 +61,7 @@ class Member implements MemberInterface {
   protected $member_login;
   protected $directory_craft;
   protected $name_display_format;
+  protected $resume_file;
 
   /**
    * The availability for work status of the member.
@@ -160,6 +161,21 @@ class Member implements MemberInterface {
     return $this->visibility_email;
   }
 
+  /**
+   * Get Resume File URL.
+   */
+  public function getResumeFileUrl() {
+    if (!empty($this->resume_file)) {
+      $user_id = $this->getUserId();
+      $file = $this->resume_file;
+      $file_path = "public://resume/{$user_id}/{$file}";
+      if (file_exists($file_path)) {
+        $file_url = \Drupal::service('file_url_generator')->generateAbsoluteString($file_path);
+        return $file_url;
+      }
+    }
+    return NULL;
+  }
 
 /**
    * Get Website Visibility.

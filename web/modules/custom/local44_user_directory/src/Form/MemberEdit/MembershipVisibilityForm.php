@@ -74,7 +74,6 @@ final class MembershipVisibilityForm extends MemberEditBaseForm {
       '#title' => $this->t('Resume'),
       '#options' => $visibility_options,
       '#default_value' => $member ? $member->getResumeVisibility() : 'private',
-      '#disabled' => TRUE,
     ];
 
     $form['visibility_email'] = [

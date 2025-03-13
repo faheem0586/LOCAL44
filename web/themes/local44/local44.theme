@@ -593,7 +593,7 @@ function local44_preprocess_local44_user_member_view(&$variables) {
   $users = local44_get_member_user($variables["member"]->getUserId());
   foreach ($users as $user) {
     $variables['show_name'] = local44_user_fields_privacy($user->id(), $variables["member"]->getNameVisibility());
-    $variables['show_resume'] = TRUE;
+    $variables['show_resume'] = local44_user_fields_privacy($user->id(), $variables["member"]->getResumeVisibility());
     $variables['show_email'] = local44_user_fields_privacy($user->id(), $variables["member"]->getEmailVisibility());
     $variables['show_cell'] = local44_user_fields_privacy($user->id(), $variables["member"]->getCellVisibility());
     $variables['show_profile_picture'] = local44_user_fields_privacy($user->id(), $variables["member"]->getProfilePictureVisibility());
