@@ -95,9 +95,9 @@ class MemberApi implements MemberApiInterface {
 
     // Attempt to retrieve cached data.
     $cache = \Drupal::cache()->get($cache_key);
-    if ($cache) {
-      $members = $cache->data; // Use cached data if available.
-    } else {
+    // if ($cache) {
+    //   $members = $cache->data; // Use cached data if available.
+    // } else {
       // Fetch members from the API if not cached.
       $members = $this->getMembers($query);
 
@@ -112,7 +112,7 @@ class MemberApi implements MemberApiInterface {
           ['user_list']
         );
       }
-    }
+    // }
 
     // Set the total members count and pager URL.
     $this->total = $members['data']['meta']['total'] ?? 0;
@@ -137,6 +137,10 @@ class MemberApi implements MemberApiInterface {
    * Process members to set retired status based on configuration.
    */
   protected function processMembers($members) {
+    $current_user = \Drupal::currentUser();
+    $current_user_roles = $current_user->getRoles();
+    $is_current_member = in_array('member', $current_user_roles);
+
     $config = \Drupal::config('local44_misc.local44');
     $retiree_identifiers = $config->get('retiree_identifier');
 
@@ -144,9 +148,9 @@ class MemberApi implements MemberApiInterface {
     $retiree_identifiers_trimmed = $retiree_identifiers ? rtrim($retiree_identifiers, ',') : '';
     $retiree_identifiers_array = $retiree_identifiers_trimmed ? array_map('trim', explode(',', $retiree_identifiers_trimmed)) : [];
 
-    if (!empty($retiree_identifiers_array)) {
-      // Loop through the members and set the retired field.
-      foreach ($members['data']['items'] as &$item) {
+    // Loop through the members and set the retired field.
+    foreach ($members['data']['items'] as &$item) {
+      if (!empty($retiree_identifiers_array)) {
         if (isset($item['activity'])) {
           // Clean up the activity string.
           $cleaned_activity = preg_replace('/\d+/', '', $item['activity']);
@@ -159,9 +163,24 @@ class MemberApi implements MemberApiInterface {
           $item['retired'] = FALSE;
         }
       }
+
+      $item['resume_privacy'] = $this->checkPrivacy($is_current_member, $item["visibility_resume"]);
     }
 
     return $members;
+  }
+
+  /**
+   * Check user privacy.
+   */
+  protected function checkPrivacy($is_current_member, $field_value) {
+    if ($field_value == "public") {
+      return TRUE;
+    }
+    elseif ($field_value == 'members' && $is_current_member) {
+      return TRUE;
+    }
+    return FALSE;
   }
 
   /**

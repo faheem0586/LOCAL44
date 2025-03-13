@@ -43,7 +43,15 @@
               {% endif %}
             {% endif %}
             </h2>
-            <span class="designation">{{ item.directory_craft }}</span>
+            <span class="designation">{{ item.directory_craft }}
+              {% if item.resume_file and item.resume_privacy %}
+                <div class="resume-dots">
+                  <span>•</span>
+                  <span>•</span>
+                  <span>•</span>
+                </div>
+              {% endif %}
+            </span>
           </div>
         </li>
         {#  {% endif %} #}
