@@ -384,4 +384,17 @@ class MemberApi implements MemberApiInterface {
     return [];
   }
 
+  /**
+   * Upload Resume.
+   *
+   * @return array|mixed
+   */
+  public function uploadResume($memeber_id, $file_name) {
+    $response = $this->callServer('members/' . $memeber_id . '/resume_file', ['resume_file' => $file_name], 'POST');
+    if (isset($response['success']) && $response['success'] == TRUE) {
+      return $response['data'];
+    }
+    return [];
+  }
+
 }
