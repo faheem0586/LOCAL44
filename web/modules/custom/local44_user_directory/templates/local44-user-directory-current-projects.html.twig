@@ -180,16 +180,16 @@
         <th>Start</th>
         <th>Wrap</th>
         <th>Studio</th>
-        <th>Payroll</th>
         <th>Location</th>
         <th>Set Decorator</th>
         <th>Lead Person</th>
         <th>Property Master</th>
         <th>Asst. Property Master</th>
         <th>Construction Coordinator</th>
-        <th>General</th>
+        <th>General Foreman</th>
         <th>Special Effects</th>
         <th>Production #</th>
+        <th>Payroll</th>
         <th>Alt. Prod. #</th>
         <th>Const. #</th>
       </tr>
@@ -211,17 +211,17 @@
             {{ formatted_date_end }}
           </td>
           <td>{{ item.Studio ?: "" }}</td>
-          <td>{{ item.PayrollCompany ?: "" }}</td>
           <td>{{ item.Location ?: "" }}</td>
           <td>{{ item.SetDecorator ?: "" }}</td>
           <td>{{ item.LeadPerson ?: "" }}</td>
           <td>{{ item.PropMaster ?: "" }}</td>
           <td>{{ item.AssistantPropMaster ?: "" }}</td>
           <td>{{ item.ConstructionCoordinator ?: "" }}</td>
-          <td>{{ item.GeneralForeman ?: "" }}</td>
+          <td>{{ item.GeneralForman ?: "" }}</td>
 
           <td>{{ item.SpecialEffects ?: "" }}</td>
           <td>{{ item.ProductionPhone ?: "" }}</td>
+          <td>{{ item.PayrollCompany ?: "" }}</td>
           <td>{{ item.AltProductionPhone ?: "" }}</td>
           <td>{{ item.ConstructionPhone ?: "" }}</td>
         </tr>
