@@ -321,7 +321,7 @@
                  <input type="text" name="card_month" id="card_month" v-model="card.month" placeholder="MM"
                         @input="dirty.card.month = true"
                         :disabled="subTotal <= 0" required maxlength="2"/>
-                 <div class="invalid" id="invalid-month" v-show="!validCardMonth">Not a valid MM</div>
+                 <div class="invalid" id="invalid-month" v-show="!validCardMonth">Not a valid Month</div>
                 </div>
                </div>
                <div class="col-4 col-xl-3">
@@ -329,7 +329,7 @@
                  <input type="text" name="card_year" id="card_year" v-model="card.year" placeholder="YYYY"
                         @input="dirty.card.year = true"
                         @blur="formatYear" :disabled="subTotal <= 0" required maxlength="4"/>
-                 <div class="invalid" id="invalid-year" v-show="!validCardYear">Not a valid YY</div>
+                 <div class="invalid" id="invalid-year" v-show="!validCardYear">Not a valid Year</div>
                 </div>
                </div>
                <div class="col-4 col-xl-5">
@@ -383,7 +383,7 @@
                   <div class="invalid"  v-show="!validBillingCity">Not a valid billing city</div>
                 </div>
                </div>
-               <div class="col-4">
+               <div class="col-3">
                 <div class="field">
                  <input type="text" name="state" v-model="billing_address.state"
                         @input="dirty.billing_address.state = true"
@@ -391,7 +391,7 @@
                   <div class="invalid"  v-show="!validBillingState">Not a valid billing state</div>
                 </div>
                </div>
-               <div class="col-3">
+               <div class="col-4">
                 <div class="field">
                  <input type="text" type="text" name="zip" v-model="billing_address.zip"
                         @input="dirty.billing_address.zip = true"
@@ -598,7 +598,7 @@
       },
       validCardYear() {
         if(!this.dirty.card.year) return true;
-        return this.card.year > 2023;
+        return this.card.year > 23;
       },
       validCardCvv() {
         if(!this.dirty.card.cvv) return true;
