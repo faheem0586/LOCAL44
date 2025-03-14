@@ -90,7 +90,7 @@ class HomeBannerBlock extends BlockBase implements ContainerFactoryPluginInterfa
     if (!$config->get('enable')) {
       return [];
     }
-    $banner_text = $config->get('banner_text')['value'];
+    $banner_text = $config->get('banner_text');
     $background_color = $config->get('background_color');
     $background_transparency = $config->get('background_transparency');
     $border_width = $config->get('border_width');
@@ -110,9 +110,12 @@ class HomeBannerBlock extends BlockBase implements ContainerFactoryPluginInterfa
     $location_style = $location === 'top' ? 'top: 0;' : 'bottom: 0;';
     $styles = "style='$background_style $border_style $position_style $location_style $text_transparency'";
     return [
-      '#markup' => Markup::create("<div $styles>$banner_text</div>"),
+      '#type' => 'inline_template',
+      '#template' => "<div $styles>{{ banner_text }}</div>",
+      '#context' => ['banner_text' => ['#type' => 'processed_text', '#text' => $banner_text['value'], '#format' => $banner_text['format']]],
       '#cache' => ['max-age' => 0],
     ];
+
   }
 
   /**

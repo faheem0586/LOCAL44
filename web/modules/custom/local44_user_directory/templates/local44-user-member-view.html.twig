@@ -79,10 +79,10 @@
         </div>
       </div>
       <div class="info-right">
-        {% if member.getResumeFile() and show_resume %}
+        {% if member.getResumeFileUrl() and show_resume %}
           <ul class="profile-list">
             <li>
-              <a href="{{member.getResumeFile()}}">PDF Resume</a>
+              <a href="{{member.getResumeFileUrl()}}" download>PDF Resume</a>
             </li>
           </ul>
         {% endif %}
@@ -101,7 +101,7 @@
         <div class="italic-text">
           {% if member.resume is not empty %}
             <p>
-{#              {{ member.resume|raw }}#}
+             {{ member.resume|raw }}
             </p>
             <p>
             {% endif %}
