@@ -53,13 +53,13 @@
                       {% if item.StartDateString %}
                       <dt>{{ "Start:"|t }}</dt>
                       {% set date_string = item.StartDateString %}
-                      {% set formatted_date = date_string|replace({'\/': '/'})|date('Y/m/d') %}
+                      {% set formatted_date = date_string|replace({'\/': '/'})|date('m/d/Y') %}
                       <dd>{{ formatted_date }}</dd>
                       {% endif %}
                       {% if item.EndDateString %}
                       <dt>{{ "Wrap:"|t }}</dt>
                       {% set date_string_end = item.EndDateString %}
-                      {% set formatted_date_end = date_string_end|replace({'\/': '/'})|date('Y/m/d') %}
+                      {% set formatted_date_end = date_string_end|replace({'\/': '/'})|date('m/d/Y') %}
                       <dd>{{ formatted_date_end }}</dd>
                       {% endif %}
                       <br>
@@ -92,10 +92,6 @@
                         {% if item.ConstructionPhone %}
                       <dt>{{ "Construction No:"|t }}</dt>
                       <dd>{{ item.ConstructionPhone ?: "" }}</dd>
-                      {% endif %}
-                      {% if item.CurrentProjectID %}
-                        <dt>{{ "Project ID:"|t }}</dt>
-                        <dd>{{ item.CurrentProjectID }}</dd>
                       {% endif %}
                     </dl>
                   </div>
@@ -143,7 +139,7 @@
                       {% endif %}
                       <br>
                         {% if item.GeneralForman %}
-                      <dt>{{ "General:"|t }}</dt>
+                      <dt>{{ "General Foreman:"|t }}</dt>
                       <dd>{{ item.GeneralForman ?: "" }}</dd>
                       {% endif %}
                       <br>
@@ -206,12 +202,12 @@
           <td>{{ shows[item.ShowType] }}</td>
           <td>
             {% set date_string = item.StartDateString %}
-            {% set formatted_date = date_string|date('Y/m/d') %}
+            {% set formatted_date = date_string|date('m/d/Y') %}
             {{ formatted_date }}
           </td>
           <td>
             {% set date_string_end = item.EndDateString %}
-            {% set formatted_date_end = date_string_end|date('Y/m/d') %}
+            {% set formatted_date_end = date_string_end|date('m/d/Y') %}
             {{ formatted_date_end }}
           </td>
           <td>{{ item.Studio ?: "" }}</td>

@@ -16,7 +16,6 @@
         <th>Start</th>
         <th>Wrap</th>
         <th>Studio</th>
-        <th>Payroll</th>
         <th>Location</th>
         <th>Set Decorator</th>
         <th>Lead Person</th>
@@ -26,6 +25,7 @@
         <th>General</th>
         <th>Special Effects</th>
         <th>Production #</th>
+        <th>Payroll</th>
         <th>Alt. Prod. #</th>
         <th>Const. #</th>
       </tr>
@@ -38,16 +38,15 @@
           <td>{{ shows[item.ShowType] }}</td>
           <td>
             {% set date_string = item.StartDateString %}
-            {% set formatted_date = date_string|date('Y/m/d') %}
+            {% set formatted_date = date_string|date('m/d/Y') %}
             {{ formatted_date }}
           </td>
           <td>
             {% set date_string_end = item.EndDateString %}
-            {% set formatted_date_end = date_string_end|date('Y/m/d') %}
+            {% set formatted_date_end = date_string_end|date('m/d/Y') %}
             {{ formatted_date_end }}
           </td>
           <td>{{ item.Studio ?: "" }}</td>
-          <td>{{ item.PayrollCompany ?: "" }}</td>
           <td>{{ item.Location ?: "" }}</td>
           <td>{{ item.SetDecorator ?: "" }}</td>
           <td>{{ item.LeadPerson ?: "" }}</td>
@@ -58,6 +57,7 @@
 
           <td>{{ item.SpecialEffects ?: "" }}</td>
           <td>{{ item.ProductionPhone ?: "" }}</td>
+          <td>{{ item.PayrollCompany ?: "" }}</td>
           <td>{{ item.AltProductionPhone ?: "" }}</td>
           <td>{{ item.ConstructionPhone ?: "" }}</td>
         </tr>
