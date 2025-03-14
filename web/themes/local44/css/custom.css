@@ -696,6 +696,52 @@ h2.toolcrib-subheading {
   background-color: var(--blue-primary);
   color: white;
 }
+@media (max-width: 657px) {
+  .item-list>ul>li>a {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+    ul.quicktabs-tabs {
+      display: flex;
+      justify-content: center;
+    }
+  .quicktabs-tabs #quicktabs-tab-events-2 a {
+          height: unset !important;
+        }
+}
+@media (max-width: 657px) {
+  .js-drupal-fullcalendar .fc-toolbar{
+    flex-direction: column;
+    }
+
+  .js-drupal-fullcalendar .fc-toolbar .fc-center{
+    margin-top: 10px;
+   }
+  .js-drupal-fullcalendar .fc-toolbar  .fc-left {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .js-drupal-fullcalendar .fc-toolbar .fc-left :nth-child(2) {
+      order: -1;
+  }
+}
+
+@media (max-width: 567px) {
+  .quicktabs-tabpage .js-drupal-fullcalendar {
+    margin: 10px 50px 70px 50px;
+  }
+  .quicktabs-wrapper ul.quicktabs-tabs {
+    padding-left: 0px !important;
+  }
+}
+
+@media (max-width: 460px) {
+  .quicktabs-tabpage .js-drupal-fullcalendar {
+    margin: 10px 25px 70px 25px;
+  }
+}
+
 
 ul.pager__items.js-pager__items {
   display: flex;
@@ -1171,7 +1217,9 @@ ul.pager__items.js-pager__items {
 }
 
 .directory-list .info .designation {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .path-crafts .info h2 {
@@ -1839,4 +1887,12 @@ label.visibility-item-head.item-pd {
 .contact-info-button .button:hover {
   background-color: var(--blue-primary) !important;
   color: var(--white) !important;
+}
+
+.resume-dots {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 3px;
+  gap: 4px;
 }

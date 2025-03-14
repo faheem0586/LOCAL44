@@ -44,6 +44,7 @@ final class EditResumeForm extends MemberEditBaseForm {
 
     // Set the theme template.
     $form['#theme'] = 'local44_user_directory_member_edit_resume_form';
+    $user_id = $this->member ? $this->member->getUserId() : NULL;
 
     // Fifth tab.Resume.
     $form['resume']['resume_upload'] = [
@@ -53,7 +54,7 @@ final class EditResumeForm extends MemberEditBaseForm {
           <span class="gray-2">Please Note:</span> Your file must be of docx, doc, pdf type.
           Your file should exceed 1 KB. Your file should not exceed 5 MBs.
           By uploading, you certify that you have the right to distribute this file.'),
-      '#upload_location' => 'public://resume_files',
+      '#upload_location' => 'public://resume/' . $user_id,
       '#default_value' => $resume ? [$resume->id()] : [],
     ];
 
@@ -67,7 +68,6 @@ final class EditResumeForm extends MemberEditBaseForm {
       '#format' => 'full_html',
       '#title_display' => 'invisible',
       '#allowed_formats' => ['full_html'],
-      '#required' => TRUE,
       '#default_value' => $member ? $member->getResume() : NULL,
     ];
     $form['resume']['resume_update'] = [
@@ -120,6 +120,9 @@ final class EditResumeForm extends MemberEditBaseForm {
         $memberUser = $this->member->loadDrupalUser();
         $memberUser->setResume($file->id());
         $memberUser->save();
+
+        // For api user.
+        \Drupal::service('local44_user_directory.member_api')->uploadResume($this->member->getUserId(), $file->getFilename());
       }
     }
     catch (\Exception $e) {
