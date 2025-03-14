@@ -177,6 +177,13 @@ interface MemberInterface {
   public function getCity();
 
   /**
+   * Get the Resume file url.
+   *
+   * @return mixed
+   */
+  public function getResumeFileUrl();
+
+  /**
    * Get the user's state.
    *
    * @return mixed

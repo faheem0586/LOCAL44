@@ -108,6 +108,29 @@
              <h2>Billing Summary</h2>
              <table class="billing-summary-table">
               <tbody>
+              <!-- Deferral Logic -->
+              {% if balance.deferral_total > 0 and balance.deferral_balance > 0 %}
+                <tr>
+                  <td>
+                    DEFFERED DUES - Balance Due
+                  </td>
+                  <td class="medium">
+                    {% if balance.deferral_paid %}
+                      <b>PAID</b>
+                    {% else %}
+                      ${{ balance.deferral_balance }}
+                      {#                      <input type="currency" class="currency" v-model="deferralPayAmount" min="0.00" max="100000.00" maxlength="7" placeholder="$"#}
+                      {#                             style="padding: 5px; width:75px"#}
+                      {#                             :class="{error: !validateDeferralAmount}" :disabled="true"#}
+                      {#                             oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);"#}
+                      {#                      >#}
+                      {#                      <br>#}
+                      {#                      <span class="error-extra" v-show="!validateDeferralAmount"><small>Invalid amount</small></span>#}
+                    {% endif %}
+                  </td>
+                </tr>
+              {% endif %}
+
               {% if balance.initfees_bal != 0 %}
                 <tr>
                   <td>Initiation Fees</td>
@@ -169,16 +192,17 @@
                 </tr>
               {% endif %}
               {% if deferral_min_payable_amount > 0 %}
-                <tr>
-                  <td>Minimum Deferral Pay Amount</td>
-                  <td class="medium">${{deferral_min_payable_amount}}</td>
-                </tr>
+{#                <tr>#}
+{#                  <td>Minimum Deferral Pay Amount</td>#}
+{#                  <td class="medium">${{deferral_min_payable_amount}}</td>#}
+{#                </tr>#}
               {% endif %}
+
 
               <tr>
                 <td>
                   PENDING DUES
-                  {% if next_dues_1 != 0 %}
+                  {% if next_dues_1 > 0 %}
                   <div class="radio-holder">
                     <input type="radio" name="optionalAmount" v-model.number="optionalAmount"
                            :disabled="isDefferedApplicable && (this.deferralOptin == '1' || isDeferralAccepted)"
@@ -188,7 +212,7 @@
                     <label for="pay_quater_1_dues">{{ next_dues_1 }} - {{ balance.optional_payment_description1 }}  <span v-html="deferredLabel"></span></label>
                   </div>
                   {% endif %}
-                  {% if next_dues_2 != 0 %}
+                  {% if next_dues_2 > 0 and next_dues_2 > next_dues_1 %}
                     <div class="radio-holder">
                       <input type="radio" name="optionalAmount" v-model.number="optionalAmount"
                              :disabled="isDefferedApplicable && (this.deferralOptin == '1' || isDeferralAccepted)"
@@ -198,7 +222,7 @@
                       <label for="pay_quater_2_dues">{{ next_dues_2 }} - {{ balance.optional_payment_description2 }}  <span v-html="deferredLabel"></span></label>
                     </div>
                   {% endif %}
-                  {% if next_dues_3 != 0 %}
+                  {% if next_dues_3 > 0 and next_dues_3 > next_dues_2 %}
                     <div class="radio-holder">
                       <input type="radio" name="optionalAmount" v-model.number="optionalAmount"
                              :disabled="isDefferedApplicable && (this.deferralOptin == '1' || isDeferralAccepted)"
@@ -208,7 +232,7 @@
                       <label for="pay_quater_3_dues">{{ next_dues_3 }} - {{ balance.optional_payment_description3 }}  <span v-html="deferredLabel"></span></label>
                     </div>
                   {% endif %}
-                  {% if next_dues_4 != 0 %}
+                  {% if next_dues_4 > 0 and next_dues_4 > next_dues_3 %}
                     <div class="radio-holder">
                       <input type="radio" name="optionalAmount" v-model.number="optionalAmount"
                              :disabled="isDefferedApplicable && (this.deferralOptin == '1' || isDeferralAccepted)"
@@ -232,34 +256,13 @@
                 <td class="medium">$${ optionalAmountValue }$</td>
               </tr>
 
+              <tr>
+                <td colspan="2">
 
-              <!-- Deferral Logic -->
-              {% if balance.deferral_total > 0 and balance.deferral_balance > 0 %}
-                <tr>
-                  <td>
-                    DEFFERED DUES - Balance ${{ balance.deferral_balance }}
-                    <br>
-                    Minimum Payment (min. $${ deferralMinPayableAmount }$)
-                  </td>
-                  <td>
-                    {% if balance.deferral_paid %}
-                      <b>PAID</b>
-                    {% else %}
-                      <input type="currency" class="currency" v-model="deferralPayAmount" min="0.00" max="100000.00" maxlength="7" placeholder="$" style="padding:5px;"
-                             :class="{error: !validateDeferralAmount}"
-                             oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);"
-                      >
-                      <br>
-                      <span class="error-extra" v-show="!validateDeferralAmount"><small>Invalid amount</small></span>
-                    {% endif %}
-                  </td>
-                </tr>
-                <tr>
-                  <td colspan="2">
+                </td>
+              </tr>
 
-                  </td>
-                </tr>
-              {% endif %}
+
               <!-- Deferral Logic End -->
 
               </tbody>
@@ -392,7 +395,7 @@
                 <div class="field">
                  <input type="text" type="text" name="zip" v-model="billing_address.zip"
                         @input="dirty.billing_address.zip = true"
-                        placeholder="Zip"
+                        placeholder="Zipcode"
                         :disabled="subTotal <= 0" required/>
                   <div class="invalid"  v-show="!validBillingZip">Not a valid zip code</div>
                 </div>
@@ -474,8 +477,8 @@
         unionCardNumber: {{ union_number }},
         payoutDescription: 'Pay Current Dues',
         prepaidBalance: {{ prepaid_balance }},
-        initialTotal : {{ sub_total + deferral_min_payable_amount }},
-        subTotal: {{ sub_total + deferral_min_payable_amount }},
+        initialTotal : {{ sub_total + (balance.deferral_balance * 1) }},
+        subTotal: {{ sub_total + (balance.deferral_balance * 1) }},
         optionalAmount: 0.00,
         processingFeeValue: 0,
         processingFeeType: '',
@@ -512,13 +515,13 @@
           address_line2: '',
           city: '',
           zip: '',
-          state: ''
+          state: 'CA'
         },
         deferralMakePayment : true,
         deferredBalance : {{ balance.deferral_balance * 1 }},
         deferralTotal : {{ balance.deferral_total }},
-        deferralPayAmount: {{ deferral_min_payable_amount }},
-        initialDeferralMinPayableAmount : {{ deferral_min_payable_amount }},
+        deferralPayAmount: {{ balance.deferral_balance * 1 }},
+        initialDeferralMinPayableAmount : {{ balance.deferral_balance * 1 }},
         deferralMaxPayableAmount : {{ balance.deferral_balance * 1 }},
         currentQuarter : {{ current_quarter }},
         payQuarter : 1,
@@ -638,8 +641,6 @@
         return this.billing_address.phone.length >= 3;
       },
       canSubmitPayment() {
-        //disable pay dues for now
-        return false;
         return (this.subTotal > 0 && this.processingFee > 0 && this.validateCardDetails && this.validateBillingAddress && this.validateDeferralAmount);
       },
       isDeferralOptin() {

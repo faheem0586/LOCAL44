@@ -76,6 +76,10 @@
                       <dt>{{ "Email:"|t }}</dt>
                       <dd>{{ item.Email ?: "" }}</dd>
                       {% endif %}
+                      {% if item.Zip %}
+                      <dt>{{ "Zip Code:"|t }}</dt>
+                      <dd>{{ item.Zip }}</dd>
+                       {% endif %}
                     </dl>
                   </div>
                 </div>
@@ -97,6 +101,21 @@
                       <dt>{{ "Address:"|t }}</dt>
                       <dd>{{ item.Address ?: "" }}</dd>
                       {% endif %}
+                      {% if item.State %}
+                      <dt>{{ "State:"|t }}</dt>
+                      <dd>{{ item.State }}</dd>
+                      {% endif %}
+                      {% if item.FutureProjectID %}
+                        <dt>{{ "Project ID:"|t }}</dt>
+                        <dd>{{ item.FutureProjectID }}</dd>
+                      {% endif %}
+                      {% if item.DateEntered %}
+                      <dt>{{ "Date Entered:"|t }}</dt>
+                      <dd>{{ item.DateEntered|date('Y/m/d') }}</dd>
+                      {% elseif item.DateEnteredString %}
+                        <dt>{{ "Date Entered:"|t }}</dt>
+                        <dd>{{ item.DateEnteredString }}</dd>
+                      {% endif %}
                     </dl>
                   </div>
                   <div class="col-md-6 text-md-end">
@@ -105,10 +124,22 @@
                       <dt>{{ "Union:"|t }}</dt>
                       <dd>{{ item.UnionName ?: "" }}</dd>
                       {% endif %}
+                      {% if item.UPM %}
+                      <dt>{{ "UPM:"|t }}</dt>
+                      <dd>{{ item.UPM }}</dd>
+                      {% endif %}
+                      {% if item.ProjectDescription %}
+                      <dt>{{ "Project Description:"|t }}</dt>
+                      <dd>{{ item.ProjectDescription }}</dd>
+                      {% endif %}
                       <br>
                         {% if item.CrewFilledOrNeeded %}
                       <dt>{{ "Crew:"|t }}</dt>
                       <dd>{{ item.CrewFilledOrNeeded ?: "" }}</dd>
+                      {% endif %}
+                      {% if item.CallBack %}
+                      <dt>{{ "Call Back Info:"|t }}</dt>
+                      <dd>{{ item.CallBack }}</dd>
                       {% endif %}
                     </dl>
                   </div>
