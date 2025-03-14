@@ -57,6 +57,8 @@ function local44_user_directory_theme($existing, $type, $theme, $path) {
         'work_experience_form' => [],
         'membership_form' => [],
         'member' => NULL,
+        'hero_image_url' => NULL,
+        'hero_image_size' => [],
       ],
     ],
     'local44_user_directory_member_settings_form' => [

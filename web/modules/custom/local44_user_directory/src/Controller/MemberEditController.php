@@ -8,8 +8,10 @@ use Drupal\Core\Controller\ControllerBase;
 use Drupal\Core\Url;
 use Drupal\local44_bundle\Entity\User\Local44User;
 use Drupal\local44_bundle\Local44UserInterface;
+use Drupal\file\Entity\File;
 use Drupal\local44_domain\Utility\Local44Helper;
 use Drupal\local44_user_directory\Member;
+use Drupal\media\Entity\Media;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -68,8 +70,37 @@ class MemberEditController extends ControllerBase {
   public function editWorkExperianceForm() {
     $member = $this->getCurrentMember();
     $this->checkAllPermissions($member);
+    $hero_data = $this->getHeroImageData();
     $workExperienceForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\EditWorkExperienceForm', $member);
+    $workExperienceForm['#hero_image_url'] = $hero_data['url'];
+    $workExperienceForm['#hero_image_size'] = $hero_data['size'];
     return $workExperienceForm;
+  }
+
+/**
+ * Get the hero image URL.
+ */
+  private function getHeroImageData(): array {
+    $config = $this->config('local44_misc.hero');
+
+    $hero_image_id = $config->get('hero_image');
+    $hero_image_size = $config->get('hero_image_size') ?: '1';
+    $hero_image_url = '';
+
+    if (!empty($hero_image_id)) {
+      $media = Media::load($hero_image_id);
+      if ($media) {
+        $file_field = $media->get('field_media_image')->entity;
+        if ($file_field instanceof File) {
+          $hero_image_url = $file_field->getFileUri();
+        }
+      }
+    }
+
+    return [
+      'url' => $hero_image_url,
+      'size' => $hero_image_size,
+    ];
   }
 
   /**
@@ -153,13 +184,17 @@ class MemberEditController extends ControllerBase {
 
     $securityForm["account"]["pass"]["pass1"]["#title"] = "New Password";
     $securityForm["account"]["pass"]["pass2"]["#title"] = "Confirm New Password";
-
+    $hero_image_data = $this->getHeroImageData();
+    $hero_image_url = $hero_image_data['url'];
+    $hero_image_size = $hero_image_data['size'];
     // If ($member) {
     //   $privacyForm['#action'] = $this->getPrivacyTabUrl($member);
     // }
     return [
       '#theme' => 'local44_user_directory_member_edit_form',
       '#my_info_form' => $myInfoForm,
+      '#hero_image_url' => $hero_image_url,
+      '#hero_image_size' => $hero_image_size,
       '#security_form' => $securityForm,
       '#membership_form' => $membershipForm,
       '#calls_and_communications_form' => $callsAndCommunicationsForm,

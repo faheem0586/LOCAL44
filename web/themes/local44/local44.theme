@@ -148,6 +148,7 @@ function local44_is_general_page() {
     'entity.user.canonical',
     'local44_domain.my',
     'local44_user_directory.member_edit',
+    'local44_user_directory.edit_work_experience_form',
     'local44_user_directory.edit_member',
     'local44_user_directory.member_view',
     'local44_payment.pay_bill',
