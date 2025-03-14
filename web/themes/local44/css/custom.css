@@ -1896,3 +1896,15 @@ label.visibility-item-head.item-pd {
   line-height: 3px;
   gap: 4px;
 }
+
+.navbar-toggler
+{
+  background-color: white;
+}
+
+@media (max-width: 991px) {
+  .my-domain-logged-in .navbar-expand-lg .navbar-nav .nav-link {
+     color: black !important;
+  }
+
+}
