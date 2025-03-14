@@ -137,7 +137,7 @@ final class EditMyInfoForm extends MemberEditBaseForm {
 
     $form['my_information']['emergency_phone'] = [
       '#type' => 'tel',
-      '#title' => $this->t('Emergency Contact'),
+      '#title' => $this->t('Emergency Contact : Name/Relationship/Phone No.'),
       '#default_value' => $member ? $member->getEmergencyPhone() : '',
     ];
 

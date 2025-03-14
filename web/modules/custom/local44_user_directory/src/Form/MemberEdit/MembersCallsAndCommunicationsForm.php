@@ -39,7 +39,7 @@ final class MembersCallsAndCommunicationsForm extends MemberEditBaseForm {
     // Work Calls Section.
     $form['work_calls'] = [
       '#type' => 'fieldset',
-      '#title' => $this->t('Work Calls'),
+      '#title' => $this->t('Work Calls (unavailable)'),
     ];
 
     $form['work_calls']['accept_hall_call'] = [
