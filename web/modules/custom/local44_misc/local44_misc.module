@@ -113,6 +113,43 @@ function local44_misc_form_alter(array &$form, FormStateInterface $form_state, $
       $form['path']['widget'][0]['pathauto']['#default_value'] = 0;
     }
   }
+
+  // Target the Landing Page content type forms.
+  if ($form_id === 'node_landing_page_edit_form' || $form_id === 'node_landing_page_form') {
+    // Add custom validation for Hero paragraphs.
+    $form['#validate'][] = 'local44_misc_landing_page_validation';
+  }
+}
+
+/**
+ * Custom validation for Hero paragraphs inside Landing Page.
+ */
+function local44_misc_landing_page_validation($form, FormStateInterface $form_state) {
+  // Get all sections (paragraphs in field_section).
+  $sections = $form_state->getValue('field_section');
+
+  if (!empty($sections)) {
+    foreach ($sections as $key => $section) {
+      if (!empty($section['subform'])) {
+        $subform = $section['subform'];
+
+        // Ensure this paragraph has field_size and field_image.
+        if (isset($subform['field_size']) && isset($subform['field_image'])) {
+          $size_value = $subform['field_size'][0]['value'] ?? NULL;
+          $image_field = $subform['field_image'] ?? NULL;
+
+          // Check if the media field is empty (no selection).
+          $is_image_empty = empty($image_field['media_library_selection'] ?? NULL);
+
+          // If size is NOT "None" (Machine Name: 4) and image is empty, throw an error.
+          if ($size_value !== '4' && $is_image_empty) {
+            // $form_state->setErrorByName("field_section][$key][subform][field_image]", t('Image field is required when size is not None.'));
+            $form_state->setErrorByName("field_section][$key][subform][field_size", t('Image field is required for selected size. For no image, select "None" size.'));
+          }
+        }
+      }
+    }
+  }
 }
 
 /**
