@@ -408,10 +408,10 @@ class MemberApi implements MemberApiInterface {
    *
    * @return array|mixed
    */
-  public function uploadResume($memeber_id, $file_name) {
+  public function uploadResume($memeber_id, $file_name = NULL) {
     $response = $this->callServer('members/' . $memeber_id . '/resume_file', ['resume_file' => $file_name], 'POST');
     if (isset($response['success']) && $response['success'] == TRUE) {
-      return $response['data'];
+      return TRUE;
     }
     return [];
   }
