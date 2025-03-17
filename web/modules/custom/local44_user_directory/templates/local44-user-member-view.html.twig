@@ -27,21 +27,23 @@
         {% endif %}
 
         <div class="info-text">
-          {% if show_name %}
+          {# {% if show_name %}
             {% set DisplayAlias = member.getDisplayAlias %}
             {% set Aka = member.getAka %}
 
             {% if DisplayAlias is null or DisplayAlias == false or Aka is empty %}
-              <span class="name">{{ member.firstName }}
-                {{ member.lastName }}</span>
+
             {% else %}
               <span class="name">{{ Aka }}</span>
             {% endif %}
-          {% endif %}
+          {% endif %} #}
 
+          {# Temporary fixes for user profile name #}
+
+          <span class="name">{{ member.firstName }} {{ member.lastName }}</span>
           <span class="designation">{{ member.directoryCraft }}</span>
           <ul class="contact-list">
-            {% if member.email and show_email %}
+            {# {% if member.email and show_email %}
              <li>
                <a href="mailto:{{ member.email }}">
 
@@ -60,7 +62,7 @@
                  {{ member.cellPhone }}</a>
 
              </li>
-            {% endif %}
+            {% endif %} #}
             {% if member.city and city_privacy %}
               <li>
                 <a href="#">
@@ -78,17 +80,14 @@
           </ul>
         </div>
       </div>
-      <div class="info-right">
-        {% if member.getResumeFileUrl() and show_resume %}
-          <ul class="profile-list">
-            <li>
-              <a href="{{member.getResumeFileUrl()}}" download>PDF Resume</a>
-            </li>
-          </ul>
-        {% endif %}
-      </div>
+
     </div>
   </section>
+  <div class="pdf-resume">
+    {% if member.getResumeFileUrl() and show_resume %}
+      <iframe src="{{ member.getResumeFileUrl() }}" width="50%" height="600px" style="border:none;"></iframe>
+    {% endif %}
+  </div>
   <div class="page-holder">
     <div class="icon-left">
       <img src="images/img10.png" alt="">
