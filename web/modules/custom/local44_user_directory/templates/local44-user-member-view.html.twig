@@ -78,17 +78,14 @@
           </ul>
         </div>
       </div>
-      <div class="info-right">
-        {% if member.getResumeFileUrl() and show_resume %}
-          <ul class="profile-list">
-            <li>
-              <a href="{{member.getResumeFileUrl()}}" download>PDF Resume</a>
-            </li>
-          </ul>
-        {% endif %}
-      </div>
+
     </div>
   </section>
+  <div class="pdf-resume">
+    {% if member.getResumeFileUrl() and show_resume %}
+      <iframe src="{{ member.getResumeFileUrl() }}" width="50%" height="600px" style="border:none;"></iframe>
+    {% endif %}
+  </div>
   <div class="page-holder">
     <div class="icon-left">
       <img src="images/img10.png" alt="">
