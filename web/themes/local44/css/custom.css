@@ -349,10 +349,10 @@ ul.local44-menu {
   .local44-menu .menu-item {
     display: none;
   }
-  .logo img {
-    width: 20% !important;
+  .login-form-area .logo img {
+    width: 22% !important;
     margin: auto;
-    display: block; /* Ensures centering works properly */
+    display: block;
   }
 }
 
