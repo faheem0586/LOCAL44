@@ -67,20 +67,20 @@ class HomeBannerConfigForm extends ConfigFormBase {
       '#default_value' => $config->get('background_color') ?: '#ffffff',
     ];
 
-    $form['configuration']['transparency'] = [
-      '#type' => 'number',
-      '#title' => $this->t('Transparency (%)'),
-      '#min' => 0,
-      '#max' => 100,
-      '#default_value' => $config->get('transparency') ?: 100,
-    ];
-
     $form['configuration']['background_transparency'] = [
       '#type' => 'number',
       '#title' => $this->t('Background Transparency (%)'),
       '#min' => 0,
       '#max' => 100,
       '#default_value' => $config->get('background_transparency') ?: 100,
+    ];
+
+    $form['configuration']['transparency'] = [
+      '#type' => 'number',
+      '#title' => $this->t('Transparency (%)'),
+      '#min' => 0,
+      '#max' => 100,
+      '#default_value' => $config->get('transparency') ?: 100,
     ];
 
     $form['configuration']['location'] = [
@@ -106,20 +106,25 @@ class HomeBannerConfigForm extends ConfigFormBase {
 
     $form['configuration']['width'] = [
       '#type' => 'textfield',
-      '#title' => $this->t('Width (px or %)'),
+      '#title' => $this->t('Banner Width (px or %)'),
       '#default_value' => $config->get('width') ?: '100%',
     ];
 
     $form['configuration']['height'] = [
       '#type' => 'textfield',
-      '#title' => $this->t('Height (px or %)'),
+      '#title' => $this->t('Banner Height (px or %)'),
       '#default_value' => $config->get('height') ?: 'auto',
     ];
 
     $form['configuration']['floating'] = [
-      '#type' => 'checkbox',
+      '#type' => 'radios',
       '#title' => $this->t('Floating'),
-      '#default_value' => $config->get('floating'),
+      '#options' => [
+        'none' => $this->t('None'),
+        'left' => $this->t('Left'),
+        'right' => $this->t('Right'),
+      ],
+      '#default_value' => $config->get('floating') ?? 'none',
     ];
 
     $form['configuration']['sticky'] = [
@@ -142,8 +147,8 @@ class HomeBannerConfigForm extends ConfigFormBase {
       ->set('border_width', $form_state->getValue('border_width'))
       ->set('border_color', $form_state->getValue('border_color'))
       ->set('background_color', $form_state->getValue('background_color'))
-      ->set('transparency', $form_state->getValue('transparency'))
       ->set('background_transparency', $form_state->getValue('background_transparency'))
+      ->set('transparency', $form_state->getValue('transparency'))
       ->set('location', $form_state->getValue('location'))
       ->set('position', $form_state->getValue('position'))
       ->set('width', $form_state->getValue('width'))

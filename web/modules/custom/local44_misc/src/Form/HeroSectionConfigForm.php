@@ -35,6 +35,7 @@ class HeroSectionConfigForm extends ConfigFormBase {
       '#title' => $this->t('Hero Image Size'),
       '#default_value' => $config->get('hero_image_size') ?: '1',
       '#options' => [
+        '4' => $this->t('None'),
         '3' => $this->t('Small'),
         '2' => $this->t('Medium'),
         '1' => $this->t('Full'),

@@ -1,5 +1,6 @@
 <div class="edit-profile-page">
- <section class="section banner {% if hero_size == '2' %}medium-img{% elseif hero_size == '3' %}small-img{% endif %}" style="background: url('{{ file_url('modules/custom/local44_user_directory/assets/img/bg-edit-profile-banner.jpg') }}') center bottom/cover no-repeat var(--blue-primary)">
+
+ <section class="section banner {% if hero_image_size == '2' %}medium-img{% elseif hero_image_size == '3' %}small-img{% elseif hero_image_size == '4' %}none-image{% endif %}" style="background: url('{{ file_url(hero_image_url) }}') center bottom/cover no-repeat var(--blue-primary)">
   <h1 class="section-heading">
    My Profile
    <svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewbox="0 0 200 200" fill="none">
@@ -48,8 +49,8 @@
       <div class="personal-info">
         <div class="profile-settings" id="profile-settings">
 
-        {{ calls_and_communications_form }}
-        {{ visibility_form }}
+          {{ calls_and_communications_form }}
+          {{ visibility_form }}
 
         </div>
       </div>

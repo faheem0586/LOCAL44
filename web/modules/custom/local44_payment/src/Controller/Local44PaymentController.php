@@ -8,8 +8,10 @@ use Drupal\Core\Controller\ControllerBase;
 use Drupal\local44_bundle\Entity\User\Local44User;
 use Drupal\local44_bundle\Local44UserInterface;
 use Drupal\local44_domain\Utility\Local44Helper;
+use Drupal\file\Entity\File;
 use Drupal\local44_payment\Form\PaymentProcessors;
 use Drupal\local44_payment\Form\PaymentSettings;
+use Drupal\media\Entity\Media;
 use Drupal\local44_user_directory\Service\MemberApiInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -121,9 +123,24 @@ final class Local44PaymentController extends ControllerBase {
     $payment_setting_config = $this->config(PaymentSettings::CONFIG_NAME);
     // $balance = $this->memberApi->getBalance($this->memberId);
     $countries = $this->memberApi->getCountries();
+    $config = $this->config('local44_misc.hero');
+    $hero_image_size = $config->get('hero_image_size') ?: '1';
+    $hero_image_id = $config->get('hero_image');
+    $hero_image_url = '';
 
+    if (!empty($hero_image_id)) {
+      $media = Media::load($hero_image_id);
+      if ($media) {
+        $file_field = $media->get('field_media_image')->entity;
+        if ($file_field instanceof File) {
+          $hero_image_url = $file_field->getFileUri();
+        }
+      }
+    }
     return [
       '#theme' => 'pay_bill',
+      '#hero_image_url' => $hero_image_url,
+      '#hero_image_size' => $hero_image_size,
       '#api_url' => $this->memberApi->getApiHost(),
       '#member' => $this->member,
       '#balance' => $this->balance,

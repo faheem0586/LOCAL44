@@ -105,13 +105,9 @@
                       <dt>{{ "State:"|t }}</dt>
                       <dd>{{ item.State }}</dd>
                       {% endif %}
-                      {% if item.FutureProjectID %}
-                        <dt>{{ "Project ID:"|t }}</dt>
-                        <dd>{{ item.FutureProjectID }}</dd>
-                      {% endif %}
                       {% if item.DateEntered %}
                       <dt>{{ "Date Entered:"|t }}</dt>
-                      <dd>{{ item.DateEntered|date('Y/m/d') }}</dd>
+                      <dd>{{ item.DateEntered|date('m/d/Y') }}</dd>
                       {% elseif item.DateEnteredString %}
                         <dt>{{ "Date Entered:"|t }}</dt>
                         <dd>{{ item.DateEnteredString }}</dd>

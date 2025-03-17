@@ -117,7 +117,7 @@ function local44_misc_form_alter(array &$form, FormStateInterface $form_state, $
   // Target the Landing Page content type forms.
   if ($form_id === 'node_landing_page_edit_form' || $form_id === 'node_landing_page_form') {
     // Add custom validation for Hero paragraphs.
-    $form['#validate'][] = 'local44_misc_landing_page_validation';
+    //$form['#validate'][] = 'local44_misc_landing_page_validation';
   }
 }
 
@@ -182,5 +182,15 @@ function local44_misc_toolcrib_redirect(array &$form, FormStateInterface $form_s
 function local44_misc_node_presave(NodeInterface $node) {
   if ($node->bundle() == 'toolcrib' && !$node->isPublished()) {
     $node->set('status', FALSE);
+  }
+}
+
+/**
+ * Implements preprocess_html().
+ */
+function local44_misc_preprocess_html(&$variables) {
+  $routes = ['node.add', 'entity.node.edit_form'];
+  if (in_array(\Drupal::routeMatch()->getRouteName(), $routes)) {
+    $variables['#attached']['library'][] = 'local44_misc/preview.js';
   }
 }
