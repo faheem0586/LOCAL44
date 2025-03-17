@@ -7,7 +7,7 @@
   <p>For best printing results make sure your browser is set to print in Landscape and select the settings to Print Background and Shrink to fit Page Width if your browser offers those options.</p><br>
   <p>Click on table columns to sort the records.</p>
 </div>
-<div class="view-current-shows">
+<div class="view-current-shows" style="overflow-x: auto;">
   <table class="table custom future-table" id="table">
     <thead  class="table-header">
       <tr>
@@ -16,16 +16,16 @@
         <th>Start</th>
         <th>Wrap</th>
         <th>Studio</th>
-        <th>Payroll</th>
         <th>Location</th>
         <th>Set Decorator</th>
         <th>Lead Person</th>
         <th>Property Master</th>
         <th>Asst. Property Master</th>
         <th>Construction Coordinator</th>
-        <th>General</th>
+        <th>General Foreman</th>
         <th>Special Effects</th>
         <th>Production #</th>
+        <th>Payroll</th>
         <th>Alt. Prod. #</th>
         <th>Const. #</th>
       </tr>
@@ -38,26 +38,26 @@
           <td>{{ shows[item.ShowType] }}</td>
           <td>
             {% set date_string = item.StartDateString %}
-            {% set formatted_date = date_string|date('Y/m/d') %}
+            {% set formatted_date = date_string|date('m/d/Y') %}
             {{ formatted_date }}
           </td>
           <td>
             {% set date_string_end = item.EndDateString %}
-            {% set formatted_date_end = date_string_end|date('Y/m/d') %}
+            {% set formatted_date_end = date_string_end|date('m/d/Y') %}
             {{ formatted_date_end }}
           </td>
           <td>{{ item.Studio ?: "" }}</td>
-          <td>{{ item.PayrollCompany ?: "" }}</td>
           <td>{{ item.Location ?: "" }}</td>
           <td>{{ item.SetDecorator ?: "" }}</td>
           <td>{{ item.LeadPerson ?: "" }}</td>
           <td>{{ item.PropMaster ?: "" }}</td>
           <td>{{ item.AssistantPropMaster ?: "" }}</td>
           <td>{{ item.ConstructionCoordinator ?: "" }}</td>
-          <td>{{ item.GeneralForeman ?: "" }}</td>
+          <td>{{ item.GeneralForman ?: "" }}</td>
 
           <td>{{ item.SpecialEffects ?: "" }}</td>
           <td>{{ item.ProductionPhone ?: "" }}</td>
+          <td>{{ item.PayrollCompany ?: "" }}</td>
           <td>{{ item.AltProductionPhone ?: "" }}</td>
           <td>{{ item.ConstructionPhone ?: "" }}</td>
         </tr>
