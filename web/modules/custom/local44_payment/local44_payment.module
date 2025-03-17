@@ -45,6 +45,8 @@ function local44_payment_theme($existing, $type, $theme, $path) {
         'countries' => NULL,
         '#payment_processor_config' => [],
         '#payment_setting_config' => [],
+        'hero_image_url' => NULL,
+        'hero_image_size' => [],
       ],
     ],
   ];

@@ -112,6 +112,7 @@ final class EditResumeForm extends MemberEditBaseForm {
 
       // Handle file upload.
       $resume_upload = $data["resume_upload"];
+      $file = NULL;
       if (!empty($resume_upload)) {
         $file = File::load($resume_upload[0]);
         $file->setPermanent();
@@ -120,10 +121,10 @@ final class EditResumeForm extends MemberEditBaseForm {
         $memberUser = $this->member->loadDrupalUser();
         $memberUser->setResume($file->id());
         $memberUser->save();
-
-        // For api user.
-        \Drupal::service('local44_user_directory.member_api')->uploadResume($this->member->getUserId(), $file->getFilename());
       }
+      // For api user.
+      $file_name = $file ? $file->getFilename() : 'NULL';
+      \Drupal::service('local44_user_directory.member_api')->uploadResume($this->member->getUserId(), $file_name);
     }
     catch (\Exception $e) {
       // Handle exceptions and display an error message.

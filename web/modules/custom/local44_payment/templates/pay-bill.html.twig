@@ -5,7 +5,7 @@
 
 <main id="main" style="padding-top:0!important">
  <div class="bill-page">
-  <section class="section banner {% if hero_size == '2' %}medium-img{% elseif hero_size == '3' %}small-img{% endif %}" style="background: url('../themes/local44/images/bg-bill-banner.jpg') center bottom/cover no-repeat var(--blue-primary)">
+ <section class="section banner {% if hero_image_size == '2' %}medium-img{% elseif hero_image_size == '3' %}small-img{% elseif hero_image_size == '4' %}none-image{% endif %}" style="background: url('{{ file_url(hero_image_url) }}') center bottom/cover no-repeat var(--blue-primary)">
    <h1 class="section-heading">
     Pay My Bill
     <svg xmlns="http://www.w3.org/2000/svg" width="88" height="87" viewbox="0 0 88 87" fill="none">
@@ -321,7 +321,7 @@
                  <input type="text" name="card_month" id="card_month" v-model="card.month" placeholder="MM"
                         @input="dirty.card.month = true"
                         :disabled="subTotal <= 0" required maxlength="2"/>
-                 <div class="invalid" id="invalid-month" v-show="!validCardMonth">Not a valid MM</div>
+                 <div class="invalid" id="invalid-month" v-show="!validCardMonth">Not a valid Month</div>
                 </div>
                </div>
                <div class="col-4 col-xl-3">
@@ -329,7 +329,7 @@
                  <input type="text" name="card_year" id="card_year" v-model="card.year" placeholder="YYYY"
                         @input="dirty.card.year = true"
                         @blur="formatYear" :disabled="subTotal <= 0" required maxlength="4"/>
-                 <div class="invalid" id="invalid-year" v-show="!validCardYear">Not a valid YY</div>
+                 <div class="invalid" id="invalid-year" v-show="!validCardYear">Not a valid Year</div>
                 </div>
                </div>
                <div class="col-4 col-xl-5">
@@ -383,7 +383,7 @@
                   <div class="invalid"  v-show="!validBillingCity">Not a valid billing city</div>
                 </div>
                </div>
-               <div class="col-4">
+               <div class="col-3">
                 <div class="field">
                  <input type="text" name="state" v-model="billing_address.state"
                         @input="dirty.billing_address.state = true"
@@ -391,7 +391,7 @@
                   <div class="invalid"  v-show="!validBillingState">Not a valid billing state</div>
                 </div>
                </div>
-               <div class="col-3">
+               <div class="col-4">
                 <div class="field">
                  <input type="text" type="text" name="zip" v-model="billing_address.zip"
                         @input="dirty.billing_address.zip = true"
@@ -579,7 +579,7 @@
       },
       validateBillingAddress() {
         if (this.billing_address.country == 'US') {
-          return (this.billing_address.email.length > 2 && this.billing_address.country.length > 1 && this.billing_address.address_line1.length > 0 && this.billing_address.city.length > 2 && this.billing_address.zip.length > 2 && this.billing_address.state.length > 2);
+          return (this.billing_address.email.length > 2 && this.billing_address.country.length > 1 && this.billing_address.address_line1.length > 0 && this.billing_address.city.length > 2 && this.billing_address.zip.length > 2 && this.billing_address.state.length >= 2);
         } else {
           return (this.billing_address.email.length > 2 && this.billing_address.country.length > 1 && this.billing_address.city.length > 2 && this.billing_address.zip.length > 2);
         }
@@ -598,7 +598,7 @@
       },
       validCardYear() {
         if(!this.dirty.card.year) return true;
-        return this.card.year > 2023;
+        return this.card.year > 23;
       },
       validCardCvv() {
         if(!this.dirty.card.cvv) return true;

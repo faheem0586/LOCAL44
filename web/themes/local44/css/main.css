@@ -347,15 +347,19 @@ img {
   left: 0;
   top: 6px;
   width: 160px;
+  height: 160px;
   z-index: 1;
   transition: all 0.3s ease-out;
 }
 
-header.sticky .logo{width: 76px;}
+header.sticky .logo{
+  width: 76px;
+  height: 76px !important;
+}
 
 .logo img {
   width: 100%;
-  height: auto;
+  height: 100%;
   display: block;
 }
 
@@ -8433,6 +8437,7 @@ body.compensate-for-scrollbar {
 
   .logo {
     width: 130px;
+    height: 130px;
   }
 
   .navbar-nav {
@@ -8527,6 +8532,7 @@ body.compensate-for-scrollbar {
 
   .logo {
     width: 100px;
+    height: 100px !important;
   }
 
   .navbar-nav {
