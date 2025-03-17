@@ -1906,9 +1906,23 @@ label.visibility-item-head.item-pd {
   .my-domain-logged-in .navbar-expand-lg .navbar-nav .nav-link {
      color: black !important;
   }
+  .my-domain-logged-in .logo{width: auto;
+    height: 50px !important;
+  }
+  .my-domain-logged-in header.sticky .logo {
+    width: auto;
+    height: 60px !important;
+}
 
 }
 
+.my-domain-logged-in .admin-dashboard {
+  padding: 0px !important;
+}
+
+#block-local44-homebannerblock .centered-container{
+  margin-top: 0px !important;
+}
 .directory-page .directory-list .name {
   font-weight: normal;
   color: black;
