@@ -139,7 +139,7 @@ function local44_misc_landing_page_validation($form, FormStateInterface $form_st
           $image_field = $subform['field_image'] ?? NULL;
 
           // Check if the media field is empty (no selection).
-          $is_image_empty = empty($image_field['media_library_selection'] ?? NULL);
+          $is_image_empty = empty($image_field["selection"] ?? NULL);
 
           // If size is NOT "None" (Machine Name: 4) and image is empty, throw an error.
           if ($size_value !== '4' && $is_image_empty) {
