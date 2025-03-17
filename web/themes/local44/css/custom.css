@@ -1908,3 +1908,14 @@ label.visibility-item-head.item-pd {
   }
 
 }
+
+.directory-page .directory-list .name {
+  font-weight: normal;
+  color: black;
+  text-transform: none !important;
+}
+
+.pdf-resume {
+  display: flex;
+  justify-content: center;
+}
