@@ -61,7 +61,7 @@ filters:
     status: false
     weight: -10
     settings:
-      allowed_html: '<h1 class="fancy title">'
+      allowed_html: '<h1 class="title">'
       filter_html_help: true
       filter_html_nofollow: false
   filter_htmlcorrector:
