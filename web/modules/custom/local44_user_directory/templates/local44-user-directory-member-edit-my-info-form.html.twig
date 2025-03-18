@@ -5,7 +5,7 @@
         <div class="contact-info-text">
           <p>
             <strong>Contact Information:</strong><br>
-            Please contact the office at (818) 769-2500 for corrections and omissions.
+            Call business office at (818) 769-2500 for corrections
           </p>
         </div>
 
@@ -20,9 +20,10 @@
         <li><strong>{{ form.my_information.middle_name['#title'] }}:</strong> {{ form.my_information.middle_name['#default_value'] ?? 'NA' }}</li>
         <li><strong>{{ form.my_information.last_name['#title'] }}:</strong> {{ form.my_information.last_name['#default_value'] ?? 'NA' }}</li>
         <li><strong>{{ form.my_information.union_number['#title'] }}:</strong> {{ form.my_information.union_number['#default_value'] ?? 'NA' }}</li>
-        <li><strong>{{ form.my_information.primary_craft['#title'] }}:</strong> {{ form.my_information.primary_craft['#default_value'] ?? 'NA' }}</li>
         <li><strong>{{ form.my_information.member_status['#title'] }}:</strong> {{ form.my_information.member_status['#default_value'] ?? 'NA' }}</li>
         <li><strong>{{ form.my_information.member_standing['#title'] }}:</strong> {{ form.my_information.member_standing['#default_value'] ?? 'NA' }}</li>
+        <li><strong>{{ form.my_information.primary_craft['#title'] }}:</strong> {{ form.my_information.primary_craft['#default_value'] ?? 'NA' }}</li>
+        <li><strong>{{ form.my_information.member_recall_status['#title'] }}:</strong> {{ form.my_information.member_recall_status['#default_value'] ?? 'NA' }}</li>
       </ul>
     </div>
 
@@ -41,10 +42,10 @@
 
 {{ form.my_information.name_display_format|without('#title', '#theme_wrappers') }}
 
-        <p class="pattern-description">
+        {# <p class="pattern-description">
 {{ form.my_information.name_display_format['#description'] }}
 
-        </p>
+        </p> #}
       </div>
 
       <div class="col-md-6">

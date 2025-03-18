@@ -76,7 +76,7 @@ final class EditMyInfoForm extends MemberEditBaseForm {
 
     $form['my_information']['primary_craft'] = [
       '#type' => 'textfield',
-      '#title' => $this->t('Craft'),
+      '#title' => $this->t('Craft(s)'),
       '#default_value' => $member ? $member->getCraft() : '',
     ];
 
@@ -89,7 +89,7 @@ final class EditMyInfoForm extends MemberEditBaseForm {
 
     $form['my_information']['name_display_format'] = [
       '#type' => 'select',
-      '#title' => $this->t('Name Pattern'),
+      '#title' => $this->t('Name listing preference'),
       '#options' => [
         'full_name' => $this->t('Full Name'),
         'aka' => $this->t('AKA'),
@@ -119,7 +119,7 @@ final class EditMyInfoForm extends MemberEditBaseForm {
 
     $form['my_information']['zip'] = [
       '#type' => 'textfield',
-      '#title' => $this->t('Zip'),
+      '#title' => $this->t('Zipcode'),
       '#default_value' => $member ? $member->getZip() : '',
     ];
 
@@ -135,9 +135,15 @@ final class EditMyInfoForm extends MemberEditBaseForm {
       '#default_value' => $member ? $member->getCellPhone() : '',
     ];
 
+    $form['my_information']['member_recall_status'] = [
+      '#type' => 'tel',
+      '#title' => $this->t('Work Status'),
+      '#default_value' => $member ? $member->getRecallStatus() : '',
+    ];
+
     $form['my_information']['emergency_phone'] = [
       '#type' => 'tel',
-      '#title' => $this->t('Emergency Contact : Name/Relationship/Phone No.'),
+      '#title' => $this->t('Emergency Contact (Name, Relationship, Phone No.'),
       '#default_value' => $member ? $member->getEmergencyPhone() : '',
     ];
 
