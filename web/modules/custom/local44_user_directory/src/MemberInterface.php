@@ -52,6 +52,14 @@ interface MemberInterface {
   public function getNameVisibility();
 
   /**
+   * Get member recall status.
+   *
+   * @return string
+   *   Member recall status.
+   */
+  public function getRecallStatus();
+
+  /**
    * Get the user's Profile Picture Visibility.
    *
    * @return string

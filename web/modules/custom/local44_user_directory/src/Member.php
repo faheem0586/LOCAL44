@@ -62,6 +62,7 @@ class Member implements MemberInterface {
   protected $directory_craft;
   protected $name_display_format;
   protected $resume_file;
+  protected $member_recall_status;
 
   /**
    * The availability for work status of the member.
@@ -125,6 +126,15 @@ class Member implements MemberInterface {
   public function getDisplayAlias() {
     return $this->display_alias;
   }
+
+
+  /**
+   *
+   */
+  public function getRecallStatus() {
+    return $this->member_recall_status;
+  }
+  
 
   /**
    * Get Name Pattern.
