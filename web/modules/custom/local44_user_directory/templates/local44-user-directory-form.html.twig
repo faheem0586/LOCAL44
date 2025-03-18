@@ -92,12 +92,13 @@
 </div>
 <ul class="letters">
   {% for index, label in form.alphabets['#options'] %}
-    <li>
-      <label for="{{ form.alphabets[index]['#id']}}">
-        <span class="hidden">{{ form.alphabets[index]|without('#title', '#theme_wrappers') }}</span>
-        <span class="text">{{ label }}</span>
-      </label>
-    </li>
+    {# Disabling alphabetical filtering until logic is fixed #}
+{#    <li>#}
+{#      <label for="{{ form.alphabets[index]['#id']}}">#}
+{#        <span class="hidden">{{ form.alphabets[index]|without('#title', '#theme_wrappers') }}</span>#}
+{#        <span class="text">{{ label }}</span>#}
+{#      </label>#}
+{#    </li>#}
   {% endfor %}
 </ul>
 
