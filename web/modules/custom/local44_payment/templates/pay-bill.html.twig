@@ -68,7 +68,7 @@
       <div v-show="paymentSuccess" class="alert alert-success">
         <h4>Payment was successful!</h4>
         <p>Your dues payment has been received and will be processed shortly.</p>
-        <p>If you have questions about your dues payment, please contact the Business Office or 818-769-2500.</p>
+        <p>If you have questions about your dues payment, please contact the Business Office at 818-769-2500.</p>
       </div>
 
       <div v-show="error.payment.happen" class="alert alert-danger">
@@ -621,7 +621,7 @@
       },
       validBillingState() {
         if(!this.dirty.billing_address.state) return true;
-        return this.billing_address.state.length >= 3;
+        return this.billing_address.state.length >= 2;
       },
       validBillingZip() {
         if(!this.dirty.billing_address.zip) return true;
