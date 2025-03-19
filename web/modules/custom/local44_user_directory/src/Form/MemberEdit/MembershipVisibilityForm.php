@@ -4,13 +4,23 @@ declare(strict_types=1);
 
 namespace Drupal\local44_user_directory\Form\MemberEdit;
 
+use Drupal\Core\Ajax\AjaxResponse;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Ajax\OpenModalDialogCommand;
+use Drupal\file\Entity\File;
 use Drupal\local44_user_directory\Form\MemberEditBaseForm;
 
 /**
  * Provides a Local44 User Directory Membership Visibility form.
  */
 final class MembershipVisibilityForm extends MemberEditBaseForm {
+
+  /**
+   * The member object.
+   *
+   * @var object
+   */
+  protected $member;
 
   /**
    * {@inheritdoc}
@@ -24,7 +34,6 @@ final class MembershipVisibilityForm extends MemberEditBaseForm {
    */
   public function buildForm(array $form, FormStateInterface $form_state, $member = NULL): array {
     // Set the theme template.
-    $form['#theme'] = 'local44_user_directory_membership_visibility_form';
 
     $form['user_id'] = [
       '#type' => 'hidden',
@@ -62,13 +71,48 @@ final class MembershipVisibilityForm extends MemberEditBaseForm {
       'public' => $this->t('Public'),
     ];
 
-    $form['visibility_website'] = [
-      '#type' => 'radios',
-      '#title' => $this->t('Website'),
-      '#options' => $visibility_options,
-      '#default_value' => $member ? $member->getWebsiteVisibility() : 'private',
+    $member_user = NULL;
+    if (isset($member)) {
+      $member_user = $member->loadDrupalUser();
+      $remove_button = $form_state->getTriggeringElement() ? $form_state->getTriggeringElement()['#parents'][1] : NULL;
+      if ($remove_button === 'remove_button') {
+        $member_user->setResume(NULL);
+        $member_user->save();
+      }
+    }
+    $resume = $member_user ? $member_user->getResume() : NULL;
+
+    // Set the theme template.
+    $user_id = $this->member ? $this->member->getUserId() : NULL;
+    $form['#theme'] = 'local44_user_directory_membership_visibility_form';
+    
+    $form['resume']['resume_upload'] = [
+      '#type' => 'managed_file',
+      '#upload_location' => 'public://resume/' . $user_id,
+      '#default_value' => $resume ? [$resume->id()] : [],
+      '#attributes' => [
+        'class' => ['custom-button'],
+        'id' => 'resume-upload',
+      ],
+    ];
+    
+    
+
+    $form['resume']['user_id'] = [
+      '#type' => 'hidden',
+      '#value' => $member ? $member->getUserId() : NULL,
+    ];
+    
+    $form['resume']['resume_details'] = [
+      '#type' => 'text_format',
+      '#title' => $this->t('Resume'),
+      '#format' => 'full_html',
+      '#title_display' => 'invisible',
+      '#allowed_formats' => ['full_html'],
+      '#default_value' => $member ? $member->getResume() : NULL,
     ];
 
+    $this->member = $member;
     $form['visibility_resume'] = [
       '#type' => 'radios',
       '#title' => $this->t('Resume'),
@@ -76,28 +120,6 @@ final class MembershipVisibilityForm extends MemberEditBaseForm {
       '#default_value' => $member ? $member->getResumeVisibility() : 'private',
     ];
 
-    $form['visibility_email'] = [
-      '#type' => 'radios',
-      '#title' => $this->t('Email'),
-      '#options' => $visibility_options,
-      '#default_value' => $member ? $member->getEmailVisibility() : 'private',
-    ];
-
-    $form['visibility_cell'] = [
-      '#type' => 'radios',
-      '#title' => $this->t('Cell'),
-      '#options' => $visibility_options,
-      '#default_value' => $member ? $member->getCellVisibility() : 'private',
-    ];
-
-    // $form['visibility_profile_picture'] = [
-    //   '#type' => 'radios',
-    //   '#title' => $this->t('Photo'),
-    //   '#options' => $visibility_options,
-    //   '#default_value' => $member ? $member->getProfilePictureVisibility() : 'private',
-    // ];
-
-    // Add submit button.
     $form['submit'] = [
       '#type' => 'submit',
       '#value' => $this->t('Submit'),
@@ -126,6 +148,46 @@ final class MembershipVisibilityForm extends MemberEditBaseForm {
       $this->messenger()->addError($this->t('Failed to update Visibility Information. Please check your input and try again..!'));
     }
 
+    try {
+      // Check if the member exists.
+      if (!$this->member) {
+        throw new \Exception('Member not found & User_id as Null.');
+      }
+
+      // Retrieve form data.
+      $data = $this->getFormData($form_state);
+
+      // Process resume data.
+      $resumeData['resume'] = $data['resume_details']['value'];
+      $response = $this->memberApi->updateResume($this->member, $resumeData);
+
+      if ($response['success']) {
+        $this->messenger()->addMessage($this->t($response['message']));
+      }
+      else {
+        $this->messenger()->addError($this->t('Failed to update resume. Please check your input and try again..!'));
+      }
+
+      // Handle file upload.
+      $resume_upload = $data["resume_upload"];
+      $file = NULL;
+      if (!empty($resume_upload)) {
+        $file = File::load($resume_upload[0]);
+        $file->setPermanent();
+        $file->save();
+
+        $memberUser = $this->member->loadDrupalUser();
+        $memberUser->setResume($file->id());
+        $memberUser->save();
+      }
+      // For api user.
+      $file_name = $file ? $file->getFilename() : 'NULL';
+      \Drupal::service('local44_user_directory.member_api')->uploadResume($this->member->getUserId(), $file_name);
+    }
+    catch (\Exception $e) {
+      // Handle exceptions and display an error message.
+      $this->messenger()->addError($this->t($e->getMessage()));
+    }
     $options = [
       'fragment' => 'information-tab',
     ];

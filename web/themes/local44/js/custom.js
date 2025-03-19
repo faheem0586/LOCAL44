@@ -46,6 +46,7 @@
       this.sortFutreEvents();
       this.menuPrevent();
       this.eventCalendarTab();
+      this.uploadButton();
       }
     },
 
@@ -65,6 +66,32 @@
 
         this.eventCalendarTabSetupDone = true;
       }
+    },
+
+    uploadButton: function () {
+      let $uploadWrapper = $('.custom-button');
+      let $hiddenInput = $uploadWrapper.find('input[type="hidden"]');
+      let $removeButton = $uploadWrapper.find('[data-drupal-selector*="remove-button"]');
+      
+      function toggleButton() {
+        let hasFile = $hiddenInput.val() !== "";
+        if (hasFile) {
+          $uploadWrapper.addClass('custom-button-hidden');
+        } else {
+          $uploadWrapper.removeClass('custom-button-hidden');
+        }
+      }
+
+      toggleButton();
+
+      $(document).ajaxSuccess(function () {
+        $hiddenInput = $uploadWrapper.find('input[type="hidden"]');
+        toggleButton();
+      });
+
+      $removeButton.on('click', function () {
+        setTimeout(toggleButton, 500);
+      });
     },
 
     toggleEventCalendar: function (anchor) {

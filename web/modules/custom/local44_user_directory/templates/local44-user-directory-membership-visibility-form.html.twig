@@ -25,19 +25,19 @@
           <div class="row head">
 
             <div class="col-md-2 col-sm-2 visibility-item-label ">
-              <label class="visibility-item-head" for="edit-visibility-resume">{{'Include'}}</label>
+              <label class="visibility-item-head" for="edit-visibility-resume">{{'Resume'}}</label>
             </div>
-            <div class="col-md-10 col-sm-10 visibility-item-label">
-          <label class="visibility-item-head item-pd"> {{'Who Can See This Information'}}</label>
+            <div class="col-md-10 col-sm-10 visibility-item-button">
+                {{ form.resume.resume_upload|without('#title', '#theme_wrappers') }}
             </div>
             </div>
 
           <div class="row">
             <div class="col-md-2 col-sm-2 visibility-item-label">
-              <label for="edit-visibility-website">{{form.visibility_website['#title']}}</label>
+              <label for="edit-visibility-website">{{form.display_resume['#title']}}</label>
             </div>
             <div class="col-md-10 col-sm-10 visibility-item item-gap">
-              {{form.visibility_website|without('#title', '#theme_wrappers')}}
+              {{form.display_resume|without('#title', '#theme_wrappers')}}
             </div>
             </div>
 
@@ -91,7 +91,8 @@
     </div>
 
       <div class="text-start">
-    <button class="button" type="submit">{{form.submit['#value']}}</button>
+    {# <button class="button" type="submit">{{form.submit['#value']}}</button> #}
+    {{ form.submit }}
   </div>
   </div>
 
