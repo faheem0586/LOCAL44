@@ -26,6 +26,20 @@
           }
         });
       });
+      $(document).ready(function () {
+        $('#check-all').on('change', function () {
+          var $craftCheckboxes = $('.dropdown-menu input[type="checkbox"]').not('#check-all');
+
+          if ($(this).is(':checked')) {
+            $craftCheckboxes.prop('checked', true).prop('disabled', true).closest('label').css('opacity', '0.5');
+          } else {
+            $craftCheckboxes.prop('disabled', false).closest('label').css('opacity', '1');
+          }
+        });
+
+        // Ensure initial state is respected
+        $('#check-all').trigger('change');
+      });
     }
   };
 })(jQuery, Drupal);
