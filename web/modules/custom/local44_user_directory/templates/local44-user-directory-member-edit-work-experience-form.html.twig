@@ -1,210 +1,215 @@
 <div class="edit-profile-page">
-  <section class="section banner {% if form['#hero_image_size'] == '2' %}medium-img{% elseif form['#hero_image_size'] == '3' %}small-img{% elseif form['#hero_image_size'] == '4' %}none-image{% endif %}" 
-         style="background: url('{{ file_url(form['#hero_image_url']) }}') center bottom/cover no-repeat var(--blue-primary)">
+  <section class="section banner {% if form['#hero_image_size'] == '2' %}medium-img{% elseif form['#hero_image_size'] == '3' %}small-img{% elseif form['#hero_image_size'] == '4' %}none-image{% endif %}" style="background: url('{{ file_url(form['#hero_image_url']) }}') center bottom/cover no-repeat var(--blue-primary)">
 
-  <h1 class="section-heading">
-    Update Work Experience
-    <svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewbox="0 0 200 200" fill="none">
-    <path d="M87.9692 27.199L87.9747 27.1935L96.6466 18.5216C99.7358 15.4324 104.719 15.4406 107.762 18.5159L107.768 18.5219L183.705 94.42C183.705 94.4201 183.705 94.4202 183.705 94.4203C186.794 97.5096 186.786 102.493 183.711 105.535L183.705 105.541L107.767 181.478C104.678 184.568 99.6949 184.559 96.6523 181.484L96.6466 181.478L87.9747 172.807C84.8615 169.693 84.9231 164.606 88.108 161.552C88.1081 161.552 88.1083 161.552 88.1084 161.552L135.175 116.711L137.89 114.125H134.141H21.875C17.5081 114.125 14 110.617 14 106.25V93.75C14 89.3831 17.5081 85.875 21.875 85.875H134.141H137.89L135.175 83.289L88.105 38.4452L88.1029 38.4432C84.8857 35.3902 84.8243 30.3111 87.9692 27.199Z" stroke="#E8AD0B" stroke-width="3"></path>
-    </svg>
-  </h1>
-</section>
-
+    <h1 class="section-heading">
+      Update Work Experience
+      <svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewbox="0 0 200 200" fill="none">
+        <path d="M87.9692 27.199L87.9747 27.1935L96.6466 18.5216C99.7358 15.4324 104.719 15.4406 107.762 18.5159L107.768 18.5219L183.705 94.42C183.705 94.4201 183.705 94.4202 183.705 94.4203C186.794 97.5096 186.786 102.493 183.711 105.535L183.705 105.541L107.767 181.478C104.678 184.568 99.6949 184.559 96.6523 181.484L96.6466 181.478L87.9747 172.807C84.8615 169.693 84.9231 164.606 88.108 161.552C88.1081 161.552 88.1083 161.552 88.1084 161.552L135.175 116.711L137.89 114.125H134.141H21.875C17.5081 114.125 14 110.617 14 106.25V93.75C14 89.3831 17.5081 85.875 21.875 85.875H134.141H137.89L135.175 83.289L88.105 38.4452L88.1029 38.4432C84.8857 35.3902 84.8243 30.3111 87.9692 27.199Z" stroke="#E8AD0B" stroke-width="3"></path>
+      </svg>
+    </h1>
   </section>
-  <div class="page-holder">
-    <div class="icon-left">
-      <img src="{{ drupal_url(active_theme_path() ~ '/images/img10.png', {absolute: true}) }}" alt="">
-    </div>
-    <div class="container">
-      <div class="container-holder-2 container-holder">
-        <div class="personal-info">
-          <div class="tab-content" id="myTabContent">
 
-            <div action="#" class="work-experience-form">
-              <h6 class="work-experience-heading" style="color: #e8ad0b; font-size: 32px; font-weight: 700;">
-                {{ 'ADD PROJECT' }}
-              </h6>
-              <div class="fieldset">
+</section>
+<div class="page-holder">
+  <div class="icon-left">
+    <img src="{{ drupal_url(active_theme_path() ~ '/images/img10.png', {absolute: true}) }}" alt="">
+  </div>
+  <div class="container">
+    <div class="container-holder-2 container-holder">
+      <div class="personal-info">
+        <div class="tab-content" id="myTabContent">
 
-                <div class="row">
-                  <div class="col-md-6">
-                    <label for="start-date">
-                      {{ form.work_experience.start_date['#title'] }}
-                    </label>
-                    <div class="input-holder">
-                      {{ form.work_experience.start_date|without('#title', '#theme_wrappers') }}
-                    </div>
+          <div action="#" class="work-experience-form">
+            <h6 class="work-experience-heading" style="color: #e8ad0b; font-size: 32px; font-weight: 700;">
+              {{ 'ADD PROJECT' }}
+            </h6>
+            <div class="fieldset">
+
+              <div class="row">
+                <div class="col-md-6">
+                  <label for="start-date">
+                    {{ form.work_experience.start_date['#title'] }}
+                  </label>
+                  <div class="input-holder">
+                    {{ form.work_experience.start_date|without('#title', '#theme_wrappers') }}
                   </div>
-                  <div class="col-md-6">
-                    <label for="end-date">
-                      {{ form.work_experience.end_date['#title'] }}
-                    </label>
-                    <div class="input-holder">
-                      {{ form.work_experience.end_date|without('#title', '#theme_wrappers') }}
-                    </div>
+                </div>
+                <div class="col-md-6">
+                  <label for="end-date">
+                    {{ form.work_experience.end_date['#title'] }}
+                  </label>
+                  <div class="input-holder">
+                    {{ form.work_experience.end_date|without('#title', '#theme_wrappers') }}
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+
+                <div class="col-md-6">
+                  <label for="project-type">
+                    {{ form.work_experience.project_type['#title'] }}
+                  </label>
+                  <div class="input-holder">
+                    <select name="{{ form.work_experience.project_type['#name'] }}" required>
+
+                      {% for key, label in form.work_experience.project_type['#options'] %}
+                        <option value="{{ key }}" {{ form.work_experience.project_type['#value'] == key ? ' selected' : '' }}>
+                          {{ label }}
+                        </option>
+                      {% endfor %}
+                    </select>
                   </div>
                 </div>
 
-                <div class="row">
-
-                  <div class="col-md-6">
-                    <label for="project-type">
-                      {{ form.work_experience.project_type['#title'] }}
-                    </label>
-                    <div class="input-holder">
-                      <select name="{{ form.work_experience.project_type['#name'] }}" required>
-
-                        {% for key, label in form.work_experience.project_type['#options'] %}
-                          <option value="{{ key }}" {{ form.work_experience.project_type['#value'] == key ? ' selected' : '' }}>
-                            {{ label }}
-                          </option>
-                        {% endfor %}
-                      </select>
-                    </div>
-                  </div>
-
-                  <div class="col-md-6">
-                    <label for="project-name">
-                      {{ form.work_experience.project_name['#title'] }}
-                    </label>
-                    <div class="input-holder">
-                      {{ form.work_experience.project_name|without('#title', '#theme_wrappers') }}
-                    </div>
-                  </div>
-
-                </div>
-                <div class="row">
-                  <div class="col-md-6">
-                    <label for="payroll-companies">
-                      {{ form.work_experience.payroll_company['#title'] }}
-                    </label>
-                    <div class="input-holder">
-                      <select name="{{ form.work_experience.payroll_company['#name'] }}" required>
-                        {% for key, label in form.work_experience.payroll_company['#options'] %}
-                          <option value="{{ key }}" {{ form.work_experience.payroll_company['#value'] == key ? ' selected' : '' }}>
-                            {{ label }}
-                          </option>
-                        {% endfor %}
-                      </select>
-                    </div>
+                <div class="col-md-6">
+                  <label for="project-name">
+                    {{ form.work_experience.project_name['#title'] }}
+                  </label>
+                  <div class="input-holder">
+                    {{ form.work_experience.project_name|without('#title', '#theme_wrappers') }}
                   </div>
                 </div>
 
               </div>
-
-              <div class="col-md-12">
-                <div class="please-note">
-                  <p>
-                    <span class="gray-2">
-                      For project information prior to 2024, please contact the callboard at callboard@local44.org or 818-769-2500
-                    </span>
-                  </p>
+              <div class="row">
+                <div class="col-md-6">
+                  <label for="payroll-companies">
+                    {{ form.work_experience.payroll_company['#title'] }}
+                  </label>
+                  <div class="input-holder">
+                    <select name="{{ form.work_experience.payroll_company['#name'] }}" required>
+                      {% for key, label in form.work_experience.payroll_company['#options'] %}
+                        <option value="{{ key }}" {{ form.work_experience.payroll_company['#value'] == key ? ' selected' : '' }}>
+                          {{ label }}
+                        </option>
+                      {% endfor %}
+                    </select>
+                  </div>
                 </div>
               </div>
 
-              <div class="text-start">
-                <button type="submit" class="button">
-                  {{ form.work_experience.save['#value'] }}
-                </button>
+            </div>
+
+            <div class="col-md-12">
+              <div class="please-note">
+                <p>
+                  <span class="gray-2">
+                    For project information prior to 2024, please contact the callboard at callboard@local44.org or 818-769-2500
+                  </span>
+                </p>
               </div>
             </div>
-            {{ form.form_build_id }}
-            {{ form.form_token }}
-            {{ form.form_id }}
-            <div class="work-history">
-              <h2>
-                Project History
-              </h2>
-              {% for item in form['#work_history'] %}
-                {% if item.member_project_id %}
-                  <div class="heading-holder">
-                    <h3>
-                      {{ item.project_name }}
-                    </h3>
 
-                    {% if item.state != TRUE %}
-                      <span class="disapproved">
-                        <span class="icon" data-bs-toggle="tooltip" data-bs-title="Due to conflicting documentation, the Local 44 Callboard has disapproved this project submission. Please contact the Callboard directly for further assistance with this submission.">
-                          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewbox="0 0 32 32" fill="none">
-                            <path d="M16 13V18" stroke="#FF0000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                            <path d="M14.2719 5.00032L3.27186 24.0003C3.09662 24.3038 3.00422 24.6481 3.00391 24.9986C3.0036 25.349 3.09539 25.6934 3.27009 25.9973C3.4448 26.3011 3.69627 26.5537 3.99933 26.7297C4.30239 26.9058 4.64639 26.9991 4.99686 27.0003H26.9969C27.3473 26.9991 27.6913 26.9058 27.9944 26.7297C28.2974 26.5537 28.5489 26.3011 28.7236 25.9973C28.8983 25.6934 28.9901 25.349 28.9898 24.9986C28.9895 24.6481 28.8971 24.3038 28.7219 24.0003L17.7219 5.00032C17.5479 4.6964 17.2968 4.44383 16.9939 4.26817C16.691 4.09251 16.347 4 15.9969 4C15.6467 4 15.3027 4.09251 14.9998 4.26817C14.6969 4.44383 14.4458 4.6964 14.2719 5.00032V5.00032Z" stroke="#FF0000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                            <path d="M16 24C16.8284 24 17.5 23.3284 17.5 22.5C17.5 21.6716 16.8284 21 16 21C15.1716 21 14.5 21.6716 14.5 22.5C14.5 23.3284 15.1716 24 16 24Z" fill="#FF0000"></path>
-                          </svg>
-                        </span>
-                        <span>
-                          Disapproved
-                        </span>
+            <div class="text-start">
+              <button type="submit" class="button">
+                {{ form.work_experience.save['#value'] }}
+              </button>
+            </div>
+          </div>
+          {{ form.form_build_id }}
+          {{ form.form_token }}
+          {{ form.form_id }}
+          <div class="work-history">
+            <h2>
+              Project History
+            </h2>
+            {% for item in form['#work_history'] %}
+              {% if item.member_project_id %}
+                <div class="heading-holder">
+                  <h3>
+                    {{ item.project_name }}
+                  </h3>
+
+                  {% if item.state != TRUE %}
+                    <span class="disapproved">
+                      <span class="icon" data-bs-toggle="tooltip" data-bs-title="Due to conflicting documentation, the Local 44 Callboard has disapproved this project submission. Please contact the Callboard directly for further assistance with this submission.">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewbox="0 0 32 32" fill="none">
+                          <path d="M16 13V18" stroke="#FF0000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                          <path d="M14.2719 5.00032L3.27186 24.0003C3.09662 24.3038 3.00422 24.6481 3.00391 24.9986C3.0036 25.349 3.09539 25.6934 3.27009 25.9973C3.4448 26.3011 3.69627 26.5537 3.99933 26.7297C4.30239 26.9058 4.64639 26.9991 4.99686 27.0003H26.9969C27.3473 26.9991 27.6913 26.9058 27.9944 26.7297C28.2974 26.5537 28.5489 26.3011 28.7236 25.9973C28.8983 25.6934 28.9901 25.349 28.9898 24.9986C28.9895 24.6481 28.8971 24.3038 28.7219 24.0003L17.7219 5.00032C17.5479 4.6964 17.2968 4.44383 16.9939 4.26817C16.691 4.09251 16.347 4 15.9969 4C15.6467 4 15.3027 4.09251 14.9998 4.26817C14.6969 4.44383 14.4458 4.6964 14.2719 5.00032V5.00032Z" stroke="#FF0000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                          <path d="M16 24C16.8284 24 17.5 23.3284 17.5 22.5C17.5 21.6716 16.8284 21 16 21C15.1716 21 14.5 21.6716 14.5 22.5C14.5 23.3284 15.1716 24 16 24Z" fill="#FF0000"></path>
+                        </svg>
                       </span>
-                    {% endif %}
+                      <span>
+                        Disapproved
+                      </span>
+                    </span>
+                  {% endif %}
 
-                  </div>
-                  <div class="row">
-                    {# <div class="col-lg-6"> #}
-                    <div class="col-lg-12">
-                      <dl>
-                        {% if item.project_type %}
-                          <dt>
-                            Type:
-                          </dt>
-                          <dd>
-                            {{ item.project_type }}
-                          </dd>
-                        {% endif %}
-                        {% if item.payroll_company %}
-                          <dt>
-                            Payroll:
-                          </dt>
-                          <dd>
-                            {{ item.payroll_company }}
-                          </dd>
-                        {% endif %}
-
-                        {# </dl> #}
-                        {# </div>
-                        <div class="col-lg-6 text-lg-end"> #}
-                        {# <dl> #}
-
-                          {% if item.start_date %}
-                          {% set startDate = item.start_date %}
-                          {% set formattedStartDate = startDate|date('m-d-Y') %}
-
-                            <dt>
-                          Start:
-                          </dt>
-                            <dd>
-                          {{ formattedStartDate }}
+                </div>
+                <div
+                  class="row">
+                  {# <div class="col-lg-6"> #}
+                  <div class="col-lg-12">
+                    <dl>
+                      {% if item.project_type %}
+                        <dt>
+                          Type:
+                        </dt>
+                        <dd>
+                          {{ item.project_type }}
                         </dd>
-
-                        {% endif %}
-
-                          {% if item.end_date %}
-                          {% set endDate = item.end_date %}
-                          {% set formattedEndDate = endDate|date('m-d-Y') %}
-
-                            <dt>
-                          End:
-                          </dt>
-                            <dd>
-                          {{ formattedEndDate }}
+                      {% endif %}
+                      {% if item.payroll_company %}
+                        <dt>
+                          Payroll:
+                        </dt>
+                        <dd>
+                          {{ item.payroll_company }}
                         </dd>
+                      {% endif %}
+
+                      {# </dl> #}
+                      {# </div>
+                                              <div class="col-lg-6 text-lg-end"> #}
+                      {# <dl> #}
+
+                        {% if item.start_date %}
+                        {% set startDate = item.start_date %}
+                        {% set formattedStartDate = startDate|date('m-d-Y') %}
+
+                          <dt>
+                        Start:
+                        </dt>
+                          <dd>
+                        {{ formattedStartDate }}
+                      </dd>
 
                       {% endif %}
 
-                      {% if item.update_record_label %}
-                        <dt>Status:</dt>
-                        <dd>{{ item.update_record_label }}</dd>
+                        {% if item.end_date %}
+                        {% set endDate = item.end_date %}
+                        {% set formattedEndDate = endDate|date('m-d-Y') %}
+
+                          <dt>
+                        End:
+                        </dt>
+                          <dd>
+                        {{ formattedEndDate }}
+                      </dd>
+
+                      {% endif %}
+
+                        {% if item.update_record_label %}<dt>Status:
+                        </dt><dd>{{ item.update_record_label }}
+                      </dd>
+                      {% endif %}
+
+                        {% if item.end_date is empty %}
+                          <a class="use-ajax" data-dialog-options="{&quot;width&quot;:1000}" data-dialog-type="modal" href="{{ path('local44_user_directory.work_history_project_edit', {'project_id': item.member_project_id}) }}"><i class="fas fa-edit"></i>
+                        </a>
                       {% endif %}
 
                     </dl>
                   </div>
-                  </div><p>
-                </p>
+                </div>
+                <p></p>
               {% endif %}
             {% endfor %}
-          </div>
           </div>
         </div>
       </div>
     </div>
   </div>
-</div>
+</div></div>
+

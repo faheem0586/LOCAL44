@@ -167,6 +167,17 @@ interface MemberApiInterface {
   public function submitWorkExperience($member);
 
   /**
+   * Updates the work history project of a member.
+   *
+   * @param array $member
+   *   An array containing the member data to be updated.
+   *
+   * @return array
+   *   The API response for the update operation.
+   */
+  public function updateWorkHistoryProject($member, $project_id, $data);
+
+  /**
    * Get the list of countries.
    *
    * @return array
