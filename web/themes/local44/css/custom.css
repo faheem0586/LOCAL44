@@ -2029,10 +2029,9 @@ label.visibility-item-head.item-pd {
 .check-all {
   padding: 8px 8px 8px 0px !important;
 }
-
+.custom-button-hidden .file--image,
 .custom-button-hidden .file--application-pdf{
   margin-top: 10px;
-
 }
 
 .custom-button-text{
