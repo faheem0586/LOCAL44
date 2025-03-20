@@ -30,7 +30,7 @@ content:
     label: hidden
     settings:
       timezone_override: ''
-      format_type: medium
+      format_type: my_event_home
     third_party_settings: {  }
     weight: 1
     region: content
@@ -47,7 +47,7 @@ content:
     label: hidden
     settings:
       timezone_override: ''
-      format_type: medium
+      format_type: my_event_home
     third_party_settings: {  }
     weight: 0
     region: content

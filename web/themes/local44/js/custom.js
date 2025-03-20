@@ -1,6 +1,16 @@
 (function ($, Drupal, drupalSettings, once) {
   Drupal.behaviors.local44Custom = {
     attach: function (context, settings) {
+
+      once('hideEventTabs', 'body', context).forEach(function () {
+        var event_tab_1 = document.getElementById("quicktabs-tab-events-0");
+        var event_tab_2 = document.getElementById("quicktabs-tab-events-1");
+
+        if (event_tab_1 && event_tab_2) {
+          event_tab_1.style.display = "none";
+          event_tab_2.style.display = "none";
+        }
+      });
       // on scroll sticky header
       $(window).on("scroll", function () {
         if ($(document).scrollTop() > 99) {

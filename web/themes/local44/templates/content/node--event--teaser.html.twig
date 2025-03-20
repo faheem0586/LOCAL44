@@ -10,28 +10,38 @@
   {% endif %}
 </div>
 <div class="text-holder">
-	<h2 class="arrow-icon">
-		<a href="{{ url }}">{{ label}}
-		</a>
-	</h2>
-	{# <span class="when-where"> #}
-{#  {% if content.field_all_day.0['#markup'] != 1 %}
-  {{ node.field_event_start_date.date.getTimestamp|date('h:i a') }}
-  {% endif %} #}
+  <h2 class="arrow-icon">
+    <a href="{{ url }}">{{ label}}
+    </a>
+  </h2>
+  {# <span class="when-where"> #}
+  {#  {% if content.field_all_day.0['#markup'] != 1 %}
+    {{ node.field_event_start_date.date.getTimestamp|date('h:i a') }}
+    {% endif %} #}
 
-  {% set start_time = content.field_event_start_date[0]['#markup']|date('g:i a') %}
-  {% set end_time = content.field_event_end_date[0]['#markup']|date('g:i a') %}
-  {% if start_time is not empty and end_time is not empty and content.field_all_day.0['#markup'] != 1 %}
+  {% set start_time = content.field_event_start_date[0]['#markup'] %}
+  {% set end_time = content.field_event_end_date[0]['#markup'] %}
+  {% set all_day = content.field_all_day.0['#markup'] ?? '' %}
+
+  {% if start_time is not empty and end_time is not empty and all_day != '1' %}
     <span class="when-where">
       {{ start_time }}
       to
       {{ end_time }}
-
       {% if content.field_event_location is not empty %}
-      {{ content.field_event_location|render|striptags }}
+        {{ content.field_event_location|render|striptags }}
+      {% endif %}
+    </span>
+  {% elseif start_time is not empty and all_day != '1' %}
+    <span class="when-where">
+      {{ start_time }}
+      {% if content.field_event_location is not empty %}
+        {{ content.field_event_location|render|striptags }}
       {% endif %}
     </span>
   {% endif %}
-  <p>{# {{ content.body }} #}
+
+  <p>
+    {# {{ content.body }} #}
   </p>
 </div>
