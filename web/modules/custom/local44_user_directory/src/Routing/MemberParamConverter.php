@@ -27,7 +27,7 @@ class MemberParamConverter implements ParamConverterInterface {
    * {@inheritdoc}
    */
   public function convert($value, $definition, $name, array $defaults) {
-    if (!empty($value)) {
+    if (!empty($value) && $value !== 'settings') {
       return $this->memberApi
         ->getMember($value);
     }
