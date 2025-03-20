@@ -1830,11 +1830,10 @@ label.visibility-item-head.item-pd {
 }
 
 @media (min-width: 768px) and (max-width: 991px) {
-.visibility-form .md-left {
+  .visibility-form .md-left {
     width: 600px;
   }
 }
-
 
 @media (min-width: 768px) and (max-width: 991px) {
   .visibility-form .fieldset {
@@ -1991,10 +1990,10 @@ label.visibility-item-head.item-pd {
 }
 
 .custom-button::before {
-  content: "Upload Resume"; 
+  content: "Upload Resume";
   display: inline-block;
   padding: 10px 15px;
-  background-color: #efefef; 
+  background-color: #efefef;
   color: #fff;
   border-radius: 5px;
   cursor: pointer;
@@ -2011,11 +2010,66 @@ label.visibility-item-head.item-pd {
   background-color: #0056b3;
 }
 
-
 .custom-button-hidden::before  {
   display: none !important;
 }
 
 .custom-button {
   position: relative;
+}
+
+.work_history {
+  width: 100%;
+  height: 52px;
+  border-radius: 8px !important;
+  border: 1px solid #cfd3d4;
+  line-height: 26px;
+  padding: 10px;
+}
+
+.work_history-dates .js-form-item {
+  display: flex;
+  flex-direction: column;
+  width: 50%;
+  margin-left: 14px;
+}
+
+.work_history-btn {
+  min-width: 180px;
+  margin-top: 26px;
+  margin-left: 17px;
+  border: 1px solid #cfd3d4;
+  padding: 15px;
+  border: 1px solid var(--blue-primary);
+}
+
+.work_history-dates {
+  display: flex;
+}
+
+@media (max-width: 1072px) {
+  .ui-dialog {
+    max-width: 700px;
+  }
+}
+
+@media (max-width: 992px) {
+  .ui-dialog {
+    max-width: 600px;
+  }
+}
+
+@media (max-width: 620px) {
+  .ui-dialog {
+    max-width: 400px;
+  }
+  .work_history-dates .js-form-item {
+    width: 100%;
+  }
+  .work_history-dates {
+    display: unset;
+  }
+  .work_history-dates .js-form-item {
+    margin-left: 0px;
+  }
 }

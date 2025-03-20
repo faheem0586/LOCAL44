@@ -42,31 +42,35 @@ class EditWorkHistoryProject extends MemberEditBaseForm{
       '#value' => $member ? $member->getUserId() : NULL,
     ];
 
-    $form['work_experience']['project_name'] = [
-      '#type' => 'textfield',
-      '#title' => $this->t('Project Name'),
-      '#required' => TRUE,
-      '#default_value' => $project ? $project['project_name'] : NULL,
-      '#disabled' => $project ? TRUE : FALSE,
+    $form['work_experience']['dates_wrapper'] = [
+      '#type' => 'container',
+      '#attributes' => ['class' => ['work_history-dates']],
     ];
 
-    $form['work_experience']['start_date'] = [
+    $form['work_experience']['dates_wrapper']['start_date'] = [
       '#type' => 'date',
       '#title' => $this->t('Start Date'),
       '#date_format' => 'm/d/Y',
       '#required' => TRUE,
       '#default_value' => $project ? $this->getFormattedDate($project['start_date']) : NULL,
       '#disabled' => $project ? TRUE : FALSE,
+      '#attributes' => ['class' => ['work_history']],
     ];
 
-    $form['work_experience']['end_date'] = [
+    $form['work_experience']['dates_wrapper']['end_date'] = [
       '#type' => 'date',
       '#title' => $this->t('End Date'),
       '#date_format' => 'm/d/Y',
       '#default_value' => $project ? $project['end_date'] : NULL,
+      '#attributes' => ['class' => ['work_history']],
     ];
 
-    $form['work_experience']['project_type'] = [
+    $form['work_experience']['project_wrapper'] = [
+      '#type' => 'container',
+      '#attributes' => ['class' => ['work_history-dates']],
+    ];
+
+    $form['work_experience']['project_wrapper']['project_type'] = [
       '#type' => 'select',
       '#title' => $this->t('Project Type'),
       '#options' => $this->memberApi->getProjectTypes(),
@@ -74,9 +78,24 @@ class EditWorkHistoryProject extends MemberEditBaseForm{
       '#required' => TRUE,
       '#default_value' => $project ? $project['project_type'] : NULL,
       '#disabled' => $project ? TRUE : FALSE,
+      '#attributes' => ['class' => ['work_history']],
     ];
 
-    $form['work_experience']['payroll_company'] = [
+    $form['work_experience']['project_wrapper']['project_name'] = [
+      '#type' => 'textfield',
+      '#title' => $this->t('Project Name'),
+      '#required' => TRUE,
+      '#default_value' => $project ? $project['project_name'] : NULL,
+      '#disabled' => $project ? TRUE : FALSE,
+      '#attributes' => ['class' => ['work_history']],
+    ];
+
+    $form['work_experience']['payroll_wrapper'] = [
+      '#type' => 'container',
+      '#attributes' => ['class' => ['work_history-dates']],
+    ];
+
+    $form['work_experience']['payroll_wrapper']['payroll_company'] = [
       '#type' => 'select',
       '#title' => $this->t('Payroll Company'),
       '#options' => $this->memberApi->getPayrollCompanies(),
@@ -84,11 +103,13 @@ class EditWorkHistoryProject extends MemberEditBaseForm{
       '#required' => TRUE,
       '#default_value' => $project ? $project['payroll_company'] : NULL,
       '#disabled' => $project ? TRUE : FALSE,
+      '#attributes' => ['class' => ['work_history']],
     ];
 
     $form['work_experience']['submit'] = [
       '#type' => 'submit',
       '#value' => $this->t('Save'),
+      '#attributes' => ['class' => ['work_history-btn']],
     ];
 
     return $form;
@@ -110,14 +131,14 @@ class EditWorkHistoryProject extends MemberEditBaseForm{
     $user_id = $this->member->getUserId();
 
     $response = $this->memberApi->updateWorkHistoryProject($user_id, $project_id, $data);
-    if ($response['success']) {
+    if (@$response['success']) {
       $this->messenger()->addMessage($this->t($response['message']));
     }
     else {
       $this->messenger()->addError($this->t('Failed to update Work History Project. Please check your input and try again..!'));
     }
 
-   // $form_state->setRedirect('local44_user_directory.work_history_project_edit');
+    $form_state->setRedirect('local44_user_directory.edit_work_experience_form');
   }
 
   /**
