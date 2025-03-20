@@ -95,14 +95,12 @@ final class MembershipVisibilityForm extends MemberEditBaseForm {
         'id' => 'resume-upload',
       ],
     ];
-    
-    
 
     $form['resume']['user_id'] = [
       '#type' => 'hidden',
       '#value' => $member ? $member->getUserId() : NULL,
     ];
-    
+  
     $form['resume']['resume_details'] = [
       '#type' => 'text_format',
       '#title' => $this->t('Resume'),
@@ -112,10 +110,36 @@ final class MembershipVisibilityForm extends MemberEditBaseForm {
       '#default_value' => $member ? $member->getResume() : NULL,
     ];
 
+    $form['html_upload'] = [
+      '#type' => 'button',
+      '#value' => $this->t('Build Page'),
+      '#disabled' => TRUE,
+      '#attributes' => [
+        'class' => ['custom-button-text'],
+      ],
+    ];
+
+    $resume_display = [
+      'pdf' => $this->t('PDF'),
+      'html' => $this->t('HTML'),
+    ];
+
+    $resume_display = $form_state->get('resume_display') ?? 'pdf';
+
+    $form['resume_display'] = [
+      '#type' => 'radios',
+      '#title' => $this->t('Display'),
+      '#options' => [
+        'pdf' => $this->t('PDF'),
+        'html' => $this->t('HTML'),
+      ],
+      '#default_value' => $resume_display,
+    ];
+
     $this->member = $member;
     $form['visibility_resume'] = [
       '#type' => 'radios',
-      '#title' => $this->t('Resume'),
+      '#title' => $this->t('View By'),
       '#options' => $visibility_options,
       '#default_value' => $member ? $member->getResumeVisibility() : 'private',
     ];
@@ -147,6 +171,9 @@ final class MembershipVisibilityForm extends MemberEditBaseForm {
     else {
       $this->messenger()->addError($this->t('Failed to update Visibility Information. Please check your input and try again..!'));
     }
+     // Save the resume_display value to form state.
+    $resume_display = $form_state->getValue('resume_display');
+    $form_state->set('resume_display', $resume_display);
 
     try {
       // Check if the member exists.
