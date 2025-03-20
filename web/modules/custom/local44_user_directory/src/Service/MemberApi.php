@@ -329,6 +329,13 @@ class MemberApi implements MemberApiInterface {
   public function submitWorkExperience($member) {
     return $this->callServer('members/' . $member['user_id'] . '/work_history', $member, 'POST');
   }
+/**
+ * {@inheritdoc}
+ */
+  public function updateWorkHistoryProject($user_id, $project_id, $data) {
+    return $this->callServer('members/' . $user_id . '/work_history/' . $project_id . '/end_date', $data, 'POST');
+  }
+
 
   /**
    * Get Total.

@@ -171,3 +171,14 @@ local44_user_directory.future_projects_page:
     _title: 'Future Shows'
   requirements:
     _permission: 'access content'
+
+
+local44_user_directory.work_history_project_edit:
+  path: '/member/work-experience/project/{project_id}/edit'
+  defaults:
+    _title: 'Update Work Experience'
+    _controller: 'Drupal\local44_user_directory\Controller\MemberEditController:editWorkHistoryProjectForm'
+  requirements:
+    _role: 'member'
+  options:
+    no_cache: TRUE

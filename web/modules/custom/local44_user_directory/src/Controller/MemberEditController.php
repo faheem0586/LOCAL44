@@ -77,6 +77,16 @@ class MemberEditController extends ControllerBase {
     return $workExperienceForm;
   }
 
+  /**
+   *
+   */
+  public function editWorkHistoryProjectForm($project_id) {
+    $member = $this->getCurrentMember();
+    $this->checkAllPermissions($member);
+    $workExperienceForm = \Drupal::formBuilder()->getForm('Drupal\local44_user_directory\Form\MemberEdit\EditWorkHistoryProject', $member, $project_id);
+    return $workExperienceForm;
+  }
+
 /**
  * Get the hero image URL.
  */
