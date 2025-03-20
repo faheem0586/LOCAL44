@@ -1991,10 +1991,10 @@ label.visibility-item-head.item-pd {
 }
 
 .custom-button::before {
-  content: "Upload Resume"; 
+  content: "Upload Resume";
   display: inline-block;
   padding: 10px 15px;
-  background-color: #efefef; 
+  background-color: #efefef;
   color: #fff;
   border-radius: 5px;
   cursor: pointer;
@@ -2018,4 +2018,8 @@ label.visibility-item-head.item-pd {
 
 .custom-button {
   position: relative;
+}
+
+.check-all {
+  padding: 8px 8px 8px 0px !important;
 }
