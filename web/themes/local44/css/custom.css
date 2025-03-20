@@ -1990,11 +1990,14 @@ label.visibility-item-head.item-pd {
 }
 
 .custom-button::before {
-  content: "Upload Resume";
+  content: "Upload Pdf"; 
   display: inline-block;
-  padding: 10px 15px;
-  background-color: #efefef;
-  color: #fff;
+  border: 1px solid #15234a !important;
+  padding: 10px 5px;
+  background-color: #efefef; 
+  font-weight: 700;
+  font-size: 12px !important;
+  color: #15234a !important;
   border-radius: 5px;
   cursor: pointer;
   text-align: center;
@@ -2036,7 +2039,7 @@ label.visibility-item-head.item-pd {
 
 .custom-button-text{
   padding: 5px 5px;
-  background-color: #efefef;
+  background-color: #efefef; 
   font-weight: 700;
   font-size: 12px !important;
   color: #15234a !important;
