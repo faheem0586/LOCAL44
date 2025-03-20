@@ -23,12 +23,20 @@
             {% if item.resume_file and item.resume_privacy %}
               <a href="/member/{{item.user_id}}">
             {% endif %}
-            {% if item.name_display_format == 'full_name' %}
+            {% if item.name_display_format == 'last_first_name' %}
               {{ item.last_name ~ ', ' ~ item.first_name }}
             {% elseif item.name_display_format == 'aka' %}
               {{ item.aka }}
             {% elseif item.name_display_format == 'aka_full_name' %}
+              {{ item.aka ~ ' (' ~ item.last_name ~ ', ' ~ item.first_name ~ ' ' ~ item.middle_name ~ ')' }}
+            {% elseif item.name_display_format == 'aka_last_first_name' %}
               {{ item.aka ~ ' (' ~ item.last_name ~ ', ' ~ item.first_name ~ ')' }}
+            {% elseif item.name_display_format == 'full_name' %}
+              {{ item.last_name ~ ', ' ~ item.first_name ~ ' ' ~ item.middle_name }}
+            {% elseif item.name_display_format == 'last_first_name_aka' %}
+              {{ item.last_name ~ ', ' ~ item.first_name ~ ' (' ~ item.aka ~ ')' }}
+            {% elseif item.name_display_format == 'full_name_aka' %}
+              {{ item.last_name ~ ', ' ~ item.first_name ~ ' ' ~ item.middle_name ~ ' (' ~ item.aka ~ ')' }}
             {% else %}
               {# Fallback display in case the name_display_format is not set #}
               {{ item.last_name ~ ', ' ~ item.first_name }}

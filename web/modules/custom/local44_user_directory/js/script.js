@@ -27,18 +27,26 @@
         });
       });
       $(document).ready(function () {
-        $('#check-all').on('change', function () {
-          var $craftCheckboxes = $('.dropdown-menu input[type="checkbox"]').not('#check-all');
+        const $checkAll = $('#check-all');
+        const $directoryList = $('.directory-list');
 
-          if ($(this).is(':checked')) {
-            $craftCheckboxes.prop('checked', true).prop('disabled', true).closest('label').css('opacity', '0.5');
-          } else {
-            $craftCheckboxes.prop('disabled', false).closest('label').css('opacity', '1');
-          }
+        function submitForm(isChecked) {
+          $.get(window.location.href, $checkAll.closest('form').serialize() + `&check_all=${+isChecked}`, (response) => {
+            let $newContent = $(response).find('.directory-list');
+            $directoryList.html($newContent.length ? $newContent.html() : response);
+            response.pager_url ? $('.js-load-more').attr('href', response.pager_url) : $('.js-load-more').remove();
+          }).fail(() => console.error('AJAX Error'));
+        }
+
+        $checkAll.on('change', function () {
+          let isChecked = this.checked;
+          $('.dropdown-menu input[type="checkbox"]').not(this)
+            .prop({ checked: isChecked, disabled: isChecked })
+            .closest('label').css('opacity', isChecked ? '0.5' : '1');
+          submitForm(isChecked);
         });
 
-        // Ensure initial state is respected
-        $('#check-all').trigger('change');
+        if ($checkAll.is(':checked')) $checkAll.trigger('change');
       });
     }
   };
