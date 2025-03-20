@@ -38,9 +38,27 @@
             {% endif %}
           {% endif %} #}
 
-          {# Temporary fixes for user profile name #}
+          {# Display name based on name_display_format #}
 
-          <span class="name">{{ member.firstName }} {{ member.lastName }}</span>
+          <span class="name">
+            {% if member.getNameDisplayFormat() == 'last_first_name' %}
+              {{ member.lastName ~ ', ' ~ member.firstName }}
+            {% elseif member.getNameDisplayFormat() == 'aka' %}
+              {{ member.aka }}
+            {% elseif member.getNameDisplayFormat() == 'aka_full_name' %}
+              {{ member.aka ~ ' (' ~ member.lastName ~ ', ' ~ member.firstName ~ ' ' ~ member.middleName ~ ')' }}
+            {% elseif member.getNameDisplayFormat() == 'aka_last_first_name' %}
+              {{ member.aka ~ ' (' ~ member.lastName ~ ', ' ~ member.firstName ~ ')' }}
+            {% elseif member.getNameDisplayFormat() == 'full_name' %}
+              {{ member.lastName ~ ', ' ~ member.firstName ~ ' ' ~ member.middleName }}
+            {% elseif member.getNameDisplayFormat() == 'last_first_name_aka' %}
+              {{ member.lastName ~ ', ' ~ member.firstName ~ ' (' ~ member.aka ~ ')' }}
+            {% elseif member.getNameDisplayFormat() == 'full_name_aka' %}
+              {{ member.lastName ~ ', ' ~ member.firstName ~ ' ' ~ member.middleName ~ ' (' ~ member.aka ~ ')' }}
+            {% else %}
+              {{ member.lastName ~ ', ' ~ member.firstName }}
+            {% endif %}
+          </span>
           <span class="designation">{{ member.directoryCraft }}</span>
           <ul class="contact-list">
             {# {% if member.email and show_email %}
