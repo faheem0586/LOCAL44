@@ -57,6 +57,7 @@
       this.menuPrevent();
       this.eventCalendarTab();
       this.uploadButton();
+      this.enterPrevent();
       }
     },
 
@@ -309,6 +310,19 @@
         );
       } catch (error) {
         console.log('Error in sortByButton:', error);
+      }
+    },
+
+    enterPrevent: function () {
+      const formElement = document.getElementById('local44-user-directory-edit-my-info');
+      if (formElement) {
+        formElement.addEventListener('keypress', function(event) {
+          if (event.key === 'Enter') {
+            event.preventDefault(); // Prevent form submission
+          }
+        });
+      } else {
+        console.error('Form element not found!');
       }
     },
 
