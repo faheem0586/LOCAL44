@@ -1,17 +1,22 @@
 <div class="login-form">
   <fieldset>
     <div class="input-holder">
-      {{ form.name }}
+   <strong>
+    {{ form.name }}
+   </strong>
     </div>
-    <div class="input-holder">
-      {{ form.pass }}
+   <div class="input-holder">
+   <strong>
+    {{ form.pass }}
+   </strong>
     </div>
   </fieldset>
 <div class="forgot-password">
-  {{ "Unable to login?"|t }}<br>
-  <a href="{{ base_path }}/user/password" {{ target }}="_blank">
-    {{ "Click here to reset password"|t }}
+  {{ "Unable to login?"|t }}
+  <a href="{{ base_path }}/user/password" target="_blank" style="text-decoration: underline;">
+    {{ "Click here"|t }}
   </a>
+  {{ "to reset your password"|t }}
 </div>
   {{ form.actions.submit }}
 </div>

@@ -57,7 +57,7 @@
     </button>
     <ul class="dropdown-menu js-craft-submit">
       <li>
-        <div class="d-flex justify-content-between p-2">
+        <div class="d-flex justify-content-between check-all">
           <label>
             <input type="checkbox" name="select-options" id="check-all" value="check-all" />
             <span class="checkbox-icon">
@@ -92,6 +92,7 @@
 </div>
 <ul class="letters">
   {% for index, label in form.alphabets['#options'] %}
+    {# Disabling alphabetical filtering until logic is fixed #}
     <li>
       <label for="{{ form.alphabets[index]['#id']}}">
         <span class="hidden">{{ form.alphabets[index]|without('#title', '#theme_wrappers') }}</span>

@@ -26,6 +26,28 @@
           }
         });
       });
+      $(document).ready(function () {
+        const $checkAll = $('#check-all');
+        const $directoryList = $('.directory-list');
+
+        function submitForm(isChecked) {
+          $.get(window.location.href, $checkAll.closest('form').serialize() + `&check_all=${+isChecked}`, (response) => {
+            let $newContent = $(response).find('.directory-list');
+            $directoryList.html($newContent.length ? $newContent.html() : response);
+            response.pager_url ? $('.js-load-more').attr('href', response.pager_url) : $('.js-load-more').remove();
+          }).fail(() => console.error('AJAX Error'));
+        }
+
+        $checkAll.on('change', function () {
+          let isChecked = this.checked;
+          $('.dropdown-menu input[type="checkbox"]').not(this)
+            .prop({ checked: isChecked, disabled: isChecked })
+            .closest('label').css('opacity', isChecked ? '0.5' : '1');
+          submitForm(isChecked);
+        });
+
+        if ($checkAll.is(':checked')) $checkAll.trigger('change');
+      });
     }
   };
 })(jQuery, Drupal);

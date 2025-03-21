@@ -72,11 +72,22 @@ final class EditMyInfoForm extends MemberEditBaseForm {
       '#type' => 'textfield',
       '#title' => $this->t('AKA'),
       '#default_value' => $member ? $member->getAka() : '',
+      '#states' => [
+        'required' => [
+          ':input[name="name_display_format"]' => [
+            ['value' => 'aka'],
+            ['value' => 'aka_full_name'],
+            ['value' => 'aka_last_first_name'],
+            ['value' => 'last_first_name_aka'],
+            ['value' => 'full_name_aka'],
+          ],
+        ],
+      ],
     ];
 
     $form['my_information']['primary_craft'] = [
       '#type' => 'textfield',
-      '#title' => $this->t('Craft'),
+      '#title' => $this->t('Craft(s)'),
       '#default_value' => $member ? $member->getCraft() : '',
     ];
 
@@ -89,13 +100,17 @@ final class EditMyInfoForm extends MemberEditBaseForm {
 
     $form['my_information']['name_display_format'] = [
       '#type' => 'select',
-      '#title' => $this->t('Name Pattern'),
+      '#title' => $this->t('Directory Display Name'),
       '#options' => [
-        'full_name' => $this->t('Full Name'),
         'aka' => $this->t('AKA'),
-        'aka_full_name' => $this->t('AKA + Full Name'),
+        'aka_last_first_name' => $this->t('AKA (Last Name, First Name)'),
+        'aka_full_name' => $this->t('AKA (Last Name, First Name Middle Name)'),
+        'last_first_name' => $this->t('Last Name, First Name'),
+        'full_name' => $this->t('Last Name, First Name Middle Name'),
+        'last_first_name_aka' => $this->t('Last Name, First Name (AKA)'),
+        'full_name_aka' => $this->t('Last Name, First Name Middle Name (AKA)'),
       ],
-      '#default_value' => $member ? $member->getNameDisplayFormat() : 'full_name',
+      '#default_value' => $member ? $member->getNameDisplayFormat() : 'last_first_name',
       '#description' => $this->t('Name pattern shows how your name is listed in the directory.'),
     ];
 
@@ -119,7 +134,7 @@ final class EditMyInfoForm extends MemberEditBaseForm {
 
     $form['my_information']['zip'] = [
       '#type' => 'textfield',
-      '#title' => $this->t('Zip'),
+      '#title' => $this->t('Zipcode'),
       '#default_value' => $member ? $member->getZip() : '',
     ];
 
@@ -135,9 +150,15 @@ final class EditMyInfoForm extends MemberEditBaseForm {
       '#default_value' => $member ? $member->getCellPhone() : '',
     ];
 
+    $form['my_information']['member_recall_status'] = [
+      '#type' => 'tel',
+      '#title' => $this->t('Work Status'),
+      '#default_value' => $member ? $member->getRecallStatus() : '',
+    ];
+
     $form['my_information']['emergency_phone'] = [
       '#type' => 'tel',
-      '#title' => $this->t('Emergency Contact : Name/Relationship/Phone No.'),
+      '#title' => $this->t('Emergency Contact (Name, Relationship, Phone No.'),
       '#default_value' => $member ? $member->getEmergencyPhone() : '',
     ];
 

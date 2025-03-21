@@ -62,14 +62,14 @@ final class EditResumeForm extends MemberEditBaseForm {
       '#type' => 'hidden',
       '#value' => $member ? $member->getUserId() : NULL,
     ];
-    $form['resume']['resume_details'] = [
-      '#type' => 'text_format',
-      '#title' => $this->t('Resume'),
-      '#format' => 'full_html',
-      '#title_display' => 'invisible',
-      '#allowed_formats' => ['full_html'],
-      '#default_value' => $member ? $member->getResume() : NULL,
-    ];
+    // $form['resume']['resume_details'] = [
+    //   '#type' => 'text_format',
+    //   '#title' => $this->t('Resume'),
+    //   '#format' => 'full_html',
+    //   '#title_display' => 'invisible',
+    //   '#allowed_formats' => ['full_html'],
+    //   '#default_value' => $member ? $member->getResume() : NULL,
+    // ];
     $form['resume']['resume_update'] = [
       '#type' => 'submit',
       '#value' => $this->t('Submit'),
@@ -100,15 +100,15 @@ final class EditResumeForm extends MemberEditBaseForm {
       $data = $this->getFormData($form_state);
 
       // Process resume data.
-      $resumeData['resume'] = $data['resume_details']['value'];
-      $response = $this->memberApi->updateResume($this->member, $resumeData);
+      // $resumeData['resume'] = $data['resume_details']['value'];
+      // $response = $this->memberApi->updateResume($this->member, $resumeData);
 
-      if ($response['success']) {
-        $this->messenger()->addMessage($this->t($response['message']));
-      }
-      else {
-        $this->messenger()->addError($this->t('Failed to update resume. Please check your input and try again..!'));
-      }
+      // if ($response['success']) {
+      //   $this->messenger()->addMessage($this->t($response['message']));
+      // }
+      // else {
+      //   $this->messenger()->addError($this->t('Failed to update resume. Please check your input and try again..!'));
+      // }
 
       // Handle file upload.
       $resume_upload = $data["resume_upload"];

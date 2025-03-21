@@ -1,0 +1,8 @@
+uuid: 08cf835b-2a10-445a-8ff3-ee2422aa0e0f
+langcode: en
+status: true
+dependencies: {  }
+id: my_event_home
+label: 'My event home'
+locked: false
+pattern: 'h:i a'

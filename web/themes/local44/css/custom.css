@@ -349,6 +349,10 @@ ul.local44-menu {
   .local44-menu .menu-item {
     display: none;
   }
+  .login-form-area .logo img {
+    margin: auto;
+    display: block;
+  }
 }
 
 @media screen and (min-width: 768px) {
@@ -1826,11 +1830,10 @@ label.visibility-item-head.item-pd {
 }
 
 @media (min-width: 768px) and (max-width: 991px) {
-.visibility-form .md-left {
+  .visibility-form .md-left {
     width: 600px;
   }
 }
-
 
 @media (min-width: 768px) and (max-width: 991px) {
   .visibility-form .fieldset {
@@ -1906,9 +1909,7 @@ label.visibility-item-head.item-pd {
   .my-domain-logged-in .navbar-expand-lg .navbar-nav .nav-link {
      color: black !important;
   }
-  .my-domain-logged-in .logo{width: auto;
-    height: 50px !important;
-  }
+
   .my-domain-logged-in header.sticky .logo {
     width: auto;
     height: 60px !important;
@@ -1932,4 +1933,189 @@ label.visibility-item-head.item-pd {
 .pdf-resume {
   display: flex;
   justify-content: center;
+}
+
+.visibility-item-button {
+  display: flex;
+  flex-direction: row;
+  column-gap: 16px;
+  padding-left: 25px;
+}
+
+.custom-button input[type="file"]{
+  font-size: 12px;
+  height: 65px !important;
+  width: 100% !important;
+}
+
+.custom-button input[type="submit"]{
+  background: transparent;
+  border-radius: 50%;
+  height: 20px !important;
+  font-size: 0px;
+  min-width: 0px;
+  border: transparent;
+  margin-top: 0px !important;
+  background-color: transparent;
+  background-image: url(../images/cancle.svg);
+  background-repeat: no-repeat;
+  background-position: center;
+  margin-top: -7px;
+  margin-left: 6px;
+}
+
+.head{
+  align-items: center;
+}
+
+.item-pad{
+  padding-right: 0px;
+}
+
+@media (max-width: 577px) {
+  .visibility-item-button {
+    max-width: 220px;
+  }
+
+}
+
+.custom-button input[type="file"] {
+  opacity: 0;
+  position: absolute;
+  width: 0;
+  height: 0;
+  bottom: 1px;
+  cursor: pointer;
+  padding: 0px !important;
+}
+
+.custom-button::before {
+  content: "Upload Pdf"; 
+  display: inline-block;
+  border: 1px solid #15234a !important;
+  padding: 10px 5px;
+  background-color: #efefef; 
+  font-weight: 700;
+  font-size: 12px !important;
+  color: #15234a !important;
+  border-radius: 5px;
+  cursor: pointer;
+  text-align: center;
+  text-transform: uppercase;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  background-image: url(../images/upload.svg);
+  background-repeat: no-repeat;
+  background-position: left 4px center;
+  background-size: 17px;
+  padding-left: 25px;
+}
+
+.custom-button:hover::before{
+  background-color: #15234a !important;
+  border-radius: 5px;
+  color: #efefef !important;
+  background-image: url(../images/upload-hover.svg);
+}
+.custom-button:hover::before {
+  background-color: #0056b3;
+}
+
+.custom-button-hidden::before  {
+  display: none !important;
+}
+
+.custom-button {
+  position: relative;
+}
+
+
+.check-all {
+  padding: 8px 8px 8px 0px !important;
+}
+.custom-button-hidden .file--image,
+.custom-button-hidden .file--application-pdf{
+  margin-top: 10px;
+}
+
+.custom-button-text{
+  padding: 5px 5px;
+  background-color: #efefef; 
+  font-weight: 700;
+  font-size: 12px !important;
+  color: #15234a !important;
+  border-radius: 5px;
+  text-align: center;
+  text-transform: uppercase;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  background-image: url(../images/wrench.svg);
+  background-repeat: no-repeat;
+  background-position: left 4px center;
+  background-size: 17px;
+  padding-left: 25px;
+  min-width: 0px !important;
+}
+
+input#edit-resume-display-html {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.item-label-pd{
+  padding-right: 0px;
+}
+
+.work_history {
+  width: 100%;
+  height: 52px;
+  border-radius: 8px !important;
+  border: 1px solid #cfd3d4;
+  line-height: 26px;
+  padding: 10px;
+}
+
+.work_history-dates .js-form-item {
+  display: flex;
+  flex-direction: column;
+  width: 50%;
+  margin-left: 14px;
+}
+
+.work_history-btn {
+  min-width: 180px;
+  margin-top: 26px;
+  margin-left: 17px;
+  border: 1px solid #cfd3d4;
+  padding: 15px;
+  border: 1px solid var(--blue-primary);
+}
+
+.work_history-dates {
+  display: flex;
+}
+
+@media (max-width: 1072px) {
+  .ui-dialog {
+    max-width: 700px;
+  }
+}
+
+@media (max-width: 992px) {
+  .ui-dialog {
+    max-width: 600px;
+  }
+}
+
+@media (max-width: 620px) {
+  .ui-dialog {
+    max-width: 400px;
+  }
+  .work_history-dates .js-form-item {
+    width: 100%;
+  }
+  .work_history-dates {
+    display: unset;
+  }
+  .work_history-dates .js-form-item {
+    margin-left: 0px;
+  }
 }

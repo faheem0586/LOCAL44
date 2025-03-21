@@ -1,6 +1,16 @@
 (function ($, Drupal, drupalSettings, once) {
   Drupal.behaviors.local44Custom = {
     attach: function (context, settings) {
+
+      once('hideEventTabs', 'body', context).forEach(function () {
+        var event_tab_1 = document.getElementById("quicktabs-tab-events-0");
+        var event_tab_2 = document.getElementById("quicktabs-tab-events-1");
+
+        if (event_tab_1 && event_tab_2) {
+          event_tab_1.style.display = "none";
+          event_tab_2.style.display = "none";
+        }
+      });
       // on scroll sticky header
       $(window).on("scroll", function () {
         if ($(document).scrollTop() > 99) {
@@ -46,6 +56,7 @@
       this.sortFutreEvents();
       this.menuPrevent();
       this.eventCalendarTab();
+      this.uploadButton();
       }
     },
 
@@ -65,6 +76,32 @@
 
         this.eventCalendarTabSetupDone = true;
       }
+    },
+
+    uploadButton: function () {
+      let $uploadWrapper = $('.custom-button');
+      let $hiddenInput = $uploadWrapper.find('input[type="hidden"]');
+      let $removeButton = $uploadWrapper.find('[data-drupal-selector*="remove-button"]');
+      
+      function toggleButton() {
+        let hasFile = $hiddenInput.val() !== "";
+        if (hasFile) {
+          $uploadWrapper.addClass('custom-button-hidden');
+        } else {
+          $uploadWrapper.removeClass('custom-button-hidden');
+        }
+      }
+
+      toggleButton();
+
+      $(document).ajaxSuccess(function () {
+        $hiddenInput = $uploadWrapper.find('input[type="hidden"]');
+        toggleButton();
+      });
+
+      $removeButton.on('click', function () {
+        setTimeout(toggleButton, 500);
+      });
     },
 
     toggleEventCalendar: function (anchor) {
