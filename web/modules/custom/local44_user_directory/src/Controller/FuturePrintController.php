@@ -4,7 +4,7 @@ namespace Drupal\local44_user_directory\Controller;
 
 use Drupal\Core\Controller\ControllerBase;
 use Drupal\local44_user_directory\Service\MemberApiInterface;
-use Drupal\local44_user_directory\Form\CurrentShowFilter;
+use Drupal\local44_user_directory\Form\FutureShowFilter;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
@@ -43,7 +43,7 @@ class FuturePrintController extends ControllerBase {
    */
   public function content() {
     $items = $this->memberApi->getFutureProjects();
-    $form = \Drupal::formBuilder()->getForm(CurrentShowFilter::class);
+    $form = \Drupal::formBuilder()->getForm(FutureShowFilter::class);
 
     return [
       '#theme' => 'local44_user_directory_future_print_view',
