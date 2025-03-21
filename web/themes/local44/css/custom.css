@@ -1710,7 +1710,6 @@ font-size: 0.9em !important;
 .visibility-form .md-left{
   display: flex;
   flex-direction: column;
-  justify-content: space-evenly;
 }
 
 .visibility-form .md-right{
@@ -2117,5 +2116,28 @@ input#edit-resume-display-html {
   }
   .work_history-dates .js-form-item {
     margin-left: 0px;
+  }
+}
+.visibility-form .fieldset-legend,
+.information-form .fieldset-legend{
+  font-weight: bold;
+  line-height: 1.5;
+  color: #15234a;
+}
+
+@media (min-width: 992px) {
+  .visibility-form  .visibility-item-button{
+    padding-left: 45px !important;
+  }
+
+  .visibility-form .item-gap {
+    padding-left: 45px !important;
+}
+}
+
+@media (max-width: 991px) {
+  .visibility-form .text-start {
+    margin-left: 120px;
+    ;
   }
 }
